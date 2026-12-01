@@ -11,11 +11,11 @@ To achieve 16KB page size compatibility, the build process must satisfy two core
 1. **Compilation:** Libraries must be compiled using Android NDK r27+ or r28+ (which default to 16KB ELF alignment) or linked explicitly with the linker flag `-Wl,-z,max-page-size=16384`.
 2. **Packaging:** Legacy packaging must be disabled (`useLegacyPackaging = false` in `build.gradle`) to store native libraries uncompressed, allowing the Android Gradle Plugin (AGP 8.5.1+) or `zipalign` tool to pack and align them correctly.
 
-### App status (product / Play 64-bit path)
+### App status
 * **`app/build.gradle.kts`:** `useLegacyPackaging = false`; CMake arg `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`.
 * **`app/src/main/cpp/CMakeLists.txt`:** `add_link_options(-Wl,-z,max-page-size=16384)` for app natives (all ABIs).
-* **Verified:** debug APK x86_64 + arm64 product SOs **Stored** + LOAD Align **0x4000**; First 10 align+pump before/after on emulator-5554 PASS (scratch `16k-5554-first10-20260805`).
-* **Still open (armv7 purity only):** OpenCV armv7 pin; paddle armv7 max-page; NDK armv7 `libc++_shared` may remain 4KB (Play’s hard gate is 64-bit).
+* **64-bit (what Android/Play require):** every shipping `arm64-v8a` and `x86_64` `.so` has ELF LOAD align **0x4000** (OpenCV, paddle light and jni, rclone `libgojni`, app natives, NDK `libc++_shared`, AndroidX). Flavor APKs pass `zipalign -c -P 16`.
+* **armeabi-v7a is 32-bit:** Android/Play require 16KB only for 64-bit libraries, so 4KB alignment is fine. OpenCV armv7 and the app natives are **0x4000**. paddle-lite armv7 (`libpaddle_light_api_shared.so`, `libpaddle_lite_jni.so`) and NDK `libc++_shared` armv7 remain **0x1000**.
 
 ---
 
@@ -23,7 +23,7 @@ To achieve 16KB page size compatibility, the build process must satisfy two core
 
 ### OpenCV Android SDK — **must pin-build** (not an upgrade)
 * **Official Prebuilts:** Maven Central / GitHub releases (through 5.x) still ship **4KB** LOAD alignment. Version bumps alone do not fix this.
-* **Resolution:** Pin-build from source (`third_party/opencv`, NDK r28c, `-Wl,-z,max-page-size=16384`). App uses fat `libopencv_java4.so` under `jniLibs` for **arm64-v8a + x86_64**; **armeabi-v7a 16KB OpenCV still TODO**.
+* **Resolution:** Pin-build from source (`third_party/opencv`, NDK r28c, `-Wl,-z,max-page-size=16384`). The app uses fat `libopencv_java4.so` from `third_party/opencv/artifact/jni` for **arm64-v8a, armeabi-v7a, and x86_64**, all LOAD align **0x4000**.
 
 ### CameraX — **upgrade** (not like OpenCV)
 * **Not** a rebuild-from-source problem. Google ships CameraX AARs with natives; Jetpack rebuilds them regularly.
@@ -34,13 +34,17 @@ To achieve 16KB page size compatibility, the build process must satisfy two core
 
 ### Go-based Rclone (`librclone.aar` / photo pin)
 * **Build System:** `third_party/rclone/` (`libpin.toml`, `scripts/build-photo-aar.sh`, Docker).
-* **Resolution:** `CGO_LDFLAGS=-Wl,-z,max-page-size=16384` before `gomobile bind` — all product ABIs **0x4000**.
+* **Resolution:** `CGO_LDFLAGS=-Wl,-z,max-page-size=16384` before `gomobile bind` — all product ABIs **0x4000** (`jni/<abi>/libgojni.so` in `librclone.aar`).
+
+### Paddle Lite
+* arm64-v8a and x86_64 `libpaddle_light_api_shared.so` and `libpaddle_lite_jni.so` are **0x4000**.
+* armeabi-v7a light and jni SOs are **0x1000**. That is fine: armeabi-v7a is 32-bit, and Android/Play require 16KB only for 64-bit libraries. `third_party/paddle/SOURCE.md` documents 16KB for arm64 and x86_64 only.
 
 ### libc++_shared
-* **Do not** hand-copy into `jniLibs`. With `ANDROID_STL=c++_shared`, AGP packages the NDK STL per ABI (NDK r28c: arm64/x86_64 already 16KB; armv7 NDK STL is still 4KB — acceptable for Play’s 64-bit-only 16KB rule).
+* **Do not** hand-copy into `jniLibs`. With `ANDROID_STL=c++_shared`, AGP packages the NDK STL per ABI (NDK r28c: arm64/x86_64 are 16KB; armv7 NDK STL is still 4KB — acceptable because Play’s 16KB rule is 64-bit only).
 
 ### ABI Compatibility
-* Product ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`. Pin-built OpenCV currently arm64+x86_64; armv7 OpenCV 16KB still open.
+* Product ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`. Pin-built OpenCV is 16KB-aligned on all three.
 
 ---
 
