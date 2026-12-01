@@ -13226,3 +13226,7 @@ feature-group: label=''
 ## 2026-12-01 - Per-flavor version codes and the F-Droid listing
 
 - Store versionCode is the base in app/versionCode.txt times ten, plus a digit for Play and each ABI. The base is 40. Dependency metadata is off, and versionName no longer carries the paddle SO stamp. The English fastlane page, three-entry F-Droid metadata (391, 392, 393), and the catalog updates land with that packaging.
+
+## 2026-12-01 - PR prepared for fdroid-compatibility
+
+- Local PR: dev-ai-interaction/PRs/PR-fdroid-compatibility.md. Original tip remains backup-fdroid-compatibility.
