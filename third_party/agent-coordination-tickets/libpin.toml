@@ -1,8 +1,8 @@
 name = "agent-coordination-tickets"
 git_https = "https://github.com/davidelang/agent-coordination-tickets.git"
 git_ssh = "git@github.com:davidelang/agent-coordination-tickets.git"
-git_sha = "6af05d538ff48761b3edd4def13ca117cfe1779a"
-git_describe = "6af05d5"
+git_sha = "074b4a42d4df7d21d2af23e04ffe45acd83d0093"
+git_describe = "074b4a4"
 track_branch = "master"
 reproducible = true
 build_time = "minutes"
@@ -38,7 +38,7 @@ sha256 = "8ea9ac0a98993326f3aa11f25cc4977233dd2c25b4f3173bfe58735f62276ade"
 [[artifact]]
 path = "artifact/dispatch/dispatch"
 from = "src/dispatch/dispatch"
-sha256 = "93a1dcd36112d24ec9779b46b4fb67515d2dfe49531a47afe49cc5a9014601fc"
+sha256 = "cbd467997ba5156dff27f617c54a75958ae03df68f6a7b0787def066274c1821"
 
 [[artifact]]
 path = "artifact/dispatch/hooks/direct"

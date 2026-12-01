@@ -254,7 +254,7 @@ run_agent() {
     cp "$dir/agent.out" "$A_TEXT"
     if [[ -s "$dir/text.err" ]]; then say "WARNING $role${review:+ ($review)}: agent output is not in the $backend format ($(head -n 1 "$dir/text.err")); its raw output is the result (see $dir/text.err)"; fi
   fi
-  # A backend without a cost field (cursor, antigravity) leaves A_COST empty; the reason is in cost.err.
+  # A backend without a cost field (antigravity) leaves A_COST empty; the reason is in cost.err.
   if ! A_COST=$(backend_cost "$dir/agent.out" 2>"$dir/cost.err"); then A_COST=""; fi
   say "END $role${review:+ ($review)} rc=$A_RC cost=${A_COST:-?}"
   if [[ ( $A_RC -eq 126 || $A_RC -eq 127 ) && ! -s "$dir/agent.out" ]]; then
