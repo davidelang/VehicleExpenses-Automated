@@ -1,0 +1,90 @@
+Categories:
+  - Finance Manager
+  - Navigation
+License: Apache-2.0
+AuthorName: David Lang
+SourceCode: https://github.com/davidelang/VehicleExpenses-Automated
+RepoType: git
+Repo: https://github.com/davidelang/VehicleExpenses-Automated
+
+# One entry per ABI flavor. versionCode = app/versionCode.txt base*10 + ABI digit
+# (1 armv7, 2 arm64, 3 x86_64), as app/build.gradle.kts computes it.
+# commit is the full hash of the commit that added those per-flavor versionCodes.
+# A submission after later app commits replaces commit with the release tag.
+Builds:
+  - versionName: v0.99-146-g753d31c53
+    versionCode: 391
+    commit: 753d31c53c7681c9f83f3a4509127f3114870a0f
+    sudo:
+      - apt-get update
+      - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
+    gradle:
+      - armv7
+    output: app/build/outputs/apk/armv7/release/app-armv7-release-unsigned.apk
+    prebuild:
+      - sdkmanager "platforms;android-36"
+      - rm -rf third_party/paddle/artifact third_party/paddle-opt/artifact third_party/paddle-models/artifact third_party/opencv/artifact third_party/rclone/artifact third_party/remotetable/artifact third_party/extractmail/artifact
+    build:
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-opt
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-models
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build opencv
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build rclone
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build remotetable
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build extractmail
+    ndk: r28c
+    gradleprops:
+      - org.gradle.java.installations.auto-download=false
+
+  - versionName: v0.99-146-g753d31c53
+    versionCode: 392
+    commit: 753d31c53c7681c9f83f3a4509127f3114870a0f
+    sudo:
+      - apt-get update
+      - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
+    gradle:
+      - arm64
+    output: app/build/outputs/apk/arm64/release/app-arm64-release-unsigned.apk
+    prebuild:
+      - sdkmanager "platforms;android-36"
+      - rm -rf third_party/paddle/artifact third_party/paddle-opt/artifact third_party/paddle-models/artifact third_party/opencv/artifact third_party/rclone/artifact third_party/remotetable/artifact third_party/extractmail/artifact
+    build:
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-opt
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-models
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build opencv
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build rclone
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build remotetable
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build extractmail
+    ndk: r28c
+    gradleprops:
+      - org.gradle.java.installations.auto-download=false
+
+  - versionName: v0.99-146-g753d31c53
+    versionCode: 393
+    commit: 753d31c53c7681c9f83f3a4509127f3114870a0f
+    sudo:
+      - apt-get update
+      - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
+    gradle:
+      - x86_64
+    output: app/build/outputs/apk/x86_64/release/app-x86_64-release-unsigned.apk
+    prebuild:
+      - sdkmanager "platforms;android-36"
+      - rm -rf third_party/paddle/artifact third_party/paddle-opt/artifact third_party/paddle-models/artifact third_party/opencv/artifact third_party/rclone/artifact third_party/remotetable/artifact third_party/extractmail/artifact
+    build:
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-opt
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle-models
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build paddle
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build opencv
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build rclone
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build remotetable
+      - PADDLE_USE_DOCKER=0 PADDLE_OFFLINE=1 ./third_party/fetch-deps build extractmail
+    ndk: r28c
+    gradleprops:
+      - org.gradle.java.installations.auto-download=false
+
+CurrentVersion: v0.99-146-g753d31c53
+CurrentVersionCode: 393
+AutoUpdateMode: None
+UpdateCheckMode: None

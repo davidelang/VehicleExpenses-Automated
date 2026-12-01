@@ -25,15 +25,30 @@ fun sha256File(f: java.io.File): String {
     return md.digest().joinToString("") { b -> "%02x".format(b) }
 }
 
+// versionCode policy (orchestration-example android-gradle kit, canon 5147fc3; see play-publish):
+// app/versionCode.txt is the base; store versionCode = base*10 + digit (0 Play AAB, 1 armeabi-v7a,
+// 2 arm64-v8a, 3 x86_64, 4-9 reserved). ./build_app --play takes the next base from
+// play-publish --next-base. The F-Droid metadata (fdroid/com.davidlang.vehicleexpensesautomated.yml)
+// gives each ABI build entry the same code; its CurrentVersionCode is the x86_64 code (highest).
+val versionBase = file("versionCode.txt").readText().trim().toInt()
+require(versionBase in 1..210_000_000) { "app/versionCode.txt base $versionBase is out of range" }
+
 android {
     namespace = "com.davidlang.vehicleexpensesautomated"
     compileSdk = 36
+
+    dependenciesInfo {
+        // F-Droid rejects APKs with AGP's Google-encrypted DependencyInfoBlock (0x504b4453).
+        // Disabling both is standard for dual Play Store + F-Droid apps and blocks neither store.
+        includeInApk = false
+        includeInBundle = false
+    }
+
     defaultConfig {
         applicationId = "com.davidlang.vehicleexpensesautomated"
         minSdk = 26
         targetSdk = 36
-        // Must increase on every Play upload (raise app/versionCode.txt before each ./build_app --bundle).
-        versionCode = file("versionCode.txt").readText().trim().toInt()
+        versionCode = versionBase * 10          // digit 0: the Play AAB; each ABI flavor below adds its digit
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Same string build_app prints: BRANCH-start describe, else git describe --always --exclude '*+*'.
         // A failed git command fails configuration.
@@ -47,25 +62,29 @@ android {
         }.standardOutput.asText.get().trim()
         if (rawVersion.isEmpty()) error("git describe returned an empty version name")
 
-        // Fingerprint product paddle light SOs so experiment reports self-describe the
-        // library under test (git describe alone does not encode jniLibs contents).
-        // Format: <git>+so<8> where <8> is sha256 of "abi=sha|..." over all shipped ABIs.
+        // Fingerprint product paddle light SOs for internal BuildConfig fields so QA
+        // reports and debug dumps self-describe the native library under test.
+        // Format: so<8> where <8> is sha256 of "abi=sha|..." over all shipped ABIs.
         // Paddle natives come straight from the pin artifact dir (single source of truth).
         val jniRoot = rootProject.file("third_party/paddle/artifact/jni")
         val soAbis = listOf("x86_64", "arm64-v8a", "armeabi-v7a")
         val soShaByAbi = soAbis.associateWith { abi ->
-            sha256File(file("$jniRoot/$abi/libpaddle_light_api_shared.so"))
+            val soFile = file("$jniRoot/$abi/libpaddle_light_api_shared.so")
+            if (soFile.isFile) sha256File(soFile) else "absent"
+        }
+        if (soShaByAbi.values.all { it == "absent" }) {
+            error("No Paddle light SOs found under $jniRoot (run ./third_party/fetch-deps build paddle)")
         }
         val soJoin = soAbis.joinToString("|") { abi -> "$abi=${soShaByAbi[abi]}" }
         val soStamp8 = MessageDigest.getInstance("SHA-256")
             .digest(soJoin.toByteArray(Charsets.UTF_8))
             .joinToString("") { b -> "%02x".format(b) }
             .take(8)
-        // versionName embeds SO stamp so any SO byte change is visible even before commit.
+        // versionName matches raw git describe (standard build_app / F-Droid metadata contract).
+        // PADDLE_SO_* fingerprint fields live in BuildConfig only for QA / debug reporting.
         // Per-ABI shas are recorded in third_party/paddle/libpin.toml ([[artifact]] sha256).
-        val versionWithSo = "$rawVersion+so$soStamp8"
-        versionName = versionWithSo
-        buildConfigField("String", "VERSION_NAME", "\"${versionWithSo}\"")
+        versionName = rawVersion
+        buildConfigField("String", "VERSION_NAME", "\"${rawVersion}\"")
         buildConfigField("String", "PADDLE_SO_STAMP", "\"so$soStamp8\"")
         buildConfigField("String", "PADDLE_SO_X86_64", "\"${soShaByAbi["x86_64"]}\"")
         buildConfigField("String", "PADDLE_SO_ARM64_V8A", "\"${soShaByAbi["arm64-v8a"]}\"")
@@ -89,14 +108,17 @@ android {
     productFlavors {
         create("arm64") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 2
             ndk { abiFilters += "arm64-v8a" }
         }
         create("armv7") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 1
             ndk { abiFilters += "armeabi-v7a" }
         }
         create("x86_64") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 3
             ndk { abiFilters += "x86_64" }
         }
         // Play bundle only (./build_app --bundle runs bundlePlayRelease): all three ABIs in one AAB.
@@ -104,6 +126,7 @@ android {
         // armeabi-v7a stays a product flavor for the standard build and is in this bundle.
         create("play") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 0
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         }
     }

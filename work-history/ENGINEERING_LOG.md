@@ -13222,3 +13222,7 @@ feature-group: label=''
 ## 2026-12-01 - LocationManager and the F-Droid library pins
 
 - Location uses LocationManager. LibRaw, OpenCV, rclone, and the Paddle pins, including the production PP-OCRv6 tiny detector and en v5 recognizer, land together with the screens that call them.
+
+## 2026-12-01 - Per-flavor version codes and the F-Droid listing
+
+- Store versionCode is the base in app/versionCode.txt times ten, plus a digit for Play and each ABI. The base is 40. Dependency metadata is off, and versionName no longer carries the paddle SO stamp. The English fastlane page, three-entry F-Droid metadata (391, 392, 393), and the catalog updates land with that packaging.

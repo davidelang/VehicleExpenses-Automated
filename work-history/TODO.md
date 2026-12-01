@@ -85,6 +85,16 @@ Review the user manual against the current app (screenshots and behavior may be 
 
 - [ ] Test the remotetable (including Zoho Sheet) and rclone sync backends, after the code-review bugs are fixed (dev-ai-interaction/research/fix-plan-post-impl-20261028.md)
 
-- [ ] First-party libs / row-db backends still need live verification (dev-ai-interaction/plans/first-party-libs-m3-full-migration-roadmap-20260802-plan.md)
+- [x] First-party libs / row-db backends still need live verification (dev-ai-interaction/plans/first-party-libs-m3-full-migration-roadmap-20260802-plan.md)
 
 - [ ] Sync/fuel merge conflict UI: a reachable resolution screen when one fill's fields contradict (dev-ai-interaction/research/code-review-conflict-resolution-mining-20261015-1905.md)
+
+- [ ] Live verification of remotetable row-db/Firebase backends and standalone Google/Excel CLIs (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Port HTML field extraction to pure Kotlin in extractmail.aar to replace in-app Shell/Sam's parsers (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Package and document extractmail Google Apps Script no-install path (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Package standalone remotetable and extractmail host CLIs (tgz/deb/rpm/OpenWrt/LuCI) (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Standalone-library OAuth/token handoff for remotetable and extractmail CLIs (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
