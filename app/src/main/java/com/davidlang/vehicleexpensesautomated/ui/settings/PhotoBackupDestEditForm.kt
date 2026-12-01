@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.davidlang.vehicleexpensesautomated.BuildConfig
 import com.davidlang.vehicleexpensesautomated.data.sync.DriveAuthRecovery
 import com.davidlang.vehicleexpensesautomated.data.sync.DriveRecoverableAuthException
 import com.davidlang.vehicleexpensesautomated.data.sync.GoogleDriveBrowserClient
@@ -53,7 +54,6 @@ import com.davidlang.vehicleexpensesautomated.data.sync.SyncFailureStore
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncFrequencyUi
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncRateLimit
 import com.davidlang.vehicleexpensesautomated.ui.util.SyncSetupDocs
-import com.google.android.gms.common.api.ApiException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -159,7 +159,7 @@ internal fun PhotoDestEditForm(
     var showRcloneWizard by remember { mutableStateOf(false) }
     var rcloneWizardMode by remember { mutableStateOf(RcloneWizardMode.CREATE) }
     var rcloneEditRemote by remember { mutableStateOf<String?>(null) }
-    val consentRecovery = rememberConsentRecoveryHandle()
+    val consentRecovery = rememberConsentRecoveryHandle { data -> viewModel.completeConsentRecovery(data) }
     val syncInProgress by viewModel.manualSyncInProgress.collectAsState()
     val vmSyncStatus by viewModel.manualSyncStatus.collectAsState()
     val vmSyncIsError by viewModel.manualSyncIsError.collectAsState()
@@ -251,17 +251,17 @@ internal fun PhotoDestEditForm(
     val signInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        try {
-            val account = viewModel.auth.parseSignInResult(result.data)
-            val email = account.email ?: ""
-            viewModel.auth.persistAccountEmail(email)
-            accountHint = email
-            statusText = S("Signed in as %1\$s", email)
-            Toast.makeText(context, S("Signed in as %1\$s (Drive)", email), Toast.LENGTH_SHORT).show()
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (e: ApiException) {
-            statusText = S("Sign-in failed — try again or pick a Google account with Drive access")
-            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+        scope.launch {
+            try {
+                val email = viewModel.auth.completeSignIn(result.data)
+                viewModel.auth.persistAccountEmail(email)
+                accountHint = email
+                statusText = S("Signed in as %1\$s", email)
+                Toast.makeText(context, S("Signed in as %1\$s (Drive)", email), Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Sign-in failed — try again or pick a Google account with Drive access")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -270,22 +270,45 @@ internal fun PhotoDestEditForm(
     val driveReadonlyLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        try {
-            val account = viewModel.auth.parseSignInResult(result.data)
-            val email = account.email ?: ""
-            if (email.isNotBlank()) {
-                viewModel.auth.persistAccountEmail(email)
+        scope.launch {
+            try {
+                val email = viewModel.auth.completeSignIn(result.data)
+                if (email.isNotBlank()) {
+                    viewModel.auth.persistAccountEmail(email)
+                }
+                driveReadonlyGranted = viewModel.auth.hasReadonlyBrowseScope(accountHint.ifBlank { email })
+                if (driveReadonlyGranted) {
+                    statusText = S("Drive browse access granted")
+                } else {
+                    statusText = S("Drive browse access not granted — try again")
+                }
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Drive browse sign-in failed")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
             }
-            driveReadonlyGranted = viewModel.auth.hasReadonlyBrowseScope()
-            if (driveReadonlyGranted) {
-                statusText = S("Drive browse access granted")
-            } else {
-                statusText = S("Drive browse access not granted — try again")
+        }
+    }
+
+    val msSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        scope.launch {
+            try {
+                val authResult = withContext(Dispatchers.IO) {
+                    viewModel.oneDriveAuth.completeSignIn(result.data)
+                }
+                val cfg = withContext(Dispatchers.IO) {
+                    viewModel.setupOneDriveRemote(id, authResult, rclonePrefix)
+                }
+                rcloneRemote = cfg.remote
+                confImported = true
+                accountHint = authResult.email
+                statusText = S("Signed in as %1\$s", authResult.email)
+                Toast.makeText(context, S("Signed in as %1\$s (OneDrive)", authResult.email), Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Microsoft sign-in failed")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
             }
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (e: ApiException) {
-            statusText = S("Drive browse sign-in failed")
-            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -302,8 +325,32 @@ internal fun PhotoDestEditForm(
 
     SyncDestinationEditScaffold(onBack = onBack, title = formTitle) {
         if (provider == PhotoProvider.GOOGLE_DRIVE) {
+            var googleClientId by remember { mutableStateOf(viewModel.getGoogleUserClientId()) }
+            OutlinedTextField(
+                value = googleClientId,
+                onValueChange = {
+                    googleClientId = it
+                    viewModel.setGoogleUserClientId(it)
+                },
+                label = { Text(S("Google OAuth client ID")) },
+                supportingText = {
+                    Text(
+                        S("Redirect URI: %1\$s", "${BuildConfig.APPLICATION_ID}:/oauth2redirect") +
+                            if (BuildConfig.GOOGLE_OAUTH_CLIENT_ID.isNotBlank()) S(" (build default present)") else ""
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
-                onClick = { signInLauncher.launch(viewModel.auth.signInIntent()) },
+                onClick = {
+                    try {
+                        signInLauncher.launch(viewModel.auth.signInIntent(accountHint.ifBlank { null }))
+                    } catch (e: Exception) {
+                        statusText = e.message ?: S("Sign-in failed")
+                        Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(if (accountHint.isBlank()) S("Sign in with Google (Drive)") else S("Signed in: %1\$s", accountHint))
@@ -312,32 +359,31 @@ internal fun PhotoDestEditForm(
         }
 
         if (provider == PhotoProvider.ONEDRIVE) {
+            var msClientId by remember { mutableStateOf(viewModel.getMicrosoftUserClientId()) }
+            OutlinedTextField(
+                value = msClientId,
+                onValueChange = {
+                    msClientId = it
+                    viewModel.setMicrosoftUserClientId(it)
+                },
+                label = { Text(S("Microsoft OAuth client ID")) },
+                supportingText = {
+                    Text(
+                        S("Redirect URI: %1\$s", "${BuildConfig.APPLICATION_ID}://oauth2redirect/microsoft") +
+                            if (BuildConfig.MICROSOFT_OAUTH_CLIENT_ID.isNotBlank()) S(" (build default present)") else ""
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             val msHints = remember { viewModel.oneDriveAuth.deviceMicrosoftAccountHints() }
             OutlinedButton(
                 onClick = {
-                    val activity = context as? ComponentActivity
-                    if (activity == null) {
-                        Toast.makeText(context, S("Cannot start Microsoft sign-in"), Toast.LENGTH_SHORT).show()
-                        return@OutlinedButton
-                    }
-                    scope.launch {
-                        try {
-                            val authResult = withContext(Dispatchers.Main) {
-                                viewModel.oneDriveAuth.signInInteractive(activity, accountHint.ifBlank { null })
-                            }
-                            val cfg = withContext(Dispatchers.IO) {
-                                viewModel.setupOneDriveRemote(id, authResult, rclonePrefix)
-                            }
-                            rcloneRemote = cfg.remote
-                            confImported = true
-                            accountHint = authResult.email
-                            statusText = S("Signed in as %1\$s", authResult.email)
-                            Toast.makeText(context, S("Signed in as %1\$s (OneDrive)", authResult.email), Toast.LENGTH_SHORT).show()
-                        // kept: failure stays on this call so the screen or caller can continue
-                        } catch (e: Exception) {
-                            statusText = e.message ?: S("Microsoft sign-in failed")
-                            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
-                        }
+                    try {
+                        msSignInLauncher.launch(viewModel.oneDriveAuth.signInIntent(accountHint.ifBlank { null }))
+                    } catch (e: Exception) {
+                        statusText = e.message ?: S("Microsoft sign-in failed")
+                        Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -433,7 +479,12 @@ internal fun PhotoDestEditForm(
                     enableHybridCatalog = true,
                     readonlyAccessGranted = driveReadonlyGranted,
                     onRequestReadonlyAccess = {
-                        driveReadonlyLauncher.launch(viewModel.auth.readonlyBrowseSignInIntent())
+                        try {
+                            driveReadonlyLauncher.launch(viewModel.auth.readonlyBrowseSignInIntent(accountHint.ifBlank { null }))
+                        } catch (e: Exception) {
+                            statusText = e.message ?: S("Drive browse sign-in failed")
+                            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+                        }
                     },
                     listItems = { search, catalog ->
                         try {
@@ -569,24 +620,11 @@ internal fun PhotoDestEditForm(
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
-                        val activity = context as? ComponentActivity ?: return@OutlinedButton
-                        scope.launch {
-                            try {
-                                val authResult = withContext(Dispatchers.Main) {
-                                    viewModel.oneDriveAuth.signInInteractive(activity, accountHint)
-                                }
-                                val cfg = withContext(Dispatchers.IO) {
-                                    viewModel.setupOneDriveRemote(id, authResult, rclonePrefix)
-                                }
-                                rcloneRemote = cfg.remote
-                                confImported = true
-                                statusText = S("OneDrive account refreshed")
-                                Toast.makeText(context, statusText, Toast.LENGTH_SHORT).show()
-                            // kept: failure stays on this call so the screen or caller can continue
-                            } catch (e: Exception) {
-                                statusText = e.message ?: S("Re-authentication failed")
-                                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
-                            }
+                        try {
+                            msSignInLauncher.launch(viewModel.oneDriveAuth.signInIntent(accountHint))
+                        } catch (e: Exception) {
+                            statusText = e.message ?: S("Re-authentication failed")
+                            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),

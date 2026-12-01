@@ -1,29 +1,27 @@
 package com.davidlang.vehicleexpensesautomated.data.sync
 
 import android.accounts.AccountManager
-import android.app.Activity
 import android.content.Context
-import com.davidlang.vehicleexpensesautomated.R
-import com.microsoft.identity.client.AcquireTokenParameters
-import com.microsoft.identity.client.AcquireTokenSilentParameters
-import com.microsoft.identity.client.IAccount
-import com.microsoft.identity.client.IAuthenticationResult
-import com.microsoft.identity.client.IMultipleAccountPublicClientApplication
-import com.microsoft.identity.client.IPublicClientApplication
-import com.microsoft.identity.client.PublicClientApplication
-import com.microsoft.identity.client.SilentAuthenticationCallback
-import com.microsoft.identity.client.exception.MsalException
+import android.content.Intent
+import android.net.Uri
+import com.davidlang.vehicleexpensesautomated.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import net.openid.appauth.AuthState
+import net.openid.appauth.AuthorizationException
+import net.openid.appauth.AuthorizationRequest
+import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.AuthorizationService
+import net.openid.appauth.AuthorizationServiceConfiguration
+import net.openid.appauth.ResponseTypeValues
+import net.openid.appauth.TokenResponse
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.TimeZone
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
@@ -40,18 +38,26 @@ data class MicrosoftAuthResult(
 @Singleton
 class MicrosoftOneDriveAuth @Inject constructor(
     @param:ApplicationContext private val context: Context,
+    private val tokenStore: OAuthTokenStore,
 ) {
-    private val initLock = Any()
-    private var clientApp: IMultipleAccountPublicClientApplication? = null
+    private val authEndpoint = Uri.parse(AUTH_URL)
+    private val tokenEndpoint = Uri.parse(TOKEN_URL)
+    private val serviceConfig = AuthorizationServiceConfiguration(authEndpoint, tokenEndpoint)
+
+    fun effectiveClientId(): String = tokenStore.getEffectiveMicrosoftClientId()
+
+    fun getUserClientId(): String = tokenStore.getMicrosoftUserClientId()
+
+    fun setUserClientId(id: String) = tokenStore.setMicrosoftUserClientId(id)
 
     fun persistAccountEmail(email: String) {
-        prefs().edit().putString(PREFS_ONEDRIVE_ACCOUNT, email.trim()).apply()
+        tokenStore.setPersistedEmail(PREFS_ONEDRIVE_ACCOUNT, email.trim())
     }
 
     fun getPersistedAccountEmail(): String? =
-        prefs().getString(PREFS_ONEDRIVE_ACCOUNT, null)?.takeIf { it.isNotBlank() }
+        tokenStore.getPersistedEmail(PREFS_ONEDRIVE_ACCOUNT)
 
-    /** Hints for MSAL account picker — never reads passwords. */
+    /** Hints for Microsoft account picker — never reads passwords. */
     fun deviceMicrosoftAccountHints(): List<String> {
         return try {
             val am = AccountManager.get(context)
@@ -68,127 +74,175 @@ class MicrosoftOneDriveAuth @Inject constructor(
                     }
                 }
             }.sorted()
-        // kept: failure stays on this call so the screen or caller can continue
         } catch (_: Exception) {
             emptyList()
         }
     }
 
-    suspend fun ensureClient(): IMultipleAccountPublicClientApplication = withContext(Dispatchers.Main) {
-        synchronized(initLock) {
-            clientApp?.let { return@withContext it }
-        }
-        suspendCancellableCoroutine { cont ->
-            PublicClientApplication.createMultipleAccountPublicClientApplication(
-                context,
-                R.raw.msal_auth_config,
-                object : IPublicClientApplication.IMultipleAccountApplicationCreatedListener {
-                    override fun onCreated(application: IMultipleAccountPublicClientApplication) {
-                        synchronized(initLock) { clientApp = application }
-                        cont.resume(application)
-                    }
-
-                    override fun onError(exception: MsalException) {
-                        cont.resumeWithException(
-                            IllegalStateException("Microsoft sign-in unavailable: ${exception.message}"),
-                        )
-                    }
-                },
+    fun signInIntent(loginHint: String? = null): Intent {
+        val clientId = effectiveClientId()
+        val redirectUri = Uri.parse(OAuthTokenStore.microsoftRedirectUri(BuildConfig.APPLICATION_ID))
+        if (clientId.isBlank()) {
+            throw IllegalStateException(
+                "Microsoft OAuth client ID is not configured. Enter a client ID in settings with redirect URI '$redirectUri'."
             )
         }
+
+        val authRequestBuilder = AuthorizationRequest.Builder(
+            serviceConfig,
+            clientId,
+            ResponseTypeValues.CODE,
+            redirectUri,
+        )
+            .setScopes(SCOPES)
+        if (!loginHint.isNullOrBlank()) {
+            authRequestBuilder.setLoginHint(loginHint.trim())
+        }
+
+        val authService = AuthorizationService(context)
+        return try {
+            authService.getAuthorizationRequestIntent(authRequestBuilder.build())
+        } finally {
+            authService.dispose()
+        }
     }
 
-    suspend fun signInInteractive(activity: Activity, loginHint: String? = null): MicrosoftAuthResult =
-        withContext(Dispatchers.Main) {
-            val app = ensureClient()
-            val result = suspendCancellableCoroutine<IAuthenticationResult> { cont ->
-                val params = AcquireTokenParameters.Builder()
-                    .startAuthorizationFromActivity(activity)
-                    .withScopes(SCOPES)
-                    .withCallback(object : com.microsoft.identity.client.AuthenticationCallback {
-                        override fun onSuccess(authenticationResult: IAuthenticationResult) {
-                            cont.resume(authenticationResult)
-                        }
+    suspend fun completeSignIn(data: Intent?): MicrosoftAuthResult = withContext(Dispatchers.IO) {
+        if (data == null) throw IllegalStateException("Microsoft sign-in cancelled or no data returned")
+        val resp = AuthorizationResponse.fromIntent(data)
+        val ex = AuthorizationException.fromIntent(data)
+        if (resp == null) {
+            throw IllegalStateException(
+                "Microsoft sign-in failed: ${ex?.errorDescription ?: ex?.message ?: "Unknown error"}",
+                ex,
+            )
+        }
 
-                        override fun onError(exception: MsalException) {
-                            cont.resumeWithException(
-                                IllegalStateException("Microsoft sign-in failed: ${exception.message}"),
+        val authService = AuthorizationService(context)
+        val tokenResponse = try {
+            suspendCancellableCoroutine<TokenResponse> { cont ->
+                authService.performTokenRequest(resp.createTokenExchangeRequest()) { response, exception ->
+                    if (response != null) {
+                        cont.resume(response)
+                    } else {
+                        cont.resumeWithException(
+                            IllegalStateException(
+                                "Microsoft token exchange failed: ${exception?.errorDescription ?: exception?.message ?: "Unknown error"}",
+                                exception,
                             )
-                        }
-
-                        override fun onCancel() {
-                            cont.resumeWithException(IllegalStateException("Microsoft sign-in cancelled"))
-                        }
-                    })
-                loginHint?.trim()?.takeIf { it.isNotBlank() }?.let { params.withLoginHint(it) }
-                app.acquireToken(params.build())
+                        )
+                    }
+                }
             }
-            buildAuthResult(result)
+        } finally {
+            authService.dispose()
         }
 
-    suspend fun refreshSilent(email: String? = null): MicrosoftAuthResult? = withContext(Dispatchers.IO) {
-        val app = ensureClient()
-        val account = resolveAccount(app, email) ?: return@withContext null
-        val result = suspendCancellableCoroutine<IAuthenticationResult> { cont ->
-            val params = AcquireTokenSilentParameters.Builder()
-                .forAccount(account)
-                .fromAuthority(account.authority)
-                .withScopes(SCOPES)
-                .withCallback(object : SilentAuthenticationCallback {
-                    override fun onSuccess(authenticationResult: IAuthenticationResult) {
-                        cont.resume(authenticationResult)
-                    }
+        val authState = AuthState(resp, ex)
+        authState.update(tokenResponse, null)
 
-                    override fun onError(exception: MsalException) {
-                        cont.resumeWithException(exception)
-                    }
-                })
-                .build()
-            app.acquireTokenSilentAsync(params)
+        val accessToken = tokenResponse.accessToken ?: throw IllegalStateException("No access token returned")
+        var email = OAuthTokenStore.extractEmailFromIdToken(tokenResponse.idToken)
+        if (email.isNullOrBlank()) {
+            email = fetchGraphMeEmail(accessToken)
         }
-        buildAuthResult(result)
-    }
+        if (email.isNullOrBlank()) {
+            throw IllegalStateException("Could not resolve email from Microsoft account")
+        }
+        val normalizedEmail = email.trim().lowercase()
+        tokenStore.saveAuthState(OAuthTokenStore.PROVIDER_MICROSOFT, normalizedEmail, authState)
+        persistAccountEmail(normalizedEmail)
 
-    private suspend fun buildAuthResult(result: IAuthenticationResult): MicrosoftAuthResult {
-        val email = result.account.username?.trim().orEmpty()
-        if (email.isBlank()) throw IllegalStateException("Microsoft account has no email")
-        persistAccountEmail(email)
-        val drive = fetchDefaultDrive(result.accessToken)
-        val tokenJson = rcloneTokenJson(result)
-        return MicrosoftAuthResult(
-            email = email,
-            accessToken = result.accessToken,
+        val drive = fetchDefaultDrive(accessToken)
+        val tokenJson = OAuthTokenStore.buildRcloneTokenJson(
+            accessToken = accessToken,
+            expiryMillis = authState.accessTokenExpirationTime,
+            refreshToken = authState.refreshToken,
+        )
+        return@withContext MicrosoftAuthResult(
+            email = normalizedEmail,
+            accessToken = accessToken,
             tokenJsonForRclone = tokenJson,
             driveId = drive.first,
             driveType = drive.second,
         )
     }
 
-    private fun resolveAccount(app: IMultipleAccountPublicClientApplication, email: String?): IAccount? {
-        val target = email?.trim()?.takeIf { it.isNotBlank() } ?: getPersistedAccountEmail()
-        val accounts = try {
-            app.accounts
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (_: Exception) {
-            emptyList()
+    suspend fun refreshSilent(email: String? = null): MicrosoftAuthResult? = withContext(Dispatchers.IO) {
+        val targetEmail = email?.trim()?.takeIf { it.isNotBlank() } ?: getPersistedAccountEmail()
+        val authState = tokenStore.loadAuthState(OAuthTokenStore.PROVIDER_MICROSOFT, targetEmail) ?: return@withContext null
+        val target = targetEmail ?: tokenStore.getLastAccountEmail(OAuthTokenStore.PROVIDER_MICROSOFT) ?: return@withContext null
+
+        val authService = AuthorizationService(context)
+        val latch = CountDownLatch(1)
+        var freshToken: String? = null
+        var authError: Exception? = null
+        try {
+            authState.performActionWithFreshTokens(authService) { accessToken, _, ex ->
+                try {
+                    if (ex != null) {
+                        authError = ex
+                    } else if (accessToken != null) {
+                        freshToken = accessToken
+                    } else {
+                        authError = IllegalStateException("No access token from Microsoft silent refresh")
+                    }
+                } finally {
+                    latch.countDown()
+                }
+            }
+            latch.await(30, TimeUnit.SECONDS)
+        } finally {
+            authService.dispose()
         }
-        if (target.isNullOrBlank()) return accounts.firstOrNull()
-        return accounts.firstOrNull { acct -> acct.username.equals(target, ignoreCase = true) }
+
+        if (authError != null || freshToken == null) {
+            return@withContext null
+        }
+
+        tokenStore.saveAuthState(OAuthTokenStore.PROVIDER_MICROSOFT, target, authState)
+        val drive = try {
+            fetchDefaultDrive(freshToken!!)
+        } catch (_: Exception) {
+            return@withContext null
+        }
+        val tokenJson = OAuthTokenStore.buildRcloneTokenJson(
+            accessToken = freshToken!!,
+            expiryMillis = authState.accessTokenExpirationTime,
+            refreshToken = authState.refreshToken,
+        )
+        return@withContext MicrosoftAuthResult(
+            email = target,
+            accessToken = freshToken!!,
+            tokenJsonForRclone = tokenJson,
+            driveId = drive.first,
+            driveType = drive.second,
+        )
     }
 
-    private fun rcloneTokenJson(result: IAuthenticationResult): String {
-        val expiry = result.expiresOn?.let { formatRfc3339(it) }.orEmpty()
-        return JSONObject().apply {
-            put("access_token", result.accessToken)
-            put("token_type", "Bearer")
-            if (expiry.isNotBlank()) put("expiry", expiry)
-        }.toString()
-    }
-
-    private fun formatRfc3339(date: Date): String {
-        val fmt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.US)
-        fmt.timeZone = TimeZone.getDefault()
-        return fmt.format(date)
+    private fun fetchGraphMeEmail(accessToken: String): String? {
+        return try {
+            val conn = (URL(GRAPH_ME_URL).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                setRequestProperty("Authorization", "Bearer $accessToken")
+                connectTimeout = 15_000
+                readTimeout = 15_000
+            }
+            val code = conn.responseCode
+            if (code in 200..299) {
+                val body = conn.inputStream.bufferedReader().readText()
+                val json = JSONObject(body)
+                val mail = json.optString("mail", "").trim()
+                if (mail.isNotBlank()) return mail
+                val upn = json.optString("userPrincipalName", "").trim()
+                if (upn.isNotBlank()) return upn
+                null
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private suspend fun fetchDefaultDrive(accessToken: String): Pair<String, String> =
@@ -219,13 +273,17 @@ class MicrosoftOneDriveAuth @Inject constructor(
             }
         }
 
-    private fun prefs() = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
     companion object {
-        const val PREFS_NAME = "vehicle_settings"
         const val PREFS_ONEDRIVE_ACCOUNT = "onedrive_account_name"
+        private const val AUTH_URL = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+        private const val TOKEN_URL = "https://login.microsoftonline.com/common/oauth2/v2.0/token"
+        private const val GRAPH_ME_URL = "https://graph.microsoft.com/v1.0/me"
         private const val GRAPH_DRIVE_URL = "https://graph.microsoft.com/v1.0/me/drive"
         val SCOPES = listOf(
+            "offline_access",
+            "openid",
+            "email",
+            "profile",
             "https://graph.microsoft.com/Files.ReadWrite",
             "https://graph.microsoft.com/User.Read",
         )

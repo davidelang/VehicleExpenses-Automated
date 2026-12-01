@@ -1,8 +1,6 @@
 package com.davidlang.vehicleexpensesautomated.data.sync
 
 import android.content.Intent
-import com.google.android.gms.auth.UserRecoverableAuthException
-import com.google.api.client.googleapis.extensions.android.gms.auth.UserRecoverableAuthIOException
 
 object DriveAuthRecovery {
 
@@ -12,8 +10,8 @@ object DriveAuthRecovery {
         var current: Throwable? = throwable
         while (current != null) {
             when (current) {
-                is UserRecoverableAuthIOException -> return current.intent
-                is UserRecoverableAuthException -> return current.intent
+                is OAuthRecoverableException -> return current.recoveryIntent
+                is DriveRecoverableAuthException -> return current.recoveryIntent
             }
             current = current.cause
         }

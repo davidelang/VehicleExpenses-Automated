@@ -109,7 +109,7 @@ Update only with orientation facts valid for future work. Effort/plan details โ
 - **Permission blocks:** authoritative rule is **`AGENT_MANDATES.md` ยง1.1** (report; do not work around). Orientation only here.
 
 ## Google Sheets destination sign-in
-- Before changing spreadsheet Google sign-in: `GoogleSheetsAuth.spreadsheetDestinationSignInClient` requests spreadsheets plus `drive.file` and `drive.readonly` in one flow. Do not drop the Drive scopes. Photo backup stays `GoogleDriveAuth.getSignInClient` (`drive.file` only). Setup note: `docs/user-manual/manual.md` example "add Google Sheets".
+- Before changing spreadsheet Google sign-in: `GoogleSheetsAuth.spreadsheetDestinationSignInIntent` requests spreadsheets plus `drive.file` and `drive.readonly` in one flow. Do not drop the Drive scopes. Photo backup stays `GoogleDriveAuth.signInIntent` (`drive.file` only). Setup note: `docs/user-manual/manual.md` example "add Google Sheets".
 
 ## Translations
 - Contract: `docs/facts/translations.md`.

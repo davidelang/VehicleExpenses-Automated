@@ -21,7 +21,7 @@ import javax.inject.Singleton
 /**
  * Google Sheets tabular I/O via **remotetable** AAR ([GoogleSheetsBackend]).
  *
- * Auth still uses in-app Google Sign-In; token is passed into the library.
+ * Auth uses AppAuth; token is passed into the library.
  * **Sheets HTTP pace, 429 retry, batchGet, range updates** live in remotetable L0
  * (see library `spec/CONTRACT.md`). App-level multi-dest cooldowns stay in
  * [SyncRateLimit] / [com.davidlang.vehicleexpensesautomated.data.sync.SpreadsheetSyncCoordinator].

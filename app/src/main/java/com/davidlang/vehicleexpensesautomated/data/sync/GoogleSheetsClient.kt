@@ -3,7 +3,6 @@ package com.davidlang.vehicleexpensesautomated.data.sync
 import android.content.Context
 import android.util.Log
 import com.davidlang.vehicleexpensesautomated.data.sync.tabular.TabularSchema
-import com.google.android.gms.auth.GoogleAuthUtil
 import com.google.api.services.sheets.v4.Sheets
 import com.google.api.services.sheets.v4.model.AddSheetRequest
 import com.google.api.services.sheets.v4.model.BatchUpdateSpreadsheetRequest
@@ -22,6 +21,7 @@ import javax.inject.Singleton
 class GoogleSheetsClient @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val auth: GoogleSheetsAuth,
+    private val googleOAuthClient: GoogleOAuthClient,
 ) {
 
     /**
@@ -44,7 +44,7 @@ class GoogleSheetsClient @Inject constructor(
     }
 
     fun resolveAccountNamePublic(hint: String?): String? =
-        auth.resolveAccountFromHint(hint)?.name
+        auth.resolveAccountFromHint(hint)
 
     /**
      * OAuth access token for remotetable [com.davidelang.remotetable.GoogleSheetsBackend].
@@ -53,17 +53,13 @@ class GoogleSheetsClient @Inject constructor(
     fun accessToken(accountHint: String? = null): String {
         val account = auth.resolveAccountFromHint(accountHint)
             ?: throw IllegalStateException("No Google account signed in for Sheets")
-        return GoogleAuthUtil.getToken(
-            context,
-            account,
-            "oauth2:${GoogleSheetsAuth.SHEETS_SCOPE}",
-        )
+        return googleOAuthClient.blockingAccessToken(account, GoogleSheetsAuth.SHEETS_SCOPE)
     }
 
     private fun sheetsService(accountHint: String? = null): Sheets {
         val account = auth.resolveAccountFromHint(accountHint)
             ?: throw IllegalStateException("No Google account signed in for Sheets")
-        return auth.buildSheetsServiceForAccountName(account.name)
+        return auth.buildSheetsServiceForAccountName(account)
     }
 
     suspend fun createSpreadsheet(title: String, accountHint: String? = null): Spreadsheet =

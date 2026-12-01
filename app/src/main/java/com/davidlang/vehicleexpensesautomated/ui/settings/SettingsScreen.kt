@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.davidlang.vehicleexpensesautomated.BuildConfig
 import com.davidlang.vehicleexpensesautomated.data.email.EmailReceiptPrefs
 import com.davidlang.vehicleexpensesautomated.ui.components.RegisterPageHelp
 import com.davidlang.vehicleexpensesautomated.ui.util.PumpOcrSettings
@@ -301,21 +302,22 @@ fun SettingsScreen(
             val emailSignInLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.StartActivityForResult(),
             ) { result ->
-                try {
-                    val account = viewModel.parseEmailReceiptSignIn(result.data)
-                    val email = account.email?.trim().orEmpty()
-                    if (email.isNotEmpty()) {
-                        emailPrefs.accountEmail = email
-                        emailAccount = email
-                        Toast.makeText(context, S("Gmail account: %1\$s", email), Toast.LENGTH_SHORT).show()
+                scope.launch {
+                    try {
+                        val email = viewModel.parseEmailReceiptSignIn(result.data)
+                        if (email.isNotEmpty()) {
+                            emailPrefs.accountEmail = email
+                            emailAccount = email
+                            Toast.makeText(context, S("Gmail account: %1\$s", email), Toast.LENGTH_SHORT).show()
+                        }
+                    // kept: failure stays on this call so the screen or caller can continue
+                    } catch (e: Exception) {
+                        Toast.makeText(
+                            context,
+                            S("Gmail sign-in failed: %1\$s", e.message?.take(80).orEmpty()),
+                            Toast.LENGTH_LONG,
+                        ).show()
                     }
-                // kept: failure stays on this call so the screen or caller can continue
-                } catch (e: Exception) {
-                    Toast.makeText(
-                        context,
-                        S("Gmail sign-in failed: %1\$s", e.message?.take(80).orEmpty()),
-                        Toast.LENGTH_LONG,
-                    ).show()
                 }
             }
             Text(S("Email receipts (Shell + Sam's Club)"), style = MaterialTheme.typography.titleMedium)
@@ -385,13 +387,37 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(modifier = Modifier.height(8.dp))
+            var googleClientId by remember { mutableStateOf(viewModel.getGoogleUserClientId()) }
+            OutlinedTextField(
+                value = googleClientId,
+                onValueChange = {
+                    googleClientId = it
+                    viewModel.setGoogleUserClientId(it)
+                },
+                label = { Text(S("Google OAuth client ID")) },
+                supportingText = {
+                    Text(
+                        S("Redirect URI: %1\$s", "${BuildConfig.APPLICATION_ID}:/oauth2redirect") +
+                            if (BuildConfig.GOOGLE_OAUTH_CLIENT_ID.isNotBlank()) S(" (build default present)") else ""
+                    )
+                },
+                enabled = emailGmailEnabled,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 if (emailAccount.isBlank()) S("Gmail account: (not signed in)")
                 else S("Gmail account: %1\$s", emailAccount),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Button(
-                onClick = { emailSignInLauncher.launch(viewModel.emailReceiptSignInIntent()) },
+                onClick = {
+                    try {
+                        emailSignInLauncher.launch(viewModel.emailReceiptSignInIntent())
+                    } catch (e: Exception) {
+                        Toast.makeText(context, e.message ?: S("Gmail sign-in failed"), Toast.LENGTH_LONG).show()
+                    }
+                },
                 enabled = emailGmailEnabled,
             ) {
                 Text(S("Sign in for Gmail"))

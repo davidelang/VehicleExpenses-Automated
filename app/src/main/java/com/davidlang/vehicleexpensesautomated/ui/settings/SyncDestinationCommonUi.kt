@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,20 +45,36 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncProgressListener
 import com.davidlang.vehicleexpensesautomated.ui.util.S
+import kotlinx.coroutines.launch
 
 class ConsentRecoveryHandle internal constructor(
     val launch: (Intent, () -> Unit) -> Unit,
 )
 
 @Composable
-fun rememberConsentRecoveryHandle(): ConsentRecoveryHandle {
+fun rememberConsentRecoveryHandle(
+    onComplete: suspend (Intent?) -> Boolean = { true },
+): ConsentRecoveryHandle {
+    val scope = rememberCoroutineScope()
+    val currentOnComplete by rememberUpdatedState(onComplete)
     var pendingRetry by remember { mutableStateOf<(() -> Unit)?>(null) }
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
-    ) { _ ->
+    ) { result ->
         val retry = pendingRetry
         pendingRetry = null
-        retry?.invoke()
+        if (result.data != null) {
+            scope.launch {
+                val ok = try {
+                    currentOnComplete(result.data)
+                } catch (_: Exception) {
+                    false
+                }
+                if (ok) {
+                    retry?.invoke()
+                }
+            }
+        }
     }
     return remember {
         ConsentRecoveryHandle { intent, retry ->

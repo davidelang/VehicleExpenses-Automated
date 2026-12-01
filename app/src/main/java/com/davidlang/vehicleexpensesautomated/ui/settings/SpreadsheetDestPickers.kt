@@ -96,7 +96,7 @@ internal fun SpreadsheetDestList(
     val vmStatus by viewModel.manualSyncStatus.collectAsState()
     val vmIsError by viewModel.manualSyncIsError.collectAsState()
     val syncResult by viewModel.manualSyncResult.collectAsState()
-    val consentRecovery = rememberConsentRecoveryHandle()
+    val consentRecovery = rememberConsentRecoveryHandle { data -> viewModel.completeConsentRecovery(data) }
 
     val displayStatus = if (syncInProgress || vmStatus.isNotBlank()) vmStatus else statusText
     val displayIsError = if (syncInProgress || vmStatus.isNotBlank()) vmIsError else statusIsError

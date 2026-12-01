@@ -70,6 +70,10 @@ android {
         buildConfigField("String", "PADDLE_SO_X86_64", "\"${soShaByAbi["x86_64"]}\"")
         buildConfigField("String", "PADDLE_SO_ARM64_V8A", "\"${soShaByAbi["arm64-v8a"]}\"")
         buildConfigField("String", "PADDLE_SO_ARMEABI_V7A", "\"${soShaByAbi["armeabi-v7a"]}\"")
+        val googleOAuthClientId = providers.gradleProperty("veGoogleOAuthClientId").orElse("").get()
+        val microsoftOAuthClientId = providers.gradleProperty("veMicrosoftOAuthClientId").orElse("").get()
+        buildConfigField("String", "GOOGLE_OAUTH_CLIENT_ID", "\"${googleOAuthClientId}\"")
+        buildConfigField("String", "MICROSOFT_OAUTH_CLIENT_ID", "\"${microsoftOAuthClientId}\"")
 
         externalNativeBuild {
             cmake {
@@ -134,7 +138,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpenses\"")
             manifestPlaceholders["appLabel"] = "VehicleExpenses"
             manifestPlaceholders["appScheme"] = "vehicleexpenses"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated"
         }
         create("qa") {
             initWith(getByName("debug"))
@@ -145,7 +149,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpensestest\"")
             manifestPlaceholders["appLabel"] = "VE Test"
             manifestPlaceholders["appScheme"] = "vehicleexpensestest"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated.test"
             externalNativeBuild {
                 cmake {
                     // initWith(debug) copies OFF. qa embeds the experiment det; debug and release do not.
@@ -166,7 +170,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpenses\"")
             manifestPlaceholders["appLabel"] = "VehicleExpenses"
             manifestPlaceholders["appScheme"] = "vehicleexpenses"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated"
             externalNativeBuild {
                 cmake {
                     arguments += "-DVE_EMBED_EXP_DET=OFF"
@@ -286,9 +290,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation("com.google.android.gms:play-services-auth:21.0.0")
     implementation("com.google.android.gms:play-services-location:21.3.0")
-    implementation("com.microsoft.identity.client:msal:5.3.0")
+    implementation("net.openid:appauth:0.11.1")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     // Coil for image thumbnails
@@ -315,7 +318,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
     ksp("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.9.0")
     // Google Sheets API for bidirectional sync
-    implementation("com.google.api-client:google-api-client-android:2.2.0")
+    implementation("com.google.api-client:google-api-client:2.5.0")
+    implementation("com.google.http-client:google-http-client-gson:1.44.1")
     implementation("com.google.apis:google-api-services-sheets:v4-rev20220927-2.0.0")
     // Google Drive API for photo upload
     implementation("com.google.apis:google-api-services-drive:v3-rev20240509-2.0.0")

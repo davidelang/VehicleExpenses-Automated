@@ -10,13 +10,12 @@ import com.davidlang.vehicleexpensesautomated.data.email.EmailReceiptManager
 import com.davidlang.vehicleexpensesautomated.data.email.EmailReceiptPrefs
 import com.davidlang.vehicleexpensesautomated.data.storage.PhotoStorageManager
 import com.davidlang.vehicleexpensesautomated.data.sync.CsvManager
-import com.davidlang.vehicleexpensesautomated.data.sync.GoogleLegacySignIn
+import com.davidlang.vehicleexpensesautomated.data.sync.GoogleOAuthClient
 import com.davidlang.vehicleexpensesautomated.data.sync.PhotoBackupCoordinator
 import com.davidlang.vehicleexpensesautomated.data.sync.PhotoBackupResult
 import com.davidlang.vehicleexpensesautomated.data.sync.SpreadsheetSyncCoordinator
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncProgressListener
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncResult
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -37,7 +36,7 @@ class SettingsViewModel @Inject constructor(
     private val syncCoordinator: SpreadsheetSyncCoordinator,
     private val photoBackupCoordinator: PhotoBackupCoordinator,
     private val emailReceiptManager: EmailReceiptManager,
-    private val googleLegacySignIn: GoogleLegacySignIn,
+    private val googleOAuthClient: GoogleOAuthClient,
 ) : ViewModel() {
 
     private val _spreadsheetSyncStatus = MutableStateFlow("")
@@ -137,10 +136,14 @@ class SettingsViewModel @Inject constructor(
     suspend fun recountPendingBadge(): Int = photoBackupCoordinator.recountPending()
 
     fun emailReceiptSignInIntent(): Intent =
-        googleLegacySignIn.signInClient(EmailReceiptPrefs.GMAIL_READONLY_SCOPE).signInIntent
+        googleOAuthClient.buildSignInIntent(listOf(EmailReceiptPrefs.GMAIL_READONLY_SCOPE))
 
-    fun parseEmailReceiptSignIn(data: Intent?): GoogleSignInAccount =
-        googleLegacySignIn.parseSignInResult(data)
+    suspend fun parseEmailReceiptSignIn(data: Intent?): String =
+        googleOAuthClient.completeSignIn(data)
+
+    fun getGoogleUserClientId(): String = googleOAuthClient.getUserClientId()
+
+    fun setGoogleUserClientId(id: String) = googleOAuthClient.setUserClientId(id)
 
     fun rescheduleEmailReceiptPoll() = emailReceiptManager.rescheduleFromPrefs()
 

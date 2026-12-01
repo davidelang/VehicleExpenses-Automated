@@ -13214,3 +13214,7 @@ feature-group: label=''
 ## 2026-12-01 - reset to 3b9ce3c78 done
 
 - Reset to merge-base with master; log kept; infra kept: 100 path(s).
+
+## 2026-12-01 - AppAuth replaces Google Sign-In and MSAL
+
+- Sheets and Drive sign-in use OAuth 2.0 PKCE. Location still uses Play Services.

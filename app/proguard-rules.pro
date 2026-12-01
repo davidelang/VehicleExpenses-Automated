@@ -1,5 +1,5 @@
 # Release R8. Do not keep com.davidlang.vehicleexpensesautomated.**.
-# Room, Hilt, kotlinx.serialization, and MSAL apply their own consumer rules.
+# Room, Hilt, and kotlinx.serialization apply their own consumer rules.
 
 # Paddle Lite JNI looks up methods and fields by name.
 -keep class com.baidu.paddle.lite.** { *; }
@@ -46,8 +46,3 @@
 -dontwarn org.ietf.jgss.GSSManager
 -dontwarn org.ietf.jgss.GSSName
 -dontwarn org.ietf.jgss.Oid
-
-# MSAL references these annotations; they are not on the classpath.
--dontwarn edu.umd.cs.findbugs.annotations.NonNull
--dontwarn edu.umd.cs.findbugs.annotations.Nullable
--dontwarn edu.umd.cs.findbugs.annotations.SuppressFBWarnings

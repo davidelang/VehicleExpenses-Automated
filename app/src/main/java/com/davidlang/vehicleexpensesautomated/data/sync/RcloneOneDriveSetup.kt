@@ -7,7 +7,7 @@ import javax.inject.Singleton
 
 /**
  * Manages a per-destination rclone `onedrive` remote (user never types the remote name).
- * Tokens come from MSAL — never logged.
+ * Tokens come from AppAuth — never logged.
  */
 @Singleton
 class RcloneOneDriveSetup @Inject constructor(
