@@ -1,1 +1,0 @@
-Release 39 (version codes 391 armv7, 392 arm64, 393 x86_64) is the on-device reader, the three ABI release APKs, and the build with no GMS, ML Kit, or MSAL.

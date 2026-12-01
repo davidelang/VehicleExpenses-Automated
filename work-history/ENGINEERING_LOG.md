@@ -13230,3 +13230,7 @@ feature-group: label=''
 ## 2026-12-01 - PR prepared for fdroid-compatibility
 
 - Local PR: dev-ai-interaction/PRs/PR-fdroid-compatibility.md. Original tip remains backup-fdroid-compatibility.
+
+## 2026-12-01 - F-Droid listing names this branch's release revision
+
+- The recipe's commit and version fields follow the release revision on fdroid-compatibility. Later development commits do not need a new recipe. The next published version does.
