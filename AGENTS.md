@@ -15,6 +15,7 @@ This is the law for every agent and tool. Your role card comes from the launcher
 - A denial on a path your role may not write is the rules working: do your role's job instead (a planner writes the change into a plan). Only when a path your role should write is blocked: stop and report the command, the error, the path, and the user. Never work around a denial.
 
 ## Commits, tags, deploy
+- A change is not complete until it is committed via this checkout's `project-facts.md` **Commit** path (normally commit before building, or commit the changes directly when **Build** is `none`). Do not stop with uncommitted changes and call the work done.
 - Build and commit only with the **Build** and **Commit** lines of this checkout's `project-facts.md` `## Build and commit` (Android apps: `./build_app --standard --test`, e.g. `./build_app --standard --test @msg.txt files...`; never `--play`, which needs David at a terminal; others: their own, e.g. `./commit-build`). The Commit line is the only commit path, authored as David Lang <david@lang.hm>. `none` or a missing line stops: `STATUS: BLOCKED no build/commit path in project-facts.md`. Do not `git add`, `git commit`, `git reset`, or `git push`. A command on the Commit line is how that checkout commits. Do not push. Do not `git reset`.
 - Tags are `<branch>/builds|deployed|works`; on `master` they are unprefixed. `backup-<branch>` comes only from `./orch/prepare-pr-rewrite`; never move or delete it. Agents do not deploy and do not move `works`.
 - Run helpers as `./helper` from your checkout. No `cd … && ./helper`.
@@ -44,13 +45,17 @@ This is the law for every agent and tool. Your role card comes from the launcher
 - A test script uses `tools/scratch-dir NAME` and removes that directory in an EXIT trap, including when the test fails. Set `GIT_CEILING_DIRECTORIES` to that directory's parent before `git init` inside it.
 - Code under test that needs a temporary directory gets `TMPDIR` set to a directory the test removes. JVM tests also get `-Djava.io.tmpdir` set to that directory (`java.io.tmpdir` does not follow `TMPDIR`). Do not call `mktemp`, `tempfile`, or `createTempDirectory` against the default directory.
 
+## Processes
+- A build, test, or other job already running for this checkout that this session did not start (parent PID 1 or not under your shell: left by a closed terminal or an earlier session) cannot be watched: its output and exit status are lost. Do not wait on, poll, or attach to it. An idle Gradle daemon is not a job.
+- Report its PID, command, run time, and why it looks orphaned (`ps -o pid,ppid,etime,args`), and ask David whether to kill it and restart. Kill nothing you did not start without his yes. With no David at the prompt (executor child, headless): end `STATUS: BLOCKED orphaned process <PID> <command>`.
+
 ## Facts
 - `project-facts.md` is a trigger index: before touching or doing X, read Y. Follow its triggers.
 - After a compaction, re-read `project-facts.md` before relying on it.
 - Files David names in chat (screenshots etc.) are in the sandbox (`project.config` `sandbox_dir`, `@@SANDBOX_PATH@@/`; same dir from any worktree): read `<sandbox>/<name>` directly. No ls/find. If it is not there, say so and ask; don't search.
 
 ## Channel
-- To join a channel, run the `/channel <node>` skill: it runs `third_party/agent-coordination-tickets/artifact/channel-arm <node> --whatineedtoknow`, and you follow that output; it has every step for your agent tool. `/channel <diag path> <node>` still passes the plan.
+- To join a channel, run the `/channel <node>` skill: it runs `third_party/agent-coordination-tickets/artifact/channel-arm <node> --whatineedtoknow`, and you follow that output (every step, the same for every agent tool); the skill names your tool's watch and blocking calls. `/channel <diag path> <node>` still passes the plan.
 - Use them only when David explicitly directs you to and names the node (and optionally the plan). Never look for inbox or channel files on your own.
 
 ## Ending a turn

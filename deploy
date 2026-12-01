@@ -31,26 +31,36 @@
 #     -l, --launch Start the app's launcher activity after a successful install.
 #     -p, --play   Upload the Play bundle the last ./build_app --play recorded and release it to
 #                  Internal testing and alpha (closed testing) in one commit, sent for review.
-#                  Refused when the bundle is missing, not from HEAD, changed since the build, or
-#                  its versionCode is already on Play. Needs play_service_account_json= in
+#                  Refused when the bundle is missing, not from HEAD, changed since the build,
+#                  its versionCode is already on Play or not above Play's highest, or it does not
+#                  end in 0 (versionCode policy: app/versionCode.txt is the base; store code =
+#                  base*10 + digit, 0 Play AAB, 1 armeabi-v7a, 2 arm64-v8a, 3 x86_64, 4-9
+#                  reserved; see play-publish and the kit README). Needs play_service_account_json= in
 #                  project.config. No adb, devices, or gradle flags. Notes are finalized before
 #                  any Play auth. After a successful Play edit commit, the local play tag
 #                  (play / <branch>/play; lightweight, never pushed) moves to the bundle's build
 #                  commit, like the deployed tag after a device install.
+#                  The Play release name is "<versionCode> (<versionName>)" (the describe's
+#                  -g<hash> names the commit; a versionName without one is an exact tag), kept
+#                  under 50 characters (Play's limit): when longer, only the branch/tag part
+#                  of versionName is cut and marked "~" (step count and hash kept), before
+#                  any Play call; play-publish --release-name, also used by build_app --play.
 #     -n, --dry-run
 #                  With --play: finalize the notes, then read the tracks with a short-lived
 #                  edit and delete it. Nothing is uploaded or committed; the play tag is not moved.
 #     -N, --notes-file FILE
 #                  With --play: release notes from FILE instead of $EDITOR (vi when unset) on the git log
-#                  since the local play / <branch>/play tag, minus subjects matching
+#                  since the local play / <branch>/play tag (else <branch>-start), minus subjects matching
 #                  play-notes-exclude(.local) (en-US, max 500 characters; over it, Enter re-edits).
 #                  No base commit is needed with FILE.
 #     -B, --notes-base REV
 #                  With --play: start the git-log notes after REV instead of the local
 #                  play / <branch>/play tag. REV must be an ancestor of HEAD. Not with --notes-file.
-#                  A missing play tag is an error unless --notes-base or --notes-file is given;
-#                  seed it with git tag play <commit> (lightweight, do not push) or pass -B once
-#                  (a successful upload creates the tag).
+#                  Without -B/-N the notes start after the play tag; when it is missing, after
+#                  the <branch>-start tag made with the worktree (master's play tag is never used
+#                  on a branch). Neither tag is an error naming both: seed the play tag with
+#                  git tag <branch>/play <commit> (lightweight, do not push) or pass -B once
+#                  (a successful upload creates the play tag).
 #     -h, --help   Print this usage and exit.
 #
 #   Devices: tablet, emulator -> emulator-5554; phone -> deploy_serial= in project.config;
@@ -89,7 +99,7 @@ options:
   -p, --play             upload the recorded Play bundle to Internal testing and alpha
   -n, --dry-run          with --play: show everything, upload and commit nothing
   -N, --notes-file FILE  with --play: release notes from FILE instead of the editor
-  -B, --notes-base REV   with --play: notes from REV..HEAD (override the local play tag)
+  -B, --notes-base REV   with --play: notes from REV..HEAD (default: play tag, else <branch>-start)
 
 Details: the comment at the top of ./deploy.
 USAGE

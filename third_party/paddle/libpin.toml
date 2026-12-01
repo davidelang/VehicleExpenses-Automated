@@ -2,16 +2,16 @@ name = "paddle"
 default = false
 git_ssh = "git@github.com:davidelang/Paddle-Lite.git"
 git_https = "https://github.com/davidelang/Paddle-Lite.git"
-# Pin tip = pr-x86-android-mobile-gap (includes pr-upstream-cleanup stack).
-# Full historical patches/ + patches-int8/ + NDK r28c image (see SOURCE.md).
-git_sha = "c6a9b9ada00e3b37aa80c21407e7d8e240595ebb"
-git_describe = "v2.0.0-beta1-prerel-4122-gc6a9b9ad"
-track_branch = "pr-x86-android-mobile-gap"
+# Pin tip = pr-arm-fp16-v5-v6-ops (zero overlays/patches).
+git_sha = "3286394e5d8126795bfa1bd564aea34636673545"
+git_describe = "v2.0.0-beta1-prerel-4128-g3286394e5"
+track_branch = "pr-arm-fp16-v5-v6-ops"
+allow_gitmodules = true
 reproducible = false
 build_time = "few_hours"
 requires_writable_src = false
 build = ["./build"]
-consumer_note = "Docker NDK r28c: patches/ + patches-int8. arm64 tailor+fp16; armv7 tailor+int8 (fp32 calib, no arm82 fp16); x86 slim thin-jni+light (x86 LITE_BUILD_TAILOR drops KernelRegistrar — do not auto-tailor x86 yet). Tailor inputs (no fallback; missing = FAIL): arm64 and armv7 (both tailor by default) from ../paddle-models/artifact/tailor/{armv8,armv7} (fetch-deps build paddle-models); x86 (when tailored) from ../paddle-models/src/x86_64 (fetch-deps ro paddle-models); PADDLE_TAILOR_DIR overrides the root. get-artifacts → artifact/ only; the app reads artifact/jni and artifact/PaddlePredictor.jar directly (app/build.gradle.kts). Host opt is built by the paddle-opt pin (order paddle-opt → paddle-models → paddle)."
+consumer_note = "pr-arm-fp16-v5-v6-ops (zero overlays): arm64 tailor+fp16; armv7 tailor+int8 (fp32 calib, no arm82 fp16); x86 slim thin-jni+light (x86 LITE_BUILD_TAILOR drops KernelRegistrar — do not auto-tailor x86 yet). Tailor inputs (no fallback; missing = FAIL): arm64 and armv7 (both tailor by default) from ../paddle-models/artifact/tailor/{armv8,armv7} (fetch-deps build paddle-models); x86 (when tailored) from ../paddle-models/src/x86_64 (fetch-deps ro paddle-models); PADDLE_TAILOR_DIR overrides the root. get-artifacts → artifact/ only; the app reads artifact/jni and artifact/PaddlePredictor.jar directly (app/build.gradle.kts). Host opt is built by the paddle-opt pin (order paddle-opt -> paddle-models -> paddle)."
 
 # --- pin-local stable names (multi-consumer / audit; independent of promote rows) ---
 # arm64: r28c product-FP + HWCAP + SetRunMode harden + per-TU SVE2 (2026-08-27). One arm64 JNI.
@@ -20,34 +20,34 @@ consumer_note = "Docker NDK r28c: patches/ + patches-int8. arm64 tailor+fp16; ar
 [[artifact]]
 from = "src/bin/arm64-v8a/libpaddle_lite_jni.so"
 path = "artifact/jni/arm64-v8a/libpaddle_lite_jni.so"
-sha256 = "82cb42a187d7679d579ba5b409212ab8085a7c6481e80a68c9d329b80e952096"
+sha256 = "97c0f7cc0cb028be52060bd4dcec5347837f103b934f390765cb61330fd13f10"
 
 [[artifact]]
 from = "src/bin/arm64-v8a/libpaddle_light_api_shared.so"
 path = "artifact/jni/arm64-v8a/libpaddle_light_api_shared.so"
-sha256 = "8d80977f295e74065452ae0c7928cc12211f8b876dfcacd0475a2edab4f48482"
+sha256 = "ed19f41cc52c78b278115e5b6f1d1a9815acf14da40875d33ec631028b83caa7"
 
 [[artifact]]
 from = "src/bin/armeabi-v7a/libpaddle_lite_jni.so"
 path = "artifact/jni/armeabi-v7a/libpaddle_lite_jni.so"
-sha256 = "a09fd150d58856b981a64512ea4d75e213838005146d6754c639c40ee8e330ef"
+sha256 = "dee0788c5af92060a1bbf59be3d3f7a302b78963dfe2d58fc422054bb06ed175"
 
 [[artifact]]
 from = "src/bin/armeabi-v7a/libpaddle_light_api_shared.so"
 path = "artifact/jni/armeabi-v7a/libpaddle_light_api_shared.so"
-sha256 = "958270254c0171032dc3e11379e795deef169f98456bc5d12c26b073a403302e"
+sha256 = "1f0c56ced4c8bcb135cf1a40ef1091efa8943eb21561882c3672d9e5755a8ad9"
 
 [[artifact]]
 from = "src/bin/x86_64/libpaddle_lite_jni.so"
 path = "artifact/jni/x86_64/libpaddle_lite_jni.so"
-sha256 = "1f8836ace9a85a9000c40ef0c7deef4180eb6da833e667071bc197835c866ca3"
+sha256 = "26a8639a32293c262dfd117d1f8e2fa507851694a4ebe46bab367ca59c4c285d"
 
 [[artifact]]
 from = "src/bin/x86_64/libpaddle_light_api_shared.so"
 path = "artifact/jni/x86_64/libpaddle_light_api_shared.so"
-sha256 = "7f5eef6b19aa4fa0230ea918e15ca48ba78a7a12cd5c4eb54821729772e1ffd4"
+sha256 = "2dc9d7e242fdac43464d966d647ce52e819c5913295136893709109fb3ca954f"
 
 [[artifact]]
 from = "src/bin/PaddlePredictor.jar"
 path = "artifact/PaddlePredictor.jar"
-sha256 = "d9304703115e7f88aeb674b42b338306149e5e5b7691b2c1ed17ecf49b9b9cb2"
+sha256 = "9b1433e25369f25f5fa959f09d6312984b4255f6d976667a7f530b938afc09be"

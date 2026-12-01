@@ -11,34 +11,38 @@ Related docs: `docs/specs/PERMISSIONS_MODEL.md`, `README-multi-agent.md`, `AGENT
 
 ## 1. What is in git vs external clones
 
-### 1.1 No git submodules for native OCR / rclone
+### 1.1 No git submodules; third-party dependencies are pinned artifacts
 
-There is **no** `.gitmodules` dependency for Paddle, OpenCV, or rclone. A normal clone of **`master`** already contains the prebuilt libraries and models needed to **compile and run** the app.
+There is **no** `.gitmodules` dependency in this repository. All native and prebuilt libraries are managed under the `third_party/` directory using pinned artifacts (`libpin.toml` contracts):
 
-| Component | In git? | Path | Rebuild from source? |
-|-----------|---------|------|----------------------|
+| Component | In git? | Path | Purpose / Build source |
+|-----------|---------|------|------------------------|
 | App Kotlin / Compose / Hilt / Room | Yes | `app/src/main/java/…` | N/A (source of truth) |
-| JNI / C++ app code | Yes | `app/src/main/cpp/` (`BufferSet.cpp`, `NativeImageUtils.cpp`, `libraw/`, headers) | Built by CMake during Gradle |
-| OpenCV shared lib | **Yes (prebuilt)** | `app/src/main/jniLibs/<abi>/libopencv_java4.so` | Only if upgrading OpenCV |
-| Paddle Lite JNI | **Yes (prebuilt)** | `app/src/main/jniLibs/<abi>/libpaddle_lite_jni.so` (+ optional `libpaddle_light_api_shared.so` on x86_64) | Only if upgrading Paddle Lite |
-| Paddle Java helper | **Yes** | `app/libs/PaddlePredictor.jar` | With Paddle rebuild |
-| Paddle OCR models + dict | **Yes** | `app/src/main/assets/paddle/` (`.nb` models, `en_dict.txt`, helper scripts) | Scripts under `assets/paddle/scripts/` when re-exporting models |
-| rclone Android AAR | **Yes (prebuilt)** | `app/libs/librclone.aar` | Only if rebuilding librclone from Go |
-| ML Kit text recognition | Maven | `com.google.mlkit:text-recognition` | Downloaded by Gradle |
-| Other AndroidX / Play / Hilt | Maven | `app/build.gradle.kts` | Downloaded by Gradle |
+| JNI / C++ app code | Yes | `app/src/main/cpp/` (`BufferSet.cpp`, `NativeImageUtils.cpp`, headers) | Built by CMake during Gradle |
+| LibRaw prebuilt archive & headers | Yes (artifact) | `third_party/libraw/artifact/` | Static library `lib/<abi>/libraw.a` + `include/` |
+| OpenCV shared lib & jar | Yes (artifact) | `third_party/opencv/artifact/` | `jni/<abi>/libopencv_java4.so` + `opencv-java.jar` |
+| Paddle Lite optimize tool | Yes (artifact) | `third_party/paddle-opt/artifact/` | Host binary `linux-x86_64/opt` |
+| Paddle OCR models & tailor lists | Yes (artifact) | `third_party/paddle-models/artifact/` | `app/{armv8,armv7,x86_64}/{det,rec_v3}_*.nb` (embedded into `libpaddle_models.so` via CMake `.incbin`), plus `tailor/` kernel lists |
+| Paddle Lite JNI & Java helper | Yes (artifact) | `third_party/paddle/artifact/` | `jni/<abi>/libpaddle_*.so` + `PaddlePredictor.jar` |
+| rclone Android AAR | Yes (artifact) | `third_party/rclone/artifact/` | `librclone.aar` (cloud photo sync) |
+| RemoteTable AAR | Yes (artifact) | `third_party/remotetable/artifact/` | `remotetable.aar` (Google Sheets backend) |
+| ExtractMail AAR | Yes (artifact) | `third_party/extractmail/artifact/` | `extractmail.aar` (RFC 822 / MBOX receipt parser) |
+| Paddle OCR dictionary | Yes | `app/src/main/assets/paddle/en_dict.txt` | Apache-2.0 PaddleOCR character dictionary |
+| Other AndroidX / Hilt | Maven | `app/build.gradle.kts` | Downloaded by Gradle |
 
-**Bottom line for a first build:** you do **not** need to clone Paddle-Lite, OpenCV, or rclone repositories. Those trees under `dev-ai-interaction/` (e.g. historical Paddle-Lite build sandboxes) are **research / rebuild** artifacts, not compile prerequisites.
+### 1.2 Build Modes
 
-### 1.2 When you *would* clone external tools
+1. **Checked-in pin artifacts (default local / Play Store clone):**
+   - Normal clones of `master` or feature branches already contain all artifacts under `third_party/*/artifact/`.
+   - No external repository clones, Docker daemons, or Python ML environments are needed.
+   - Running `./build_app` or `./gradlew` builds the app directly from the checked-in artifacts.
 
-| Goal | Typical external tree | Output checked into this repo |
-|------|----------------------|-------------------------------|
-| Upgrade Paddle Lite `.so` / jar | Paddle-Lite (or project notes under sandbox research) | `jniLibs/**`, `PaddlePredictor.jar` |
-| Re-export / quantize OCR `.nb` models | Paddle tooling + scripts in `assets/paddle/scripts/` | `assets/paddle/prod_u8fp16/*.nb` |
-| Upgrade OpenCV Android SDK | OpenCV Android pack | `jniLibs/**/libopencv_java4.so` + headers under `cpp/include/opencv2` if needed |
-| Rebuild librclone | rclone/librclone Go build | `app/libs/librclone.aar` |
-
-Until you intentionally upgrade those, **ignore external clones**.
+2. **Full from-source / F-Droid rebuild (no Docker):**
+   - In a completely FOSS or F-Droid build environment, checked-in binaries can be wiped and rebuilt from source using `./third_party/fetch-deps`.
+   - For Paddle, rebuild order must be: `paddle-opt` -> `paddle-models` -> `paddle` (so `paddle-opt` produces `opt`, `paddle-models` optimizes models and produces tailored operator/kernel lists, and `paddle` compiles tailored lean JNI libraries).
+   - Rebuilding without Docker uses `PADDLE_USE_DOCKER=0`, `PADDLE_OFFLINE=1`, `PADDLE_THIRD_PARTY_TARBALL`, and `PADDLE_PY` for Python `< 3.14` with `paddlepaddle`.
+   - Debian Bookworm / Ubuntu prerequisites: `build-essential`, `cmake` (3.22.1+), `openjdk-17-jdk`, `python3`, `go`, Android SDK 36, NDK r28c.
+   - For detailed build recipes and reproducible hashes, see each library's `third_party/<lib>/SOURCE.md` and `docs/specs/THIRD_PARTY_PIN_BUILDS.md`.
 
 ---
 
@@ -48,7 +52,7 @@ Until you intentionally upgrade those, **ignore external clones**.
 |-------------|--------|
 | **Linux** (this project’s multi-user model is Linux) | macOS may build app sources but permissions helpers assume Linux groups |
 | **Git** | Version from `git describe` is baked into `versionName` |
-| **JDK 17** | Prefer a full JDK. Toolchain: `jvmToolchain(17)` + Foojay resolver in `settings.gradle.kts`. If system default is JRE-only, install OpenJDK 17 or set `org.gradle.java.home` in **user** `~/.gradle/gradle.properties` |
+| **JDK 17** | Prefer a full JDK. Toolchain: `jvmToolchain(17)` in `app/build.gradle.kts`. For F-Droid and offline builds with system JDK 17, pass `-Porg.gradle.java.installations.auto-download=false` so Gradle uses the local JDK without network toolchain downloads. |
 | **Android SDK** | `compileSdk` / `targetSdk` **36**; platform-tools; build-tools |
 | **Android NDK** | Project uses NDK for CMake (e.g. **28.x** on the primary machine). Must be installed under the SDK (`ndk/…`) |
 | **CMake 3.22.1** | Requested in `app/build.gradle.kts` `externalNativeBuild.cmake.version` (SDK CMake package is fine) |
@@ -113,7 +117,25 @@ umask 002
 # ./gradlew --no-daemon assembleDebug
 ```
 
-### 3.2 What you get on a plain `master` checkout
+### 3.2 Release builds (Play Store vs F-Droid)
+
+- **Play Store 3-ABI AAB (`bundlePlayRelease`):**
+  ```bash
+  # Commits, builds standard and test flavors, then packages 3-ABI Play bundle (needs human terminal for signing):
+  ./build_app --play
+  # Optional OAuth client IDs can be passed via Gradle properties if configured:
+  # -PveGoogleOAuthClientId="..." -PveMicrosoftOAuthClientId="..."
+  ```
+
+- **F-Droid / FOSS per-ABI release APKs (`assemble<Abi>Release`):**
+  ```bash
+  # Standalone per-ABI release APKs with default (empty) OAuth credentials and offline JDK:
+  ./gradlew --no-daemon -Porg.gradle.java.installations.auto-download=false :app:assembleArm64Release
+  ./gradlew --no-daemon -Porg.gradle.java.installations.auto-download=false :app:assembleArmv7Release
+  ./gradlew --no-daemon -Porg.gradle.java.installations.auto-download=false :app:assembleX86_64Release
+  ```
+
+### 3.3 What you get on a plain `master` checkout
 
 Tracked on `master` tip (via normal git history + periodic `update-rules` commits of brain files):
 
@@ -121,14 +143,14 @@ Tracked on `master` tip (via normal git history + periodic `update-rules` commit
 - Mandates / launchers / `fix-perms` (brain files currently present on master as well as orchestration; separation is still evolving — see README)
 - **Not** required: orchestration branch, `agent-N/` directories, Grok CLI
 
-### 3.3 What you do *not* need for plain build
+### 3.4 What you do *not* need for plain build
 
 - Cloning Paddle / OpenCV / rclone source trees  
 - Creating `ai-coder` / groups (single-user primary is enough)  
 - `dev-ai-interaction` sandbox (only for agent plans/logs)  
 - Grok / Gemini install  
 
-### 3.4 Success criteria
+### 3.5 Success criteria
 
 - `./build_app` or `./gradlew assembleDebug` completes **BUILD SUCCESSFUL**
 - Flavor APKs:
@@ -137,7 +159,7 @@ Tracked on `master` tip (via normal git history + periodic `update-rules` commit
   - `app/build/outputs/apk/armv7/debug/app-armv7-debug.apk`
 - Native tasks (`configureCMake*`, `buildCMake*`) succeed (NDK readable)
 
-### 3.5 Known doc gap
+### 3.6 Known doc gap
 
 `CONTRIBUTING.md` still points at `docs/developer-guide.md`, which is **missing**. Prefer **this file** for setup; architecture lives under `docs/specs/`.
 
@@ -288,8 +310,8 @@ test -r "$ANDROID_SDK_ROOT/ndk/"*/toolchains/llvm/prebuilt/linux-x86_64/sysroot/
 |-------|----------|
 | Host + plain + multi setup | **This file** (`docs/ENVIRONMENT_SETUP.md`) |
 | Unix permissions model | `docs/specs/PERMISSIONS_MODEL.md` |
+| Pin build architecture | `docs/specs/THIRD_PARTY_PIN_BUILDS.md` |
 | Agent protocol | `AGENT_MANDATES.md` |
 | Multi-agent workflows | `README-multi-agent.md` |
-| App overview / Fill / coordinates | `docs/OVERVIEW.md`, `docs/reference/FILL_CAMERA.md`, `docs/specs/ISOTROPIC_COORDINATE_SPEC.md` |
 
 Update this file when: new native prebuilts are required, SDK/NDK floors change, or the FILES sync contract changes.
