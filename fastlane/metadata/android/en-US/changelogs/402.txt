@@ -1,0 +1,8 @@
+- versionName: android-build-info version-name (newest build-input commit)
+- versionName: android-build-info version-name (newest build-input commit)
+- Close the stale MSAL app-registration TODO.
+- Point the F-Droid listing at this branch's release revision.
+- Record that the fdroid-compatibility PR was prepared.
+- Package per-flavor version codes and the F-Droid listing.
+- Replace Play Services location and land the F-Droid library pins.
+- Replace Google Sign-In and MSAL with AppAuth.
