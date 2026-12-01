@@ -13234,3 +13234,7 @@ feature-group: label=''
 ## 2026-12-01 - F-Droid listing names this branch's release revision
 
 - The recipe's commit and version fields follow the release revision on fdroid-compatibility. Later development commits do not need a new recipe. The next published version does.
+
+## 2026-12-01 - F-Droid recipe retargeted
+
+- fdroid/com.davidlang.vehicleexpensesautomated.yml now name 4370bbe298d0 (v0.99-85-ge65ec3eb3), already on this branch; versionCode base 40 unchanged.
