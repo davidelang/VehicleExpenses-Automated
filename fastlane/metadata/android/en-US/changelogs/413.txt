@@ -1,0 +1,2 @@
+- cleanup testing
+- Close post-merge TODO and project-facts follow-ups from the fdroid-compatibility merge.
