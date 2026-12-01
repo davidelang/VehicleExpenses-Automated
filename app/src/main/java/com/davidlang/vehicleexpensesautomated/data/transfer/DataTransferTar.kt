@@ -15,12 +15,12 @@ object DataTransferTar {
 
     class Writer(private val out: OutputStream) {
         fun writeDirectory(path: String) {
-            out.write(headerBytes(path, 0L, '5', "", enforcePath = true))
+            out.write(headerBytes(path, 0L, '5', ""))
         }
 
         fun writeFile(path: String, size: Long, body: InputStream) {
             if (size < 0L) throw TarException("negative size for $path")
-            out.write(headerBytes(path, size, '0', "", enforcePath = true))
+            out.write(headerBytes(path, size, '0', ""))
             var left = size
             val buf = ByteArray(8192)
             while (left > 0L) {
@@ -167,14 +167,13 @@ object DataTransferTar {
         if (segments.any { it == ".." }) throw TarException("path contains ..: $path")
     }
 
-    internal fun headerBytes(
+    private fun headerBytes(
         path: String,
         size: Long,
         typeFlag: Char,
         linkName: String,
-        enforcePath: Boolean,
     ): ByteArray {
-        if (enforcePath) rejectUnsafePath(path)
+        rejectUnsafePath(path)
         val (prefix, name) = splitPath(path)
         val header = ByteArray(BLOCK)
         putBytes(header, 0, 100, name)

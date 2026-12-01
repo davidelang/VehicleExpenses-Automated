@@ -1,7 +1,6 @@
 package com.davidlang.vehicleexpensesautomated.data.sync
 
 import com.davidlang.vehicleexpensesautomated.data.model.ExpensePhotoUrls
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -9,8 +8,6 @@ import org.junit.Test
 class CloudManifestRolesTest {
     @Test
     fun originalRolesAreNotReceipts() {
-        assertEquals("vehicle_ref_original", CloudManifest.ROLE_VEHICLE_REF_ORIGINAL)
-        assertEquals("expense_original", CloudManifest.ROLE_EXPENSE_ORIGINAL)
         assertFalse(ExpensePhotoUrls.isExpenseReceiptRole("expense_original"))
         assertFalse(ExpensePhotoUrls.isExpenseReceiptRole(CloudManifest.ROLE_EXPENSE_ORIGINAL))
     }

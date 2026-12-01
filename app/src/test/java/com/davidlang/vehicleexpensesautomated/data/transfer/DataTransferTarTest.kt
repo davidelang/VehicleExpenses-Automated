@@ -55,11 +55,46 @@ class DataTransferTarTest {
 
     private fun craft(path: String, type: Char, linkName: String = ""): ByteArray {
         val out = ByteArrayOutputStream()
-        val header = DataTransferTar.headerBytes(path, 0L, type, linkName, enforcePath = false)
-        out.write(header)
+        out.write(ustarHeader(path, size = 0L, typeFlag = type, linkName = linkName))
         out.write(ByteArray(512))
         out.write(ByteArray(512))
         return out.toByteArray()
+    }
+
+    /** Forged ustar header with a correct checksum, so the reader gets past the header and applies its real rejection rules. */
+    private fun ustarHeader(path: String, size: Long, typeFlag: Char, linkName: String): ByteArray {
+        val header = ByteArray(512)
+        val name = path.toByteArray(Charsets.UTF_8)
+        require(name.size <= 100) { "test helper only writes short names" }
+        name.copyInto(header, 0)
+        fun putOctal(offset: Int, length: Int, value: Long) {
+            val digits = value.toString(8).padStart(length - 1, '0')
+            require(digits.length == length - 1) { "octal field overflow" }
+            for (i in digits.indices) header[offset + i] = digits[i].code.toByte()
+            header[offset + length - 1] = 0
+        }
+        putOctal(100, 8, if (typeFlag == '5') 0x755L else 0x644L)
+        putOctal(108, 8, 0L)
+        putOctal(116, 8, 0L)
+        putOctal(124, 12, size)
+        putOctal(136, 12, 0L)
+        for (i in 148 until 156) header[i] = 0x20
+        header[156] = typeFlag.code.toByte()
+        if (linkName.isNotEmpty()) {
+            val link = linkName.toByteArray(Charsets.UTF_8)
+            require(link.size <= 100) { "test helper only writes short link names" }
+            link.copyInto(header, 157)
+        }
+        "ustar\u0000".toByteArray(Charsets.US_ASCII).copyInto(header, 257)
+        "00".toByteArray(Charsets.US_ASCII).copyInto(header, 263)
+        var sum = 0
+        for (b in header) sum += b.toInt() and 0xff
+        val chk = sum.toString(8).padStart(6, '0')
+        require(chk.length <= 6) { "checksum overflow" }
+        for (i in chk.indices) header[148 + i] = chk[i].code.toByte()
+        header[154] = 0
+        header[155] = 0x20
+        return header
     }
 
     private fun DataTransferTar.Writer.useWriter(block: (DataTransferTar.Writer) -> Unit) {

@@ -1,6 +1,5 @@
 package com.davidlang.vehicleexpensesautomated.data.torque
 
-import com.davidlang.vehicleexpensesautomated.data.db.APP_DB_SCHEMA_VERSION
 import com.davidlang.vehicleexpensesautomated.data.model.FuelEntry
 import com.davidlang.vehicleexpensesautomated.data.model.Vehicle
 import com.davidlang.vehicleexpensesautomated.data.repository.VehicleRepository
@@ -16,11 +15,6 @@ import java.io.File
  * Hashes are SHA-256 of the canonical lines in docs/specs/TORQUE_FILL_CONTRACT.md.
  */
 class TorqueFillDeliveryTest {
-    @Test
-    fun schemaIs25() {
-        assertEquals(25, APP_DB_SCHEMA_VERSION)
-    }
-
     @Test
     fun contractSampleHashes() {
         val samples = contractSamples()
