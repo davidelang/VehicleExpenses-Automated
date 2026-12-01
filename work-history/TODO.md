@@ -22,7 +22,7 @@ Backlog only. Completed items → `CHANGELOG.md` § Backlog completed. Journal �
 - [ ] Import **fill data** and **expense receipts** from email and/or file pickers (not only camera / gallery)
 - [ ] **Email hook:** receive/import fill and expense data via email intent or similar
 - [ ] **OnlyOffice / Collabora** tabular sync (catalog + DeferredTabularBackendStub present; **real backends still TODO** — prior “spike NO-GO” was API approach; product still wanted)
-- [ ] **MSAL app registration:** replace placeholder `msal_auth_config.json` with real Azure app registration for managed OneDrive
+- [x] **MSAL app registration:** obsolete; MSAL removed in ed4bef694 (replaced by AppAuth), no placeholder `msal_auth_config.json` remains
 - [ ] **Deep linking** (not implemented per `docs/reference/NAVIGATION_MAP.md`)
 
 ## Backlog (location)
