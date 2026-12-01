@@ -3,7 +3,7 @@
 FROM ubuntu:20.04
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV GO_VERSION=1.25.0
+ENV GO_VERSION=1.26.8
 ENV SDK_TOOLS_VERSION=11076708
 
 RUN apt-get update && apt-get install -y \
@@ -31,11 +31,12 @@ RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
 ENV PATH=$PATH:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools
 
 RUN yes | sdkmanager --licenses && \
-    sdkmanager "platforms;android-30" "build-tools;30.0.3" "ndk;21.4.7075529"
-ENV ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/21.4.7075529
+    sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+ENV ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/28.2.13676358
 
-RUN go install golang.org/x/mobile/cmd/gomobile@latest && \
-    go install golang.org/x/mobile/cmd/gobind@latest && \
+ARG GOMOBILE_REV=47699113848a04683c3cfbb7d60fec5e30bff5f1
+RUN go install golang.org/x/mobile/cmd/gomobile@${GOMOBILE_REV} && \
+    go install golang.org/x/mobile/cmd/gobind@${GOMOBILE_REV} && \
     gomobile init
 
 WORKDIR /workspace

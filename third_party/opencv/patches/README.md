@@ -1,5 +1,5 @@
-# OpenCV patches (applied on top of libpin.toml git_sha by fetch-deps only)
+# OpenCV patches
 
-Currently **empty**: all VE changes are build-script flags (16KB page size, module list, optim).
+Currently **empty**: VE patches live directly on `https://github.com/davidelang/opencv.git` branch `ve-4.10.0`.
 
-If a source change is required, add `NNNN-description.patch` here. **fetch-deps** applies them at materialize — not the build script.
+If additional source changes are required, add `NNNN-description.patch` here. **fetch-deps** applies them at materialize.

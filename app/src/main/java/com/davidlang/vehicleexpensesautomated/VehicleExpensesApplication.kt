@@ -98,7 +98,7 @@ class VehicleExpensesApplication : Application(), Configuration.Provider {
             } else {
                 try {
                     NativePaddleEngine.initializeGlobalBuffers(this)
-                    anchoredEngineV3 = NativePaddleEngine(this, variant = "V3")
+                    anchoredEngineV3 = NativePaddleEngine(this)
                     android.util.Log.i("VehicleExpensesApp", "onCreate complete. Engines anchored.")
                 // kept: failure stays on this call so the screen or caller can continue
                 } catch (t: Throwable) {

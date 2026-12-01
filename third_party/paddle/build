@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# paddle pin build — multi-step host wrapper around Docker Android recipes.
+# paddle pin build — host wrapper around Docker or host-native Android recipes.
+# Built from clean 4-PR stack (zero overlays, zero Python patchers, zero sed mutations).
 #
 # Steps (each is a discrete tool; this script sequences them):
 #   1. resolve tailor inputs per ABI from the paddle-models pin (fail if missing)
-#   2. ensure Docker image (NDK; default r28c, image ve-paddle-ndk28c)
-#   3. per-ABI: run-android-historical.sh (patches + int8 + thin-x86 + build)
+#   2. ensure Docker image (when PADDLE_USE_DOCKER=1)
+#   3. per-ABI: run-android-historical.sh (clean build_android.sh with PR1/PR2 flags)
 #   4. host strip (policy via PADDLE_STRIP_MODE; a failed strip stops the build)
 #   5. NDK app link-gate (lld must accept each .so; always runs, every built ABI)
 #   6. multi-ABI paddle_so_smoke (host ELF + qemu-user; skip: PADDLE_SKIP_SO_SMOKE=1)
@@ -14,18 +15,14 @@
 # Products: src/bin/<abi>/ then get-artifacts → artifact/ (the app reads artifact/ directly).
 # Standalone re-test without rebuild: ./third_party/paddle/test
 #
-# Historical working app shape (3ad8acd5):
-#   arm64: LITE_BUILD_TAILOR ~1.6MB jni  (PADDLE_ARM64_PROFILE=tailor)
-#   x86_64: thin jni ~0.75MB + light ~10MB (slim + thin-jni patch)
-#   armeabi-v7a: tailor + int8 (fp32 calib); default ABIs arm64-v8a armeabi-v7a x86_64
-#
 # Env:
+#   PADDLE_USE_DOCKER=1|0                 use Docker (default 1 if docker reachable, else 0)
 #   PADDLE_ABIS="arm64-v8a armeabi-v7a x86_64"   default
 #   PADDLE_ARM64_PROFILE=tailor|slim
 #   PADDLE_ARMV7_PROFILE=tailor|slim       (default tailor; no arm82 fp16 unless set)
 #   PADDLE_X86_PROFILE=slim
 #   PADDLE_TAILOR_DIR=…                   override tailor inputs root (<root>/armv8|armv7|x86_64)
-#   PADDLE_STRIP_MODE=unneeded|debug|none  default: unneeded (historical link-clean); any other value is an error
+#   PADDLE_STRIP_MODE=unneeded|debug|none  default: unneeded (link-clean); any other value is an error
 #   ANDROID_NDK_HOME=…                    directory holding NDK version dirs (default ~/Android/Sdk/ndk);
 #                                         the highest version supplies llvm-strip and the link-gate clang++
 #   PADDLE_SKIP_IMAGE_BUILD=1
@@ -42,11 +39,90 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=${PADDLE_SRC:-"$HERE/src"}
 SCRIPTS="$HERE/scripts"
-PATCHES="$HERE/patches"
-PATCHES_INT8="$HERE/patches-int8"
 OUT="$SRC/bin"
+resolve_cmake() {
+  if command -v cmake >/dev/null 2>&1; then
+    CMAKE_BIN="$(command -v cmake)"
+    export PATH="$(dirname "$CMAKE_BIN"):$PATH"
+    return 0
+  fi
+
+  local sdk_dirs=()
+  [[ -n "${ANDROID_HOME:-}" && -d "${ANDROID_HOME:-}" ]] && sdk_dirs+=("$ANDROID_HOME")
+  [[ -n "${ANDROID_SDK_ROOT:-}" && -d "${ANDROID_SDK_ROOT:-}" ]] && sdk_dirs+=("$ANDROID_SDK_ROOT")
+  if [[ -f "$HERE/../../local.properties" ]]; then
+    local lp_dir
+    lp_dir=$(sed -n -E 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*(.*)/\1/p' "$HERE/../../local.properties" | tr -d '\r')
+    [[ -n "$lp_dir" && -d "$lp_dir" ]] && sdk_dirs+=("$lp_dir")
+  fi
+  [[ -d "$HOME/Android/Sdk" ]] && sdk_dirs+=("$HOME/Android/Sdk")
+
+  local cand_cmakes=()
+  for sdk in "${sdk_dirs[@]}"; do
+    [[ -d "$sdk/cmake" ]] || continue
+    while IFS= read -r bin; do
+      [[ -x "$bin" ]] && cand_cmakes+=("$bin")
+    done < <(find "$sdk/cmake" -maxdepth 3 -type f -name cmake -perm -111 2>/dev/null || true)
+  done
+
+  if [[ ${#cand_cmakes[@]} -gt 0 ]]; then
+    local sorted_cmakes=()
+    while IFS= read -r bin; do
+      sorted_cmakes+=("$bin")
+    done < <(printf '%s\n' "${cand_cmakes[@]}" | sort -uV)
+
+    local preferred=""
+    for bin in "${sorted_cmakes[@]}"; do
+      local ver_str
+      ver_str=$("$bin" --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1 || true)
+      local major="${ver_str%%.*}"
+      if [[ -n "$major" && "$major" -lt 4 ]]; then
+        preferred="$bin"
+      fi
+    done
+    if [[ -n "$preferred" ]]; then
+      CMAKE_BIN="$preferred"
+    else
+      CMAKE_BIN="${sorted_cmakes[-1]}"
+    fi
+    export PATH="$(dirname "$CMAKE_BIN"):$PATH"
+    return 0
+  fi
+
+  echo "ERROR: cmake could not be resolved from PATH or Android SDK (checked: ${sdk_dirs[*]:-none})" >&2
+  exit 1
+}
+
+resolve_java_home() {
+  local cand_home="${JAVA_HOME:-}"
+  if [[ -n "$cand_home" && -d "$cand_home" && -f "$cand_home/include/jni.h" ]]; then
+    JAVA_HOME="$cand_home"
+  elif [[ -d /usr/lib/jvm/java-17-openjdk-amd64 && -f /usr/lib/jvm/java-17-openjdk-amd64/include/jni.h ]]; then
+    JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+  elif [[ -d /usr/lib/jvm/default-java && -f /usr/lib/jvm/default-java/include/jni.h ]]; then
+    JAVA_HOME="/usr/lib/jvm/default-java"
+  elif command -v javac >/dev/null 2>&1; then
+    local javac_real
+    javac_real=$(readlink -f "$(command -v javac)")
+    local derived
+    derived=$(dirname "$(dirname "$javac_real")")
+    if [[ -d "$derived" && -f "$derived/include/jni.h" ]]; then
+      JAVA_HOME="$derived"
+    fi
+  fi
+
+  if ! command -v javac >/dev/null 2>&1 && [[ ! -x "${JAVA_HOME:-}/bin/javac" ]]; then
+    echo "ERROR: javac not found on PATH or under JAVA_HOME" >&2
+    exit 1
+  fi
+  if [[ -z "${JAVA_HOME:-}" || ! -f "$JAVA_HOME/include/jni.h" ]]; then
+    echo "ERROR: JAVA_HOME could not be resolved or lacks include/jni.h (JAVA_HOME='${JAVA_HOME:-}')" >&2
+    exit 1
+  fi
+  export JAVA_HOME
+}
+
 # Image tag: explicit PADDLE_DOCKER_IMAGE always wins (never silently retarget).
-# Default name encodes NDK so r28 rebuilds do not overwrite historical r20b images.
 NDK_VERSION=${PADDLE_NDK_VERSION:-r28c}
 STRIP_MODE=${PADDLE_STRIP_MODE:-unneeded}
 ABIS=${PADDLE_ABIS:-"arm64-v8a armeabi-v7a x86_64"}
@@ -67,17 +143,48 @@ case "$STRIP_MODE" in
 esac
 
 # Host NDK toolchain for step 4 (strip) and step 5 (link gate). Resolved now so a
-# missing toolchain fails before hours of Docker builds, not after.
-NDK_ROOT=${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk}
-shopt -s nullglob
-ndk_bins=("$NDK_ROOT"/*/toolchains/llvm/prebuilt/linux-x86_64/bin)
-shopt -u nullglob
-if [[ ${#ndk_bins[@]} -eq 0 ]]; then
-  echo "ERROR: no host NDK toolchain at $NDK_ROOT/*/toolchains/llvm/prebuilt/linux-x86_64/bin" >&2
-  echo "  set ANDROID_NDK_HOME to the directory that holds the NDK version directories" >&2
-  exit 1
-fi
-NDK_BIN=$(printf '%s\n' "${ndk_bins[@]}" | sort -V | tail -1)
+# missing toolchain fails before hours of builds.
+resolve_host_ndk() {
+  local cand_bins=()
+  local roots=()
+  local env_ndk="${ANDROID_NDK_HOME:-${ANDROID_NDK:-}}"
+  if [[ -n "$env_ndk" && -d "$env_ndk" ]]; then
+    roots+=("$env_ndk")
+  fi
+  [[ -n "${ANDROID_HOME:-}" ]] && roots+=("$ANDROID_HOME/ndk")
+  [[ -n "${ANDROID_SDK_ROOT:-}" ]] && roots+=("$ANDROID_SDK_ROOT/ndk")
+  if [[ -f "$HERE/../../local.properties" ]]; then
+    local sdk_dir
+    sdk_dir=$(sed -n 's/^sdk\.dir=//p' "$HERE/../../local.properties" | tr -d '\r')
+    [[ -n "$sdk_dir" ]] && roots+=("$sdk_dir/ndk")
+  fi
+  roots+=("$HOME/Android/Sdk/ndk")
+
+  shopt -s nullglob
+  for r in "${roots[@]}"; do
+    [[ -d "$r" ]] || continue
+    if [[ -d "$r/toolchains/llvm/prebuilt/linux-x86_64/bin" ]]; then
+      cand_bins+=("$r/toolchains/llvm/prebuilt/linux-x86_64/bin")
+    fi
+    for b in "$r"/*/toolchains/llvm/prebuilt/linux-x86_64/bin; do
+      cand_bins+=("$b")
+    done
+    if [[ ${#cand_bins[@]} -gt 0 ]]; then
+      break
+    fi
+  done
+  shopt -u nullglob
+
+  if [[ ${#cand_bins[@]} -eq 0 ]]; then
+    echo "ERROR: no host NDK toolchain found in candidate locations:" >&2
+    printf '  %s\n' "${roots[@]}" >&2
+    echo "  set ANDROID_NDK_HOME to the directory that holds the NDK or its version directories" >&2
+    exit 1
+  fi
+  NDK_BIN=$(printf '%s\n' "${cand_bins[@]}" | sort -V | tail -1)
+  NDK_DIR=$(cd "$NDK_BIN/../../../../.." && pwd)
+}
+resolve_host_ndk
 
 clang_for() {
   case "$1" in
@@ -96,60 +203,109 @@ if [[ "$STRIP_MODE" != none ]]; then
   [[ -x "$STRIP" ]] || { echo "ERROR: llvm-strip not found at $STRIP" >&2; exit 1; }
 fi
 
+resolve_python_lt314() {
+  local cand
+  if [[ -n "${PADDLE_PY:-}" ]]; then
+    if [[ ! -x "$PADDLE_PY" ]]; then
+      echo "ERROR: PADDLE_PY is not executable: $PADDLE_PY" >&2
+      exit 1
+    fi
+    if "$PADDLE_PY" -c 'import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)' >/dev/null 2>&1; then
+      echo "$PADDLE_PY"
+      return 0
+    else
+      echo "ERROR: PADDLE_PY ($PADDLE_PY) is Python >= 3.14." >&2
+      echo "  Paddle-Lite CMake (lite/tools/cmake_tools/ast.py) conflicts with Python >= 3.14." >&2
+      echo "  Set PADDLE_PY to a Python 3.10–3.13 interpreter or activate a compatible virtualenv." >&2
+      exit 1
+    fi
+  fi
+
+  local candidates=()
+  if command -v python3 >/dev/null 2>&1; then
+    candidates+=("$(command -v python3)")
+  fi
+  for v in python3.13 python3.12 python3.11 python3.10; do
+    if command -v "$v" >/dev/null 2>&1; then
+      candidates+=("$(command -v "$v")")
+    fi
+  done
+
+  for cand in "${candidates[@]}"; do
+    if "$cand" -c 'import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)' >/dev/null 2>&1; then
+      echo "$cand"
+      return 0
+    fi
+  done
+
+  echo "ERROR: no suitable Python < 3.14 interpreter found on PATH." >&2
+  echo "  Paddle-Lite CMake (lite/tools/cmake_tools/ast.py) conflicts with Python >= 3.14." >&2
+  echo "  Set PADDLE_PY to a Python 3.10–3.13 interpreter or activate a Python 3.10–3.13 environment." >&2
+  exit 1
+}
+
 # --- 1) Tailor inputs (resolved per ABI in tailor_root_for; no fallback) ---
-#   arm64-v8a           → ../paddle-models/artifact/tailor/armv8 (merged lists from fetch-deps build paddle-models)
-#   armeabi-v7a         → ../paddle-models/artifact/tailor/armv7 (merged lists from fetch-deps build paddle-models)
-#   x86_64              → ../paddle-models/src/x86_64 (seed pack from fetch-deps ro paddle-models)
-#   PADDLE_TAILOR_DIR   → explicit override root for every tailored ABI (<root>/<armv8|armv7|x86_64>)
-# The chosen root is mounted at /tailor_models; a missing input is a FAIL.
 MODELS_PIN="$HERE/../paddle-models"
 
 [[ -d "$SRC/.git" || -f "$SRC/.git" ]] || {
   echo "ERROR: no src — run: ./third_party/fetch-deps ro paddle" >&2
   exit 1
 }
-command -v docker >/dev/null || { echo "ERROR: docker required" >&2; exit 1; }
-[[ -d "$PATCHES/build-system" ]] || {
-  echo "ERROR: missing $PATCHES (historical full-file patches)" >&2
-  exit 1
-}
-for f in apply_patches.sh apply_int8_patches.sh patch_x86_thin_jni.py run-android-historical.sh \
-         patch_tailor_depthwise_common.py patch_tailor_conv_copy_safe.py; do
-  [[ -f "$SCRIPTS/$f" ]] || { echo "ERROR: missing $SCRIPTS/$f" >&2; exit 1; }
-done
+
+if [[ -n "${PADDLE_USE_DOCKER:-}" ]]; then
+  USE_DOCKER="$PADDLE_USE_DOCKER"
+else
+  if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    USE_DOCKER=1
+  else
+    USE_DOCKER=0
+  fi
+fi
+
+if [[ "$USE_DOCKER" == "1" ]]; then
+  command -v docker >/dev/null || { echo "ERROR: docker required when PADDLE_USE_DOCKER=1" >&2; exit 1; }
+fi
+
+[[ -f "$SCRIPTS/run-android-historical.sh" ]] || { echo "ERROR: missing $SCRIPTS/run-android-historical.sh" >&2; exit 1; }
 [[ -x "$HERE/test" ]] || { echo "ERROR: missing or not executable: $HERE/test (pin gates)" >&2; exit 1; }
 
 mkdir -p "$OUT"
 if [[ ! -w "$OUT" ]]; then
-  chmod u+w "$SRC"
+  chmod u+w "$SRC" 2>/dev/null || true
   mkdir -p "$OUT"
 fi
-for a in $ABIS; do mkdir -p "$OUT/$a"; chmod -R u+w "$OUT/$a"; done
-# Clear the previous products so a build that fails to produce one cannot leave the
-# old file in place to pass the checks below. Other ABIs' products are kept.
-for a in $ABIS; do
-  rm -f "$OUT/$a/libpaddle_lite_jni.so" "$OUT/$a/libpaddle_light_api_shared.so"
-done
-rm -f "$OUT/PaddlePredictor.jar"
+for a in $ABIS; do mkdir -p "$OUT/$a"; chmod -R u+w "$OUT/$a" 2>/dev/null || true; done
+if [[ "${PADDLE_SKIP_BUILD:-0}" != "1" ]]; then
+  for a in $ABIS; do
+    rm -f "$OUT/$a/libpaddle_lite_jni.so" "$OUT/$a/libpaddle_light_api_shared.so" 2>/dev/null || true
+  done
+  rm -f "$OUT/PaddlePredictor.jar" 2>/dev/null || true
+fi
 
 SRC_SHA=$(git -C "$SRC" rev-parse --short HEAD)
-echo "paddle src=$SRC_SHA abis=$ABIS image=$IMAGE ndk=$NDK_VERSION strip=$STRIP_MODE host_ndk=$NDK_BIN"
+echo "paddle src=$SRC_SHA abis=$ABIS docker=$USE_DOCKER image=$IMAGE ndk=$NDK_VERSION strip=$STRIP_MODE host_ndk=$NDK_BIN"
 
-# --- 2) Docker image ---
-if [[ "${PADDLE_SKIP_IMAGE_BUILD:-0}" != "1" ]]; then
-  if docker image inspect "$IMAGE" >/dev/null 2>&1 && [[ -z "${PADDLE_FORCE_IMAGE_BUILD:-}" ]]; then
-    echo "Reusing Docker image $IMAGE (PADDLE_FORCE_IMAGE_BUILD=1 to rebuild; NDK=$NDK_VERSION at bake time)"
+# --- 2) Docker image (if USE_DOCKER=1) ---
+if [[ "$USE_DOCKER" == "1" ]]; then
+  if [[ "${PADDLE_SKIP_IMAGE_BUILD:-0}" != "1" ]]; then
+    if docker image inspect "$IMAGE" >/dev/null 2>&1 && [[ -z "${PADDLE_FORCE_IMAGE_BUILD:-}" ]]; then
+      echo "Reusing Docker image $IMAGE (PADDLE_FORCE_IMAGE_BUILD=1 to rebuild; NDK=$NDK_VERSION at bake time)"
+    else
+      echo "Building Docker image $IMAGE (NDK_VERSION=$NDK_VERSION) …"
+      docker build -t "$IMAGE" \
+        --build-arg "NDK_VERSION=$NDK_VERSION" \
+        -f "$SCRIPTS/Dockerfile.int8" "$HERE"
+    fi
   else
-    echo "Building Docker image $IMAGE (NDK_VERSION=$NDK_VERSION) …"
-    docker build -t "$IMAGE" \
-      --build-arg "NDK_VERSION=$NDK_VERSION" \
-      -f "$SCRIPTS/Dockerfile.int8" "$HERE"
+    docker image inspect "$IMAGE" >/dev/null 2>&1 || {
+      echo "ERROR: image $IMAGE missing and PADDLE_SKIP_IMAGE_BUILD=1" >&2
+      exit 1
+    }
   fi
 else
-  docker image inspect "$IMAGE" >/dev/null 2>&1 || {
-    echo "ERROR: image $IMAGE missing and PADDLE_SKIP_IMAGE_BUILD=1" >&2
-    exit 1
-  }
+  echo "paddle build: host-native mode (PADDLE_USE_DOCKER=0)"
+  resolve_cmake
+  resolve_java_home
 fi
 
 arch_for() {
@@ -162,7 +318,6 @@ arch_for() {
   esac
 }
 
-# arm64 and armv7 tailor by default; x86 is slim unless PADDLE_X86_PROFILE says tailor.
 profile_for() {
   local abi=$1
   case "$abi" in
@@ -174,7 +329,6 @@ profile_for() {
       fi
       ;;
     armeabi-v7a)
-      # Default tailor from lists regenerated by paddle-models/build (fp32 calib).
       if [[ -n "${PADDLE_ARMV7_PROFILE:-}" ]]; then
         echo "$PADDLE_ARMV7_PROFILE"
       else
@@ -182,9 +336,6 @@ profile_for() {
       fi
       ;;
     x86_64|x86)
-      # Default slim: android-x86 LITE_BUILD_TAILOR drops KernelRegistrar statics
-      # (calib stamps missing) even with no-LTO / used attrs. Historical product is
-      # slim+thin-jni. Opt-in: PADDLE_X86_PROFILE=tailor (experimental).
       if [[ -n "${PADDLE_X86_PROFILE:-}" ]]; then
         echo "$PADDLE_X86_PROFILE"
       else
@@ -197,7 +348,6 @@ profile_for() {
   esac
 }
 
-# Root dir mounted at /tailor_models for a tailored ABI; prints it, or FAILs.
 tailor_root_for() {
   local abi=$1 sub=$2 root
   [[ "$sub" == x86 ]] && sub=x86_64
@@ -227,7 +377,6 @@ extra_flags_for() {
   local arch=$1
   case "$arch" in
     armv8)
-      # Per-TU +sve2 (postproject does not rewrite global CMAKE_*_FLAGS).
       echo "--with_arm82_fp16=ON --with_arm8_sve2=ON"
       ;;
     armv7)
@@ -243,62 +392,118 @@ extra_flags_for() {
   esac
 }
 
-# Check every tailored ABI's inputs before any Docker build starts.
+# Check every tailored ABI's inputs before any build starts.
 for abi in $ABIS; do
   if [[ "$(profile_for "$abi")" == tailor ]]; then
     tailor_root_for "$abi" "$(arch_for "$abi")" >/dev/null || exit 1
   fi
 done
 
-# --- 3) Per-ABI Docker builds ---
-for abi in $ABIS; do
-  arch=$(arch_for "$abi")
-  profile=$(profile_for "$abi")
-  EXTRA_FLAGS=$(extra_flags_for "$arch")
-  echo "=== Android historical build abi=$abi arch=$arch profile=$profile extra='$EXTRA_FLAGS' ==="
+# --- 3) Per-ABI builds ---
+mkdir -p "$SRC/work"
 
-  DOCKER_MOUNTS=(
-    -v "$SRC:/pin-src:ro"
-    -v "$PATCHES:/patches:ro"
-    -v "$PATCHES_INT8:/patches-int8:ro"
-    -v "$SCRIPTS/apply_patches.sh:/apply_patches.sh:ro"
-    -v "$SCRIPTS/apply_int8_patches.sh:/apply_int8_patches.sh:ro"
-    -v "$SCRIPTS/patch_x86_thin_jni.py:/patch_x86_thin_jni.py:ro"
-    -v "$SCRIPTS/run-android-historical.sh:/run-android-historical.sh:ro"
-    -v "$OUT:/output"
-    -v "$SCRIPTS/patch_tailor_depthwise_common.py:/patch_tailor_depthwise_common.py:ro"
-    -v "$SCRIPTS/patch_tailor_conv_copy_safe.py:/patch_tailor_conv_copy_safe.py:ro"
-  )
-  case "$profile" in
-    tailor)
-      tailor_root="$(tailor_root_for "$abi" "$arch")" || exit 1
-      echo "paddle tailor input: abi=$abi dir=$tailor_root/$arch"
-      DOCKER_MOUNTS+=(-v "$tailor_root:/tailor_models:ro")
-      ;;
-    slim)
-      echo "paddle tailor input: abi=$abi none (profile=slim)"
-      ;;
-    *)
-      echo "ERROR: abi=$abi unknown profile '$profile' (tailor|slim)" >&2
-      exit 1
-      ;;
-  esac
+# Support offline/pre-fetched third-party tarball
+if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" ]]; then
+  [[ -f "$PADDLE_THIRD_PARTY_TARBALL" ]] || {
+    echo "ERROR: PADDLE_THIRD_PARTY_TARBALL='$PADDLE_THIRD_PARTY_TARBALL' not found" >&2
+    exit 1
+  }
+elif [[ ! -d "$SRC/third-party/gflags" || -z "$(ls -A "$SRC/third-party/gflags" 2>/dev/null || true)" ]] && [[ ! -f "$SRC/work/third-party-651c7c4.tar.gz" ]]; then
+  if [[ "${PADDLE_OFFLINE:-0}" == "1" ]]; then
+    echo "ERROR: PADDLE_OFFLINE=1 and third-party/gflags missing; set PADDLE_THIRD_PARTY_TARBALL" >&2
+    exit 1
+  else
+    echo "paddle build: fetching third-party-651c7c4.tar.gz once for all ABIs …"
+    wget -q -O "$SRC/work/third-party-651c7c4.tar.gz.tmp" \
+      https://paddlelite-data.bj.bcebos.com/third_party_libs/third-party-651c7c4.tar.gz
+    mv "$SRC/work/third-party-651c7c4.tar.gz.tmp" "$SRC/work/third-party-651c7c4.tar.gz"
+  fi
+fi
 
-  docker run --rm \
-    "${DOCKER_MOUNTS[@]}" \
-    -e ABI="$abi" \
-    -e ARCH="$arch" \
-    -e HOST_UID="$(id -u)" \
-    -e HOST_GID="$(id -g)" \
-    -e EXTRA_FLAGS="$EXTRA_FLAGS" \
-    -e PADDLE_PROFILE="$profile" \
-    -e "PADDLE_TAILOR_DIR=${PADDLE_TAILOR_DIR:-}" \
-    "$IMAGE" \
-    bash /run-android-historical.sh
-done
+if [[ "${PADDLE_SKIP_BUILD:-0}" == "1" ]]; then
+  echo "paddle build: skipping compilation (PADDLE_SKIP_BUILD=1); using existing products in $OUT"
+else
+  for abi in $ABIS; do
+    arch=$(arch_for "$abi")
+    profile=$(profile_for "$abi")
+    EXTRA_FLAGS=$(extra_flags_for "$arch")
+    echo "=== Android build abi=$abi arch=$arch profile=$profile extra='$EXTRA_FLAGS' ==="
+
+    if [[ "$USE_DOCKER" == "1" ]]; then
+      DOCKER_MOUNTS=(
+        -v "$SRC:/pin-src:ro"
+        -v "$SCRIPTS/run-android-historical.sh:/run-android-historical.sh:ro"
+        -v "$OUT:/output"
+      )
+      DOCKER_ENVS=(
+        -e ABI="$abi"
+        -e ARCH="$arch"
+        -e HOST_UID="$(id -u)"
+        -e HOST_GID="$(id -g)"
+        -e EXTRA_FLAGS="$EXTRA_FLAGS"
+        -e PADDLE_PROFILE="$profile"
+        -e "PADDLE_TAILOR_DIR=${PADDLE_TAILOR_DIR:-}"
+        -e "PADDLE_ALLOW_FAST_MATH=${PADDLE_ALLOW_FAST_MATH:-0}"
+        -e PADDLE_USE_DOCKER=1
+        -e "PADDLE_OFFLINE=${PADDLE_OFFLINE:-0}"
+      )
+      if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" ]]; then
+        DOCKER_MOUNTS+=(-v "$PADDLE_THIRD_PARTY_TARBALL:/tp.tgz:ro")
+        DOCKER_ENVS+=(-e PADDLE_THIRD_PARTY_TARBALL=/tp.tgz)
+      fi
+      case "$profile" in
+        tailor)
+          tailor_root="$(tailor_root_for "$abi" "$arch")" || exit 1
+          echo "paddle tailor input: abi=$abi dir=$tailor_root/$arch"
+          DOCKER_MOUNTS+=(-v "$tailor_root:/tailor_models:ro")
+          ;;
+        slim)
+          echo "paddle tailor input: abi=$abi none (profile=slim)"
+          ;;
+        *)
+          echo "ERROR: abi=$abi unknown profile '$profile' (tailor|slim)" >&2
+          exit 1
+          ;;
+      esac
+
+      docker run --rm \
+        "${DOCKER_MOUNTS[@]}" \
+        "${DOCKER_ENVS[@]}" \
+        "$IMAGE" \
+        bash /run-android-historical.sh
+    else
+      tailor_root=""
+      if [[ "$profile" == "tailor" ]]; then
+        tailor_root="$(tailor_root_for "$abi" "$arch")" || exit 1
+        echo "paddle tailor input: abi=$abi dir=$tailor_root/$arch"
+      else
+        echo "paddle tailor input: abi=$abi none (profile=slim)"
+      fi
+
+      HOST_EXTRA_PATH="$(dirname "$CMAKE_BIN")"
+      HOST_PY="$(resolve_python_lt314)"
+      HOST_EXTRA_PATH="$(dirname "$HOST_PY"):$HOST_EXTRA_PATH"
+
+      ABI="$abi" \
+      ARCH="$arch" \
+      PADDLE_PROFILE="$profile" \
+      EXTRA_FLAGS="$EXTRA_FLAGS" \
+      PIN_SRC="$SRC" \
+      OUTPUT_DIR="$OUT" \
+      TAILOR_MODELS_DIR="$tailor_root" \
+      PADDLE_USE_DOCKER=0 \
+      NDK_ROOT="$NDK_DIR" \
+      JAVA_HOME="$JAVA_HOME" \
+      PATH="$HOST_EXTRA_PATH:$PATH" \
+      PADDLE_ALLOW_FAST_MATH="${PADDLE_ALLOW_FAST_MATH:-0}" \
+      PADDLE_OFFLINE="${PADDLE_OFFLINE:-0}" \
+      PADDLE_THIRD_PARTY_TARBALL="${PADDLE_THIRD_PARTY_TARBALL:-}" \
+      bash "$SCRIPTS/run-android-historical.sh"
+    fi
+  done
+fi
 
 # --- 4) Products present, then host strip ---
-# Every requested ABI must have produced both libraries, and the jar must exist.
 for abi in $ABIS; do
   for so in libpaddle_lite_jni.so libpaddle_light_api_shared.so; do
     [[ -s "$OUT/$abi/$so" ]] || { echo "ERROR: build produced no $OUT/$abi/$so" >&2; exit 1; }
@@ -306,11 +511,6 @@ for abi in $ABIS; do
 done
 [[ -s "$OUT/PaddlePredictor.jar" ]] || { echo "ERROR: build produced no $OUT/PaddlePredictor.jar" >&2; exit 1; }
 
-# Historical VE products: --strip-unneeded after correct c++_static link → NDK28 lld OK.
-# If a bad recipe produced broken dynsym, strip-unneeded alone will not fix it; rebuild
-# with full patches. --strip-debug is an experiment (PADDLE_STRIP_MODE=debug).
-# find -exec … + exits non-zero when any llvm-strip run fails, and set -e stops the build;
-# llvm-strip's own error stays on stderr.
 if [[ "$STRIP_MODE" == none ]]; then
   echo "Strip skipped (PADDLE_STRIP_MODE=none)"
 else
@@ -320,7 +520,9 @@ fi
 
 # --- 5) Link gate: app NDK lld must accept each SO of every built ABI ---
 echo "NDK link gate (host toolchain under $NDK_BIN)…"
-TMP=$(mktemp -d)
+TMP="$SRC/work/linkgate-$$"
+mkdir -p "$TMP"
+trap 'rm -rf "$TMP"' EXIT
 echo 'extern "C" int Java_x(){return 0;}' >"$TMP/t.cpp"
 fail=0
 for abi in $ABIS; do
@@ -337,22 +539,16 @@ for abi in $ABIS; do
   done
 done
 rm -rf "$TMP"
+trap - EXIT
 [[ "$fail" -eq 0 ]] || { echo "ERROR: NDK link gate failed" >&2; exit 1; }
 
 # --- 6–7) Multi-ABI gates via ./test (SO smoke + OCR functional QEMU) ---
-# Prefer src/bin here (just built). After get-artifacts, re-run ./third_party/paddle/test
-# which prefers artifact/jni.
-#
-# Defaults: both gates run. Skip independently:
-#   PADDLE_SKIP_SO_SMOKE=1
-#   PADDLE_SKIP_OCR_QEMU=1
 export PADDLE_JNI_ROOT="${PADDLE_JNI_ROOT:-$OUT}"
 if [[ -z "${PADDLE_SMOKE_ABIS:-}" ]]; then
   smoke_abis=()
   for a in $ABIS; do
     [[ -f "$OUT/$a/libpaddle_lite_jni.so" ]] && smoke_abis+=("$a")
   done
-  # also any extra ABIs already on disk (e.g. armv7 kept from prior build)
   for a in arm64-v8a armeabi-v7a x86_64; do
     [[ -f "$OUT/$a/libpaddle_lite_jni.so" ]] || continue
     skip=0
@@ -364,7 +560,6 @@ if [[ -z "${PADDLE_SMOKE_ABIS:-}" ]]; then
   export PADDLE_SMOKE_ABIS="${smoke_abis[*]}"
 fi
 
-# SO smoke: on unless explicitly skipped
 if [[ "${PADDLE_SKIP_SO_SMOKE:-0}" == "1" ]]; then
   export PADDLE_SKIP_SO_SMOKE=1
   echo "paddle_so_smoke will be skipped (PADDLE_SKIP_SO_SMOKE=1)"
@@ -372,7 +567,6 @@ else
   export PADDLE_SKIP_SO_SMOKE=0
 fi
 
-# OCR functional QEMU: on unless explicitly skipped (pin-build default)
 if [[ "${PADDLE_SKIP_OCR_QEMU:-0}" == "1" ]]; then
   export PADDLE_OCR_QEMU=0
   echo "paddle_ocr_qemu will be skipped (PADDLE_SKIP_OCR_QEMU=1)"
@@ -381,9 +575,13 @@ else
 fi
 
 echo "=== pin gates via ./test (SO smoke skip=${PADDLE_SKIP_SO_SMOKE:-0} OCR_QEMU=${PADDLE_OCR_QEMU:-0} ABIS=$PADDLE_SMOKE_ABIS JNI=$PADDLE_JNI_ROOT) ==="
-# Avoid rebuilding smoke bins every full paddle rebuild unless asked
+export ANDROID_NDK_HOME="$NDK_DIR"
+export PADDLE_SMOKE_OUT="${PADDLE_SMOKE_OUT:-$SRC/work/paddle-so-smoke-out}"
+export PADDLE_SMOKE_REPORT="${PADDLE_SMOKE_REPORT:-$SRC/work/paddle-so-smoke-report}"
+export PADDLE_OCR_OUT="${PADDLE_OCR_OUT:-$SRC/work/paddle-ocr-qemu-out}"
+export PADDLE_OCR_ROOTFS_CACHE="${PADDLE_OCR_ROOTFS_CACHE:-$SRC/work/paddle-ocr-qemu-rootfs}"
+export PADDLE_OCR_REPORT="${PADDLE_OCR_REPORT:-$SRC/work/paddle-ocr-qemu-report}"
 export PADDLE_SMOKE_REBUILD="${PADDLE_SMOKE_REBUILD:-0}"
-# OCR harness may rebuild once; keep rebuild default on for first pin build
 export PADDLE_OCR_REBUILD="${PADDLE_OCR_REBUILD:-1}"
 if ! "$HERE/test"; then
   echo "ERROR: paddle pin test failed — fix SOs/OCR or set PADDLE_SKIP_SO_SMOKE=1 / PADDLE_SKIP_OCR_QEMU=1" >&2

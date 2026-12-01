@@ -25,7 +25,6 @@
 namespace {
 
 constexpr int kRecH = 48;
-constexpr int kAllowedDecimal[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 93};
 
 
 struct BoxUv {
@@ -335,7 +334,22 @@ std::string decodeLandmark(
     return result;
 }
 
+// Digits stay classes 1-10. The decimal class is the loaded dictionary's "." line.
+int decimalClasses(const std::vector<std::string>& dict, int* out, int cap) {
+    int n = 0;
+    for (int d = 1; d <= 10 && n < cap; ++d) out[n++] = d;
+    for (size_t i = 0; i < dict.size(); ++i) {
+        if (dict[i] == "." && n < cap) {
+            out[n++] = static_cast<int>(i) + 1;
+            break;
+        }
+    }
+    return n;
+}
+
 std::string decodeDecimal(const float* data, int seqLen, int dictSize, const std::vector<std::string>& dict, std::string* probs) {
+    int allowedClasses[11];
+    const int nAllowed = decimalClasses(dict, allowedClasses, 11);
     std::string result;
     int lastIdx = -1;
     float lastConf = 1.f;
@@ -343,7 +357,8 @@ std::string decodeDecimal(const float* data, int seqLen, int dictSize, const std
         const float* row = data + static_cast<size_t>(i) * static_cast<size_t>(dictSize);
         int maxIdx = 0;
         float maxVal = row[0];
-        for (int allowed : kAllowedDecimal) {
+        for (int ai = 0; ai < nAllowed; ++ai) {
+            const int allowed = allowedClasses[ai];
             if (allowed >= dictSize) continue;
             const float v = row[allowed];
             if (v > maxVal) {

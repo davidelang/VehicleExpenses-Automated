@@ -12,12 +12,50 @@
 #   ./prepare-bionic-rootfs.sh x86_64 arm64-v8a
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+VE_ROOT=$(cd "$HERE/../../../../.." && pwd)
 CACHE="${PADDLE_OCR_ROOTFS_CACHE:-$HERE/rootfs}"
-NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK:-}}"
-if [[ -z "$NDK" || ! -d "$NDK" ]]; then
-  NDK=$(ls -d "$HOME/Android/Sdk/ndk"/* 2>/dev/null | sort -V | tail -1 || true)
-fi
+resolve_ndk() {
+  local env_ndk="${ANDROID_NDK_HOME:-${ANDROID_NDK:-}}"
+  if [[ -n "$env_ndk" && -d "$env_ndk" ]]; then
+    if [[ -d "$env_ndk/toolchains/llvm/prebuilt/linux-x86_64" ]]; then
+      echo "$env_ndk"
+      return 0
+    fi
+    local highest
+    highest=$(ls -d "$env_ndk"/*/toolchains/llvm/prebuilt/linux-x86_64 2>/dev/null | sort -V | tail -1 || true)
+    if [[ -n "$highest" ]]; then
+      (cd "$highest/../../../.." && pwd)
+      return 0
+    fi
+  fi
+
+  local sdk_prop=""
+  if [[ -f "$VE_ROOT/local.properties" ]]; then
+    sdk_prop=$(sed -n 's/^sdk\.dir=//p' "$VE_ROOT/local.properties" | tr -d '\r')
+  fi
+
+  local cand_dirs=(
+    ${ANDROID_HOME:+"$ANDROID_HOME/ndk"}
+    ${ANDROID_SDK_ROOT:+"$ANDROID_SDK_ROOT/ndk"}
+    ${sdk_prop:+"$sdk_prop/ndk"}
+    "$HOME/Android/Sdk/ndk"
+  )
+
+  for d in "${cand_dirs[@]}"; do
+    [[ -d "$d" ]] || continue
+    local match
+    match=$(ls -d "$d"/*/toolchains/llvm/prebuilt/linux-x86_64 2>/dev/null | sort -V | tail -1 || true)
+    if [[ -n "$match" ]]; then
+      (cd "$match/../../../.." && pwd)
+      return 0
+    fi
+  done
+  return 1
+}
+NDK=$(resolve_ndk || true)
+[[ -n "$NDK" && -d "$NDK" ]] || { echo "ERROR: could not resolve NDK (set ANDROID_NDK_HOME)" >&2; exit 1; }
 PRE="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
+[[ -d "$PRE" ]] || { echo "ERROR: NDK prebuilt missing at $PRE" >&2; exit 1; }
 ABIS=("${@:-arm64-v8a armeabi-v7a x86_64}")
 # if no args, default three
 if [[ $# -eq 0 ]]; then

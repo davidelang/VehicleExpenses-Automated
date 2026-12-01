@@ -77,7 +77,7 @@ run_qemu() {
 
 # Build if needed
 if [[ "${PADDLE_OCR_REBUILD:-1}" == "1" ]] || [[ ! -x $OUT/paddle_ocr_functional.x86_64 ]]; then
-  "$HERE/build.sh"
+  OUT="$OUT" "$HERE/build.sh"
 fi
 "$HERE/prepare-bionic-rootfs.sh" $ABIS
 

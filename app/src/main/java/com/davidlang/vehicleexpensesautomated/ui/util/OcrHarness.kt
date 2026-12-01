@@ -435,7 +435,7 @@ object OcrHarness {
         capturedRec: String?,
         capturedVeto: String?,
     ): AutoFillResult {
-        val paddleEngine = NativePaddleEngine(context, "Numeric")
+        val paddleEngine = NativePaddleEngine(context)
         val recBuffer = NativePaddleEngine.recBufferSet
         val quad = ImageAlignmentUtils.odometerQuadQueryPixels(sim, winningVehicle, imgW, imgH)
         val rawOdo = if (quad != null) {
@@ -642,7 +642,7 @@ object OcrHarness {
     ): ByteArray
 
     /**
-     * Fill pump: unrotated-photo rot-G-- copy (v=0.34, pad p54).
+     * Fill pump: unrotated-photo rot-G-- copy (v=0.27, pad p54).
      * Stages are quality-80 YUV JPEGs. Classifier stays in Kotlin.
      */
     suspend fun runPumpCostVolPipeline(
@@ -706,7 +706,7 @@ object OcrHarness {
                 check(linear != null)
                 JsonObject().apply {
                     addProperty("pipeline", "rot-G--")
-                    addProperty("vert", 0.34)
+                    addProperty("vert", 0.27)
                     addProperty("pad", "p54")
                     addProperty("cost", weighted.cost)
                     addProperty("volume", weighted.vol)
@@ -794,7 +794,7 @@ object OcrHarness {
             val debugJson = if (debug) {
                 JsonObject().apply {
                     addProperty("pipeline", "rot-G--")
-                    addProperty("vert", 0.34)
+                    addProperty("vert", 0.27)
                     addProperty("pad", "p54")
                     addProperty("error", err)
                     addProperty("exception", e.message)

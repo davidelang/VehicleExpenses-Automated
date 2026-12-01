@@ -60,7 +60,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.tasks.await
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -102,6 +101,33 @@ external fun expRotGmmRecognize(
     landmarkAlphabet: Boolean,
 ): ExpRotGmmOut
 
+/** One rot-G-- matrix flow. Null [det] is production `product_det`. */
+private data class RotGRecDet(
+    val detId: String,
+    val det: ExperimentModelRegistry.DetModelSpec?,
+    val rec: ExperimentModelRegistry.RecModelSpec,
+)
+
+/** Confirmation det. Production det stays the Set rot-G-- column. */
+private const val ROT_G_CONFIRM_DET_ID = "PP-OCRv6_tiny_det"
+
+/** Pump rot-G-- recognizer for the confirmation column. */
+private const val ROT_G_PUMP_REC_ID = "en_PP-OCRv5_mobile_rec"
+
+/** Production Set rot-G-- reads and classifies only this vert. */
+private const val ROT_G_PROD_VERT = 0.34f
+
+/** Tiny det + v5 mobile rec reads and classifies only this vert. */
+private const val ROT_G_TINY_VERT = 0.27f
+
+private fun rotGVertSweep(detId: String): List<Float> = listOf(rotGClassifyVert(detId))
+
+private fun rotGClassifyVert(detId: String): Float =
+    if (detId == ROT_G_CONFIRM_DET_ID) ROT_G_TINY_VERT else ROT_G_PROD_VERT
+
+private fun rotGMatrixFlowName(detId: String, recId: String): String =
+    S("Set rot-G-- [%1\$s + %2\$s]", detId, recId)
+
 private val SEED_INK_PROBE_FLOWS = listOf(
     S("Set aabb-tight"),
     S("Set aabb-large"),
@@ -118,7 +144,7 @@ private val SEED_INK_PROBE_FLOWS = listOf(
  * - Emulator (x86 / ranchu / sdk fingerprint): [prod_u8fp32_u8] true fp32 mid-graph
  * - Physical phone (arm): [prod_u8fp16] true fp16 mid-graph
  */
-private fun experimentPumpProductDir(): String {
+internal fun experimentPumpProductDir(): String {
     val isEmu =
         Build.FINGERPRINT.contains("generic", ignoreCase = true) ||
             Build.FINGERPRINT.contains("emulator", ignoreCase = true) ||
@@ -902,6 +928,7 @@ suspend fun runPumpExperiment(
     onLog("loadProductionModels forceProdDir=$experimentProdDir (fp16 phone / fp32 emu)")
     Log.i(TAG, "experiment product pack: $experimentProdDir")
     NativePaddleEngine.loadProductionModels(context, forceProdDir = experimentProdDir)
+    try {
     val paddleEngine = NativePaddleEngine(context)
 
     val jsonFile = File(reportDir, "pump_results_$timestamp.json")
@@ -923,9 +950,36 @@ suspend fun runPumpExperiment(
     val experimentRecSet = NativePaddleEngine.recBufferSet
     val masterBuffer = BufferSet(4096, 4096)
 
-    val flows = flowList ?: listOf(
+    val arch = NativePaddleEngine.modelArchForPrimaryAbi()
+    val matrixRecs = ExperimentModelRegistry.bundledMatrixRecs(context, arch)
+    val detsById = ExperimentModelRegistry.bundledDetModels(context, arch).associateBy { it.id }
+    val pumpRecs = matrixRecs.filter { it.id == ROT_G_PUMP_REC_ID }
+    val recSessions = mutableMapOf<String, ExperimentModelRegistry.SideloadedRecSession>()
+    val recLoadMs = mutableMapOf<String, Long>()
+    for (spec in pumpRecs) {
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        try {
+            recSessions[spec.id] = ExperimentModelRegistry.SideloadedRecSession(spec)
+            recLoadMs[spec.id] = android.os.SystemClock.elapsedRealtime() - t0
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to load rec model ${spec.id}", e)
+        }
+    }
+    // Production Set rot-G-- stays first. Then one column:
+    // PP-OCRv6_tiny_det + en_PP-OCRv5_mobile_rec. No product-det, v5 mobile det,
+    // small det, or v6 small rec flow. A missing file omits the tiny pair.
+    val rotGPairs = buildList {
+        val rec = pumpRecs.firstOrNull() ?: return@buildList
+        if (rec.id !in recSessions) return@buildList
+        val det = detsById[ROT_G_CONFIRM_DET_ID] ?: return@buildList
+        add(RotGRecDet(det.id, det, rec))
+    }
+    val extraFlows = rotGPairs.map { rotGMatrixFlowName(it.detId, it.rec.id) }
+
+    val flows = flowList ?: (listOf(
         S("Set rot-G--"),
-    )
+    ) + extraFlows)
+    val scheduleTinyDet = rotGPairs.any { rotGMatrixFlowName(it.detId, it.rec.id) in flows }
     val heatDumpRoot by lazy {
         File(reportDir, "pump_heats_$timestamp").also { it.mkdirs() }
     }
@@ -1034,7 +1088,14 @@ suspend fun runPumpExperiment(
 
     coroutineScope {
     val collapseJob = collapser.start(this)
+    // Predictors loadProductionModels just created. Photos point back at this set.
+    // The tiny det predictors are created once here, not inside each photo.
+    val productionDetHeld = NativePaddleEngine.captureActiveDetTiers()
+    var tinyDetHeld: HeldDetTiers? = null
     try {
+    if (scheduleTinyDet) {
+        tinyDetHeld = NativePaddleEngine.createHeldExperimentDetTiers(context, ROT_G_CONFIRM_DET_ID)
+    }
     journal.append(S("RUN_START")) {
         put("total", total)
         put("version", BuildConfig.VERSION_NAME)
@@ -6495,6 +6556,22 @@ suspend fun runPumpExperiment(
                     usePhotoTilt: Boolean,
                     /** Null = single [SET_G_UV_LEFT_FRAC]/[SET_G_UV_RIGHT_FRAC]. Non-null = seed×pad×vert. */
                     padVariants: List<UvPadVariant>? = null,
+                    recModelSpec: ExperimentModelRegistry.RecModelSpec? = null,
+                    session: ExperimentModelRegistry.SideloadedRecSession? = null,
+                    /** Null = production `product_det` at [HEAT_THR_U8_GE1]. Else that bundled det. */
+                    expDetAsset: String? = null,
+                    /**
+                     * Null: parked G-- keeps the first vert when several groups exist.
+                     * Set: classified cost and volume use this vert, not [vertFactors]'s first entry.
+                     * The column JSON still keeps every vert's candidates.
+                     */
+                    classifyVert: Float? = null,
+                    /**
+                     * Non-null: point the active tiers at this set for the column, then point
+                     * back at the run's production predictors. Neither point calls
+                     * createPaddlePredictor. Null keeps [expDetAsset] load/restore.
+                     */
+                    heldDet: HeldDetTiers? = null,
                 ): suspend (
                     BufferSet, PumpBranch, MutableMap<String, MutableMap<Int, List<PumpHunk>>>, Int, Int,
                 ) -> Unit = { ws, br, det, w, h ->
@@ -6522,14 +6599,22 @@ suspend fun runPumpExperiment(
                         (System.currentTimeMillis() - tDeskewStart).toString()
                     branch.metadata["heatmap_box_mode"] = "minAreaRect"
                     branch.metadata["heatmap_grow_cells"] = "0"
-                    branch.metadata["hm_thresh"] = HEAT_THR_U8_GE1.toString()
-                    branch.metadata["hm_thresh_note"] = "u8>=1"
+                    val detId = expDetAsset ?: "product_det"
+                    val detThresh = if (expDetAsset == null) {
+                        HEAT_THR_U8_GE1
+                    } else {
+                        com.davidlang.vehicleexpensesautomated.ui.experiment.MultiScaleDetRunner
+                            .detThreshForModel(expDetAsset)
+                    }
+                    val hmNote = if (detThresh <= 0f) "u8>=1" else "custom"
+                    branch.metadata["hm_thresh"] = detThresh.toString()
+                    branch.metadata["hm_thresh_note"] = hmNote
                     branch.metadata["mask_dilate_passes"] = "0"
                     branch.metadata["heatmap_cell_px"] =
                         NativeImageUtils.PADDLE_DET_HEAT_CELL_PX.toString()
                     branch.metadata["product_path"] = NativePaddleEngine.activeProductPathId
                     branch.metadata["product_dir"] = NativePaddleEngine.activeProductDir
-                    branch.metadata["det_model"] = "product_det"
+                    branch.metadata["det_model"] = detId
                     branch.metadata["g_expand"] = "uv_seed_lr"
                     val pads = padVariants ?: listOf(
                         UvPadVariant("default", SET_G_UV_LEFT_FRAC, SET_G_UV_RIGHT_FRAC),
@@ -6547,6 +6632,14 @@ suspend fun runPumpExperiment(
                             ),
                         )
                     val collected = ArrayList<ContentExpandUtils.OrientedQuad>()
+                    try {
+                        if (heldDet != null) {
+                            NativePaddleEngine.pointActiveDetTiers(heldDet)
+                            branch.metadata["product_path"] = NativePaddleEngine.activeProductPathId
+                        } else if (expDetAsset != null) {
+                            NativePaddleEngine.loadExperimentDetTiers(context, expDetAsset)
+                            branch.metadata["product_path"] = NativePaddleEngine.activeProductPathId
+                        }
                     prodDetScales.forEach { scale ->
                         val prepared = PumpCostVolUtils.prepareScale(workspace, scale)
                         val contentW = prepared[0]
@@ -6564,7 +6657,7 @@ suspend fun runPumpExperiment(
                             targetH = S,
                             copyHeatmap = false,
                             boxMode = NativeImageUtils.HEATMAP_BOX_MIN_AREA_RECT,
-                            hmThresh = HEAT_THR_U8_GE1,
+                            hmThresh = detThresh,
                             maskDilatePasses = 0,
                             growCells = 0,
                             heatToPhoto = heatToPhoto,
@@ -6599,6 +6692,17 @@ suspend fun runPumpExperiment(
                         discoveryDetails[S("Paddle Max Extent")]!![scale] = emptyList()
                         discoveryDetails[S("Paddle Native")]!![scale] = emptyList()
                     }
+                    } finally {
+                        if (heldDet != null) {
+                            NativePaddleEngine.pointActiveDetTiers(productionDetHeld)
+                        } else if (expDetAsset != null) {
+                            try {
+                                NativePaddleEngine.restoreProductionDetTiers(context)
+                            } catch (t: Throwable) {
+                                Log.e(TAG, "restoreProductionDetTiers failed", t)
+                            }
+                        }
+                    }
                     branch.discoveryDetails = serializeDiscoveryDetails(discoveryDetails)
                     val maxN = PumpOcrSettings.maxRedBoxes(context)
                     val seedQuads = ContentExpandUtils.pruneOrientedQuads(collected, maxN, imgH)
@@ -6630,7 +6734,8 @@ suspend fun runPumpExperiment(
                                         pad.left + orangeExtra, pad.right + orangeExtra,
                                     ),
                                 )
-                                candLabels.add("s${si + 1}_${pad.id}_g${"%.2f".format(vv)}")
+                                val vertTok = vertName(vv)
+                                candLabels.add("s${si + 1}_${pad.id}_g$vertTok")
                             }
                         }
                     }
@@ -6638,7 +6743,124 @@ suspend fun runPumpExperiment(
                     val orangeRects = orangeQuads.map { it.toAabb() }
                     val customBlueG = blueRects.map { hunkFromAabb(it) }
                     val tOcr0 = System.currentTimeMillis()
-                    val ocrG = if (usePhotoTilt) {
+                    val ocrG = if (recModelSpec != null && session != null) {
+                        val tRec0 = System.currentTimeMillis()
+                        ProcessMemProbe.log("rec_${recModelSpec.id}_start", onLog)
+                        var tYuvToBgrMs = 0L
+                        var tRecInferMs = 0L
+                        val asis = ArrayList<String>(blueQuads.size)
+                        val digits = ArrayList<String>(blueQuads.size)
+                        val asisProbs = ArrayList<String>(blueQuads.size)
+                        val digitsProbs = ArrayList<String>(blueQuads.size)
+                        val recB64 = ArrayList<String>(blueQuads.size)
+                        val recW = ArrayList<Int>(blueQuads.size)
+                        val recH = ArrayList<Int>(blueQuads.size)
+
+                        val hasColor = !workspace.p.uvMat.empty() && workspace.p.uvMat.cols() > 0 && workspace.p.uvMat.rows() > 0
+                        val bgrFull: Mat? = if (recModelSpec.isRgb && hasColor) {
+                            val tYuv0 = android.os.SystemClock.elapsedRealtime()
+                            val bgr = Mat()
+                            try {
+                                Imgproc.cvtColor(workspace.p.nv21Mat, bgr, Imgproc.COLOR_YUV2BGR_NV21)
+                                tYuvToBgrMs = android.os.SystemClock.elapsedRealtime() - tYuv0
+                                branch.metadata["rec_rgb_source"] = "color"
+                                bgr
+                            } catch (t: Throwable) {
+                                bgr.release()
+                                branch.metadata["rec_rgb_source"] = "gray_rep"
+                                null
+                            }
+                        } else {
+                            if (recModelSpec.isRgb) branch.metadata["rec_rgb_source"] = "gray_rep"
+                            null
+                        }
+
+                        val recHold = BufferSet(
+                            4096,
+                            (blueQuads.size.coerceAtLeast(1) * RecBufferFeed.DEFAULT_REC_H),
+                        )
+                        try {
+                            for (q in blueQuads) {
+                                if (q.shortAxisBh() < 2f || q.longAxisBw() < 2f) {
+                                    asis.add("?"); asisProbs.add("")
+                                    digits.add("?"); digitsProbs.add("")
+                                    recB64.add(""); recW.add(0); recH.add(0)
+                                    continue
+                                }
+                                val fed = ocrPumpFeedOriented40(
+                                    workspace.p.mat, q, NativePaddleEngine.bufferSetB, recHold,
+                                )
+                                if (fed == null) {
+                                    asis.add("?"); asisProbs.add("")
+                                    digits.add("?"); digitsProbs.add("")
+                                    recB64.add(""); recW.add(0); recH.add(0)
+                                    continue
+                                }
+                                val cropSlice = recHold.c[fed.recCropId]
+                                val matToFeed: Mat
+                                val ownedColorMat: Mat?
+
+                                if (recModelSpec.isRgb && bgrFull != null) {
+                                    val colorMat = Mat(fed.targetH, fed.targetW, CvType.CV_8UC3)
+                                    val bw = q.longAxisBw()
+                                    val bh = q.shortAxisBh()
+                                    val plan = RecBufferFeed.planContent40In48(bw, bh, RecBufferFeed.DEFAULT_REC_H)
+                                    val minusU = plan.marginSrc
+                                    val minusV = plan.marginSrc
+                                    val plusU = plan.srcW - minusU - bw
+                                    val plusV = plan.srcH - minusV - bh
+                                    val warpQuad = ocrGeomExpandQuadFrame(q, minusU, plusU, minusV, plusV)
+                                    val nativeColor = Mat()
+                                    ContentExpandUtils.warpQuadToHorizontalStrip(bgrFull, warpQuad, nativeColor, targetH = 0)
+                                    if (!nativeColor.empty()) {
+                                        Imgproc.resize(nativeColor, colorMat, org.opencv.core.Size(fed.targetW.toDouble(), fed.targetH.toDouble()), 0.0, 0.0, Imgproc.INTER_AREA)
+                                    }
+                                    nativeColor.release()
+                                    matToFeed = colorMat
+                                    ownedColorMat = colorMat
+                                } else {
+                                    matToFeed = cropSlice.mat
+                                    ownedColorMat = null
+                                }
+
+                                val snap = PumpCostVolUtils.snapRecCrop(recHold, fed.recCropId, fed.targetW, fed.targetH)
+                                val tInfer0 = android.os.SystemClock.elapsedRealtime()
+                                val asisRes = session.recognizeFull(matToFeed)
+                                val digitsRes = session.recognizeNumeric(matToFeed, allowDecimal = true)
+                                tRecInferMs += (android.os.SystemClock.elapsedRealtime() - tInfer0)
+
+                                cropSlice.release()
+                                ownedColorMat?.release()
+
+                                val a = pumpOcrCleanAndProbs(asisRes.debugText, asisRes.perCharProbs)
+                                val d = pumpOcrCleanAndProbs(digitsRes.debugText, digitsRes.perCharProbs)
+                                asis.add(a.first); asisProbs.add(a.second)
+                                digits.add(d.first); digitsProbs.add(d.second)
+                                recB64.add(snap)
+                                recW.add(fed.targetW)
+                                recH.add(fed.targetH)
+                            }
+                        } finally {
+                            recHold.release()
+                            bgrFull?.release()
+                        }
+                        branch.metadata["t_rec_ms"] = (System.currentTimeMillis() - tRec0).toString()
+                        branch.metadata["rec_model"] = recModelSpec.id
+                        branch.metadata["t_rec_load_ms"] = (recLoadMs[recModelSpec.id] ?: 0L).toString()
+                        branch.metadata["t_yuv_to_bgr_ms"] = tYuvToBgrMs.toString()
+                        branch.metadata["t_rec_infer_ms"] = tRecInferMs.toString()
+                        branch.metadata["t_ocr_ms"] = (tYuvToBgrMs + tRecInferMs).toString()
+                        ProcessMemProbe.log("rec_${recModelSpec.id}_end", onLog)
+                        PumpRectOcrLists(
+                            asis = asis,
+                            digits = digits,
+                            asisProbs = asisProbs,
+                            digitsProbs = digitsProbs,
+                            recB64 = recB64,
+                            recW = recW,
+                            recH = recH,
+                        )
+                    } else if (usePhotoTilt) {
                         ocrPumpOrientedQuads(blueQuads, workspace.p.mat, imgW, imgH)
                     } else {
                         val pts = FloatArray(blueQuads.size * 8)
@@ -6719,7 +6941,8 @@ suspend fun runPumpExperiment(
                     val gCands = gCandsRaw.mapIndexed { i, c ->
                         c.copy(label = candLabels.getOrElse(i) { c.label })
                     }
-                    // One p##_g# group. Several groups (parked deskew): first vert and first pad only.
+                    // One p##_g# group. Parked deskew (classifyVert null): first vert and first pad only.
+                    // A set classifyVert picks that vert even when it is not first in the list.
                     fun gmmChooserGroup(
                         cands: List<RedBoxOcrCandidate>,
                         padList: List<UvPadVariant>,
@@ -6732,11 +6955,15 @@ suspend fun runPumpExperiment(
                             val key = if (us >= 0) c.label.substring(us + 1) else c.label
                             groups.getOrPut(key) { ArrayList() }.add(c)
                         }
-                        if (groups.size <= 1) return cands
-                        val firstKey = S("%1\$s_g%2\$s", padList.first().id, "%.2f".format(verts.first()))
+                        val picked = classifyVert
+                        if (picked == null && groups.size <= 1) return cands
+                        val vertForClass = picked ?: verts.first()
+                        val vertTok = vertName(vertForClass)
+                        val firstKey = S("%1\$s_g%2\$s", padList.first().id, vertTok)
                         return groups[firstKey] ?: emptyList()
                     }
                     val chooserCands = gmmChooserGroup(gCands, pads, vertFactors)
+                    val jsonCands = if (classifyVert != null) gCands else chooserCands
                     val redPixelG = seedQuads.map { it.toAabb() }
                     val weightedQuads = if (chooserCands === gCands) {
                         blueQuads
@@ -6784,7 +7011,7 @@ suspend fun runPumpExperiment(
                     branch.metadata["costVolDecisionData_Paddle"] = buildCostVolDecisionDataJson(
                         reds = redPixelG,
                         ocrSourceRects = blueRects,
-                        candidates = chooserCands,
+                        candidates = jsonCands,
                         costCand = weighted.costCand,
                         volCand = weighted.volCand,
                         finalCost = weighted.cost,
@@ -6810,8 +7037,8 @@ suspend fun runPumpExperiment(
                             "horizFactor" to SET_G_HORIZ_FACTOR,
                             "orangeSideExt" to orangeExtra,
                             "heatmapBoxMode" to "minAreaRect",
-                            "hmThresh" to HEAT_THR_U8_GE1,
-                            "hmThreshNote" to "u8>=1",
+                            "hmThresh" to detThresh,
+                            "hmThreshNote" to hmNote,
                             "maskDilatePasses" to 0,
                             "heatmapCellPx" to NativeImageUtils.PADDLE_DET_HEAT_CELL_PX,
                             "note" to assemblyNote,
@@ -6834,14 +7061,35 @@ suspend fun runPumpExperiment(
                     S("G-- UV det+pads (seed-height L/R); no 7-seg"),
                     usePhotoTilt = true,
                 )
+                // Each scheduled column reads and classifies one vert.
+                val prodSweep = rotGVertSweep("product_det")
+                val prodClass = rotGClassifyVert("product_det")
                 val procRotGMinusMinus = makeGmmAabbProc(
-                    SET_G_ROT_VERT_FACTORS,
-                    "rot-G-- G=0.34 × pad p54 (0.54/0.55) on undeskewed photo; no 7-seg",
+                    prodSweep,
+                    "rot-G-- pad p54 (0.54/0.55); vert ${vertName(prodClass)}; classified at ${vertName(prodClass)}",
                     usePhotoTilt = false,
                     padVariants = SET_G_ROT_UV_PAD_VARIANTS,
+                    classifyVert = prodClass,
                 )
                 val flowProcessors = buildList {
                     add(S("Set rot-G--") to procRotGMinusMinus)
+                    for (pair in rotGPairs) {
+                        val session = recSessions.getValue(pair.rec.id)
+                        val sweep = rotGVertSweep(pair.detId)
+                        val classify = rotGClassifyVert(pair.detId)
+                        val proc = makeGmmAabbProc(
+                            sweep,
+                            "rot-G-- [${pair.detId} + ${pair.rec.id}] pad p54; vert ${vertName(classify)}; classified at ${vertName(classify)}",
+                            usePhotoTilt = false,
+                            padVariants = SET_G_ROT_UV_PAD_VARIANTS,
+                            recModelSpec = pair.rec,
+                            session = session,
+                            expDetAsset = pair.det?.id,
+                            classifyVert = classify,
+                            heldDet = if (pair.detId == ROT_G_CONFIRM_DET_ID) tinyDetHeld else null,
+                        )
+                        add(rotGMatrixFlowName(pair.detId, pair.rec.id) to proc)
+                    }
                     add(S("Set aabb-tight") to procAabbTightSeedInk)
                     add(S("Set aabb-large") to procAabbLargeSeedInk)
                     add(S("Set rot-tight") to procRotTightSeedInk)
@@ -6881,7 +7129,23 @@ suspend fun runPumpExperiment(
                     put("file", file.name)
                 }
                 val tCol0 = System.currentTimeMillis()
-                processor(workspace, branch, discoveryDetails, imgW, imgH)
+                try {
+                    processor(workspace, branch, discoveryDetails, imgW, imgH)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    val line = e.toString().let { text ->
+                        val nl = text.indexOf('\n')
+                        if (nl < 0) text else text.substring(0, nl)
+                    }
+                    val esc = line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                    Log.e(TAG, "column failed flow=$flowName photo=${file.name}: $line")
+                    branch.pathResults.clear()
+                    branch.pathResults[S("Paddle")] = PathResult("", "", "", "")
+                    branch.metadata["column_error"] = line
+                    branch.metadata["object_abort_html"] =
+                        "<small style='color:#c00'>$esc</small>"
+                }
                 journal.append(S("COLUMN_END")) {
                     put("col", col)
                     put("flow", flowName)
@@ -7000,6 +7264,22 @@ suspend fun runPumpExperiment(
     }
         journal.append("RUN_END")
     } finally {
+        val heldTiny = tinyDetHeld
+        if (heldTiny != null) {
+            try {
+                NativePaddleEngine.pointActiveDetTiers(productionDetHeld)
+                NativePaddleEngine.releaseHeldDetTiers(heldTiny)
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to release tiny det tiers", e)
+            }
+        }
+        recSessions.values.forEach {
+            try {
+                it.close()
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to close rec session", e)
+            }
+        }
         collapser.requestFinal(S("pump final collapse"))
         try {
             collapseJob.join()
@@ -7022,6 +7302,9 @@ suspend fun runPumpExperiment(
     masterBuffer.release()
     Log.i(TAG, "runPumpExperiment:end json=${jsonFile.absolutePath} total=$total")
     jsonFile
+    } finally {
+        NativePaddleEngine.loadProductionModels(context)
+    }
 }
 
 private data class OcrGeomCol(
@@ -7441,6 +7724,7 @@ suspend fun runPumpOcrGeomExperiment(
     val experimentProdDir = experimentPumpProductDir()
     onLog(S("OCR geom loadProductionModels forceProdDir=%1\$s", experimentProdDir))
     NativePaddleEngine.loadProductionModels(context, forceProdDir = experimentProdDir)
+    try {
     val paddleEngine = NativePaddleEngine(context)
 
     val timestamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
@@ -7717,6 +8001,9 @@ suspend fun runPumpOcrGeomExperiment(
     masterBuffer.release()
     onLog(S("OCR geom done json=%1\$s", jsonFile.absolutePath))
     jsonFile
+    } finally {
+        NativePaddleEngine.loadProductionModels(context)
+    }
 }
 
 private fun pSerializePhotoResultToJson(

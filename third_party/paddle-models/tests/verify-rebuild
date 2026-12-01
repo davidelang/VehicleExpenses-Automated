@@ -7,7 +7,17 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 LIB="$ROOT/third_party/paddle-models"
-PADDLE_PY="${PADDLE_PY:-/home/dlang/miniconda3/envs/paddle_env_v3/bin/python}"
+if [[ -n "${PADDLE_PY:-}" ]]; then
+  PADDLE_PY="$PADDLE_PY"
+elif command -v python3 >/dev/null 2>&1 && python3 -c 'import paddle' >/dev/null 2>&1; then
+  PADDLE_PY="$(command -v python3)"
+else
+  echo "ERROR: no suitable Python interpreter with paddle installed found." >&2
+  echo "  Set PADDLE_PY or install PaddlePaddle in python3:" >&2
+  echo "    python3 -m venv ~/paddle_env && source ~/paddle_env/bin/activate && pip install paddlepaddle" >&2
+  exit 1
+fi
+export PADDLE_PY
 cd "$ROOT"
 
 ./third_party/fetch-deps ro paddle-models
@@ -21,12 +31,12 @@ rows = re.findall(
     r"\[\[artifact\]\]\s+from = \"([^\"]+)\"\s+path = \"([^\"]+)\"\s+sha256 = \"([0-9a-f]+)\"",
     text,
 )
-if len(rows) != 23:
-    sys.exit("ERROR: expected 23 [[artifact]] rows, found %d" % len(rows))
+if len(rows) != 24:
+    sys.exit("ERROR: expected 24 [[artifact]] rows, found %d" % len(rows))
 nb = [r for r in rows if r[0].endswith(".nb")]
 lists = [r for r in rows if r[0].endswith("_list")]
-if len(nb) != 15 or len(lists) != 8:
-    sys.exit("ERROR: expected 15 .nb and 8 list artifacts, found %d and %d" % (len(nb), len(lists)))
+if len(nb) != 16 or len(lists) != 8:
+    sys.exit("ERROR: expected 16 .nb and 8 list artifacts, found %d and %d" % (len(nb), len(lists)))
 for src, path, want in rows:
     full = os_path = __import__("os").path.join(lib, src)
     if not __import__("os").path.isfile(full):
@@ -54,7 +64,7 @@ os.environ["FLAGS_enable_pir_api"] = "0"
 import paddle
 
 work = sys.argv[1]
-for model in ("det", "rec_v3", "rec_numeric"):
+for model in ("det", "rec_v3", "PP-OCRv6_tiny_det", "en_PP-OCRv5_mobile_rec", "PP-OCRv6_tiny_rec"):
     d = os.path.join(work, model + "_mono")
     norm_path = os.path.join(d, "mono_norm.json")
     norm = json.load(open(norm_path, encoding="utf-8"))

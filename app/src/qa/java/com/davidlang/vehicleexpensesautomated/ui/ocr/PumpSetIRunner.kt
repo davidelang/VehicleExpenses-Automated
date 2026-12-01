@@ -41,7 +41,7 @@ object PumpSetIRunner {
         master.resize(imgW, imgH)
         ImageIngestionProvider.ingestFromFile(context, photoFile.absolutePath, master.p)
 
-        val paddleEngine = NativePaddleEngine(context, "Numeric")
+        val paddleEngine = NativePaddleEngine(context)
         val recBuffer = NativePaddleEngine.recBufferSet
         // Experiment Set I body (deskew + G/D/E hybrid + classify) — not Fill G4
         val cv = PumpCostVolUtils.runSetICostVolExtraction(

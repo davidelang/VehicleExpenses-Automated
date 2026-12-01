@@ -13218,3 +13218,7 @@ feature-group: label=''
 ## 2026-12-01 - AppAuth replaces Google Sign-In and MSAL
 
 - Sheets and Drive sign-in use OAuth 2.0 PKCE. Location still uses Play Services.
+
+## 2026-12-01 - LocationManager and the F-Droid library pins
+
+- Location uses LocationManager. LibRaw, OpenCV, rclone, and the Paddle pins, including the production PP-OCRv6 tiny detector and en v5 recognizer, land together with the screens that call them.

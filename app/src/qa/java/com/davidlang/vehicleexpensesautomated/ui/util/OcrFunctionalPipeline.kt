@@ -168,7 +168,7 @@ object OcrFunctionalPipeline {
             ensureRuntime(context)
             val master = NativePaddleEngine.bufferSetA
             val recBuffer = NativePaddleEngine.recBufferSet
-            val engine = NativePaddleEngine(context.applicationContext, "V3")
+            val engine = NativePaddleEngine(context.applicationContext)
             if (!engine.isAvailable) {
                 return@withContext fail("engine_unavailable", tTotal, "NativePaddleEngine V3 not available")
             }

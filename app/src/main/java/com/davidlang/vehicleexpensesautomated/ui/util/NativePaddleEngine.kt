@@ -19,8 +19,8 @@ import org.opencv.core.Mat
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
 
-class NativePaddleEngine(private val context: Context, private val variant: String = "V3") : OcrEngine {
-    override val name = if (variant == "V3") "Paddle V3 Greedy" else "Paddle Numeric Greedy"
+class NativePaddleEngine(private val context: Context) : OcrEngine {
+    override val name = "Paddle V3 Greedy"
 
     data class DetectionBox(val points: FloatArray, val confidence: Float)
     data class DetectionResult(
@@ -43,7 +43,6 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
     companion object {
         var isAvailableGlobally = false; private set
         internal var sharedRecognizerV3: PaddlePredictor? = null
-        private var sharedRecognizerNumeric: PaddlePredictor? = null
 
         private var isNativeLibLoaded = false
         private var paddleModelsLoaded = false
@@ -71,19 +70,43 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             return f.absolutePath
         }
 
-        /** Production det for the primary ABI, from libpaddle_models. */
+        /**
+         * Pin det (`paddle/<prod>/det_<arch>.nb`). Qa landmarks and `product_det`.
+         * Debug and release do not embed this file.
+         */
         fun productionDetFile(context: Context): File {
             val (arch, dir) = productArchAndDir()
             val key = "paddle/$dir/det_$arch.nb"
             return File(materializeModel(context, key, "Missing production model $key arch=$arch"))
         }
 
-        @Volatile private var warnedRecClassCount = false
+        /** Default reader det. A missing blob fails the load. Does not open the pin det. */
+        fun defaultDetFile(context: Context): File {
+            val arch = modelArchForPrimaryAbi()
+            val key = tinyDetAsset(arch)
+            return File(materializeModel(context, key, "Missing production model $key arch=$arch"))
+        }
 
-        // Constrained argmax index sets for numeric recognition (1-based; 0 = CTC blank)
-        // Indices into en_dict.txt: 1-10 = "0"-"9", 93 = "."
+        private fun tinyDetAsset(arch: String) =
+            "paddle/exp_models/det/PP-OCRv6_tiny_det_$arch.nb"
+
+        private fun v5RecAsset(arch: String) =
+            "paddle/exp_models/rec/en_PP-OCRv5_mobile_rec_$arch.nb"
+
+        private const val V5_DICT_ASSET = "paddle/en_PP-OCRv5_mobile_rec_dict.txt"
+        private const val PIN_DICT_ASSET = "paddle/en_dict.txt"
+
+        /** Heatmap threshold of the detector [loadProductionModels] last installed. */
+        const val TINY_DET_HEAT: Float = 0.20f
+
+        @JvmField
+        var activeDetHeat: Float = TINY_DET_HEAT
+
+        // Constrained argmax index sets for numeric recognition (1-based; 0 = CTC blank).
+        // Digit classes stay 1-10. The decimal class is the loaded dictionary's "." line.
         val ALLOWED_DIGITS: Set<Int> = (1..10).toSet()
-        val ALLOWED_DIGITS_DECIMAL: Set<Int> = (1..10).toSet() + setOf(93)
+        var ALLOWED_DIGITS_DECIMAL: Set<Int> = (1..10).toSet() + setOf(76)
+            private set
 
         // Det predictors: one Lite instance per standing square (256 + 608). Same det.nb,
         // resized input. 224 letterbox packs into the 256 set. 2048/4096 are canvases only.
@@ -197,9 +220,8 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
         }
 
         /**
-         * Release shared det tiers. Does not free [sharedRecognizerV3] or
-         * [sharedRecognizerNumeric]. [loadProductionModels] frees those itself
-         * before it replaces them.
+         * Release shared det tiers. Does not free [sharedRecognizerV3].
+         * [loadProductionModels] frees that itself before it replaces it.
          */
         fun releaseAllPredictors(reason: String) {
             Log.i("PaddleLite", "releaseAllPredictors reason=$reason count_tiers=${sharedTiers.size}")
@@ -279,7 +301,6 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             System.loadLibrary("paddle_lite_jni")
             isNativeLibLoaded = true
             loadProductionModels(context)
-            loadDictionary(context, "paddle/en_dict.txt", dictionaryV3)
             Log.i("PaddleLite", "Total Global Init: ${System.currentTimeMillis() - tStart}ms")
             isAvailableGlobally = true
         }
@@ -296,6 +317,14 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             target.add(" ")
         }
 
+        /** Publishes [dictionaryV3] plus the training space, and the decimal allow-list. */
+        private fun publishDictionary(context: Context, assetPath: String) {
+            loadDictionary(context, assetPath, dictionaryV3)
+            val dot = dictionaryV3.indexOf(".")
+            if (dot < 0) throw IllegalStateException("dictionary $assetPath has no '.'")
+            ALLOWED_DIGITS_DECIMAL = (1..10).toSet() + setOf(dot + 1)
+        }
+
         /** Java Tensor.setData returns false on size mismatch (no exception) — fail loud. */
         private fun requireSetData(ok: Boolean, where: String) {
             if (!ok) {
@@ -307,19 +336,44 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
         }
 
         /**
-         * Load production det/rec models.
-         * @param forceArch model suffix override (e.g. armv8); default from [modelArchForPrimaryAbi]
-         * @param forceProdDir assets pack override; default is [productArchAndDir]
+         * Load the shared det tiers and recognizer.
+         * No [forceProdDir]: `PP-OCRv6_tiny_det` and `en_PP-OCRv5_mobile_rec`, the v5
+         * dictionary, decimal class 76, heat [TINY_DET_HEAT]. A missing file fails.
+         * [forceProdDir] `prod_u8fp16` or `prod_u8fp32_u8` (qa only): the pin det and
+         * `rec_v3`, `en_dict.txt`, decimal class 93, heat [HEAT_THR_U8_GE1].
+         * Builds the 256 and 608 tiers once. Does not rebuild the 2048 landmark predictor.
          */
         fun loadProductionModels(
             context: Context,
             forceArch: String? = null,
             forceProdDir: String? = null,
         ) {
-            val (defaultArch, defaultDir) = productArchAndDir()
+            val (defaultArch, _) = productArchAndDir()
             val arch = forceArch ?: defaultArch
-            val prodDir = forceProdDir ?: defaultDir
-            val pathId = productPathIdForDir(prodDir)
+            val pin = forceProdDir == "prod_u8fp16" || forceProdDir == "prod_u8fp32_u8"
+            if (forceProdDir != null && !pin) {
+                throw IllegalStateException("loadProductionModels: unsupported dir $forceProdDir")
+            }
+            val prodDir: String
+            val pathId: String
+            val detAsset: String
+            val recAsset: String
+            val dictAsset: String
+            if (pin) {
+                prodDir = forceProdDir!!
+                pathId = productPathIdForDir(prodDir)
+                detAsset = "paddle/$prodDir/det_$arch.nb"
+                recAsset = "paddle/$prodDir/rec_v3_$arch.nb"
+                dictAsset = PIN_DICT_ASSET
+                activeDetHeat = HEAT_THR_U8_GE1
+            } else {
+                prodDir = "exp_models"
+                pathId = "PP-OCRv6_tiny_det"
+                detAsset = tinyDetAsset(arch)
+                recAsset = v5RecAsset(arch)
+                dictAsset = V5_DICT_ASSET
+                activeDetHeat = TINY_DET_HEAT
+            }
             activeProductPathId = pathId
             activeProductDir = prodDir
             Log.i(
@@ -329,18 +383,16 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             heartbeat("load_models_begin path=$pathId")
             releaseAllPredictors("loadProductionModels")
 
-            fun resolveModel(baseName: String): String {
-                val prodAsset = "paddle/$prodDir/${baseName}_$arch.nb"
-                Log.i("PaddleLite", "Using production model $prodAsset")
-                return materializeModel(context, prodAsset, "Missing production model $prodAsset arch=$arch")
+            fun resolveModel(asset: String): String {
+                Log.i("PaddleLite", "Using production model $asset")
+                return materializeModel(context, asset, "Missing production model $asset arch=$arch")
             }
 
-            val detPath = resolveModel("det")
-            val recV3Path = resolveModel("rec_v3")
-            val recNumPath = resolveModel("rec_numeric")
+            val detPath = resolveModel(detAsset)
+            val recPath = resolveModel(recAsset)
             Log.i(
                 "PaddleLite",
-                "models path=$pathId detU8=true recU8=true det=$detPath rec_v3=$recV3Path rec_num=$recNumPath"
+                "models path=$pathId detU8=true recU8=true det=$detPath rec=$recPath"
             )
 
             val config = MobileConfig()
@@ -380,17 +432,12 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
 
             // Pack reload replaces the recognizers. Free the previous predictors first.
             releasePredictor(sharedRecognizerV3, "rec_v3")
-            releasePredictor(sharedRecognizerNumeric, "rec_numeric")
             sharedRecognizerV3 = null
-            sharedRecognizerNumeric = null
-            config.setModelFromFile(recV3Path)
+            config.setModelFromFile(recPath)
             sharedRecognizerV3 = PaddlePredictor.createPaddlePredictor(config)
-                ?: throw IllegalStateException("createPaddlePredictor rec_v3 null file=$recV3Path")
+                ?: throw IllegalStateException("createPaddlePredictor rec null file=$recPath")
             sharedRecognizerV3!!.getInput(0).resize(longArrayOf(1, 1, 48, 320))
-            config.setModelFromFile(recNumPath)
-            sharedRecognizerNumeric = PaddlePredictor.createPaddlePredictor(config)
-                ?: throw IllegalStateException("createPaddlePredictor rec_numeric null file=$recNumPath")
-            sharedRecognizerNumeric!!.getInput(0).resize(longArrayOf(1, 1, 48, 320))
+            publishDictionary(context, dictAsset)
             heartbeat("load_models_done path=$pathId tiers=${sharedTiers.size}")
         }
     }
@@ -400,8 +447,6 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             isAvailable = true
         }
     }
-
-    private val recognizer: PaddlePredictor? get() = if (variant == "V3") sharedRecognizerV3 else sharedRecognizerNumeric
 
     /**
      * @param boxMode [NativeImageUtils.HEATMAP_BOX_MIN_AREA_RECT] or [NativeImageUtils.HEATMAP_BOX_AABB]
@@ -415,7 +460,7 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
         boxMode: Int = NativeImageUtils.HEATMAP_BOX_MIN_AREA_RECT,
         heatDumpU8z: java.io.File? = null,
         /** Float thr on heat in [0,1]; product u8 path: thr*255 is OpenCV thresh (on if u > thr*255). */
-        hmThresh: Float = 0.0f,
+        hmThresh: Float = activeDetHeat,
         /** 3x3 mask dilate passes before CC (experiment L/M). 0 = off. */
         maskDilatePasses: Int = 0,
         /** Null = product [sharedTiers]. */
@@ -869,7 +914,7 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             val tInfer = (System.nanoTime() - tInfer0) / 1_000_000.0
 
             val tJniOut0 = System.nanoTime()
-            val outputTensor = predictor.getOutput(0); val data = outputTensor.floatData; val dims = outputTensor.shape()
+            val decoded = PaddleRecDecode.decodeText(predictor.getOutput(0), dictionary.toTypedArray(), null, false)
             val tJniOut = (System.nanoTime() - tJniOut0) / 1_000_000.0
 
             val meta = mapOf(
@@ -879,26 +924,7 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
                 "t_jni_out_ms" to "%.3f".format(tJniOut)
             )
 
-            val seqLen = dims[1].toInt(); val dictSize = dims[2].toInt(); val result = StringBuilder(); val probs = StringBuilder(); val perCharProbsBuilder = StringBuilder()
-            var lastIdx = -1; var totalConf = 0f; var charCount = 0; var lastConf = 1.0f
-            if (!warnedRecClassCount && dictSize != dictionary.size + 1) {
-                warnedRecClassCount = true
-                Log.w("PaddleOCR", "rec class count $dictSize != dictionary.size+1 (${dictionary.size + 1}); CTC index map (space class) may be wrong")
-            }
-
-            for (i in 0 until seqLen) {
-                var maxIdx = 0; var maxVal = -1f; val searchLimit = dictSize
-                for (j in 0 until searchLimit) { val v = data[i * dictSize + j]; if (v > maxVal) { maxVal = v; maxIdx = j } }
-                if (maxIdx > 0 && maxIdx != lastIdx && maxIdx <= dictionary.size) {
-                    val ch = dictionary[maxIdx - 1]
-                    result.append(ch); totalConf += maxVal; charCount++; lastConf = maxVal
-                    if (perCharProbsBuilder.isNotEmpty()) perCharProbsBuilder.append(",")
-                    perCharProbsBuilder.append("${ch}:${"%.2f".format(maxVal)}")
-                }
-                lastIdx = maxIdx
-            }
-            val finalStr = result.toString().trim(); val finalConf = if (charCount > 0) totalConf / charCount else 0f  // full text: drop edge spaces
-            return@withContext RecStageResult(finalStr, System.currentTimeMillis() - tStart, finalConf, null, mapOf("ocr_probs" to probs.toString()), perCharProbs = perCharProbsBuilder.toString())
+            return@withContext RecStageResult(decoded.text, System.currentTimeMillis() - tStart, decoded.confidence, null, mapOf("ocr_probs" to decoded.ocrProbs), perCharProbs = decoded.perCharProbs)
         // kept: failure stays on this call so the screen or caller can continue
         } catch (t: Throwable) {
             throw IllegalStateException("processOcr: ${t.message}", t)
@@ -929,7 +955,7 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             val tJniIn0 = System.nanoTime()
             val inputTensor = predictor.getInput(0)
             inputTensor.resize(longArrayOf(1, 1, th.toLong(), tw.toLong()))
-            requireSetData(inputTensor.setData(recFeed), "rec_numeric uint8 ${tw}x$th")
+            requireSetData(inputTensor.setData(recFeed), "rec_v3 uint8 ${tw}x$th")
             val tJniIn = (System.nanoTime() - tJniIn0) / 1_000_000.0
 
             val tInfer0 = System.nanoTime()
@@ -938,7 +964,12 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
             val tInfer = (System.nanoTime() - tInfer0) / 1_000_000.0
 
             val tJniOut0 = System.nanoTime()
-            val outputTensor = predictor.getOutput(0); val data = outputTensor.floatData; val dims = outputTensor.shape()
+            val decoded = PaddleRecDecode.decodeText(
+                predictor.getOutput(0),
+                dictionary.toTypedArray(),
+                allowedIndices.toIntArray(),
+                true,
+            )
             val tJniOut = (System.nanoTime() - tJniOut0) / 1_000_000.0
 
             val meta = mapOf(
@@ -948,41 +979,7 @@ class NativePaddleEngine(private val context: Context, private val variant: Stri
                 "t_jni_out_ms" to "%.3f".format(tJniOut)
             )
 
-            val seqLen = dims[1].toInt(); val dictSize = dims[2].toInt(); val result = StringBuilder(); val probs = StringBuilder(); val perCharProbsBuilder = StringBuilder()
-            var lastIdx = -1; var totalConf = 0f; var charCount = 0; var lastConf = 1.0f
-
-            for (i in 0 until seqLen) {
-                // Constrained argmax: only consider CTC blank (0) + explicitly allowed indices.
-                // This causes genuine character collapse — e.g. "q","g","9" all map to "9"
-                // because index 10 ("9") has the highest probability among the allowed set.
-                var maxIdx = 0; var maxVal = data[i * dictSize + 0] // start with blank
-                for (j in allowedIndices) {
-                    if (j >= dictSize) continue
-                    val v = data[i * dictSize + j]
-                    if (v > maxVal) { maxVal = v; maxIdx = j }
-                }
-                if (maxIdx > 0 && maxIdx != lastIdx && maxIdx <= dictionary.size) {
-                    val char = dictionary[maxIdx - 1]
-                    val ratioThr = 0.30f * lastConf
-                    val isSafe = result.length < 5
-                    val pass = isSafe || maxVal >= ratioThr
-                    Log.i("PaddleOCR", "Decoded: '$char' Len: %d Conf: %.3f Thr: %.3f Safe: $isSafe Pass: $pass".format(result.length, maxVal, ratioThr))
-                    if (probs.isNotEmpty()) probs.append(" ")
-                    if (pass) {
-                        result.append(char); totalConf += maxVal; charCount++; lastConf = maxVal
-                        probs.append("%s(%.3f)".format(char, maxVal))
-                        if (perCharProbsBuilder.isNotEmpty()) perCharProbsBuilder.append(",")
-                        perCharProbsBuilder.append("${char}:${"%.2f".format(maxVal)}")
-                    } else {
-                        Log.w("PaddleOCR", "Pruning: Confidence drop too high for '$char' (Ratio: %.3f < %.3f)".format(maxVal, ratioThr))
-                        probs.append("%s(%.3f!)".format(char, maxVal))
-                        break
-                    }
-                }
-                lastIdx = maxIdx
-            }
-            val finalStr = result.toString(); val finalConf = if (charCount > 0) totalConf / charCount else 0f
-            return@withContext RecStageResult(finalStr, System.currentTimeMillis() - tStart, finalConf, null, mapOf("ocr_probs" to probs.toString()), perCharProbs = perCharProbsBuilder.toString())
+            return@withContext RecStageResult(decoded.text, System.currentTimeMillis() - tStart, decoded.confidence, null, mapOf("ocr_probs" to decoded.ocrProbs), perCharProbs = decoded.perCharProbs)
         // kept: failure stays on this call so the screen or caller can continue
         } catch (t: Throwable) {
             throw IllegalStateException("processOcrNumeric: ${t.message}", t)

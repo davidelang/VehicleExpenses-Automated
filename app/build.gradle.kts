@@ -101,6 +101,7 @@ android {
         }
         // Play bundle only (./build_app --bundle runs bundlePlayRelease): all three ABIs in one AAB.
         // Play splits lib/<abi>/, including libpaddle_models.so. Models are not assets.
+        // armeabi-v7a stays a product flavor for the standard build and is in this bundle.
         create("play") {
             dimension = "abi"
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
@@ -205,9 +206,10 @@ android {
     }
     sourceSets {
         getByName("main") {
-            // Paddle .so files: third_party/paddle/artifact/jni/<abi>/ (fetch-deps build paddle).
-            // src/main/jniLibs keeps only non-Paddle natives (opencv, libc++_shared).
+            // Paddle and OpenCV .so files come straight from pin artifact dirs (single source of truth).
+            // (fetch-deps build paddle, fetch-deps build opencv).
             jniLibs.srcDir(rootProject.file("third_party/paddle/artifact/jni"))
+            jniLibs.srcDir(rootProject.file("third_party/opencv/artifact/jni"))
             kotlin.srcDir(rootProject.file("build/generated/i18n/kotlin"))
         }
     }
@@ -271,8 +273,8 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
-    // Local jars (opencv-java). AARs come from third_party pins.
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    // OpenCV and Paddle jar bindings straight from pin artifact dirs (single source of truth).
+    implementation(files(rootProject.file("third_party/opencv/artifact/opencv-java.jar")))
     // PaddlePredictor.jar straight from the paddle pin artifact dir.
     implementation(files(rootProject.file("third_party/paddle/artifact/PaddlePredictor.jar")))
     implementation("androidx.core:core-ktx:1.13.1")
@@ -290,10 +292,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("net.openid:appauth:0.11.1")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     // Coil for image thumbnails
     implementation("io.coil-kt:coil-compose:2.6.0")
     // Vico charts (Reports Lab) — pin 3.2.3; do NOT use compose-m3 (pulls material3 1.4
@@ -339,9 +339,9 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$camerax")
     implementation("androidx.camera:camera-lifecycle:$camerax")
     implementation("androidx.camera:camera-view:$camerax")
-    // OpenCV Java bindings (natives: jniLibs from third_party/opencv pin artifact)
-    // Jar extracted from org.opencv:opencv:4.10.0 AAR classes.jar; natives are pin-built
-    // fat libopencv_java4.so (core+imgproc+imgcodecs, 16KB pages) under jniLibs.
+    // OpenCV Java bindings (natives and jar: third_party/opencv pin artifact).
+    // Natives are pin-built fat libopencv_java4.so (core+imgproc+imgcodecs, 16KB pages).
+    // Jar is built from source by the pin build recipe.
     // Do not re-add Maven org.opencv:opencv AAR — it ships full multi-ABI natives and would
     // override / bloat the pin .so.
     testImplementation("junit:junit:4.13.2")

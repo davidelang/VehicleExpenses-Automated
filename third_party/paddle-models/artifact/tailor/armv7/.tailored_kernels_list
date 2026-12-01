@@ -26,5 +26,12 @@ softmax,kARM,kFloat,kNCHW,def
 squeeze2,kHost,kAny,kAny,def
 swish,kARM,kFloat,kNCHW,def
 transpose2,kARM,kAny,kNCHW,def
-fill_constant_batch_size_like,kHost,kAny,kNCHW,def
-rnn,kARM,kFloat,kNCHW,def
+clip,kARM,kFloat,kNCHW,def
+elementwise_div,kARM,kFloat,kNCHW,def
+erf,kARM,kFloat,kNCHW,def
+fusion_elementwise_add_activation,kARM,kFloat,kNCHW,def
+reduce_mean,kARM,kFloat,kNCHW,def
+cast,kHost,kAny,kNCHW,def
+shape,kHost,kAny,kAny,def
+slice,kARM,kFloat,kNCHW,def_int64
+strided_slice,kHost,kFloat,kNCHW,def

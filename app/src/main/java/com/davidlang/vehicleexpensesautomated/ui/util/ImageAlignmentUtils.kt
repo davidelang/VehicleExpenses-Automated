@@ -10,10 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.opencv.android.OpenCVLoader
 import org.opencv.core.*
-import org.opencv.features2d.*
 import org.opencv.imgproc.Imgproc
-import org.opencv.video.Video
-import org.opencv.calib3d.Calib3d
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.pow

@@ -62,7 +62,7 @@ object ContentExpandUtilsQa {
         System.loadLibrary("native_ocr_qa")
     }
 
-    internal external fun nativeStrokeWidthInSeed(
+    external fun nativeStrokeWidthInSeed(
         matPtr: Long, l: Int, t: Int, r: Int, b: Int,
     ): IntArray?
 }

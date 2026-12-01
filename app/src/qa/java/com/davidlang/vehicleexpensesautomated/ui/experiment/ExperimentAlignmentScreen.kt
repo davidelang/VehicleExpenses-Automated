@@ -39,6 +39,7 @@ import com.davidlang.vehicleexpensesautomated.ui.experiment.ExperimentReportMeta
 import com.davidlang.vehicleexpensesautomated.ui.reports.ExperimentReportHtml
 import com.davidlang.vehicleexpensesautomated.ui.reports.ReportCellRef
 import com.davidlang.vehicleexpensesautomated.ui.reports.ReportCollapser
+import com.davidlang.vehicleexpensesautomated.ui.ocr.ocrPumpFeedOriented40
 import com.davidlang.vehicleexpensesautomated.ui.util.*
 import com.davidlang.vehicleexpensesautomated.ui.vehicle.VehicleViewModel
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -46,9 +47,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.tasks.await
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -140,7 +141,7 @@ fun ExperimentAlignmentScreen(
     var totalPhotos by remember { mutableIntStateOf(0) }
     val resultsList = remember { mutableStateListOf<PhotoResultSummary>() }
     var autoStarted by remember { mutableStateOf(false) }
-    val isRunning = jobState.active && jobState.kind == "align"
+    val isRunning = jobState.active && (jobState.kind == "align" || jobState.kind == "landmark-diff")
 
     val experimentDir = File(context.filesDir, "experiment_photos")
     experimentDir.mkdirs()
@@ -243,7 +244,7 @@ fun ExperimentAlignmentScreen(
     }
 
     LaunchedEffect(jobState) {
-        if (jobState.kind != "align") return@LaunchedEffect
+        if (jobState.kind != "align" && jobState.kind != "landmark-diff") return@LaunchedEffect
         when (jobState.status) {
             "running", "starting" -> {
                 status = jobState.status
@@ -253,7 +254,16 @@ fun ExperimentAlignmentScreen(
             }
             "done" -> {
                 progress = 1f
-                status = S("Complete! %1\$s", jobState.resultPath.ifEmpty { S("Reports saved.") })
+                val path = jobState.resultPath
+                status = if (
+                    jobState.kind == "landmark-diff" &&
+                    path.isNotEmpty() &&
+                    !path.contains("landmark_diff_")
+                ) {
+                    path
+                } else {
+                    S("Complete! %1\$s", path.ifEmpty { S("Reports saved.") })
+                }
             }
             "failed" -> status = S("FAILED: %1\$s", jobState.error)
         }
@@ -346,6 +356,41 @@ fun ExperimentAlignmentScreen(
             enabled = !isRunning && experimentDir.exists(),
             modifier = Modifier.fillMaxWidth(),
         ) { Text(S("Run failures")) }
+        Button(
+            onClick = {
+                val vehicleSnap = vehicles.toList()
+                val dashN = experimentDir.listFiles { f ->
+                    f.extension.lowercase() in listOf("jpg", "jpeg", "png", "dng")
+                }?.size ?: 0
+                totalPhotos = vehicleSnap.size + dashN
+                val ok = ExperimentJobRunner.start(
+                    context.applicationContext,
+                    kind = "landmark-diff",
+                ) { progressCb, log, statusLine ->
+                    statusLine(S("Landmark diff"))
+                    runLandmarkDiff(
+                        experimentDir,
+                        reportDir,
+                        vehicleSnap,
+                        context.applicationContext,
+                        log,
+                        statusLine,
+                    ) { done, total, name ->
+                        progressCb(done, total, name)
+                    }
+                }
+                if (!ok) {
+                    status = S(
+                        "Another experiment is already running (%1\$s)",
+                        ExperimentJobRunner.state.value.kind,
+                    )
+                } else {
+                    status = S("Landmark diff")
+                }
+            },
+            enabled = !jobState.active,
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(S("Landmark diff")) }
         Text(
             S("Selected sample = coverage subset (low→high alignment zoom). ") +
                 S("Dash photos only — no pump. Deep link: vehicleexpenses://experiment/align?auto=selected"),
@@ -367,6 +412,579 @@ fun ExperimentAlignmentScreen(
     }
 }
 
+private data class LandmarkDiffSkip(val side: String, val name: String, val reason: String)
+
+private data class LandmarkDiffRead(
+    val current: List<TextBlock>,
+    val fresh: List<TextBlock>,
+    val readMs: Long,
+)
+
+private data class LandmarkDiffWinner(val id: Int?, val name: String, val others: List<String>)
+
+private data class LandmarkDiffStored(
+    val manual: List<String>,
+    val strings: List<String>,
+    val keys: List<String>,
+    val error: String?,
+)
+
+private data class LandmarkDiffImage(
+    val side: String,
+    val name: String,
+    val index: Int?,
+    val vehicleId: Int?,
+    val path: String,
+    val currentBlockCount: Int,
+    val newBlockCount: Int,
+    val currentStrings: List<String>,
+    val newStrings: List<String>,
+    val currentKeys: List<String>,
+    val newKeys: List<String>,
+    val onlyCurrent: List<String>,
+    val onlyNew: List<String>,
+    val both: List<String>,
+    val readMs: Long,
+    val manualStored: List<String>? = null,
+    val storedStrings: List<String>? = null,
+    val storedKeys: List<String>? = null,
+    val onlyStored: List<String>? = null,
+    val onlyFreshCurrent: List<String>? = null,
+    val storedAndFresh: List<String>? = null,
+    val storedError: String? = null,
+    val currentWinner: String? = null,
+    val newWinner: String? = null,
+    val currentWinnerId: Int? = null,
+    val newWinnerId: Int? = null,
+    val currentOtherNonVetoed: List<String>? = null,
+    val newOtherNonVetoed: List<String>? = null,
+)
+
+private sealed class LandmarkDiffPrepared {
+    class Ready(val gray: org.opencv.core.Mat, val release: () -> Unit) : LandmarkDiffPrepared()
+    class Skip(val reason: String) : LandmarkDiffPrepared()
+}
+
+/** Long edge over 2048 becomes 2048. Proportions stay. Manage Vehicles keeps this rule private. */
+private fun landmarkDiffDetBitmap(src: Bitmap): Bitmap {
+    val longEdge = maxOf(src.width, src.height)
+    if (longEdge <= 2048) return src
+    val dw = (src.width.toLong() * 2048L / longEdge).toInt().coerceAtLeast(1)
+    val dh = (src.height.toLong() * 2048L / longEdge).toInt().coerceAtLeast(1)
+    return Bitmap.createScaledBitmap(src, dw, dh, true)
+}
+
+private fun landmarkDiffGray(bitmap: Bitmap): org.opencv.core.Mat {
+    val tmp = org.opencv.core.Mat()
+    val gray = org.opencv.core.Mat()
+    try {
+        org.opencv.android.Utils.bitmapToMat(bitmap, tmp)
+        if (tmp.channels() > 1) {
+            org.opencv.imgproc.Imgproc.cvtColor(
+                tmp,
+                gray,
+                org.opencv.imgproc.Imgproc.COLOR_RGBA2GRAY,
+            )
+        } else {
+            tmp.copyTo(gray)
+        }
+    } catch (t: Throwable) {
+        gray.release()
+        throw t
+    } finally {
+        tmp.release()
+    }
+    return gray
+}
+
+private fun prepareReferenceGray(context: Context, path: String): LandmarkDiffPrepared {
+    val recycle = ArrayList<Bitmap>(3)
+    var gray: org.opencv.core.Mat? = null
+    var handoff = false
+    try {
+        val filePath = if (path.startsWith("file://")) path.removePrefix("file://") else path
+        if (!path.startsWith("content://") && !File(filePath).isFile) {
+            return LandmarkDiffPrepared.Skip("missing file")
+        }
+        val decoded = if (path.startsWith("content://")) {
+            val stream = context.contentResolver.openInputStream(Uri.parse(path))
+                ?: return LandmarkDiffPrepared.Skip("missing file")
+            stream.use { BitmapFactory.decodeStream(it) }
+        } else {
+            BitmapFactory.decodeFile(filePath)
+        } ?: return LandmarkDiffPrepared.Skip("failed decode")
+        recycle.add(decoded)
+        val rotatePath = if (path.startsWith("content://")) path else filePath
+        val upright = OdometerOcrUtils.rotateImageIfRequired(context, decoded, rotatePath)
+        if (upright !== decoded) recycle.add(upright)
+        val scaled = landmarkDiffDetBitmap(upright)
+        if (scaled !== upright) recycle.add(scaled)
+        val mat = landmarkDiffGray(scaled)
+        gray = mat
+        if (mat.empty()) return LandmarkDiffPrepared.Skip("failed decode")
+        handoff = true
+        return LandmarkDiffPrepared.Ready(mat) {
+            mat.release()
+            for (b in recycle) {
+                if (!b.isRecycled) b.recycle()
+            }
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        return LandmarkDiffPrepared.Skip("failed decode: ${e.message ?: e.javaClass.simpleName}")
+    } finally {
+        if (!handoff) {
+            gray?.release()
+            for (b in recycle) {
+                if (!b.isRecycled) b.recycle()
+            }
+        }
+    }
+}
+
+private fun landmarkDiffRead(
+    context: Context,
+    gray: org.opencv.core.Mat,
+    tiny: ExperimentModelRegistry.DetModelSpec,
+): LandmarkDiffRead {
+    val w = gray.cols()
+    val h = gray.rows()
+    val t0 = System.currentTimeMillis()
+    val currentRaw = MultiScaleDetRunner.productDetLandmarks2048(context, gray, 0.40f)
+    val newRaw = MultiScaleDetRunner.modelDetLandmarks2048(gray, tiny.nbFile, tiny.id, 0.40f)
+    val readMs = System.currentTimeMillis() - t0
+    val current = OdometerOcrUtils.processRawLandmarks(currentRaw, null, w, h)
+    val fresh = OdometerOcrUtils.processRawLandmarks(newRaw, null, w, h)
+    return LandmarkDiffRead(current, fresh, readMs)
+}
+
+private fun landmarkDiffKeys(strings: List<String>): List<String> =
+    strings.map { ImageAlignmentUtils.landmarkMatchKey(it) }
+        .filter { it.isNotEmpty() }
+        .distinct()
+        .sorted()
+
+private fun landmarkDiffMinus(left: List<String>, right: List<String>): List<String> {
+    val drop = right.toHashSet()
+    return left.filter { it !in drop }
+}
+
+private fun landmarkDiffBoth(left: List<String>, right: List<String>): List<String> {
+    val keep = right.toHashSet()
+    return left.filter { it in keep }
+}
+
+private fun landmarkDiffVehicleName(vehicle: Vehicle): String {
+    val name = vehicle.name.ifBlank { "id=${vehicle.id}" }
+    return "id=${vehicle.id} $name"
+}
+
+private fun landmarkDiffStored(json: String?): LandmarkDiffStored {
+    val parsed = try {
+        OdometerOcrUtils.getIcrsLandmarksFromJson(json, S("ML Kit"))
+    } catch (e: Exception) {
+        return LandmarkDiffStored(
+            emptyList(),
+            emptyList(),
+            emptyList(),
+            e.message ?: e.javaClass.simpleName,
+        )
+    }
+    val manual = ArrayList<String>()
+    val live = ArrayList<String>()
+    for (row in parsed) {
+        if (row.instanceId == -2 || row.w == 0f) {
+            manual.add(row.text)
+        } else if (row.text.isNotEmpty()) {
+            live.add(row.text)
+        }
+    }
+    return LandmarkDiffStored(manual, live, landmarkDiffKeys(live), null)
+}
+
+private fun landmarkDiffWinner(blocks: List<TextBlock>, vehicles: List<Vehicle>): LandmarkDiffWinner {
+    val veto = ImageAlignmentUtils.performTier1Veto(blocks, vehicles, S("ML Kit"))
+    val ids = veto.entries.filter { !it.value.isVetoed }.map { it.key }
+    if (ids.isEmpty()) return LandmarkDiffWinner(null, "no match", emptyList())
+    val byId = vehicles.associateBy { it.id }
+    fun label(id: Int): String {
+        val name = byId[id]?.name
+        return if (name.isNullOrBlank()) "id=$id" else name
+    }
+    val winnerId = ids.first()
+    return LandmarkDiffWinner(winnerId, label(winnerId), ids.drop(1).map { label(it) })
+}
+
+private fun landmarkDiffReferenceImage(
+    vehicle: Vehicle,
+    path: String,
+    read: LandmarkDiffRead,
+    stored: LandmarkDiffStored,
+): LandmarkDiffImage {
+    val currentStrings = read.current.map { it.text }
+    val newStrings = read.fresh.map { it.text }
+    val currentKeys = landmarkDiffKeys(currentStrings)
+    val newKeys = landmarkDiffKeys(newStrings)
+    return LandmarkDiffImage(
+        side = "reference",
+        name = landmarkDiffVehicleName(vehicle),
+        index = null,
+        vehicleId = vehicle.id,
+        path = path,
+        currentBlockCount = read.current.size,
+        newBlockCount = read.fresh.size,
+        currentStrings = currentStrings,
+        newStrings = newStrings,
+        currentKeys = currentKeys,
+        newKeys = newKeys,
+        onlyCurrent = landmarkDiffMinus(currentKeys, newKeys),
+        onlyNew = landmarkDiffMinus(newKeys, currentKeys),
+        both = landmarkDiffBoth(currentKeys, newKeys),
+        readMs = read.readMs,
+        manualStored = stored.manual,
+        storedStrings = stored.strings,
+        storedKeys = stored.keys,
+        onlyStored = landmarkDiffMinus(stored.keys, currentKeys),
+        onlyFreshCurrent = landmarkDiffMinus(currentKeys, stored.keys),
+        storedAndFresh = landmarkDiffBoth(currentKeys, stored.keys),
+        storedError = stored.error,
+    )
+}
+
+private fun landmarkDiffDashImage(
+    index1: Int,
+    file: File,
+    read: LandmarkDiffRead,
+    currentWinner: LandmarkDiffWinner,
+    newWinner: LandmarkDiffWinner,
+): LandmarkDiffImage {
+    val currentStrings = read.current.map { it.text }
+    val newStrings = read.fresh.map { it.text }
+    val currentKeys = landmarkDiffKeys(currentStrings)
+    val newKeys = landmarkDiffKeys(newStrings)
+    return LandmarkDiffImage(
+        side = "dash",
+        name = file.name,
+        index = index1,
+        vehicleId = null,
+        path = file.absolutePath,
+        currentBlockCount = read.current.size,
+        newBlockCount = read.fresh.size,
+        currentStrings = currentStrings,
+        newStrings = newStrings,
+        currentKeys = currentKeys,
+        newKeys = newKeys,
+        onlyCurrent = landmarkDiffMinus(currentKeys, newKeys),
+        onlyNew = landmarkDiffMinus(newKeys, currentKeys),
+        both = landmarkDiffBoth(currentKeys, newKeys),
+        readMs = read.readMs,
+        currentWinner = currentWinner.name,
+        newWinner = newWinner.name,
+        currentWinnerId = currentWinner.id,
+        newWinnerId = newWinner.id,
+        currentOtherNonVetoed = currentWinner.others,
+        newOtherNonVetoed = newWinner.others,
+    )
+}
+
+private fun landmarkDiffJsonStrings(items: List<String>): JSONArray {
+    val array = JSONArray()
+    items.forEach { array.put(it) }
+    return array
+}
+
+private fun landmarkDiffDocuments(
+    timestamp: String,
+    images: List<LandmarkDiffImage>,
+    skips: List<LandmarkDiffSkip>,
+): Pair<String, String> {
+    val refs = images.filter { it.side == "reference" }
+    val dashes = images.filter { it.side == "dash" }
+    val identical = images.count { it.currentKeys == it.newKeys }
+    val moreNew = images.count { it.newKeys.size > it.currentKeys.size }
+    val fewerNew = images.count { it.newKeys.size < it.currentKeys.size }
+    val sameCount = images.count { it.newKeys.size == it.currentKeys.size }
+    val refOnlyCurrent = refs.sumOf { it.onlyCurrent.size }
+    val refOnlyNew = refs.sumOf { it.onlyNew.size }
+    val dashOnlyCurrent = dashes.sumOf { it.onlyCurrent.size }
+    val dashOnlyNew = dashes.sumOf { it.onlyNew.size }
+    val winnerDiffers = dashes
+        .filter { it.currentWinnerId != it.newWinnerId }
+        .map { "#${it.index} ${it.name}" }
+    val mean = if (images.isEmpty()) {
+        0.0
+    } else {
+        images.sumOf { it.readMs }.toDouble() / images.size.toDouble()
+    }
+    val meanText = String.format(Locale.US, "%.1f", mean)
+    val text = buildString {
+        append("reference count: ").append(refs.size).append('\n')
+        append("skip count: ").append(skips.size).append('\n')
+        append("dash count: ").append(dashes.size).append('\n')
+        append("identical key sets: ").append(identical).append('\n')
+        append("more new keys: ").append(moreNew).append('\n')
+        append("fewer new keys: ").append(fewerNew).append('\n')
+        append("same key count: ").append(sameCount).append('\n')
+        append("reference only-current sum: ").append(refOnlyCurrent).append('\n')
+        append("reference only-new sum: ").append(refOnlyNew).append('\n')
+        append("dash only-current sum: ").append(dashOnlyCurrent).append('\n')
+        append("dash only-new sum: ").append(dashOnlyNew).append('\n')
+        append("dash winner differs: ").append(landmarkDiffJsonStrings(winnerDiffers)).append('\n')
+        append("mean milliseconds per completed image: ").append(meanText).append('\n')
+        append("timestamp: ").append(timestamp).append('\n')
+        append("skips:\n")
+        if (skips.isEmpty()) {
+            append("(none)\n")
+        } else {
+            for (skip in skips) {
+                append(skip.side).append(": ").append(skip.name).append(": ").append(skip.reason).append('\n')
+            }
+        }
+        append('\n')
+        for (image in images) {
+            append("---\n")
+            append("side: ").append(image.side).append('\n')
+            if (image.side == "dash") {
+                append("index: ").append(image.index).append('\n')
+                append("file: ").append(image.name).append('\n')
+            } else {
+                append("vehicle: ").append(image.name).append('\n')
+                append("vehicle id: ").append(image.vehicleId).append('\n')
+            }
+            append("path: ").append(image.path).append('\n')
+            append("current block count: ").append(image.currentBlockCount).append('\n')
+            append("new block count: ").append(image.newBlockCount).append('\n')
+            append("current strings: ").append(landmarkDiffJsonStrings(image.currentStrings)).append('\n')
+            append("new strings: ").append(landmarkDiffJsonStrings(image.newStrings)).append('\n')
+            append("current keys: ").append(landmarkDiffJsonStrings(image.currentKeys)).append('\n')
+            append("new keys: ").append(landmarkDiffJsonStrings(image.newKeys)).append('\n')
+            append("only current: ").append(landmarkDiffJsonStrings(image.onlyCurrent)).append('\n')
+            append("only new: ").append(landmarkDiffJsonStrings(image.onlyNew)).append('\n')
+            append("both: ").append(landmarkDiffJsonStrings(image.both)).append('\n')
+            if (image.side == "reference") {
+                append("stored manual: ").append(landmarkDiffJsonStrings(image.manualStored.orEmpty())).append('\n')
+                append("stored strings: ").append(landmarkDiffJsonStrings(image.storedStrings.orEmpty())).append('\n')
+                append("stored keys: ").append(landmarkDiffJsonStrings(image.storedKeys.orEmpty())).append('\n')
+                append("only stored: ").append(landmarkDiffJsonStrings(image.onlyStored.orEmpty())).append('\n')
+                append("only fresh current: ")
+                append(landmarkDiffJsonStrings(image.onlyFreshCurrent.orEmpty())).append('\n')
+                append("stored and fresh current: ")
+                append(landmarkDiffJsonStrings(image.storedAndFresh.orEmpty())).append('\n')
+                if (image.storedError != null) {
+                    append("stored error: ").append(image.storedError.replace('\n', ' ')).append('\n')
+                }
+            } else {
+                append("current winner: ").append(image.currentWinner).append('\n')
+                append("current winner id: ").append(image.currentWinnerId?.toString() ?: "none").append('\n')
+                append("new winner: ").append(image.newWinner).append('\n')
+                append("new winner id: ").append(image.newWinnerId?.toString() ?: "none").append('\n')
+                append("current other non-vetoed: ")
+                append(landmarkDiffJsonStrings(image.currentOtherNonVetoed.orEmpty())).append('\n')
+                append("new other non-vetoed: ")
+                append(landmarkDiffJsonStrings(image.newOtherNonVetoed.orEmpty())).append('\n')
+            }
+            append("read ms: ").append(image.readMs).append('\n')
+        }
+    }
+    val root = JSONObject()
+    root.put("timestamp", timestamp)
+    root.put("referenceCount", refs.size)
+    root.put("skipCount", skips.size)
+    root.put("dashCount", dashes.size)
+    root.put("identicalKeySets", identical)
+    root.put("moreNewKeys", moreNew)
+    root.put("fewerNewKeys", fewerNew)
+    root.put("sameKeyCount", sameCount)
+    root.put("referenceOnlyCurrentSum", refOnlyCurrent)
+    root.put("referenceOnlyNewSum", refOnlyNew)
+    root.put("dashOnlyCurrentSum", dashOnlyCurrent)
+    root.put("dashOnlyNewSum", dashOnlyNew)
+    root.put("dashWinnerDiffers", landmarkDiffJsonStrings(winnerDiffers))
+    root.put("meanMillisecondsPerCompletedImage", meanText)
+    val skipArray = JSONArray()
+    for (skip in skips) {
+        skipArray.put(
+            JSONObject()
+                .put("side", skip.side)
+                .put("name", skip.name)
+                .put("reason", skip.reason),
+        )
+    }
+    root.put("skips", skipArray)
+    val imageArray = JSONArray()
+    for (image in images) {
+        val obj = JSONObject()
+        obj.put("side", image.side)
+        obj.put("name", image.name)
+        if (image.index != null) obj.put("index", image.index)
+        if (image.vehicleId != null) obj.put("vehicleId", image.vehicleId)
+        obj.put("path", image.path)
+        obj.put("currentBlockCount", image.currentBlockCount)
+        obj.put("newBlockCount", image.newBlockCount)
+        obj.put("currentStrings", landmarkDiffJsonStrings(image.currentStrings))
+        obj.put("newStrings", landmarkDiffJsonStrings(image.newStrings))
+        obj.put("currentKeys", landmarkDiffJsonStrings(image.currentKeys))
+        obj.put("newKeys", landmarkDiffJsonStrings(image.newKeys))
+        obj.put("onlyCurrent", landmarkDiffJsonStrings(image.onlyCurrent))
+        obj.put("onlyNew", landmarkDiffJsonStrings(image.onlyNew))
+        obj.put("both", landmarkDiffJsonStrings(image.both))
+        obj.put("readMs", image.readMs)
+        if (image.side == "reference") {
+            obj.put("manualStored", landmarkDiffJsonStrings(image.manualStored.orEmpty()))
+            obj.put("storedStrings", landmarkDiffJsonStrings(image.storedStrings.orEmpty()))
+            obj.put("storedKeys", landmarkDiffJsonStrings(image.storedKeys.orEmpty()))
+            obj.put("onlyStored", landmarkDiffJsonStrings(image.onlyStored.orEmpty()))
+            obj.put("onlyFreshCurrent", landmarkDiffJsonStrings(image.onlyFreshCurrent.orEmpty()))
+            obj.put("storedAndFresh", landmarkDiffJsonStrings(image.storedAndFresh.orEmpty()))
+            if (image.storedError != null) obj.put("storedError", image.storedError)
+        } else {
+            obj.put("currentWinner", image.currentWinner)
+            obj.put("newWinner", image.newWinner)
+            if (image.currentWinnerId != null) obj.put("currentWinnerId", image.currentWinnerId)
+            if (image.newWinnerId != null) obj.put("newWinnerId", image.newWinnerId)
+            obj.put("currentOtherNonVetoed", landmarkDiffJsonStrings(image.currentOtherNonVetoed.orEmpty()))
+            obj.put("newOtherNonVetoed", landmarkDiffJsonStrings(image.newOtherNonVetoed.orEmpty()))
+        }
+        imageArray.put(obj)
+    }
+    root.put("images", imageArray)
+    root.put("text", text)
+    return text to root.toString(2)
+}
+
+/**
+ * Current landmark read versus PP-OCRv6_tiny_det on the same gray image.
+ * Returns the JSON report path, or a status string when the tiny bundle is missing.
+ * The missing-bundle return writes no landmark_diff_ file.
+ */
+private suspend fun runLandmarkDiff(
+    experimentDir: File,
+    reportDir: File,
+    vehicles: List<Vehicle>,
+    context: Context,
+    onLog: (String) -> Unit,
+    onStatus: (String) -> Unit,
+    onProgress: (done: Int, total: Int, name: String) -> Unit,
+): String = withContext(Dispatchers.IO) {
+    val tiny = ExperimentModelRegistry.bundledDetModels(context)
+        .firstOrNull { it.id == "PP-OCRv6_tiny_det" }
+    if (tiny == null) {
+        val msg = S("PP-OCRv6_tiny_det bundle is missing")
+        Log.w(TAG, msg)
+        onLog(msg)
+        onStatus(msg)
+        return@withContext msg
+    }
+    NativePaddleEngine.initializeGlobalBuffers(context)
+    // Once per job, after global init so a default pack cannot replace this directory.
+    val experimentProdDir = experimentPumpProductDir()
+    onLog("loadProductionModels forceProdDir=$experimentProdDir (fp16 phone / fp32 emu)")
+    Log.i(TAG, "landmark diff product pack: $experimentProdDir")
+    NativePaddleEngine.loadProductionModels(context, forceProdDir = experimentProdDir)
+    try {
+
+    val images = ArrayList<LandmarkDiffImage>()
+    val skips = ArrayList<LandmarkDiffSkip>()
+    val matchVehicles = vehicles.filter { it.referenceDashPhotoUrl != null }
+    val dashFiles = experimentDir.listFiles { f ->
+        f.extension.lowercase() in listOf("jpg", "jpeg", "png", "dng")
+    }?.sortedBy { it.name } ?: emptyList()
+    val total = (vehicles.size + dashFiles.size).coerceAtLeast(1)
+    var step = 0
+    fun tick(name: String) {
+        step += 1
+        onProgress(step.coerceAtMost(total), total, name)
+    }
+
+    for (vehicle in vehicles) {
+        ensureActive()
+        val label = landmarkDiffVehicleName(vehicle)
+        val url = vehicle.referenceDashPhotoUrl
+        if (url.isNullOrBlank()) {
+            skips.add(LandmarkDiffSkip("reference", label, "blank url"))
+            onLog("skip reference $label: blank url")
+        } else {
+            when (val prepared = prepareReferenceGray(context, url)) {
+                is LandmarkDiffPrepared.Skip -> {
+                    skips.add(LandmarkDiffSkip("reference", "$label $url", prepared.reason))
+                    onLog("skip reference $label: ${prepared.reason}")
+                }
+                is LandmarkDiffPrepared.Ready -> {
+                    try {
+                        val read = landmarkDiffRead(context, prepared.gray, tiny)
+                        val stored = landmarkDiffStored(vehicle.landmarkTextBlocksJson)
+                        images.add(landmarkDiffReferenceImage(vehicle, url, read, stored))
+                        onLog(
+                            "reference $label blocks ${read.current.size}/${read.fresh.size} ${read.readMs}ms",
+                        )
+                    } finally {
+                        prepared.release()
+                    }
+                }
+            }
+        }
+        tick(label)
+    }
+
+    for ((index, file) in dashFiles.withIndex()) {
+        ensureActive()
+        val index1 = index + 1
+        val label = "#$index1 ${file.name}"
+        val gray = try {
+            val (imgW, imgH) = ImageIngestionProvider.probeDimensions(context, file.absolutePath)
+            if (imgW <= 0 || imgH <= 0) {
+                throw IllegalStateException("non-positive probe ${imgW}x$imgH")
+            }
+            NativePaddleEngine.bufferSetA.resize(imgW, imgH)
+            ImageIngestionProvider.ingestFromFile(
+                context,
+                file.absolutePath,
+                NativePaddleEngine.bufferSetA.p,
+            )
+            val mat = NativePaddleEngine.bufferSetA.p.mat
+            if (mat.empty()) throw IllegalStateException("empty gray")
+            mat
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val reason = "failed ingest: ${e.message ?: e.javaClass.simpleName}"
+            skips.add(LandmarkDiffSkip("dash", label, reason))
+            onLog("skip dash $label: $reason")
+            null
+        }
+        if (gray == null) {
+            tick(file.name)
+            continue
+        }
+        val read = landmarkDiffRead(context, gray, tiny)
+        val currentWinner = landmarkDiffWinner(read.current, matchVehicles)
+        val newWinner = landmarkDiffWinner(read.fresh, matchVehicles)
+        images.add(landmarkDiffDashImage(index1, file, read, currentWinner, newWinner))
+        onLog("dash $label blocks ${read.current.size}/${read.fresh.size} ${read.readMs}ms")
+        tick(file.name)
+    }
+
+    val timestamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
+    val (text, json) = landmarkDiffDocuments(timestamp, images, skips)
+    if (!reportDir.isDirectory) reportDir.mkdirs()
+    val txtFile = File(reportDir, "landmark_diff_$timestamp.txt")
+    val jsonFile = File(reportDir, "landmark_diff_$timestamp.json")
+    try {
+        txtFile.writeText(text)
+        jsonFile.writeText(json)
+    } catch (t: Throwable) {
+        txtFile.delete()
+        jsonFile.delete()
+        throw t
+    }
+    onLog(text.lineSequence().take(14).joinToString("\n"))
+    jsonFile.absolutePath
+    } finally {
+        NativePaddleEngine.loadProductionModels(context)
+    }
+}
+
 data class ReferenceCache(
     val vehicle: Vehicle,
     val curatedLandmarks: List<TextBlock>,
@@ -384,6 +1002,9 @@ data class PipelineConfig(
     val seedRec: Boolean = false,
     /** Null = unpadded union of bare seeds (ML Kit raw seed). Non-null = rot-G-- pad then clip to red quad. */
     val seedVert: Float? = null,
+    val recModelSpec: ExperimentModelRegistry.RecModelSpec? = null,
+    /** Null = production `product_det` via [discoverAlignLandmarks]. Non-null = that det at 2048. */
+    val detModelSpec: ExperimentModelRegistry.DetModelSpec? = null,
 )
 
 private data class AlignColumnRun(
@@ -551,19 +1172,54 @@ suspend fun runAlignmentExperiment(
     var jsonCharBuffer = StringBuilder(16 * 1024 * 1024)
 
     NativePaddleEngine.initializeGlobalBuffers(context)
+    // After global init so a default pack load cannot replace this dir. Before the photo loop and deskew.
+    val experimentProdDir = experimentPumpProductDir()
+    onLog("loadProductionModels forceProdDir=$experimentProdDir (fp16 phone / fp32 emu)")
+    Log.i(TAG, "experiment product pack: $experimentProdDir")
+    NativePaddleEngine.loadProductionModels(context, forceProdDir = experimentProdDir)
+    try {
     val experimentRecSet320x48 = NativePaddleEngine.recBufferSet
     val experimentDetSet512x128 = NativePaddleEngine.square608
 
-    // Two columns. Each one vetoes from its own landmarks. Set J / L / V are not in this report.
-    // Deskew rotates the full image, then anchorAlign. Paddle seed columns pad and read; they do not warp.
-    // No silent vehicle-id lock.
-    val allColumns = listOf(
+    // Run Test: production raw seed, production deskew, then one raw-seed column
+    // (PP-OCRv6_tiny_det + en_PP-OCRv5_mobile_rec). product_det leaves detModelSpec null
+    // (productDetLandmarks2048). The tiny column sets it (modelDetLandmarks2048).
+    // Each column detects itself. Landmark text stays on the landmark-alphabet reader.
+    // Odometer raw and bin trials use that column's recognizer. Both seed columns read
+    // only vertical 0.40. Deskew is one unswept read. A missing bundle file skips the tiny column.
+    val arch = NativePaddleEngine.modelArchForPrimaryAbi()
+    val v5Rec = ExperimentModelRegistry.bundledMatrixRecs(context, arch)
+        .firstOrNull { it.id == "en_PP-OCRv5_mobile_rec" }
+    val tinyDet = ExperimentModelRegistry.bundledDetModels(context, arch)
+        .firstOrNull { it.id == "PP-OCRv6_tiny_det" }
+    val baseColumns = listOf(
         PipelineConfig(
             "paddle_raw_seed", S("Paddle raw seed"), true, true, { 0L }, { 0f },
             seedRec = true, seedVert = 0.40f,
         ),
         PipelineConfig("paddle_deskew", S("Paddle deskew"), false, true, { it.paddleOptimizedTimeMs }, { it.paddleOptimizedAngle }, seedRec = false),
     )
+    val extraColumns = buildList {
+        if (v5Rec != null && tinyDet != null) {
+            add(
+                PipelineConfig(
+                    key = "paddle_raw_seed_${tinyDet.id}_${v5Rec.id}",
+                    displayName = "Paddle raw seed [${tinyDet.id} + ${v5Rec.id}]",
+                    rawCrop = true,
+                    paddleDet = true,
+                    getDeskewTime = { 0L },
+                    getAngle = { 0f },
+                    seedRec = true,
+                    seedVert = 0.40f,
+                    recModelSpec = v5Rec,
+                    detModelSpec = tinyDet,
+                ),
+            )
+        } else {
+            Log.w(TAG, "tiny confirm column skipped rec=${v5Rec?.id} det=${tinyDet?.id}")
+        }
+    }
+    val allColumns = baseColumns + extraColumns
     val columns = if (columnKeys == null) {
         allColumns
     } else {
@@ -626,6 +1282,7 @@ suspend fun runAlignmentExperiment(
         onLog = onLog,
     )
     var firstJsonResult = true
+    val recSessions = mutableMapOf<String, ExperimentModelRegistry.SideloadedRecSession>()
 
     coroutineScope {
     val collapseJob = collapser.start(this)
@@ -719,11 +1376,41 @@ suspend fun runAlignmentExperiment(
 
                 // Each column keeps its own veto. Raw warps the crop only. Seed columns read the padded seed. Deskew rotates, then anchorAlign.
                 for (column in columns) {
-                    val ran = runAlignColumn(
-                        column, context, deskewResA, imgW, imgH, cachedRefs, vehicleBufferSets,
-                        experimentDetSet512x128, experimentRecSet320x48, paddleEngine,
-                        rotateBuffer = { set, angle -> rotate(set, angle) },
-                    )
+                    val session = column.recModelSpec?.let { spec ->
+                        recSessions.getOrPut(spec.id) { ExperimentModelRegistry.SideloadedRecSession(spec) }
+                    }
+                    val ran = try {
+                        runAlignColumn(
+                            column, context, deskewResA, imgW, imgH, cachedRefs, vehicleBufferSets,
+                            experimentDetSet512x128, experimentRecSet320x48, paddleEngine,
+                            rotateBuffer = { set, angle -> rotate(set, angle) },
+                            recSession = session,
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        val line = e.toString().let { text ->
+                            val nl = text.indexOf('\n')
+                            if (nl < 0) text else text.substring(0, nl)
+                        }
+                        val nanTrace = session?.takeNanTrace().orEmpty()
+                        val debug = if (nanTrace.isEmpty()) line else "$line\n$nanTrace"
+                        Log.e(TAG, "column ${column.key} failed for ${file.name}: $line")
+                        AlignColumnRun(
+                            pathway = PhotoPathwayResult(
+                                winnerName = "",
+                                tDeskewTotal = 0L,
+                                tDiscoveryTotal = 0L,
+                                deskewedBase64 = "",
+                                discoveryResult = OcrResult(debugText = debug),
+                                discoveryLandmarks = emptyList(),
+                            ),
+                            winnerId = null,
+                            veto = emptyMap(),
+                            vehiclePathway = null,
+                            snapMs = 0L,
+                        )
+                    }
                     pathways[column.key] = ran.pathway
                     primaryVetoResultsMap[column.key] = ran.veto
                     columnWinnerId[column.key] = ran.winnerId
@@ -810,6 +1497,11 @@ suspend fun runAlignmentExperiment(
         }
     }
     } finally {
+        for (s in recSessions.values) {
+            try { s.close() } catch (_: Throwable) {}
+        }
+        recSessions.clear()
+        MultiScaleDetRunner.releaseModelDetLandmarks2048()
         collapser.requestFinal("alignment final collapse")
         try {
             collapseJob.join()
@@ -826,6 +1518,9 @@ suspend fun runAlignmentExperiment(
     vehicleBufferSets.clear()
     Log.i(TAG, "runAlignmentExperiment:end json=${jsonFile.absolutePath} total=$total")
     jsonFile
+    } finally {
+        NativePaddleEngine.loadProductionModels(context)
+    }
 }
 
 private fun serializePhotoResultToJson(
@@ -1234,6 +1929,7 @@ internal suspend fun runBinTrialsPaddle(
     preferredDigitLen: Int = OdometerTracking.DEFAULT_DIGIT_COUNT,
     allowLenPlusOne: Boolean = true,
     prefilledGray: org.opencv.core.Mat? = null,
+    recSession: ExperimentModelRegistry.SideloadedRecSession? = null,
 ): Pair<String, Map<String, String>> {
     val midpoints = findValleyMidpoints(rawBins)
     val trialsHtml = StringBuilder("<div style='border:1px solid #ccc; padding:4px; margin-top:4px;'><b>Bin-Trials:</b><br>")
@@ -1599,7 +2295,11 @@ internal suspend fun runBinTrialsPaddle(
                     emptyList(), null, experimentRecSet320x48,
                 )
                 if (recB64.isNotEmpty()) trialsMeta["trial_${vIdx}_ocr_rec_thumb_$bIdx"] = recB64
-                val ocrR = paddleEngine.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId])
+                val ocrR = if (recSession != null) {
+                    recSession.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId].mat, allowDecimal = false)
+                } else {
+                    paddleEngine.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId])
+                }
                 experimentRecSet320x48.c[fed.recCropId].release()
                 if (ocrR.debugText.isNotBlank()) {
                     tOdoB.append(ocrR.debugText).append(" ")
@@ -2200,6 +2900,54 @@ private suspend fun discoverAlignLandmarks(
     return AlignLandmarkDiscovery(ocr, landmarks, blocks)
 }
 
+/** Extra alignment columns: that det's boxes, landmark-alphabet strings, same seed list shape. */
+private fun discoverAlignLandmarksOnDet(
+    work: BufferSet.Slice,
+    imgW: Int,
+    imgH: Int,
+    rotGVert: Float,
+    det: ExperimentModelRegistry.DetModelSpec,
+): AlignLandmarkDiscovery {
+    val blocks = MultiScaleDetRunner.modelDetLandmarks2048(work.mat, det.nbFile, det.id, rotGVert)
+    val landmarks = OdometerOcrUtils.processRawLandmarks(blocks, null, imgW, imgH)
+    val ocr = OcrResult(
+        engineName = det.id,
+        debugText = landmarks.joinToString(" ") { it.text },
+        textBlocks = landmarks,
+        imageWidth = imgW,
+        imageHeight = imgH,
+    )
+    return AlignLandmarkDiscovery(ocr, landmarks, blocks)
+}
+
+/** Published seed pad. Landmark expand uses the column's seedVert, which is this same value. */
+private const val SEED_VERT_CENTER = 0.40f
+
+/** Both seed columns read this one vertical. The published harness is that read. */
+private fun seedVertSweep(column: PipelineConfig): List<Float> =
+    listOf(column.seedVert ?: SEED_VERT_CENTER)
+
+/** Two places when the 0.025 step lands on a hundredth (0.40, 0.34). Three places otherwise (0.425, 0.165). */
+internal fun vertName(vert: Float): String {
+    val milli = Math.round(vert * 1000.0).toInt()
+    val scaled = milli / 1000.0
+    val places = if (milli % 10 == 0) "%.2f" else "%.3f"
+    return String.format(Locale.US, places, scaled)
+}
+
+/** Digit string for one sweep step. The published harness entry stays under the column name. */
+private fun vertDigitHarness(name: String, digits: String, timeMs: Long): OcrHarnessResult =
+    OcrHarnessResult(
+        htmlHeader = name,
+        htmlCell = "",
+        jsonSection = com.google.gson.JsonObject().apply {
+            addProperty("odometer", digits)
+            addProperty("vert", name)
+        },
+        odometerValue = digits,
+        totalTimeMs = timeMs,
+    )
+
 /** Rot-G-- recognition pads for paddle columns (four-point seeds only; not clipped to the odo quad). */
 private fun alignPaddleRotGPadAnnotations(seeds: List<TextBlock>): List<SnapshotAnnotation> {
     val out = ArrayList<SnapshotAnnotation>()
@@ -2232,6 +2980,157 @@ private fun alignPaddleRotGPadAnnotations(seeds: List<TextBlock>): List<Snapshot
 }
 
 /**
+ * Executes a seed-rec pass with a sideloaded recognition model session.
+ * Reuses the exact same seed quads, oriented bounding geometry, and rec buffer slicing.
+ */
+private suspend fun readSeedRecWithSession(
+    seeds: List<TextBlock>,
+    crop: ContentExpandUtils.OrientedQuad,
+    graySet: BufferSet,
+    recBuffer: BufferSet,
+    session: ExperimentModelRegistry.SideloadedRecSession,
+    displayName: String,
+    seedVert: Float?,
+    preferredDigitLen: Int,
+    allowLenPlusOne: Boolean,
+    collectHarness: Boolean,
+): PaddleSeedOdo.SeedRecRun? {
+    val bare = seeds.map { PaddleSeedOdo.bareSeedQuad(it) }
+    val clipped = if (seedVert == null) {
+        ContentExpandUtils.unionOrientedSeedsClippedToCrop(bare, crop)
+    } else {
+        val overlapping = bare.filter { ContentExpandUtils.clipOrientedSeedToConvexQuad(it, crop) != null }
+        if (overlapping.isEmpty()) {
+            null
+        } else {
+            val padded = overlapping.map { seed ->
+                ContentExpandUtils.calculatedOrientedUv(
+                    seed,
+                    seedVert,
+                    SET_G_UV_LEFT_FRAC,
+                    SET_G_UV_RIGHT_FRAC,
+                )
+            }
+            ContentExpandUtils.unionOrientedSeedsClippedToCrop(padded, crop)
+        }
+    } ?: return null
+    val fed = ocrPumpFeedOriented40(
+        graySet.p.mat, clipped, NativePaddleEngine.bufferSetA, recBuffer,
+    ) ?: return null
+    val recId = fed.recCropId
+    val tH0 = System.currentTimeMillis()
+    var trialCropId = -1
+    try {
+        val rawSnap = if (collectHarness) {
+            PumpCostVolUtils.snapRecCrop(recBuffer, recId, fed.targetW, fed.targetH)
+        } else {
+            ""
+        }
+
+        val tRaw0 = System.currentTimeMillis()
+        val rawDigits = session.recognizeNumeric(recBuffer.c[recId].mat, allowDecimal = false)
+        val rawMs = System.currentTimeMillis() - tRaw0
+        val rawText = rawDigits.debugText.trim().filter { it.isDigit() }
+
+        val tBin0 = System.currentTimeMillis()
+        val stats = OdometerOcrUtils.getHistStats(recBuffer.c[recId].mat)
+        val midpoints = OdometerOcrUtils.findValleyMidpoints(stats.rawBins)
+        data class BinTrial(val text: String, val sumProb: Float, val minProb: Float, val snap: String)
+        val trials = mutableListOf<BinTrial>()
+        val srcSlice = recBuffer.c[recId]
+        trialCropId = recBuffer.s.createCrop(0, 0, srcSlice.width, srcSlice.height)
+        val trialMat = recBuffer.c[trialCropId].mat
+        midpoints.forEach { binIdx ->
+            val threshold = binIdx * 4.0
+            org.opencv.imgproc.Imgproc.threshold(
+                recBuffer.c[recId].mat, trialMat, threshold, 255.0, org.opencv.imgproc.Imgproc.THRESH_BINARY,
+            )
+            val dig = session.recognizeNumeric(trialMat, allowDecimal = false)
+            val text = dig.debugText.trim().filter { it.isDigit() }
+            if (text.isEmpty()) return@forEach
+            val vals = dig.perCharProbs.split(",").mapNotNull { part ->
+                val colon = part.indexOf(':')
+                if (colon < 0) null else part.substring(colon + 1).trim().toFloatOrNull()
+            }
+            val sumP = if (vals.isEmpty()) 0f else vals.sum()
+            val minP = if (vals.isEmpty()) 0f else (vals.minOrNull() ?: 0f)
+            val snap = if (collectHarness) {
+                val buf = org.opencv.core.MatOfByte()
+                try {
+                    if (org.opencv.imgcodecs.Imgcodecs.imencode(".jpg", trialMat, buf)) {
+                        android.util.Base64.encodeToString(buf.toArray(), android.util.Base64.NO_WRAP)
+                    } else ""
+                } finally {
+                    buf.release()
+                }
+            } else ""
+            trials.add(BinTrial(text, sumP, minP, snap))
+        }
+        val binMs = System.currentTimeMillis() - tBin0
+
+        val highQual = trials.filter { it.minProb >= 0.40f }
+        val binWinner =
+            if (highQual.isNotEmpty()) highQual.maxByOrNull { it.sumProb }
+            else trials.maxByOrNull { it.sumProb }
+        val binText = binWinner?.text ?: ""
+        val binSnap = binWinner?.snap ?: rawSnap
+
+        val steps = listOf(
+            OcrStepResult("Raw", rawSnap, null, rawText),
+            OcrStepResult("Bin-Trials", binSnap, null, binText),
+        )
+        val bestOdo = OdometerOcrUtils.pickBestOdometer(
+            steps,
+            preferredLen = preferredDigitLen,
+            allowLenPlusOne = allowLenPlusOne,
+            preferBin = true,
+        )
+        val totalMs = System.currentTimeMillis() - tH0
+
+        val harness = if (collectHarness) {
+            val recImgRaw = if (rawSnap.isNotEmpty()) "<img src='data:image/jpeg;base64,$rawSnap'><br>" else ""
+            val recImgBin = if (binSnap.isNotEmpty()) "<img src='data:image/jpeg;base64,$binSnap'><br>" else ""
+            val htmlCell = buildString {
+                append("<div class='ocr-step'><b>Raw:</b> ($rawMs ms)<br>${rawText.ifEmpty { "---" }}<br>$recImgRaw</div>")
+                append("<div class='ocr-step'><b>Bin-Trials:</b> ($binMs ms)<br>${binText.ifEmpty { "---" }}<br>$recImgBin</div>")
+            }
+            val jsonStages = com.google.gson.JsonObject()
+            jsonStages.add(
+                "Raw",
+                com.google.gson.JsonObject().apply {
+                    addProperty("text", rawText)
+                    addProperty("time", rawMs)
+                },
+            )
+            jsonStages.add(
+                "Bin-Trials",
+                com.google.gson.JsonObject().apply {
+                    addProperty("text", binText)
+                    addProperty("time", binMs)
+                },
+            )
+            OcrHarnessResult(
+                htmlHeader = displayName,
+                htmlCell = htmlCell,
+                jsonSection = com.google.gson.JsonObject().apply {
+                    addProperty("odometer", bestOdo ?: "")
+                    add("stages", jsonStages)
+                },
+                odometerValue = bestOdo,
+                thumbB64 = rawSnap.ifEmpty { null },
+                totalTimeMs = totalMs,
+            )
+        } else {
+            null
+        }
+        return PaddleSeedOdo.SeedRecRun(harness, RefinementTrace(displayName, totalMs, steps), bestOdo)
+    } finally {
+        recBuffer.c[recId].release()
+        if (trialCropId >= 0) recBuffer.c[trialCropId].release()
+    }
+}
+
+/**
  * One report column. Deskew rotates the full work buffer, then anchorAlign and the Set V valley read.
  * Raw discovers on the unrotated copy, solves a similarity, and warps only the odometer crop.
  * Seed columns use that same photo and red quad, then pad, clip, and read. They do not warp.
@@ -2248,6 +3147,7 @@ private suspend fun runAlignColumn(
     experimentRecSet320x48: BufferSet,
     paddleEngine: NativePaddleEngine,
     rotateBuffer: suspend (BufferSet, Float) -> Long,
+    recSession: ExperimentModelRegistry.SideloadedRecSession? = null,
 ): AlignColumnRun {
     val work = NativePaddleEngine.bufferSetB
     val src = NativePaddleEngine.bufferSetA
@@ -2263,7 +3163,12 @@ private suspend fun runAlignColumn(
 
     val tDisc0 = System.currentTimeMillis()
     val rotGVert = column.seedVert ?: SET_G_ROT_VERT_FACTORS.first()
-    val discovery = discoverAlignLandmarks(work.p, context, imgW, imgH, rotGVert)
+    val detSpec = column.detModelSpec
+    val discovery = if (detSpec == null) {
+        discoverAlignLandmarks(work.p, context, imgW, imgH, rotGVert)
+    } else {
+        discoverAlignLandmarksOnDet(work.p, imgW, imgH, rotGVert, detSpec)
+    }
     val ocr = discovery.ocr
     val queryLandmarks = discovery.landmarks
     val tDiscovery = System.currentTimeMillis() - tDisc0
@@ -2276,6 +3181,8 @@ private suspend fun runAlignColumn(
 
     var alignedBase64 = ""
     val hMap = mutableMapOf<String, OcrHarnessResult>()
+    var seedSweepMs = 0L
+    var didSeedSweep = false
     var landmarksForAudit: List<TextBlock> = emptyList()
     val refinementTraces = mutableMapOf<String, RefinementTrace>()
     var alignResSuccess = false
@@ -2347,22 +3254,58 @@ private suspend fun runAlignColumn(
             tSnap = snapMs
             if (column.seedRec) {
                 if (quad != null) {
-                    val read = PaddleSeedOdo.readSeedRec(
-                        discovery.seeds,
-                        PaddleSeedOdo.orientedRedQuad(quad),
-                        work,
-                        experimentRecSet320x48,
-                        paddleEngine,
-                        column.displayName,
-                        column.seedVert,
-                        OdometerTracking.digitCount(v),
-                        allowLenPlusOne = true,
-                        collectHarness = true,
-                    )
-                    if (read != null) {
-                        read.harness?.let { hMap[column.displayName] = it }
-                        refinementTraces[column.displayName] = read.trace
+                    val preferred = OdometerTracking.digitCount(v)
+                    val red = PaddleSeedOdo.orientedRedQuad(quad)
+                    val sweep = seedVertSweep(column)
+                    val named = ArrayList<Pair<String, OcrHarnessResult>>(sweep.size)
+                    for (vert in sweep) {
+                        val center = vert == SEED_VERT_CENTER
+                        val read = if (recSession != null) {
+                            readSeedRecWithSession(
+                                discovery.seeds,
+                                red,
+                                work,
+                                experimentRecSet320x48,
+                                recSession,
+                                column.displayName,
+                                vert,
+                                preferred,
+                                allowLenPlusOne = true,
+                                collectHarness = center,
+                            )
+                        } else {
+                            PaddleSeedOdo.readSeedRec(
+                                discovery.seeds,
+                                red,
+                                work,
+                                experimentRecSet320x48,
+                                paddleEngine,
+                                column.displayName,
+                                vert,
+                                preferred,
+                                allowLenPlusOne = true,
+                                collectHarness = center,
+                            )
+                        }
+                        val digits = read?.odometerValue.orEmpty()
+                        val ms = read?.trace?.timeMs ?: 0L
+                        seedSweepMs += ms
+                        if (center) {
+                            if (read?.harness != null) {
+                                hMap[column.displayName] = read.harness
+                                refinementTraces[column.displayName] = read.trace
+                            } else {
+                                hMap[column.displayName] = vertDigitHarness(column.displayName, digits, ms)
+                            }
+                        }
+                        val name = vertName(vert)
+                        named.add(name to vertDigitHarness(name, digits, ms))
                     }
+                    // Column name is the published 0.40 harness. The one vert key stores that same read.
+                    for ((name, harness) in named) {
+                        hMap[name] = harness
+                    }
+                    didSeedSweep = true
                 }
             } else if (odo != null && warped) {
                 val keptGray = odo.p.mat.clone()
@@ -2386,6 +3329,7 @@ private suspend fun runAlignColumn(
                         pipelineKey = "set_v",
                         prefilledOdo = true,
                         prefilledGray = keptGray,
+                        recSession = recSession,
                     )
                 } finally {
                     keptGray.release()
@@ -2452,6 +3396,7 @@ private suspend fun runAlignColumn(
                     extraImages = emptyMap(),
                     useCharAware = false,
                     pipelineKey = "set_v",
+                    recSession = recSession,
                 )
             }
         }
@@ -2473,13 +3418,23 @@ private suspend fun runAlignColumn(
     } else {
         emptyMap()
     }
-    val odoReadMs = hMap[column.displayName]?.totalTimeMs ?: 0L
+    val odoReadMs = if (didSeedSweep) {
+        seedSweepMs
+    } else {
+        hMap[column.displayName]?.totalTimeMs ?: 0L
+    }
+    val nanTrace = recSession?.takeNanTrace().orEmpty()
+    val discoveryOcr = if (nanTrace.isEmpty()) {
+        ocr
+    } else {
+        ocr.copy(debugText = if (ocr.debugText.isEmpty()) nanTrace else ocr.debugText + "\n" + nanTrace)
+    }
     val pathway = PhotoPathwayResult(
         winnerName = winnerRef?.vehicle?.name ?: S("No match"),
         tDeskewTotal = if (column.rawCrop) alignResTimeMs else tRotate,
         tDiscoveryTotal = tDiscovery,
         deskewedBase64 = alignedBase64,
-        discoveryResult = ocr,
+        discoveryResult = discoveryOcr,
         discoveryLandmarks = queryLandmarks,
         harnessResults = hMap,
         tOdoReadMs = odoReadMs,
@@ -2507,6 +3462,7 @@ internal suspend fun runPaddleValleyIterative(
     pipelineKey: String = "",
     prefilledOdo: Boolean = false,
     prefilledGray: org.opencv.core.Mat? = null,
+    recSession: ExperimentModelRegistry.SideloadedRecSession? = null,
 ) {
     val preferredDigitLen = OdometerTracking.digitCount(winnerRef.vehicle)
     // Alignment has no per-photo last-fill: allow face+1 so rollover-edge photos stay selectable.
@@ -2576,10 +3532,11 @@ internal suspend fun runPaddleValleyIterative(
                 stats.rawBins,
                 useCharAware,
                 steps,
-                pipelineKey,
+                pipelineKey = pipelineKey,
                 preferredDigitLen = preferredDigitLen,
                 allowLenPlusOne = allowLenPlusOne,
                 prefilledGray = if (prefilledOdo) prefilledGray else null,
+                recSession = recSession,
             )
             trialsHtmlStr = tHtml
             stageMeta["trials_html"] = trialsHtmlStr
@@ -2710,7 +3667,11 @@ internal suspend fun runPaddleValleyIterative(
             )
             if (recB64.isNotEmpty()) jMeta.addProperty("ocr_rec_thumb_$bIdx", recB64)
 
-            val ocrR = paddleEngine.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId])
+            val ocrR = if (recSession != null) {
+                recSession.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId].mat, allowDecimal = false)
+            } else {
+                paddleEngine.recognizeNumeric(experimentRecSet320x48.c[fed.recCropId])
+            }
             experimentRecSet320x48.c[fed.recCropId].release()
             if (ocrR.debugText.isNotBlank()) { odoB.append(ocrR.debugText).append(" "); fBoxes.add(box) }
             ocrR.metadata.forEach { (k, v) -> jMeta.addProperty("${k}_${bIdx}", v) }

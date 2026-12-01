@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# rclone pin build — photo-curated librclone AAR via Docker wrapper.
-# Materialized sources: ./src (RO pin OK). Build copies into container; products:
+# rclone pin build — photo-curated librclone AAR.
+# Default mode: host-native (RCLONE_BUILD_MODE=host, F-Droid compatible).
+# Optional mode: Docker wrapper (RCLONE_BUILD_MODE=docker).
+# Materialized sources: ./src (RO pin OK). Build copies into work tree; products:
 #   src/build/out/librclone_photo.aar  → get-artifacts → artifact/librclone.aar
 # NOTE: upstream rclone already uses src/bin/ for helper scripts — do NOT write AAR there.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+REPO_ROOT=$(cd "$HERE/../.." 2>/dev/null && pwd || true)
 SRC=${RCLONE_SRC:-"$HERE/src"}
 SCRIPT_DIR="$HERE/scripts"
-# Writable scratch under src (pin contract); not the upstream rclone `bin/` tools tree
-OUT_DIR="$SRC/build/out"
+
+RCLONE_BUILD_MODE=${RCLONE_BUILD_MODE:-host}
+GOMOBILE_REV=${RCLONE_GOMOBILE_REV:-47699113848a04683c3cfbb7d60fec5e30bff5f1}
 IMAGE_TAG=${RCLONE_DOCKER_IMAGE:-ve-rclone-build}
 
 [[ -d "$SRC/.git" || -f "$SRC/.git" ]] || {
@@ -19,36 +23,120 @@ IMAGE_TAG=${RCLONE_DOCKER_IMAGE:-ve-rclone-build}
   echo "ERROR: missing librclone/gomobile under $SRC" >&2
   exit 1
 }
-command -v docker >/dev/null || { echo "ERROR: docker required for rclone pin build" >&2; exit 1; }
 
-# Ensure writable product dir (src may be RO after fetch-deps)
-if ! mkdir -p "$OUT_DIR" 2>/dev/null || [[ ! -w "$OUT_DIR" ]]; then
-  chmod u+w "$SRC" 2>/dev/null || true
-  mkdir -p "$SRC/build" "$OUT_DIR"
-  chmod -R u+w "$SRC/build"
+# Writable scratch under src (pin contract); not the upstream rclone `bin/` tools tree
+BUILD_DIR="$SRC/build"
+OUT_DIR="$BUILD_DIR/out"
+
+# Ensure writable build directory structure (src may be RO after fetch-deps ro)
+chmod u+w "$SRC" 2>/dev/null || true
+mkdir -p "$BUILD_DIR" "$OUT_DIR"
+chmod -R u+w "$BUILD_DIR" 2>/dev/null || true
+
+echo "rclone src=$SRC head=$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo '?') mode=$RCLONE_BUILD_MODE"
+
+if [[ "$RCLONE_BUILD_MODE" == "host" ]]; then
+  export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
+  if [[ -d "$JAVA_HOME" ]]; then
+    export PATH="$JAVA_HOME/bin:$PATH"
+  fi
+
+  command -v go >/dev/null || { echo "ERROR: go required on PATH for host build" >&2; exit 1; }
+  command -v javac >/dev/null || { echo "ERROR: javac required on PATH for host build" >&2; exit 1; }
+
+  if [[ -z "${ANDROID_HOME:-}" ]]; then
+    if [[ -n "$REPO_ROOT" && -f "$REPO_ROOT/local.properties" ]]; then
+      ANDROID_HOME=$(sed -n -e 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*//p' "$REPO_ROOT/local.properties" | tr -d '\r' | tail -n 1)
+    fi
+    ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+  fi
+  [[ -d "$ANDROID_HOME" ]] || { echo "ERROR: ANDROID_HOME not found: $ANDROID_HOME" >&2; exit 1; }
+  export ANDROID_HOME
+  export ANDROID_SDK_ROOT="$ANDROID_HOME"
+
+  if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
+    if [[ -d "$ANDROID_HOME/ndk" ]]; then
+      ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME/ndk"/* 2>/dev/null | sort -V | tail -n 1 || true)
+    fi
+  fi
+  [[ -n "${ANDROID_NDK_HOME:-}" && -d "$ANDROID_NDK_HOME" ]] || {
+    echo "ERROR: ANDROID_NDK_HOME not found under $ANDROID_HOME/ndk" >&2
+    exit 1
+  }
+  export ANDROID_NDK_HOME
+
+  WORK_DIR="$BUILD_DIR/work"
+  GO_DIR="$BUILD_DIR/go"
+  GOCACHE_DIR="$BUILD_DIR/gocache"
+  TMP_DIR="$BUILD_DIR/tmp"
+  HOME_DIR="$BUILD_DIR/home"
+  CACHE_DIR="$BUILD_DIR/cache"
+  CONFIG_DIR="$BUILD_DIR/config"
+
+  rm -rf "$WORK_DIR" "$TMP_DIR"
+  mkdir -p "$WORK_DIR" "$GO_DIR" "$GOCACHE_DIR" "$TMP_DIR" "$HOME_DIR" "$CACHE_DIR" "$CONFIG_DIR"
+  chmod -R u+w "$BUILD_DIR" 2>/dev/null || true
+
+  echo "Copying pin source to writable work tree..."
+  tar -C "$SRC" --exclude=./build -cf - . | tar -C "$WORK_DIR" -xf -
+  chmod -R u+w "$WORK_DIR"
+
+  export HOME="$HOME_DIR"
+  export XDG_CACHE_HOME="$CACHE_DIR"
+  export XDG_CONFIG_HOME="$CONFIG_DIR"
+  export GOENV="$CONFIG_DIR/go/env"
+  export TMPDIR="$TMP_DIR"
+  export GOTMPDIR="$TMP_DIR"
+  export GOCACHE="$GOCACHE_DIR"
+  export GOPATH="$GO_DIR"
+  export GOMODCACHE="$GO_DIR/pkg/mod"
+  export PATH="$GO_DIR/bin:$PATH"
+
+  if [[ ! -x "$GO_DIR/bin/gomobile" || ! -x "$GO_DIR/bin/gobind" ]]; then
+    echo "Installing gomobile and gobind @${GOMOBILE_REV} into $GO_DIR/bin..."
+    go install "golang.org/x/mobile/cmd/gomobile@${GOMOBILE_REV}"
+    go install "golang.org/x/mobile/cmd/gobind@${GOMOBILE_REV}"
+  fi
+
+  gomobile init
+
+  echo "Running host photo AAR build..."
+  WORKDIR="$WORK_DIR" OUT_AAR="$OUT_DIR/librclone_photo.aar" bash "$SCRIPT_DIR/build-photo-aar.sh"
+
+  rm -rf "$WORK_DIR" "$TMP_DIR"
+
+elif [[ "$RCLONE_BUILD_MODE" == "docker" ]]; then
+  command -v docker >/dev/null || { echo "ERROR: docker required for rclone pin build in docker mode" >&2; exit 1; }
+
+  echo "Building Docker image $IMAGE_TAG ..."
+  docker build --build-arg GOMOBILE_REV="$GOMOBILE_REV" -t "$IMAGE_TAG" -f "$SCRIPT_DIR/Dockerfile" "$SCRIPT_DIR"
+
+  echo "Running photo AAR build in Docker (gomobile)..."
+  HOST_UID=$(id -u)
+  HOST_GID=$(id -g)
+  docker run --rm \
+    -v "$SRC:/pin-src:ro" \
+    -v "$SCRIPT_DIR/build-photo-aar.sh:/scripts/build-photo-aar.sh:ro" \
+    -v "$OUT_DIR:/output" \
+    -e WORKDIR=/workspace/rclone \
+    -e OUT_AAR=/output/librclone_photo.aar \
+    -e CGO_LDFLAGS="-Wl,-z,max-page-size=16384" \
+    -e HOST_UID="$HOST_UID" \
+    -e HOST_GID="$HOST_GID" \
+    "$IMAGE_TAG" \
+    bash -c 'set -euo pipefail
+      rm -rf /workspace/rclone
+      mkdir -p /workspace/rclone
+      tar -C /pin-src --exclude=./build -cf - . | tar -C /workspace/rclone -xf -
+      bash /scripts/build-photo-aar.sh
+      chown -R "$HOST_UID:$HOST_GID" /output
+    '
+  chmod -R u+w "$OUT_DIR" 2>/dev/null || true
+
+else
+  echo "ERROR: unknown RCLONE_BUILD_MODE: '$RCLONE_BUILD_MODE' (must be 'host' or 'docker')" >&2
+  exit 1
 fi
-
-echo "rclone src=$SRC head=$(git -C "$SRC" rev-parse --short HEAD)"
-echo "Building Docker image $IMAGE_TAG ..."
-docker build -t "$IMAGE_TAG" -f "$SCRIPT_DIR/Dockerfile" "$SCRIPT_DIR"
-
-echo "Running photo AAR build (gomobile; tens of minutes)..."
-# Mount pin src RO; copy to writable tree inside container; AAR to src/build/out
-docker run --rm \
-  -v "$SRC:/pin-src:ro" \
-  -v "$SCRIPT_DIR/build-photo-aar.sh:/scripts/build-photo-aar.sh:ro" \
-  -v "$OUT_DIR:/output" \
-  -e WORKDIR=/workspace/rclone \
-  -e OUT_AAR=/output/librclone_photo.aar \
-  -e CGO_LDFLAGS="-Wl,-z,max-page-size=16384" \
-  "$IMAGE_TAG" \
-  bash -c 'set -euo pipefail
-    rm -rf /workspace/rclone
-    mkdir -p /workspace/rclone
-    # Copy pin tree; exclude build scratch if present on host
-    tar -C /pin-src --exclude=./build -cf - . | tar -C /workspace/rclone -xf -
-    bash /scripts/build-photo-aar.sh
-  '
 
 if [[ ! -f "$OUT_DIR/librclone_photo.aar" ]]; then
   echo "ERROR: missing $OUT_DIR/librclone_photo.aar" >&2
