@@ -50,17 +50,23 @@ android {
         targetSdk = 36
         versionCode = versionBase * 10          // digit 0: the Play AAB; each ABI flavor below adds its digit
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Same string build_app prints: BRANCH-start describe, else git describe --always --exclude '*+*'.
-        // A failed git command fails configuration.
-        val rawVersion = providers.exec {
+        // versionName: the build kit's rule (android-build-info version-name): git describe of the
+        // newest commit that changed a build input, so docs/TODO/recipe-only commits keep the name;
+        // the same on any branch, detached, after a merge and in F-Droid's clone.
+        val described = providers.exec {
             workingDir = project.rootDir
-            commandLine(
-                "bash",
-                "-c",
-                "set -euo pipefail; branch=$(git rev-parse --abbrev-ref HEAD); if git rev-parse -q --verify \"refs/tags/${'$'}{branch}-start\" >/dev/null; then git describe --tags --match \"${'$'}{branch}-start\"; else git describe --always --exclude '*+*'; fi",
-            )
-        }.standardOutput.asText.get().trim()
-        if (rawVersion.isEmpty()) error("git describe returned an empty version name")
+            isIgnoreExitValue = true
+            commandLine("python3", "android-build-info", "version-name")
+        }
+        val describeResult = described.result.get()
+        if (describeResult.exitValue != 0) {
+            val describeErr = described.standardError.asText.get().trim()
+            error("versionName: android-build-info version-name failed" + if (describeErr.isEmpty()) "" else "\n$describeErr")
+        }
+        val rawVersion = described.standardOutput.asText.get().trim()
+        if (rawVersion.isEmpty()) {
+            error("versionName: android-build-info version-name printed nothing")
+        }
 
         // Fingerprint product paddle light SOs for internal BuildConfig fields so QA
         // reports and debug dumps self-describe the native library under test.
