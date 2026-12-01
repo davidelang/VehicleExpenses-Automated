@@ -47,9 +47,9 @@ import com.davidlang.vehicleexpensesautomated.data.sync.SyncFrequencyUi
 import com.davidlang.vehicleexpensesautomated.data.sync.SyncRateLimit
 import com.davidlang.vehicleexpensesautomated.data.sync.TabularOtherProviderCatalog
 import com.davidlang.vehicleexpensesautomated.ui.util.SyncSetupDocs
+import com.davidlang.vehicleexpensesautomated.BuildConfig
 import com.davidlang.vehicleexpensesautomated.data.sync.tabular.internal.FirebaseTabularConfig
 import com.davidlang.vehicleexpensesautomated.data.sync.tabular.internal.ZohoSheetConfig
-import com.google.android.gms.common.api.ApiException
 import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -206,7 +206,7 @@ internal fun SpreadsheetDestEditForm(
     }
     var showBrowseDialog by remember { mutableStateOf(false) }
     var driveBrowseReloadNonce by remember { mutableIntStateOf(0) }
-    val consentRecovery = rememberConsentRecoveryHandle()
+    val consentRecovery = rememberConsentRecoveryHandle { data -> viewModel.completeConsentRecovery(data) }
     val displayNameRequired = totalDestCount > 1
     val formTitle = if (isNew) S("Add %1\$s", provider.displayLabel()) else S("Edit %1\$s", provider.displayLabel())
 
@@ -315,50 +315,90 @@ internal fun SpreadsheetDestEditForm(
     val signInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        try {
-            val account = viewModel.auth.parseSignInResult(result.data)
-            val email = account.email ?: ""
-            viewModel.auth.persistAccountEmail(email)
-            viewModel.driveAuth.persistAccountEmail(email)
-            accountHint = email
-            driveReadonlyGranted = viewModel.driveAuth.hasReadonlyBrowseScope()
-            statusText = S("Signed in as %1\$s", email)
-            Toast.makeText(context, S("Signed in as %1\$s", email), Toast.LENGTH_SHORT).show()
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (e: ApiException) {
-            statusText = S("Sign-in failed — try again or pick a Google account with Sheets access")
-            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+        scope.launch {
+            try {
+                val email = viewModel.auth.completeSignIn(result.data)
+                viewModel.auth.persistAccountEmail(email)
+                viewModel.driveAuth.persistAccountEmail(email)
+                accountHint = email
+                driveReadonlyGranted = viewModel.driveAuth.hasReadonlyBrowseScope(email)
+                statusText = S("Signed in as %1\$s", email)
+                Toast.makeText(context, S("Signed in as %1\$s", email), Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Sign-in failed — try again or pick a Google account with Sheets access")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
     val driveReadonlyLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        try {
-            val account = viewModel.driveAuth.parseSignInResult(result.data)
-            val email = account.email ?: ""
-            if (email.isNotBlank()) {
-                viewModel.driveAuth.persistAccountEmail(email)
+        scope.launch {
+            try {
+                val email = viewModel.driveAuth.completeSignIn(result.data)
+                if (email.isNotBlank()) {
+                    viewModel.driveAuth.persistAccountEmail(email)
+                }
+                driveReadonlyGranted = viewModel.driveAuth.hasReadonlyBrowseScope(accountHint.ifBlank { email })
+                if (driveReadonlyGranted) {
+                    statusText = S("Drive browse access granted")
+                } else {
+                    statusText = S("Drive browse access not granted — try again")
+                }
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Drive browse sign-in failed")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
             }
-            driveReadonlyGranted = viewModel.driveAuth.hasReadonlyBrowseScope()
-            if (driveReadonlyGranted) {
-                statusText = S("Drive browse access granted")
-            } else {
-                statusText = S("Drive browse access not granted — try again")
+        }
+    }
+
+    val msSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        scope.launch {
+            try {
+                val authResult = withContext(Dispatchers.IO) {
+                    viewModel.msAuth.completeSignIn(result.data)
+                }
+                accountHint = authResult.email
+                statusText = S("Signed in as %1\$s", authResult.email)
+                Toast.makeText(context, S("Signed in as %1\$s", authResult.email), Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                statusText = e.message ?: S("Microsoft sign-in failed")
+                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
             }
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (e: ApiException) {
-            statusText = S("Drive browse sign-in failed")
-            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
         }
     }
 
     SyncDestinationEditScaffold(onBack = onBack, title = formTitle) {
         when (provider) {
             SpreadsheetProvider.GOOGLE_SHEETS -> {
+                var googleClientId by remember { mutableStateOf(viewModel.getGoogleUserClientId()) }
+                OutlinedTextField(
+                    value = googleClientId,
+                    onValueChange = {
+                        googleClientId = it
+                        viewModel.setGoogleUserClientId(it)
+                    },
+                    label = { Text(S("Google OAuth client ID")) },
+                    supportingText = {
+                        Text(
+                            S("Redirect URI: %1\$s", "${BuildConfig.APPLICATION_ID}:/oauth2redirect") +
+                                if (BuildConfig.GOOGLE_OAUTH_CLIENT_ID.isNotBlank()) S(" (build default present)") else ""
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
-                        signInLauncher.launch(viewModel.auth.spreadsheetDestinationSignInIntent())
+                        try {
+                            signInLauncher.launch(viewModel.auth.spreadsheetDestinationSignInIntent(accountHint.ifBlank { null }))
+                        } catch (e: Exception) {
+                            statusText = e.message ?: S("Sign-in failed")
+                            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+                        }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -372,23 +412,30 @@ internal fun SpreadsheetDestEditForm(
                 Spacer(modifier = Modifier.height(16.dp))
             }
             SpreadsheetProvider.EXCEL_GRAPH -> {
-                val activity = context as? ComponentActivity
+                var msClientId by remember { mutableStateOf(viewModel.getMicrosoftUserClientId()) }
+                OutlinedTextField(
+                    value = msClientId,
+                    onValueChange = {
+                        msClientId = it
+                        viewModel.setMicrosoftUserClientId(it)
+                    },
+                    label = { Text(S("Microsoft OAuth client ID")) },
+                    supportingText = {
+                        Text(
+                            S("Redirect URI: %1\$s", "${BuildConfig.APPLICATION_ID}://oauth2redirect/microsoft") +
+                                if (BuildConfig.MICROSOFT_OAUTH_CLIENT_ID.isNotBlank()) S(" (build default present)") else ""
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
-                        if (activity == null) {
-                            Toast.makeText(context, S("Sign-in requires activity"), Toast.LENGTH_SHORT).show()
-                        } else {
-                            scope.launch {
-                                try {
-                                    val result = viewModel.msAuth.signInInteractive(activity, accountHint.ifBlank { null })
-                                    accountHint = result.email
-                                    statusText = S("Signed in as %1\$s", result.email)
-                                // kept: failure stays on this call so the screen or caller can continue
-                                } catch (e: Exception) {
-                                    statusText = e.message ?: S("Microsoft sign-in failed")
-                                    Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
-                                }
-                            }
+                        try {
+                            msSignInLauncher.launch(viewModel.msAuth.signInIntent(accountHint.ifBlank { null }))
+                        } catch (e: Exception) {
+                            statusText = e.message ?: S("Microsoft sign-in failed")
+                            Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -464,7 +511,12 @@ internal fun SpreadsheetDestEditForm(
                         enableHybridCatalog = true,
                         readonlyAccessGranted = driveReadonlyGranted,
                         onRequestReadonlyAccess = {
-                            driveReadonlyLauncher.launch(viewModel.driveAuth.readonlyBrowseSignInIntent())
+                            try {
+                                driveReadonlyLauncher.launch(viewModel.driveAuth.readonlyBrowseSignInIntent(accountHint.ifBlank { null }))
+                            } catch (e: Exception) {
+                                statusText = e.message ?: S("Drive browse sign-in failed")
+                                Toast.makeText(context, statusText, Toast.LENGTH_LONG).show()
+                            }
                         },
                         onRecoverableDriveAuth = { intent ->
                             consentRecovery.launch(intent) { driveBrowseReloadNonce++ }

@@ -78,6 +78,7 @@ object PumpDetDiscoverDump {
         val prodDir = experimentPumpProductDir()
         onLog("loadProductionModels forceProdDir=$prodDir")
         NativePaddleEngine.loadProductionModels(context, forceProdDir = prodDir)
+        try {
         val engine = NativePaddleEngine(context)
         val master = BufferSet(1, 1)
         val deskewWs = BufferSet(1, 1)
@@ -150,6 +151,9 @@ object PumpDetDiscoverDump {
         val msg = "Det dump wrote $nOk/${photos.size} → ${outDir.name}"
         onLog(msg)
         Result(outDir, nOk, msg)
+        } finally {
+            NativePaddleEngine.loadProductionModels(context)
+        }
     }
 
     private data class RecipeBoxes(
@@ -338,18 +342,5 @@ object PumpDetDiscoverDump {
         ) {
             src.p.uvMat.copyTo(dst.p.uvMat)
         }
-    }
-
-    private fun experimentPumpProductDir(): String {
-        val isEmu =
-            Build.FINGERPRINT.contains("generic", ignoreCase = true) ||
-                Build.FINGERPRINT.contains("emulator", ignoreCase = true) ||
-                Build.FINGERPRINT.contains("sdk_", ignoreCase = true) ||
-                Build.HARDWARE.contains("ranchu", ignoreCase = true) ||
-                Build.HARDWARE.contains("goldfish", ignoreCase = true) ||
-                Build.PRODUCT.contains("sdk", ignoreCase = true) ||
-                Build.MODEL.contains("sdk", ignoreCase = true) ||
-                Build.SUPPORTED_ABIS.any { it.startsWith("x86") }
-        return if (isEmu) "prod_u8fp32_u8" else "prod_u8fp16"
     }
 }

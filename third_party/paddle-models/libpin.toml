@@ -52,134 +52,159 @@ path = "weights/rec_v3/inference.pdiparams"
 sha256 = "2cea2de604d8a75fd9151b54ea2dd027659fb8cb777cde377224581110dbff13"
 
 [[source]]
-seed = "seed/weights/rec_numeric/inference.pdmodel"
-path = "weights/rec_numeric/inference.pdmodel"
-sha256 = "bc215170b2bdd89d65415932d0c4d27ab583ea8050de88d3e4e71a82a0e02310"
+seed = "seed/weights/PP-OCRv6_tiny_det/inference.pdmodel"
+path = "weights/PP-OCRv6_tiny_det/inference.pdmodel"
+sha256 = "d0a3205aabab18d88825af9c5f2b47ad073ef0cbd9b272add09946a36b38b88e"
 
 [[source]]
-seed = "seed/weights/rec_numeric/inference.pdiparams"
-path = "weights/rec_numeric/inference.pdiparams"
-sha256 = "550de25b4fde79ac5142d76f486f31d49f3c1d770fe9c26c945f68b4accfacfe"
+seed = "seed/weights/PP-OCRv6_tiny_det/inference.pdiparams"
+path = "weights/PP-OCRv6_tiny_det/inference.pdiparams"
+sha256 = "8864428c543dd1ac23694da3464a6c16fc30e07c6a8e30a0bc4ea25b47a16494"
+
+[[source]]
+seed = "seed/weights/en_PP-OCRv5_mobile_rec/inference.pdmodel"
+path = "weights/en_PP-OCRv5_mobile_rec/inference.pdmodel"
+sha256 = "1070aa9ea0625d278fc45aab09cf93c7eeda48a65c10e7b3a9f28ab8eb78a3d3"
+
+[[source]]
+seed = "seed/weights/en_PP-OCRv5_mobile_rec/inference.pdiparams"
+path = "weights/en_PP-OCRv5_mobile_rec/inference.pdiparams"
+sha256 = "3ba818dfae58ee7047c2741f2d7475085cd7505cd1d6571fcea62c16cd53ee82"
+
+[[source]]
+seed = "seed/weights/PP-OCRv6_tiny_rec/inference.pdmodel"
+path = "weights/PP-OCRv6_tiny_rec/inference.pdmodel"
+sha256 = "bf5b4f2581cf0305263e30e08bcf8d90b2f9eb75abde16d84897f3f28d3fdc1c"
+
+[[source]]
+seed = "seed/weights/PP-OCRv6_tiny_rec/inference.pdiparams"
+path = "weights/PP-OCRv6_tiny_rec/inference.pdiparams"
+sha256 = "bdc5cce911e9ff9f7af82813275f6ede36deadb2a9b520ca32daa784f4cc7281"
 
 [[source]]
 url = "file:../paddle-opt/artifact/linux-x86_64/opt"
 path = "tools/opt"
-sha256 = "e30d85825c504a6d136e37cd16c0555c63b62a0c1971c16a032fc1374ce9e02b"
+sha256 = "a9ffea347dcabe2b31b3cdfbf3a51bf98649a349ef2a6bcc16967e187239b89f"
 
 # --- production rebuild outputs (./build → src/out) ---
 [[artifact]]
 from = "src/out/app/armv8/det_armv8.nb"
 path = "artifact/app/armv8/det_armv8.nb"
-sha256 = "f25dfa2866157f04a94441829ecc37316c2bdcb876152a8af782ade15deb368a"
+sha256 = "7d22f8e7821c4a6aa3e110dd6de7e019e3fbd392224b3acc288a5a63bb68be3a"
 
 [[artifact]]
 from = "src/out/app/armv8/rec_v3_armv8.nb"
 path = "artifact/app/armv8/rec_v3_armv8.nb"
-sha256 = "901b5e843b277bfdde5c02edc0dcb469355653ca78976faf6a872ab5e042017c"
-
-[[artifact]]
-from = "src/out/app/armv8/rec_numeric_armv8.nb"
-path = "artifact/app/armv8/rec_numeric_armv8.nb"
-sha256 = "e5e5ca428fa1ae6e10fb7f0ed3d5a59283126cc18c32ff28366504e9106ab027"
+sha256 = "15053621ebe0f9e2a803e7e53d8e7c23cbcf7c2d6930747a5fb1e558ff4fd2a8"
 
 [[artifact]]
 from = "src/out/app/armv7/det_armv7.nb"
 path = "artifact/app/armv7/det_armv7.nb"
-sha256 = "f0dd05914c1df319e09a5f9a0480ddeded8bc95cbe3cf035dd385f75af368460"
+sha256 = "ee662c3028de1e2cc96db33af4e8d19cd2e63e5e1281a698999d2ad808e16702"
 
 [[artifact]]
 from = "src/out/app/armv7/rec_v3_armv7.nb"
 path = "artifact/app/armv7/rec_v3_armv7.nb"
-sha256 = "b9acead7979520f1b1b9b5aea7f5d2233007281da7f56eff1ac0e726ea4726f6"
-
-[[artifact]]
-from = "src/out/app/armv7/rec_numeric_armv7.nb"
-path = "artifact/app/armv7/rec_numeric_armv7.nb"
-sha256 = "4b7895f4c8e4fc215ca4e0d85239f95717b19dea3805bf3190987669648bab9b"
+sha256 = "f1621566f6b530a127ec3a19c0f23551a0deeaaab80d7b5a8228df079f909ea1"
 
 [[artifact]]
 from = "src/out/app/x86_64/det_x86_64.nb"
 path = "artifact/app/x86_64/det_x86_64.nb"
-sha256 = "93bdbd5c5cee5f814ed0e75ed1aed7c4232895ae8229002d0a7bf9da8409845d"
+sha256 = "1995147ee66e14365d5d8f5bf90cac7b34d2bd4dca0c8837ae68498da0ee53dc"
 
 [[artifact]]
 from = "src/out/app/x86_64/rec_v3_x86_64.nb"
 path = "artifact/app/x86_64/rec_v3_x86_64.nb"
-sha256 = "397aff7cfcdecaff663deba9724dbd36e1cbd610cb02c5db0bfc9fe7b71c4e99"
+sha256 = "04024938c481ce141c39f969e8c660c247de21f9400d4806ecfcd06af312f3d1"
 
 [[artifact]]
-from = "src/out/app/x86_64/rec_numeric_x86_64.nb"
-path = "artifact/app/x86_64/rec_numeric_x86_64.nb"
-sha256 = "98c6f2283007dbe17cec37b0042c65e4d35725c57568fed335b98a8b39de2c9b"
+from = "src/out/app/armv8/PP-OCRv6_tiny_det_armv8.nb"
+path = "artifact/app/armv8/PP-OCRv6_tiny_det_armv8.nb"
+sha256 = "f3b1e7e221113c102aefe85797fa3ab7204add37cdd3ac14cf97e9a03febbdeb"
+
+[[artifact]]
+from = "src/out/app/armv8/en_PP-OCRv5_mobile_rec_armv8.nb"
+path = "artifact/app/armv8/en_PP-OCRv5_mobile_rec_armv8.nb"
+sha256 = "39b251b2f48b5cf82948a35b1558aa1b19f6910f7d8455185eb6246569810d5b"
+
+[[artifact]]
+from = "src/out/app/armv7/PP-OCRv6_tiny_det_armv7.nb"
+path = "artifact/app/armv7/PP-OCRv6_tiny_det_armv7.nb"
+sha256 = "035e47b05b74e1b83fb691adb791ce70eabcd98ebd3eb5669c89ba4b26b0af19"
+
+[[artifact]]
+from = "src/out/app/armv7/en_PP-OCRv5_mobile_rec_armv7.nb"
+path = "artifact/app/armv7/en_PP-OCRv5_mobile_rec_armv7.nb"
+sha256 = "cd10839938a688d9331e91a72c85eba98b2b44ede1b91dc657eee4a49e2528d6"
+
+[[artifact]]
+from = "src/out/app/x86_64/PP-OCRv6_tiny_det_x86_64.nb"
+path = "artifact/app/x86_64/PP-OCRv6_tiny_det_x86_64.nb"
+sha256 = "9e41c33f6922d8253a7d3319122d9ef2a0ca486aea6936ec84e27bf24b7a9609"
+
+[[artifact]]
+from = "src/out/app/x86_64/en_PP-OCRv5_mobile_rec_x86_64.nb"
+path = "artifact/app/x86_64/en_PP-OCRv5_mobile_rec_x86_64.nb"
+sha256 = "5606074b075632bb4e25a5aa284c254d893b6148f3ea7f6f31f1df3759782412"
 
 [[artifact]]
 from = "src/out/host/prod_u8fp32_det_armv8.nb"
 path = "artifact/host/prod_u8fp32_det_armv8.nb"
-sha256 = "f0dd05914c1df319e09a5f9a0480ddeded8bc95cbe3cf035dd385f75af368460"
+sha256 = "ee662c3028de1e2cc96db33af4e8d19cd2e63e5e1281a698999d2ad808e16702"
 
 [[artifact]]
 from = "src/out/host/prod_u8fp32_rec_v3_armv8.nb"
 path = "artifact/host/prod_u8fp32_rec_v3_armv8.nb"
-sha256 = "b9acead7979520f1b1b9b5aea7f5d2233007281da7f56eff1ac0e726ea4726f6"
-
-[[artifact]]
-from = "src/out/host/prod_u8fp32_rec_numeric_armv8.nb"
-path = "artifact/host/prod_u8fp32_rec_numeric_armv8.nb"
-sha256 = "4b7895f4c8e4fc215ca4e0d85239f95717b19dea3805bf3190987669648bab9b"
+sha256 = "f1621566f6b530a127ec3a19c0f23551a0deeaaab80d7b5a8228df079f909ea1"
 
 [[artifact]]
 from = "src/out/host/prod_u8fp16_det_x86_64.nb"
 path = "artifact/host/prod_u8fp16_det_x86_64.nb"
-sha256 = "e2d453967bd31987756734ecfadf6e224094fb3c1265dba2343e78236a90e835"
+sha256 = "69f391b22725441099426443111070bbed70f366ee2a23cf1283bf8a41bb96c3"
 
 [[artifact]]
 from = "src/out/host/prod_u8fp16_rec_v3_x86_64.nb"
 path = "artifact/host/prod_u8fp16_rec_v3_x86_64.nb"
-sha256 = "c478b9e4a3d425a76a2d5f79e8c8588d62abfd45d814b30a9009e97c50f7acb9"
-
-[[artifact]]
-from = "src/out/host/prod_u8fp16_rec_numeric_x86_64.nb"
-path = "artifact/host/prod_u8fp16_rec_numeric_x86_64.nb"
-sha256 = "a3ef11cbaf8c30916f357bbf29ffc25ca03c9988867e76a33bd71e752980c1e4"
+sha256 = "41ac10f6be0ba57aad62a0e3c46a3a366984812bf0ae0950902bf9ffe7722306"
 
 # --- armv8 merged tailor lists (./build → src/out/tailor/armv8; consumed by paddle/build for arm64-v8a) ---
 [[artifact]]
 from = "src/out/tailor/armv8/.tailored_kernels_list"
 path = "artifact/tailor/armv8/.tailored_kernels_list"
-sha256 = "1c5cbf56cf728f64a658ad45f633ff3c0323d314111fe4c707c7626383025723"
+sha256 = "dda76a7518a37d55135b070d9c01ecbfd9618a1cbc56a663ca15ec0cb21c5495"
 
 [[artifact]]
 from = "src/out/tailor/armv8/.tailored_kernels_source_list"
 path = "artifact/tailor/armv8/.tailored_kernels_source_list"
-sha256 = "250970dd49ed37f4398c027d51214aaabab3f2a7e7b24def19b74fbdd48d5eae"
+sha256 = "f639ba24dba64bd70ba460f2d159f476427c8decb3d519d5965ef2384071bb75"
 
 [[artifact]]
 from = "src/out/tailor/armv8/.tailored_ops_list"
 path = "artifact/tailor/armv8/.tailored_ops_list"
-sha256 = "767c4654b88041510e195dbd5d7e5bfe0bffbb446250d18123f539e818a86867"
+sha256 = "c4dd3c6b149b71ec04e5cc06e3334d604ee822b7dccd1e9a2bb74014a3e93f2d"
 
 [[artifact]]
 from = "src/out/tailor/armv8/.tailored_ops_source_list"
 path = "artifact/tailor/armv8/.tailored_ops_source_list"
-sha256 = "b3f74b9de281d98df3f7e6ae8230e1a7409fe2e6b49494a025b67896df61eb71"
+sha256 = "8ecf4e59a06351743d0f540d1026f545e3a43d5bb88a83615196e64f7c6ff1ca"
 
 # --- armv7 merged tailor lists (./build → src/out/tailor/armv7; consumed by paddle/build for armeabi-v7a) ---
 [[artifact]]
 from = "src/out/tailor/armv7/.tailored_kernels_list"
 path = "artifact/tailor/armv7/.tailored_kernels_list"
-sha256 = "31076a86adec9572087e98fb6ae66f1852443b0efcccb56edd80d3aaf8c0818c"
+sha256 = "d1057b645dcfccae05980435781499b0edb406f611e24886592f93c0afc28740"
 
 [[artifact]]
 from = "src/out/tailor/armv7/.tailored_kernels_source_list"
 path = "artifact/tailor/armv7/.tailored_kernels_source_list"
-sha256 = "ba453b7e89a6ddded64c8378043019b69eefd069b0dd9f59e521edbb8ba1be96"
+sha256 = "ff4ec492925fb1d1867d9df42122d11f2d16dc1c6a2743af986d938577399b4a"
 
 [[artifact]]
 from = "src/out/tailor/armv7/.tailored_ops_list"
 path = "artifact/tailor/armv7/.tailored_ops_list"
-sha256 = "767c4654b88041510e195dbd5d7e5bfe0bffbb446250d18123f539e818a86867"
+sha256 = "28a168cf0ed996b4421eba4168ecbb552a737f3156158b84603ac5d5495f36bc"
 
 [[artifact]]
 from = "src/out/tailor/armv7/.tailored_ops_source_list"
 path = "artifact/tailor/armv7/.tailored_ops_source_list"
-sha256 = "b3f74b9de281d98df3f7e6ae8230e1a7409fe2e6b49494a025b67896df61eb71"
+sha256 = "d224166db2baae21f082212e05c0ed1095ca2cd4ccee242631efae2fcac89095"

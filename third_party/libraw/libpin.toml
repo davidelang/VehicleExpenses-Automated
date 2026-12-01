@@ -1,0 +1,62 @@
+name = "libraw"
+default = false
+git_ssh = "git@github.com:davidelang/LibRaw.git"
+git_https = "https://github.com/davidelang/LibRaw.git"
+git_sha = "cf02d66eb5c19d4e46df7aee0582e47a4918509a"
+git_describe = "0.22.3"
+track_branch = "0.22.3"
+reproducible = false
+build_time = "minutes"
+requires_writable_src = false
+build = ["./build"]
+consumer_note = "LibRaw 0.22.3 static library (arm64-v8a, armeabi-v7a, x86_64) + public headers for DNG decoding."
+
+[[artifact]]
+path = "artifact/lib/arm64-v8a/libraw.a"
+from = "src/bin/lib/arm64-v8a/libraw.a"
+sha256 = "031ac453c13071596d0420ee3bf51c859fe1b294da38bb2697e9a2ba476bba49"
+
+[[artifact]]
+path = "artifact/lib/armeabi-v7a/libraw.a"
+from = "src/bin/lib/armeabi-v7a/libraw.a"
+sha256 = "66b4cb3897d9ee57f310d105b250f5b918fe02b25bdcb37c3332ff6b06e72e4d"
+
+[[artifact]]
+path = "artifact/lib/x86_64/libraw.a"
+from = "src/bin/lib/x86_64/libraw.a"
+sha256 = "1e97ce544e107cb4f3aa00c2dc24715e3257c6ccb87b8bdfcca065a522e4f0d2"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw.h"
+from = "src/bin/include/libraw/libraw.h"
+sha256 = "48b3048304f42266ddb5bb5068f69427c249d574f80d8423387906d44bcae27d"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_alloc.h"
+from = "src/bin/include/libraw/libraw_alloc.h"
+sha256 = "e070165e315ee222114a2483d55563228cf4298c902e419f73b16cb4a75a9650"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_const.h"
+from = "src/bin/include/libraw/libraw_const.h"
+sha256 = "77f83993ba6fe3ec67baba0f8c9d10d333aa0c1e3463cd1e861c4477aeded8a2"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_datastream.h"
+from = "src/bin/include/libraw/libraw_datastream.h"
+sha256 = "382a77b9d9f3c595ee4248bbe81f44a0a548c22bf9f2bccfdbc64ce95a3d2dfd"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_internal.h"
+from = "src/bin/include/libraw/libraw_internal.h"
+sha256 = "50a814b8f5d8308d57d31aa616f239215042f3d4befea50c9a8af983f4bf9c27"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_types.h"
+from = "src/bin/include/libraw/libraw_types.h"
+sha256 = "294f6d0c904d017d4b047fd30890e16dbd4a6b7665911b5aa1b99df7bde0aa20"
+
+[[artifact]]
+path = "artifact/include/libraw/libraw_version.h"
+from = "src/bin/include/libraw/libraw_version.h"
+sha256 = "e9b0acb51d512928fa0b9c2c5fe4ba04b7eeb2286ed6dff6ed550748f9be99be"

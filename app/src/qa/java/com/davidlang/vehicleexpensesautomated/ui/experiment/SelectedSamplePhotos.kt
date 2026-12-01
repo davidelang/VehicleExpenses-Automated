@@ -94,6 +94,9 @@ object SelectedSamplePhotos {
         "PXL_20260809_094107925.jpg",
     )
 
+    /** Multi-scale det all-domain coverage set: Pump + Dash + Expense. */
+    val MULTI_SCALE_ALL: List<String> = PUMP + DASH + EXPENSE
+
     /**
      * Multi-scale det selected sample: dash coverage only.
      */

@@ -1,11 +1,6 @@
-@file:Suppress("DEPRECATION")
-
 package com.davidlang.vehicleexpensesautomated.data.sync
 
-import android.accounts.Account
 import android.content.Intent
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.services.sheets.v4.Sheets
@@ -14,48 +9,42 @@ import javax.inject.Singleton
 
 @Singleton
 class GoogleSheetsAuth @Inject constructor(
-    private val legacy: GoogleLegacySignIn,
+    private val googleOAuthClient: GoogleOAuthClient,
 ) {
-    fun getSignInClient(): GoogleSignInClient = legacy.signInClient(SHEETS_SCOPE)
+    fun signInIntent(loginHint: String? = null): Intent =
+        googleOAuthClient.buildSignInIntent(listOf(SHEETS_SCOPE), loginHint)
 
     /** Sheets plus Drive file and readonly browse, for the spreadsheet destination sign-in. */
-    fun spreadsheetDestinationSignInClient(): GoogleSignInClient =
-        legacy.signInClient(
+    fun spreadsheetDestinationSignInIntent(loginHint: String? = null): Intent =
+        googleOAuthClient.buildSignInIntent(
             listOf(
                 SHEETS_SCOPE,
                 GoogleDriveAuth.DRIVE_SCOPE,
                 GoogleDriveAuth.DRIVE_READONLY_SCOPE,
             ),
+            loginHint,
         )
 
-    fun spreadsheetDestinationSignInIntent(): Intent =
-        spreadsheetDestinationSignInClient().signInIntent
+    fun getLastAccount(): String? = googleOAuthClient.lastAccountEmail()
 
-    fun getLastAccount(): GoogleSignInAccount? = legacy.lastAccount()
+    suspend fun completeSignIn(data: Intent?): String = googleOAuthClient.completeSignIn(data)
 
-    fun signInIntent(): Intent = getSignInClient().signInIntent
+    fun persistAccountEmail(email: String) = googleOAuthClient.persistEmail(PREFS_SHEETS_ACCOUNT, email)
 
-    fun parseSignInResult(data: Intent?): GoogleSignInAccount = legacy.parseSignInResult(data)
+    fun getPersistedAccountEmail(): String? = googleOAuthClient.persistedEmail(PREFS_SHEETS_ACCOUNT)
 
-    fun persistAccountEmail(email: String) = legacy.persistEmail(PREFS_SHEETS_ACCOUNT, email)
+    fun resolveAccountFromHint(hint: String?): String? =
+        googleOAuthClient.resolveAccountFromHint(hint, PREFS_SHEETS_ACCOUNT)
 
-    fun getPersistedAccountEmail(): String? = legacy.persistedEmail(PREFS_SHEETS_ACCOUNT)
+    fun getUserClientId(): String = googleOAuthClient.getUserClientId()
 
+    fun setUserClientId(id: String) = googleOAuthClient.setUserClientId(id)
 
     fun buildSheetsServiceForAccountName(accountName: String): Sheets {
-        val resolved = legacy.accountFromEmail(accountName)
+        val resolved = resolveAccountFromHint(accountName)
             ?: throw IllegalStateException("No Google account signed in for Sheets")
-        return buildSheetsServiceForAccount(resolved)
-    }
-
-    fun resolveAccount(signInAccount: GoogleSignInAccount?): Account? = legacy.resolveAccount(signInAccount)
-
-    fun resolveAccountFromHint(hint: String?): Account? =
-        legacy.resolveAccountFromHint(hint, PREFS_SHEETS_ACCOUNT)
-
-    private fun buildSheetsServiceForAccount(account: Account): Sheets {
-        val credential = legacy.oauthCredential(SHEETS_SCOPE, account)
-        return Sheets.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), credential)
+        val initializer = googleOAuthClient.bearerRequestInitializer(resolved, SHEETS_SCOPE)
+        return Sheets.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), initializer)
             .setApplicationName("VehicleExpenses-Automated")
             .build()
     }

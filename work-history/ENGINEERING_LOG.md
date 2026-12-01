@@ -12762,3 +12762,479 @@ feature-group: label=''
 ## 2026-11-18 - Unit tests use the JVM org.json jar
 
 - Unit tests use the JVM org.json jar and do not start Robolectric.
+
+## 2026-11-22 - Remove unused rec_numeric and replace Play Services location with LocationManager
+
+- Removed unused `rec_numeric` model from app and `third_party/paddle-models/` (10 `.nb` artifacts and 8 tailor lists remain); replaced Play Services location in `CaptureLocation` with Android `LocationManager` / `LocationManagerCompat`, dropping `play-services-location` and `kotlinx-coroutines-play-services`.
+
+## 2026-11-22 - Replace Google Sign-In and MSAL with AppAuth OAuth 2.0 PKCE
+
+- Replaced proprietary Play Services auth, google-api-client-android, and MSAL (+ DuoSDK repo) with AppAuth OAuth 2.0 PKCE and user-configurable client IDs.
+
+## 2026-11-22 - Pin and build LibRaw under third_party/libraw and remove vendored tree
+
+- Replaced vendored LibRaw 0.21.2 source tree under app/src/main/cpp/libraw with third_party/libraw libpin tracking 0.22.3.
+- Added cross-compilation recipe for arm64-v8a, armeabi-v7a, and x86_64 using host NDK and CMake.
+- Re-wired app/src/main/cpp/CMakeLists.txt to link third_party/libraw/artifact/ and dropped vendored sources.
+
+## 2026-11-22 - Complete OpenCV pin (davidelang/opencv, all 3 ABIs 16KB, source-built JAR)
+
+- Pinned third_party/opencv to https://github.com/davidelang/opencv.git on branch ve-4.10.0 (commit 738353afee48256e55ccf94175760beedb9837c8), dropping patches/0001-skip-android-sdk-when-projects-off.patch.
+- Extended build-android-16k.sh to build all three ABIs (arm64-v8a, armeabi-v7a, x86_64) with 16KB ELF alignment verification, source-compiled opencv-java.jar from generated bindings, resolved ANDROID_HOME via local.properties, and eliminated unverified ant curl download.
+- Made third_party/opencv/artifact/ the single source of truth for Gradle and CMake; removed duplicated prebuilts under app/libs/ and app/src/main/jniLibs/.
+
+## 2026-11-22 - Upgrade rclone to v1.76.0 with host-native build and pinned gomobile
+
+- Upgraded third_party/rclone to davidelang/rclone (ve-photo branch, v1.76.0 baseline).
+- Implemented default host-native build mode in third_party/rclone/build with pinned gomobile and isolated build caches.
+- Removed build-time awk source mutation from build-photo-aar.sh; added strict validation and 16KB ELF alignment verification for all three ABIs.
+
+## 2026-11-23 - Fix qa JNI UnsatisfiedLinkError ($app Name Mangling)
+
+- Changed internal external fun to external fun in NativeImageUtilsQa.kt and ContentExpandUtilsQa.kt to avoid Kotlin $app name mangling in qa JNI symbols.
+
+## 2026-11-23 - Retarget Paddle-Lite pins to clean 4-PR stack and remove overlays
+
+- Retargeted third_party/paddle-opt and third_party/paddle libpin.toml to public 4-PR stack tip aa215f58ad84dce373270bfd70b39ac1645814b1 on track_branch pr-opt-analytic-quant (PR1 #10712, PR2 #10713, PR3 #10714, PR4 #10718).
+- Removed all 48 Paddle-Lite overlay files, 3 Python patchers, apply_patches.sh, apply_int8_patches.sh, run-android-slim.sh, and stale prod_models_host / tailor_models directories.
+- Updated third_party/paddle-opt/build, third_party/paddle/build, and run-android-historical.sh for zero overlays and zero sed mutations using PR1/PR2 CMake flags with Docker and host-native build support.
+- Made third_party/paddle-models/build portable with auto-probing Python paddle environment and documented upstream weights provenance.
+
+## 2026-11-23 - Harden Paddle Build/Test Scripts for Libpin/F-Droid & Rebuild Clean 4-PR Paddle Stack
+
+- Redirected paddle test build outputs, reports, and cached Bionic rootfs into `$SRC/work/` by default in `third_party/paddle/build` and test helpers to eliminate untracked files under `tests/`.
+- Forwarded `OUT="$OUT"` in `tests/ocr_functional/qemu/run.sh` to prevent `build.sh` from writing to tracked test directories.
+- Made `ANDROID_NDK_HOME` resolution in `third_party/paddle/build` and test scripts robust across `ai-coder`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `local.properties`, and direct NDK version dirs.
+- Added offline third-party tarball caching and `PADDLE_OFFLINE=1` / `PADDLE_THIRD_PARTY_TARBALL` support to `paddle-opt/build`, `paddle/build`, and `run-android-historical.sh` for F-Droid compliance.
+- Rebuilt `paddle-opt`, synced `tools/opt` sha256 to `paddle-models`, verified rebuild determinism, and rebuilt `paddle` (arm64-v8a, armeabi-v7a, x86_64) from clean 4-PR stack (`aa215f58ad84dce373270bfd70b39ac1645814b1`).
+
+## 2026-11-24 - Document F-Droid Model Provenance & Verification (third_party/paddle-models/SOURCE.md)
+
+- Documented upstream Apache-2.0 model provenance, URLs, tarball sizes, and SHA-256 digests for detection, recognition, and en_dict.txt in third_party/paddle-models/SOURCE.md.
+- Documented deterministic mono conversion and Paddle-Lite opt pipeline, F-Droid verification/rebuild snippets, and release-shipped vs QA/host-only model scope.
+
+## 2026-11-24 - Test Full Paddle-Lite Stack Rebuild Without Docker (PADDLE_USE_DOCKER=0)
+
+- Fixed host-native wrapper script defects in third_party/paddle-opt/build, third_party/paddle/build, third_party/paddle-models/build, and run-android-historical.sh (clean writable staging, SDK cmake resolution, robust JAVA_HOME, GCC 15 compatibility, and JDK 10+ javah shim).
+- Verified complete host-native rebuild of paddle-opt, paddle-models, and paddle (arm64-v8a, armeabi-v7a, x86_64) on host Ubuntu 26.04 toolchain with unmodified NDK r28c and JDK 17.
+- Verified 18/18 paddle-models outputs are 100% bit-for-bit identical to committed Docker baseline.
+- Verified 16KB ELF alignment, NDK link gates, SO smoke, and QEMU functional OCR on host-built binaries while leaving committed artifact/ binaries and libpin.toml untouched.
+- Documented findings, Debian Bookworm F-Droid buildserver requirements, and external download URLs in dev-ai-interaction/research/paddle-nodocker-test-20261124.md.
+
+## 2026-11-24 - Dual-Safe F-Droid Cleanups, VE Pin Path Hygiene & Environment Setup Refresh
+
+- Disabled AGP Google-encrypted DependencyInfoBlock (includeInApk = false, includeInBundle = false) in app/build.gradle.kts for F-Droid APK compatibility.
+- Made soStamp8 in app/build.gradle.kts tolerate single-ABI F-Droid builds while remaining bit-identical (so1b757660) when all 3 ABIs are present.
+- Removed hardcoded /home/dlang/... paths from VE pin build/test scripts (third_party/{extractmail,remotetable,paddle-models,paddle-opt,paddle}/build and verify-rebuild), cleanly resolving ANDROID_HOME from env/local.properties and Python < 3.14 via PADDLE_PY and PATH.
+- Cleaned personal path references from third_party/{paddle-models,paddle-opt,opencv}/SOURCE.md.
+- Refreshed docs/ENVIRONMENT_SETUP.md: removed app-feature doc references, updated pre-pin tables to current libpin architecture, documented offline JDK flag, and added dual Play Store vs F-Droid release build commands.
+
+## 2026-11-24 - Remove +so Stamp Suffix from versionName in app/build.gradle.kts
+
+- Removed '+so<stamp>' suffix from android.defaultConfig.versionName and BuildConfig.VERSION_NAME in app/build.gradle.kts so versionName matches raw git describe output (build_app / F-Droid metadata contract).
+- Preserved internal BuildConfig.PADDLE_SO_* fingerprint fields for QA experiment reporting and debug stores.
+
+## 2026-11-24 - Implement ARM64 Hardware FP16 Kernels & Union-Tailored Runtime for v5/v6
+
+- Implement missing ARM kFP16 kernels (clip, erf, reduce_mean, layer_norm) in Paddle-Lite.
+- Re-compile v5/v6 armv8 models and verify zero mid-graph kFloat fallback kernels.
+- Build union-tailored arm64-v8a runtime, pass tests and gates, and benchmark real ARM64 fp16 RAM curve.
+
+## 2026-11-24 - QA Multi-Scale Det (Full+Stripes) & Rec A/B Columns
+
+- Implemented ExperimentMemSampler and ExperimentModelRegistry in app/src/qa/ for sideloaded detector and recognizer model discovery, dynamic dictionary and digit index resolution, and peak RAM sampling.
+- Expanded MultiScaleDetRunner and ExperimentMultiScaleDetScreen with Pump, Dash, and Expense coverage, horizontal stripe tiling with connected-component max-merge, and multi-model detector columns.
+- Added dynamic sideloaded recognition model columns to ExperimentPumpScreen and ExperimentAlignmentScreen.
+- Created push_exp_models.sh helper for ADB model deployment across armv8 (fp16) and x86_64.
+
+## 2026-11-25 - x86 Buffer Reuse & Tiled Conv, Larger PP-OCRv5/v6 Models, Apples-to-Apples Pump Timing & QA Polish
+
+- Enable memory_optimize_pass on TARGET(kX86) and row-tile im2col/col2im GEMM workspaces in Paddle-Lite x86 conv2d and conv2d_transpose kernels.
+- Rebuild x86_64 runtime, recompile x86_64 models, verify numerical parity and measure x86_64 RAM reduction.
+- Convert and benchmark larger PP-OCRv6_medium_det, PP-OCRv5_server_det, and PP-OCRv6_{small,medium}_rec for armv8 FP16 and x86_64.
+- Reuse persistent SideloadedRecSession in ExperimentPumpScreen, add 4096x4096 geometry and tall-stripe guard in MultiScaleDetRunner, and update push_exp_models.sh.
+
+## 2026-11-25 - Recompile Built-In x86_64 Production v3 Models with memory_optimize_pass
+
+- Recompiled det_x86_64.nb, rec_v3_x86_64.nb, and QA exp_det_ab copy product_det_x86_64.nb from unmodified seed weights using memory_optimize_pass-enabled opt on TARGET(kX86).
+- Verified 100% numerical parity on det_ram_probe (max=255, sum/nonzero within 0.1%) on expense_magazine, pump_sample, and dash_sample.
+- Confirmed x86_64 VmHWM drops from 526 MB to 170 MB at 1024x1024 and from 2,004 MB to 538 MB at 2048x2048.
+- Verified 100% recognition parity across all test crops on rec_probe and passed QEMU OCR functional gates.
+- Updated third_party/paddle-models/SOURCE.md with x86_64 MemOpt rebuild details.
+
+## 2026-11-25 - Fix orch/todo-{open,append,close} Root Resolution & Split First-Party Libs Backlog
+
+- Fixed orch/todo-open, orch/todo-append, and orch/todo-close to resolve ROOT from checkout root (SCRIPT_DIR/..) when executed from orch/, targeting ROOT/TODO.md and ROOT/work-history temp files.
+- Closed obsolete TODO item referencing first-party-libs-m3-full-migration-roadmap-20260802-plan.md.
+- Appended 5 remaining first-party library items referencing dev-ai-interaction/research/first-party-libs-remaining-20261125.md (live row-db/CLI verification, pure Kotlin extractmail HTML field extraction, Apps Script packaging/docs, standalone CLI packaging, and CLI OAuth/token handoff).
+
+## 2026-11-25 - Multi-Scale Det Seeds-Only Mode & Per-Model DBNet Heatmap Thresholds
+
+- Stripped recognition execution (recognizeRawRot, recHold) from MultiScaleDetRunner.run(), eliminating sharedRecognizerV3 RAM overhead and speeding up detector sweeps.
+- Preserved productDetLandmarks2048 untouched for Alignment.
+- Implemented per-model DBNet heatmap thresholds: product_det/v3 = 0.0f (HEAT_THR_U8_GE1), PP-OCRv6 = 0.20f, PP-OCRv5 = 0.30f, sideload default = 0.30f.
+- Wired thresholds into detectQuadsSquare and detectQuadsHorizontalStripe.
+- Updated reporting: cellJson records det_thresh, 6-bin heat_hist summary, and seed score/u_span/v_span/corners; cellHtml displays thr=%.2f and red/blue quad overlay without OCR text preview; writeManifest/writeSparseHtml reflect seeds-only per-model thresholds.
+
+## 2026-11-25 - Multi-Scale Det Buffer-Reuse Cleanup & ≤1024 PP-OCRv6 Validation Build
+
+- Restored lock-free standing grow-only g_ccLabels (CV_32S) in NativeImageUtils.cpp, eliminating per-call cv::Mat labels(h, w, CV_32S) allocations in nativeProcessHeatmap and nativeProcessHeatmapU8.
+- Added explicit SetPrecision(kUInt8) after ShareExternalMemory in nativeShareTensorInputU8 and nativeShareTensorInputU8Direct.
+- Updated MultiScaleDetRunner.run() to reuse long-lived bufferSetA (master) and bufferSetB (workspace) pre-sized to 4096x4096: zero per-photo BufferSet allocations, direct-to-A.p ingest for photos <= 4096, zero-copy scalePackedU8 + shareTensorInputU8 on workspace.s for square det feeds, removed unused 24 MB heatScratch, and added standing reusable scratch for horizontal stripe and overlay paths.
+- Preserved productDetLandmarks2048 and alignment detection session untouched.
+- Defaulted MultiScaleDetRunner.run() to fast <=1024 validation sweep (sq_224, sq_608, sq_1024) across product_det, PP-OCRv5_mobile_det, and PP-OCRv6 {tiny, small, medium} models, filtering out PP-OCRv5_server_det by default.
+- Added interactive UI toggles in ExperimentMultiScaleDetScreen for full 9 geometries and PP-OCRv5_server_det inclusion.
+- Serialized post_path and input_share_rc in cellJson proving zero-copy uint8 I/O.
+- Updated dev-ai-interaction/research/bufferset-use.md with multi-scale det slice roles.
+
+## 2026-11-25 - ARM64 FP16 row-tiled conv runtime and full multi-scale det matrix
+
+- Staged union-tailored arm64-v8a libpaddle_lite_jni.so (1847960 B) and libpaddle_light_api_shared.so (1831320 B) from sandbox Paddle-Lite commit 0219422d11d79869e908fc71b9787985d5472680. Patch: dev-ai-interaction/research/model_v5_v6_bench/patches/pr-arm-fp16-tiled-conv.patch. armeabi-v7a and x86_64 binaries were not replaced. Sizes and the tiled conv/deconv note are in third_party/paddle/SOURCE.md. Combined light-SO stamp is so2611d90e (project-facts.md still says so45e4733a; this commit does not edit it).
+- QA MultiScaleDetRunner defaults to FULL_GEOMETRIES, including HorizontalStripe(4096, 1024, overlapPx = 256) (stride 768, five strips). PP-OCRv6_medium_det sq_4096 publishes status=skipped. PP-OCRv5_server_det is excluded. ExperimentMultiScaleDetScreen defaults includeLargeGeoms to true and drops the includeV5Server switch. push_exp_models.sh already drops that model and passes bash -n (sandbox only, not committed).
+- QEMU det_ram matrix was not run. David will measure RAM on devices. No RAM drop is claimed. dev-ai-interaction/research/model-v5-v6-arm64-fp16-ram-report-20261124.md was left unchanged.
+- ./third_party/paddle/test against staged artifact/jni: arm64-v8a and x86_64 smoke plus OCR QEMU passed (ABCD12345). The default three-ABI run cannot finish armeabi-v7a here (bwrap uid-map permission denied; no authorized arm device to seed a 32-bit rootfs). Plan: dev-ai-interaction/plans/paddle-arm-fp16-tiled-conv-and-full-v6-matrix-20261125-1833-plan.md.
+
+## 2026-11-26 - ARM64 FP16 depthwise row over-read and malloc-slack NaN
+
+- Started from tiled-conv tip 7025ed4b2 (arm64 stamp so2611d90e). Widen 5x5 depthwise packed rows, drop the odd-kernel pool's extra row, and zero the host malloc tail past the returned payload. Rebuild arm64-v8a only. No QEMU, det_ram_probe, or LD_PRELOAD poison compare. Plan: dev-ai-interaction/plans/paddle-fp16-depthwise-overread-20261125-2036-plan.md.
+
+## 2026-11-26 - ARM64 FP16 depthwise row over-read landed
+
+- Sandbox Paddle-Lite 369cc6cce on 0219422d1: 5x5 s1 win_round is ow_round + 8, 5x5 s2 win_round is ROUNDUP(2 * ow_round + 3, 4), the odd-kernel adaptive pool tail adds one row, and host Malloc zeros only the bytes past the returned payload. Patch: dev-ai-interaction/research/model_v5_v6_bench/patches/pr-arm-fp16-depthwise-overread.patch. conv_depthwise_common_fp16, conv_gemmlike, and conv_impl_fp16.cc were not edited.
+- Rebuilt arm64-v8a only (PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, tailor, union tailor dir). Staged libpaddle_lite_jni.so and libpaddle_light_api_shared.so. Sizes stayed 1847960 B and 1831320 B. armeabi-v7a and x86_64 were not replaced. Combined light-SO stamp is soe6db830a (project-facts.md still says so45e4733a; this commit does not edit it).
+- QEMU, det_ram_probe, and the LD_PRELOAD poison compare were not run. Device runs come after install. Plan: dev-ai-interaction/plans/paddle-fp16-depthwise-overread-20261125-2036-plan.md.
+
+## 2026-11-26 - Bundle experiment OCR models in the qa APK
+
+- Copy the four det and four already-built mono rec `.nb` files into `app/src/{arm64,x86_64}/paddle-models/exp_models/`, LFS the four files at or above 50 MiB, and embed them only in the qa `libpaddle_models` table.
+- Build `en_PP-OCRv5_server_rec` from the official PP-OCRv5 server recognizer (no separate `en_PP-OCRv5_server_rec` publish), mono mean 128 std 127.5, and discover bundled mono rec columns for alignment and pump.
+
+## 2026-11-26 - Bundle experiment OCR models landed
+
+- qa libpaddle_models embeds four det models and five mono rec models for arm64 and x86_64, including en_PP-OCRv5_server_rec built from the official PP-OCRv5_server_rec bundle (no separate en_ server publish). The four files at or above 50 MiB, plus both server-rec nbs, are Git LFS. debug and release do not embed them.
+- discoverRecModels returns those five mono columns ahead of any extra non-rgb sideload. An empty exp_models folder does not add det columns. A sideloaded bundled det id uses the library file.
+- Server-rec tailor kernels were missing (elementwise_pow, sqrt, strided_slice, elementwise_sub fp16). Rebuilt arm64-v8a only from the depthwise tree with the union tailor dir. QEMU was not run. Light SO sha256[:8] is 8b611907.
+
+## 2026-11-26 - Failed recognizer column keeps the photo row
+
+- Plan: dev-ai-interaction/plans/experiment-column-error-keeps-row-20261126-0342-plan.md (cite standard-plan-compliance-block.md)
+- Alignment and pump catch one recognizer column. That column stores an empty score and the exception's first line. The other columns and the photo row still run, and progress advances once per photo. CancellationException still stops the run.
+- recognizeNumeric and recognizeFull put the feed width (mono 1x1x48xW or rgb 1x3x48xW) on that line.
+- With LITE_WITH_LOG off, VoidifyFatal keeps the streamed CHECK text and throws PaddleLiteException. Rebuilt arm64-v8a (tailor) and x86_64 (slim). No QEMU.
+
+## 2026-11-26 - Restore production predictors between qa experiments
+
+- Multi-scale det reloads production tiers 256 and 608 after it releases shared predictors, including a throw during stage 1.
+- Alignment loads that same phone/emulator product dir before the photo loop. Pump still loads it at the start of its run. One dir helper.
+
+## 2026-11-26 - ARM64 FP16 tiled conv QEMU parity and VmHWM
+
+- Re-ran the BEFORE vs AFTER `det_ram_probe` matrix under `qemu-aarch64` (4 threads) after `7025ed4b2`. BEFORE is the parent light SO (`md5 d121b340…`). AFTER is the staged row-tiled arm64 runtime (`md5 0f9b4bca…`).
+- Every paired heatmap matched (`max_abs_diff=0`, same nonzero/max/sum/mean): `PP-OCRv6_medium_det` at 608², 1024², 2048², and 4096×1024 on expense_magazine, pump_sample, and dash_sample; `v3_det`, `PP-OCRv6_tiny_det`, and `PP-OCRv6_small_det` at 2048² and 4096² on the same three images.
+- VmHWM: medium 2048² and 4096×1024 fell from about 2059 MiB to about 1402 MiB. tiny 4096² fell about 390 MiB. small 4096² fell about 580 MiB. v3_det peak did not move (about 354 MiB at 2048², about 1312 MiB at 4096²) while pixels still matched.
+- `PP-OCRv6_medium_det` at 4096² on expense_magazine returned rc=0 (nonzero 3535691, max 255, 5321 MiB). The int32 im2col overflow did not fire. Tables: dev-ai-interaction/research/model-v5-v6-arm64-fp16-ram-report-20261124.md section 4.
+
+## 2026-11-26 - Recognizer width already dynamic; no .nb shipped
+
+- Plan: dev-ai-interaction/plans/rebuild-v6-rec-dynamic-width-20261126-0922-plan.md (cite standard-plan-compliance-block.md)
+- `opt --help` has no shape flag. `NNADAPTER_DYNAMIC_SHAPE_INFO` was not set. No graph edit, no recompile, no bundled `.nb` replacement.
+- Feeds are `x: [-1, 1, -1, -1]` for small, medium, and server (`work/en_PP-OCRv5_server_rec_mono`; `mono/en_PP-OCRv5_server_rec` is absent). No tensor last dim is 160, 320, or 1280. The width constants concatenated onto `shape()` are already `-1` (small `x2paddle_helper_constant_41`, medium `x2paddle_helper_constant_44`, server `x2paddle_helper_constant_6`), same as mobile `x2paddle_helper_constant_3`.
+- Stopped on the plan gate. Did not ship an unchanged `.nb`.
+
+## 2026-11-26 - Dynamic width in elementwise and reshape
+
+- Plan: dev-ai-interaction/plans/paddle-dynamic-width-elementwise-reshape-20261126-1059-plan.md (cite standard-plan-compliance-block.md)
+- Elementwise InferShapeImpl keeps a -1 axis as unknown (both sides -1 stay -1; one side -1 takes the other side) instead of writing 1. Reshape InferShapeImpl reads an int32 or int64 scalar whose dims() are empty. No .nb rebuild. arm64-v8a tailor and x86_64 slim from paddle_lite_fp16_src. No QEMU.
+
+## 2026-11-26 - Dynamic width in elementwise and reshape landed
+
+- Elementwise InferShapeImpl keeps an unknown axis: both sides -1 stay -1, one side -1 takes the other side, and a real 1 still broadcasts. Reshape InferShapeImpl reads an int32 or int64 scalar with empty dims(). Input shape error remains only when there is no static shape and no readable scalar.
+- Rebuilt arm64-v8a (tailor) and x86_64 (slim) from paddle_lite_fp16_src at 369cc6cce plus the uncommitted operator edits. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. armeabi-v7a was not replaced.
+- Staged both ABIs. Byte sizes unchanged (arm64 jni 1914136 B, light 1897496 B; x86 jni 55344 B, light 10614656 B). x86 thin jni bytes matched the previous file. Arm64 light sha256[:8] 622766e1. x86 light sha256[:8] b37540ae. Sizes and the note are in third_party/paddle/SOURCE.md. No .nb file changed. en_PP-OCRv5_mobile_rec and PP-OCRv6_tiny_rec were not touched.
+- Plan: dev-ai-interaction/plans/paddle-dynamic-width-elementwise-reshape-20261126-1059-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-26 - Runtime broadcast and scalar reshape
+
+- Plan: dev-ai-interaction/plans/paddle-rec-broadcast-and-scalar-reshape-20261126-1145-plan.md (cite standard-plan-compliance-block.md)
+- get_broadcast_type fills a -1 axis from the other positive side before the DIM_NOT_MATCH test. Both sides -1 stay -1. An empty reshape shape with a one-element input is a scalar. v6 tiny [T, 1, classes] is read on the real time and class axes. Rebuild arm64-v8a tailor and x86_64 slim from paddle_lite_fp16_src. No QEMU. No .nb.
+
+## 2026-11-26 - Runtime broadcast and scalar reshape landed
+
+- get_broadcast_type takes a positive size for a -1 axis before DIM_NOT_MATCH. Both sides -1 stay -1. A positive mismatch still fatals and names both dimension lists. An empty reshape shape with a one-element input is a scalar.
+- recognizeFull and recognizeNumeric read the class axis at dictionary.size + 1 and the other axis longer than 1, so v6 tiny [T, 1, 6906] walks every time step and [1, T, classes] still uses axis 1. No class axis keeps dims[1] and dims[2], and a failure names the shape.
+- Rebuilt arm64-v8a (tailor) and x86_64 (slim) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. armeabi-v7a was not replaced. No .nb file changed.
+- Staged both arm64 libraries and the x86 light SO. x86 jni bytes unchanged (55344). Arm64 jni 1915544 B, light 1898904 B, sha256[:8] a1f553cd. x86 light 10617728 B, sha256[:8] 71769b72. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-rec-broadcast-and-scalar-reshape-20261126-1145-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - Same-length recognizer residual add
+
+- Plan: dev-ai-interaction/plans/paddle-rec-equal-numel-add-20261127-0144-plan.md (cite standard-plan-compliance-block.md)
+- An elementwise pair with the same positive element count and the same last dim C, whose leading dims multiply to the same T, is a contiguous T*C add with output [1, T, C]. It does not broadcast and does not return DIM_NOT_MATCH. Equal shapes stay as they are. A bias whose element count differs still broadcasts.
+- production() throws, naming the dims, when any dim is negative or the product overflows int64, so mutable_data does not malloc that size. Reshape still skips that product when the input has a negative dim and the shape has one unknown axis.
+- Rebuild arm64-v8a tailor and x86_64 slim from paddle_lite_fp16_src. No QEMU. No .nb. armeabi-v7a is not replaced.
+
+## 2026-11-27 - Same-length recognizer residual add landed
+
+- An elementwise pair with the same positive element count and the same last dim C, whose leading dims multiply to the same T, is a contiguous T*C add with output [1, T, C]. get_broadcast_type returns SAME_NUMEL instead of DIM_NOT_MATCH. Equal shapes stay unchanged, so two [1, T, C] tensors stay [1, T, C]. A bias with a different element count still broadcasts.
+- production() throws, naming the dims, when any dim is negative or the product overflows int64. mutable_data calls production() before ResetLazy, so that size is not malloc'd. Reshape does not call production() when the input has a negative dim and the shape has one unknown axis.
+- Host check: [24, 24, 120] + [576, 1, 120], [23, 23, 192] + [529, 1, 192], and [1, T, C] + [T, 1, C] add the contiguous elements and do not return DIM_NOT_MATCH. A negative dim and an overflowing product throw and name the dims.
+- Rebuilt arm64-v8a (tailor) and x86_64 (slim) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. armeabi-v7a was not replaced. No .nb file changed.
+- Staged both arm64 libraries and the x86 light SO. x86 jni bytes unchanged (55344). Arm64 jni 1918488 B, light 1901848 B, sha256[:8] ea6714fe. x86 light 10622368 B, sha256[:8] 189ae388. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-rec-equal-numel-add-20261127-0144-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - v5 server rec squeeze keeps rank 3
+
+- Plan: dev-ai-interaction/plans/paddle-v5-server-squeeze-rank-20261127-1103-plan.md (cite standard-plan-compliance-block.md)
+- An empty squeeze still drops size-1 dims, but keeps a leading 1 when removing it would leave rank less than 3. [1, C, 1, W] stays [1, C, W] so perm [0, 2, 1] can return [1, W, C]. A squeeze that names its axes is unchanged. v5 mobile's last squeeze stays axis=[2].
+- The ARM transpose fatal still throws when the rank and the permutation differ, and the message names the input dims and the axis list. It does not invent a permutation.
+- Rebuild arm64-v8a tailor and x86_64 slim from paddle_lite_fp16_src. No QEMU. No .nb. armeabi-v7a is not replaced.
+
+## 2026-11-27 - v5 server rec squeeze keeps rank 3 landed
+
+- An empty squeeze still drops size-1 dims, and keeps dim 0 when dim 0 is 1 and dropping every size-1 dim would leave rank less than 3. [1, C, 1, W] becomes [1, C, W]. [1, C, H, W] with H greater than 1 still drops only the leading 1. A named axis list, including axis=[0] and axis=[2], is unchanged. v5 mobile's last squeeze stays axis=[2].
+- A following transpose perm=[0, 2, 1] on [1, C, W] is [1, W, C]. The ARM transpose check still throws when the rank and the permutation differ. The message keeps "axis size is not match to input dims" and adds the input dims and the axis list. It does not invent a permutation.
+- Host check of that shape rule: [1, 120, 1, 320] -> [1, 120, 320], [1, 120, 8, 320] -> [120, 8, 320], axis [0] and axis [2] unchanged, and perm [0, 2, 1] of [1, 96, 40] is [1, 40, 96].
+- Rebuilt arm64-v8a (tailor) and x86_64 (slim) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. armeabi-v7a was not replaced. No .nb file changed.
+- Staged both arm64 libraries and the x86 light SO. x86 jni bytes unchanged (55344). Arm64 jni 1919000 B, light 1902360 B, sha256[:8] ca8f527a. x86 light 10622368 B, sha256[:8] 9e6a6911. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v5-server-squeeze-rank-20261127-1103-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - v6 tiny 1x5 depthwise stays 1x5
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-depthwise-1x5-20261127-1401-plan.md (cite standard-plan-compliance-block.md)
+- FP16 depthwise keeps the fast kernels only for a square 3x3 with equal strides, and a square 5x5 whose strides are both 1 or both 2. Every other shape, including kh 1 kw 5 and a 3x3 whose height stride differs from its width stride, packs kh*kw weights and calls conv_depthwise_common. A 1x5 does not call conv_depthwise_5x5s1_fp16 and does not fatal.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - v6 tiny 1x5 depthwise stays 1x5 landed
+
+- FP16 depthwise keeps the fast kernels for a square 3x3 with equal strides and a square 5x5 whose strides are both 1 or both 2. Every other shape packs kh*kw weights and calls conv_depthwise_common. A 1x5 does not call conv_depthwise_5x5s1_fp16 and does not fatal. conv_depthwise_common uses strides[0] as height and strides[1] as width, so a 3x3 with stride [2, 1] uses height stride 2 and width stride 1.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. Arm64 jni 1919128 B, light 1902488 B, sha256[:8] 99706cd1. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-depthwise-1x5-20261127-1401-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - v6 tiny non-square depthwise uses a scalar loop
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-scalar-depthwise-20261127-1501-plan.md (cite standard-plan-compliance-block.md)
+- FP16 conv_depthwise_common computes a non-square kernel, or a kernel whose height stride differs from its width stride, with a scalar loop over the original [oc, 1, kh, kw] filter. Square 3x3 and square 5x5 with equal strides stay on DepthwiseConv. A 1x5 and a 3x3 with stride [2, 1] do not call the packed assembly.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - v6 tiny non-square depthwise uses a scalar loop landed
+
+- A non-square FP16 depthwise kernel, and a kernel whose height stride differs from its width stride, is computed in conv_depthwise_common by a scalar loop over the original [oc, 1, kh, kw] filter. It does not call the packed assembly. Taps outside the input are zero. Bias is added when present. Square 3x3 and square 5x5 with equal strides stay on DepthwiseConv.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. Arm64 jni 1920920 B, light 1904280 B, sha256[:8] 6adb8570. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-scalar-depthwise-20261127-1501-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - v6 tiny GELU constants read as fp16
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-gelu-constants-20261127-1548-plan.md (cite standard-plan-compliance-block.md)
+- FP16 elementwise add, multiply, and divide convert a kFloat input with fp32_to_fp16 before the kernel reads it. A kFP16 input is not converted again. A one-element 0.5, 1.0, or 1.4142135 is the real half value, not the low 16 bits of the float.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - v6 tiny GELU constants read as fp16 landed
+
+- FP16 elementwise add, multiply, and divide convert a kFloat input with fp32_to_fp16 before the kernel reads it. A kFP16 input is not converted again. A one-element 0.5 scales a multiply by one half, a one-element 1.0 adds one, and a one-element 1.4142135 divides by about 1.414. The low 16 bits of those float32 constants are not used as half values.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. Arm64 jni 1922840 B, light 1906200 B, sha256[:8] cf89af76. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-gelu-constants-20261127-1548-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - Name the first v6 tiny op that writes NaN
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-first-nan-20261127-1645-plan.md (cite standard-plan-compliance-block.md)
+- No kernel change. With LITE_NAN_TRACE unset, RuntimeProgram::Run does not scan tensors. With it set, the first output that contains a NaN or an Inf prints one stderr line (instruction index, op type, output name, shape, precision, element index, and whether each input was already bad) and later ops are not scanned. Values are not changed and nothing is thrown.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - Name the first v6 tiny op that writes NaN landed
+
+- With LITE_NAN_TRACE unset, RuntimeProgram::Run does not scan tensors. With it set, the first kFloat or kFP16 output that contains a NaN or an Inf prints one stderr line (instruction index, op type, output name, shape, precision, element index, and whether each input was already bad) and later ops are not scanned. Values are not changed and the trace does not throw.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. The phone loads libpaddle_lite_jni.so, which does not depend on the light SO, so the trace is in both. Arm64 jni 1925528 B, light 1908888 B, sha256[:8] a13cf053. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-first-nan-20261127-1645-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - LITE_NAN_TRACE walks sliced outputs
+
+- FirstBadElement no longer takes the byte length as memory_size_ minus offset_. A sliced or shared tensor whose offset is larger than memory_size_ is scanned from data() for dims elements, so the stderr line is the first NaN or Inf. Values are not changed and the trace does not throw.
+
+## 2026-11-27 - Keep v6 tiny in fp16 and decode CTC in JNI
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-fp16-ctc-20261127-2043-plan.md (cite standard-plan-compliance-block.md)
+- batch_norm joins the fp16 weight list. The fp16 kernel reads scale, bias, mean, and variance as fp16 and folds the inverse-std in fp16.
+- Recognizer CTC argmax moves into JNI. Java receives the decoded text, not getFloatData.
+- The experiment recognizer turns the existing LITE_NAN_TRACE scan on for its Run. The line is appended to that column's discovery_debug. A production rec run does not scan.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - v6 tiny fp16 batch_norm and JNI CTC landed
+
+- The fp16 batch_norm kernel reads scale, bias, mean, and variance as fp16 and folds the inverse-std in fp16. Recognizer CTC stays in JNI. Java receives the decoded text, not getFloatData. The experiment recognizer turns the scan on for its Run. The one LITE_NAN_TRACE line is appended to that column's discovery_debug. A production rec run does not scan.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU, det_ram_probe, and paddle_ocr_qemu were not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. Arm64 jni 1934744 B, light 1910936 B, sha256[:8] af051b2f. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-fp16-ctc-20261127-2043-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-27 - Record batch_norm values at the first non-finite element
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-values-20261127-2152-plan.md (cite standard-plan-compliance-block.md)
+- When the trace is open and batch_norm y contains a NaN or an Inf, the one LITE_NAN_TRACE line also names the kernel and the values at that element. The fold and the scale() call stay as they are. A production rec run does not scan.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-27 - batch_norm values on the first NaN line landed
+
+- When the trace is open and batch_norm y contains a NaN or an Inf, the one LITE_NAN_TRACE line names the kernel and the values at that element. The fold and scale() are unchanged. A production rec run does not scan. A later op does not get a second line.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU was not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. The phone loads libpaddle_lite_jni.so. Arm64 jni 1938072 B, light 1914392 B, sha256[:8] 0318931a. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-values-20261127-2152-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-28 - Fold v6 tiny batch_norm in scalar float
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-fold-20261128-0126-plan.md (cite standard-plan-compliance-block.md)
+- The fp16 batch_norm PrepareForRun reads scale, bias, mean, and variance as fp16, folds each channel with the float formula, and stores fp16. Run still calls scale() with that pair. The trace line stays as it is.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-28 - v6 tiny fp16 batch_norm fold landed
+
+- The fp16 batch_norm prepare fold reads scale, bias, mean, and variance as fp16, applies the float formula, and stores fp16. Run still calls scale() with that pair. The trace line is unchanged.
+- Rebuilt arm64-v8a (tailor) from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1, PADDLE_PY=work/py312/python, tailor dir work/tailor_union. PADDLE_SKIP_SO_SMOKE=1 and PADDLE_SKIP_OCR_QEMU=1. QEMU was not run. x86_64 and armeabi-v7a were not replaced. No .nb file changed.
+- Staged both arm64 libraries. The phone loads libpaddle_lite_jni.so. Arm64 jni 1938072 B, light 1914392 B, sha256[:8] 69904875. Sizes are in third_party/paddle/SOURCE.md.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-fold-20261128-0126-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-28 - Ship the fp16 batch_norm fold the tailor keeps
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-fold-ship-20261128-1111-plan.md (cite standard-plan-compliance-block.md)
+- The fp16 batch_norm PrepareForRun stays above the paddle namespace close. It reads scale, bias, mean, and variance as fp16, folds each channel with the float formula, and stores fp16. Run still calls scale() with that pair.
+- Rebuild arm64-v8a tailor from paddle_lite_fp16_src. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. No QEMU. No .nb. armeabi-v7a and x86_64 are not replaced.
+
+## 2026-11-28 - Stage the arm64 libraries with the fp16 fold
+
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-fold-stage-20261128-1257-plan.md (cite standard-plan-compliance-block.md)
+- Stage the already-built tailor arm64 libraries. Light sha256[:8] 41bac46e and jni sha256[:8] cbd43928 replace 69904875. The fp16 batch_norm fold is above the namespace close. No tailor rebuild. No .nb.
+
+## 2026-11-28 - Staged the arm64 fp16 batch_norm fold libraries
+
+- Staged both arm64 libraries from the existing tailor build. The phone loads libpaddle_lite_jni.so. Light sha256[:8] 41bac46e, jni sha256[:8] cbd43928, replacing 69904875. Both differ from the file in 219cf3450 outside offsets 736-755. Sizes are in third_party/paddle/SOURCE.md.
+- The fp16 batch_norm fold is above the namespace close. No tailor rebuild. No .nb. x86_64 and armeabi-v7a were not replaced. QEMU was not run.
+- Plan: dev-ai-interaction/plans/paddle-v6-tiny-bn-fold-stage-20261128-1257-plan.md (cite standard-plan-compliance-block.md)
+
+## 2026-11-28 - Alignment extra columns are v6 tiny on each bundled det
+
+- Plan: dev-ai-interaction/plans/align-v6-tiny-on-v5-v6-dets-20261128-1733-plan.md (cite standard-plan-compliance-block.md)
+- Alignment keeps Paddle raw seed and Paddle deskew on product_det and the production recognizer. Each later column is one bundled v5/v6 det at 2048 with PP-OCRv6_tiny_rec for the odometer read. Pump and productDetLandmarks2048 stay as they are.
+
+## 2026-11-28 - Alignment and pump rec-by-det columns
+
+- Plan: dev-ai-interaction/plans/align-pump-rec-det-matrix-20261128-2006-plan.md (cite standard-plan-compliance-block.md)
+- Alignment keeps Paddle raw seed and Paddle deskew, then eight raw-seed columns: en_PP-OCRv5_mobile_rec and PP-OCRv6_small_rec, each on product_det, PP-OCRv5_mobile_det, PP-OCRv6_tiny_det, and PP-OCRv6_small_det. Each column detects itself. Landmark text stays on the landmark-alphabet reader. Pump schedules Set rot-G-- plus those two recognizers on the same four dets and PP-OCRv6_medium_det. A non-production pump det loads through loadExperimentDetTiers and uses detThreshForModel. v6 tiny rec, v6 medium rec, and v5 server rec stay unopened.
+
+## 2026-11-29 - Sweep G-- vertical multipliers inside each column
+
+- Plan: dev-ai-interaction/plans/g-minus-minus-vert-sweep-20261129-0323-plan.md (cite standard-plan-compliance-block.md)
+- Alignment seed columns still detect once at 0.40. Each then reads raw and bin trials at 0.20, 0.30, 0.40, 0.50, and 0.60. The harness odometer stays the 0.40 read. Those five digit strings are stored on the column under the vert names.
+- Pump rot-G-- flows still detect once. They recognize at 0.14, 0.24, 0.34, 0.44, and 0.54. Classified cost and volume stay the 0.34 candidates. Every vert's candidates stay in the column JSON, labeled with that vert.
+- Deskew, multi-scale det (0.34), and Fill (0.40) are unchanged. SET_G_ROT_VERT_FACTORS stays 0.34. Column counts stay 10 and 11.
+- alignment_deep_analysis.py and pump_deep_analysis.py print the existing center tables, then one accuracy table per vert. A vert that was not stored is a gap.
+
+## 2026-11-29 - Export rec-decode JNI on x86_64 and armeabi-v7a
+
+- Plan: dev-ai-interaction/plans/x86-v7-paddle-rec-decode-jni-20261129-0708-plan.md (cite standard-plan-compliance-block.md)
+- EnableLiteNanTrace, DisableLiteNanTrace, and TakeLiteNanTraceLine are marked LITE_API in paddle_lite_fp16_src so the x86 light library exports the same flag RuntimeProgram::Run reads.
+- Rebuild x86_64 slim thin-jni and armeabi-v7a tailor from that tree. PADDLE_USE_DOCKER=0, PADDLE_OFFLINE=1. Both jni libraries export the three PaddleRecDecode natives. The x86 light library exports the three LITE_API functions. Arm64 is not rebuilt. No .nb is replaced.
+
+## 2026-11-29 - One-direction nine-sample G-- vert windows
+
+- Plan: dev-ai-interaction/plans/g-vert-one-direction-20261129-1653-plan.md (cite standard-plan-compliance-block.md)
+- Alignment still detects once at 0.40. Production raw seed stores 0.40, 0.425, 0.45, 0.475, 0.50, 0.525, 0.55, 0.575, 0.60. product_det and PP-OCRv6_tiny_det with PP-OCRv6_small_rec store 0.20 through 0.40 step 0.025. The other six seed columns store 0.30 through 0.50 step 0.025, with 0.40 in the middle. The published odometer stays the 0.40 read. Deskew stores no vert keys.
+- Pump rot-G-- no longer builds PP-OCRv6_medium_det. PP-OCRv6_small_det and PP-OCRv6_tiny_det with PP-OCRv6_small_rec store 0.14 through 0.34 step 0.025. Production and the other six pairs store 0.24 through 0.44 step 0.025, with 0.34 in the middle. Classified cost and volume stay the 0.34 candidates.
+- A 0.025 step keeps its own name (0.425, 0.165). The published tokens stay 0.40 and 0.34. alignment_deep_analysis.py and pump_deep_analysis.py print one exact+relax header per stored grid.
+
+## 2026-11-30 - Pump rot-G-- hundredths around each peak
+
+- Plan: dev-ai-interaction/plans/pump-vert-hundredths-20261130-0206-plan.md (cite standard-plan-compliance-block.md)
+- Pump rot-G-- is production plus en_PP-OCRv5_mobile_rec on product_det, PP-OCRv5_mobile_det, PP-OCRv6_tiny_det, and PP-OCRv6_small_det. PP-OCRv6_small_rec and PP-OCRv6_medium_det are not scheduled.
+- Production and product_det store 0.31 through 0.37 step 0.01 and classify at 0.34. PP-OCRv5_mobile_det stores 0.34 through 0.39 and classifies at 0.37. PP-OCRv6_tiny_det and PP-OCRv6_small_det store 0.24 through 0.29 and classify at 0.27. The classified sample is one of the stored hundredths.
+- Alignment still opens PP-OCRv6_small_rec. pump_deep_analysis.py is unchanged.
+
+## 2026-11-30 - Confirm tiny det and v5 rec
+
+- Plan: dev-ai-interaction/plans/confirm-tiny-det-v5-rec-20261130-0651-plan.md (cite standard-plan-compliance-block.md)
+- Alignment Run Test is Paddle raw seed, Paddle deskew, and Paddle raw seed [PP-OCRv6_tiny_det + en_PP-OCRv5_mobile_rec]. Both seed columns read only vertical 0.40. Deskew stays one unswept read. Production raw uses productDetLandmarks2048. The tiny column uses modelDetLandmarks2048. Landmark text stays on the production landmark reader.
+- Pump Run Test is Set rot-G-- and Set rot-G-- [PP-OCRv6_tiny_det + en_PP-OCRv5_mobile_rec]. Production reads and classifies only 0.34. The tiny flow reads and classifies only 0.27. Both keep pad p54 and letterbox 224 and 608. Labels are _g0.34 and _g0.27.
+- Tiny pump det predictors are created once per run. Each photo points the active tiers at them and points back at the loadProductionModels predictors. Neither point calls createPaddlePredictor. The seed-ink probe still runs SEED_INK_PROBE_FLOWS only.
+
+## 2026-11-30 - Landmark diff production det vs tiny det
+
+- Plan: dev-ai-interaction/plans/landmark-diff-tiny-det-20261130-0731-plan.md (cite standard-plan-compliance-block.md)
+- The alignment screen button Landmark diff reads each stored reference and each experiment_photos dash image once. productDetLandmarks2048 and modelDetLandmarks2048 (PP-OCRv6_tiny_det) both run at vertical 0.40 on that same gray image. The production landmark reader stays. The tiny threshold stays detThreshForModel.
+- References decode at full resolution, go through rotateImageIfRequired, then the long-edge 2048 scale. Dash photos use ingestFromFile at probed size. The job writes landmark_diff_<timestamp>.json and .txt. It does not save vehicles or write alignment_results_.
+- A missing PP-OCRv6_tiny_det bundle is named on the button and writes no landmark_diff_ file. loadProductionModels runs once per job. The 2048 sessions are not released between images.
+
+## 2026-11-30 - Production OCR is tiny det + v5 rec
+
+- Plan: dev-ai-interaction/plans/play-production-tiny-det-v5-rec-20261130-0913-plan.md (cite standard-plan-compliance-block.md)
+- Debug, release, and Play embed PP-OCRv6_tiny_det and en_PP-OCRv5_mobile_rec on arm64 (fp16) and x86_64 (fp32) only. armv7 debug and release embed no OCR model. Play abiFilters are arm64-v8a and x86_64.
+- loadProductionModels() with no directory loads that pair, the v5 dictionary plus one space, decimal classes 1-10 and 76, and heat 0.20. Fill pump vertical is 0.27. A missing file does not fall back to rec_v3.
+- Qa still embeds the pin det and rec_v3 plus the experiment list. loadProductionModels(forceProdDir) of the pin directories loads that pair, en_dict.txt, decimal class 93, and heat u8>=1. Those jobs restore the tiny pair when they return.
+
+## 2026-11-30 - Pin production tiny det and v5 rec for armv7
+
+- Plan: dev-ai-interaction/plans/pin-production-tiny-det-v5-rec-armv7-20261130-1132-plan.md (cite standard-plan-compliance-block.md)
+- Push the paddle fork tip that contains the four fp16 commits and the dirty runtime diff. Point the paddle pin at that tip. The build stays a zero-overlay build.
+- Opt PP-OCRv6_tiny_det and en_PP-OCRv5_mobile_rec from the classic seeds for arm64 fp16, armv7 fp32, and x86_64 fp32. Grow the armv8 and armv7 tailor lists. Rebuild the three libraries from that tip.
+- Debug, release, and Play embed that pin pair on all three ABIs. Play abiFilters include armeabi-v7a. armv7 debug and release read that pair.
+
+## 2026-11-30 - Pin paddle sha for production OCR and armv7
+
+- Plan: dev-ai-interaction/plans/pin-paddle-sha-production-armv7-20261130-1521-plan.md (cite standard-plan-compliance-block.md)
+- Executor starting on fdroid-compatibility at a52811fa. Pin sha 3286394e, production pair on all three ABIs, rebuild the three libraries.
+
+## 2026-12-01 - F-Droid listing metadata
+
+- English fastlane page and fdroid/com.davidlang.vehicleexpensesautomated.yml for versionCode 39, from-source build of commit 7457cdd3a. Nothing published.
+
+## 2026-12-01 - Translate outstanding app strings
+
+- Filled the locale catalog for the new multi-scale detection sentences, the OAuth client id labels, and the AppAuth library line.
+- Removed catalog rows whose English is no longer in the app. Format tokens match, and ./scripts/i18n-outstanding is empty.
+
+## 2026-12-01 - Per-flavor store versionCodes
+
+- app/versionCode.txt is now the release base. app/build.gradle.kts gives each product flavor versionCode base*10 + digit: play 0, armv7 1, arm64 2, x86_64 3 (4-9 reserved). With base 39: play 390, armv7 391, arm64 392, x86_64 393.
+- build_app --play still bumps the base and records the base; build_app/play-publish are being updated separately in canon. Finishing dev-ai-interaction/plans/fdroid-metadata-20261201-0315-plan.md after review-1 of 4ed61d99f.
+
+## 2026-12-01 - F-Droid metadata: one build entry per ABI
+
+- fdroid/com.davidlang.vehicleexpensesautomated.yml has three Builds entries, gradle [armv7], [arm64], [x86_64], each with one unsigned APK as output and versionCode 391/392/393 from commit 753d31c53 (versionName v0.99-146-g753d31c53). CurrentVersionCode 393. Fixes the two review-1 problems on 4ed61d99f.
+- Changelog renamed to changelogs/393.txt (fdroidserver reads <CurrentVersionCode>.txt). Categories Finance Manager, Navigation (Money is not in the current fdroiddata categories; fdroid lint fails on it).
+- Verified: release assembles at 753d31c53; each output path matches one APK with the expected aapt2 versionCode; play merged manifest 390.
+
+## 2026-12-01 - versionCode gradle code matches the canon kit
+
+- app/build.gradle.kts follows the canon 5147fc3 kit snippet (versionCode policy, synced into this tree with play-publish --next-base): val versionBase with require(1..210_000_000), defaultConfig.versionCode = versionBase * 10, each ABI flavor versionBase * 10 + digit; comment names play-publish --next-base. Store versionCodes unchanged (play 390, armv7 391, arm64 392, x86_64 393).
+
+## 2026-12-01 - history rewrite redo (backup tag backup-fdroid-compatibility kept)
+
+- Branch fdroid-compatibility, reference backup-fdroid-compatibility (5b3810060).
+
+## 2026-12-01 - reset to 3b9ce3c78 done
+
+- Reset to merge-base with master; log kept; infra kept: 100 path(s).
+
+## 2026-12-01 - AppAuth replaces Google Sign-In and MSAL
+
+- Sheets and Drive sign-in use OAuth 2.0 PKCE. Location still uses Play Services.
+
+## 2026-12-01 - LocationManager and the F-Droid library pins
+
+- Location uses LocationManager. LibRaw, OpenCV, rclone, and the Paddle pins, including the production PP-OCRv6 tiny detector and en v5 recognizer, land together with the screens that call them.
+
+## 2026-12-01 - Per-flavor version codes and the F-Droid listing
+
+- Store versionCode is the base in app/versionCode.txt times ten, plus a digit for Play and each ABI. The base is 40. Dependency metadata is off, and versionName no longer carries the paddle SO stamp. The English fastlane page, three-entry F-Droid metadata (391, 392, 393), and the catalog updates land with that packaging.
+
+## 2026-12-01 - PR prepared for fdroid-compatibility
+
+- Local PR: dev-ai-interaction/PRs/PR-fdroid-compatibility.md. Original tip remains backup-fdroid-compatibility.
+
+## 2026-12-01 - F-Droid listing names this branch's release revision
+
+- The recipe's commit and version fields follow the release revision on fdroid-compatibility. Later development commits do not need a new recipe. The next published version does.
+
+## 2026-12-01 - F-Droid recipe retargeted
+
+- fdroid/com.davidlang.vehicleexpensesautomated.yml now name 4370bbe298d0 (v0.99-85-ge65ec3eb3), already on this branch; versionCode base 40 unchanged.

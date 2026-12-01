@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build amd64/linux Paddle-Lite light SO from the same pin + patches as Android.
+# Build amd64/linux Paddle-Lite light SO from the same pin as Android.
 # Output: third_party/paddle/artifact/linux-x86_64/libpaddle_light_api_shared.so
 #         (and copy under scratch for heatmap stage host)
 set -euo pipefail
@@ -21,22 +21,15 @@ fi
 echo "Building Linux light via $IMAGE …"
 docker run --rm \
   -v "$SRC:/pin-src:ro" \
-  -v "$PIN/patches:/patches:ro" \
-  -v "$PIN/patches-int8:/patches-int8:ro" \
-  -v "$PIN/scripts/apply_patches.sh:/apply_patches.sh:ro" \
-  -v "$PIN/scripts/apply_int8_patches.sh:/apply_int8_patches.sh:ro" \
   -v "$OUT:/output" \
   -e "PADDLE_ALLOW_FAST_MATH=${PADDLE_ALLOW_FAST_MATH:-0}" \
   "$IMAGE" \
   bash -c 'set -euo pipefail
     rm -rf /workspace/Paddle-Lite
-    # copy pin (not link) so patches can write
     cp -a /pin-src /workspace/Paddle-Lite
     cd /workspace/Paddle-Lite
     git config --global --add safe.directory /workspace/Paddle-Lite || true
     # third-party deps (pin tree often omits unpacked third-party/)
-    # Preserve pin flatbuffers pre-build (DENSE_TENSOR) across tarball fetch — same as
-    # run-android-historical.sh.
     FBS_SAVE=""
     if [[ -d third-party/flatbuffers/pre-build ]]; then
       FBS_SAVE=$(mktemp -d)
@@ -57,17 +50,6 @@ docker run --rm \
       cp -a "$FBS_SAVE/pre-build" third-party/flatbuffers/pre-build
       rm -rf "$FBS_SAVE"
       echo "restored pin flatbuffers pre-build over tarball"
-    fi
-    # Prefer full publish (with_extra calib kernels). tiny_publish lacks calib for u8 .nb.
-    # Use full_publish target when available.
-    bash /apply_patches.sh
-    bash /apply_int8_patches.sh
-    # product-safe flags (mirror android historical when possible)
-    if [[ "${PADDLE_ALLOW_FAST_MATH:-0}" != "1" ]]; then
-      for f in cmake/os/common.cmake cmake/linux.cmake; do
-        [[ -f "$f" ]] || continue
-        sed -i "s/-ffast-math//g; s/-Ofast/-O2/g" "$f" || true
-      done
     fi
     chmod +x lite/tools/build_linux.sh
     # full_publish so calib/u8 kernels exist for prod u8fp* .nb files

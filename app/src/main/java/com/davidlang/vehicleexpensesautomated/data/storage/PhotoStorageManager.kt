@@ -34,7 +34,7 @@ class PhotoStorageManager @Inject constructor(
     private fun buildDriveService(accountHint: String?): Drive {
         val account = driveAuth.resolveAccountFromHint(accountHint)
             ?: throw IllegalStateException("No Google account signed in for Drive")
-        return driveAuth.buildDriveServiceForAccountName(account.name)
+        return driveAuth.buildDriveServiceForAccountName(account)
     }
 
     /**

@@ -5,15 +5,18 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import android.util.Log
 import androidx.core.content.ContextCompat
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.tasks.CancellationTokenSource
+import androidx.core.location.LocationManagerCompat
+import androidx.core.os.CancellationSignal
+import androidx.core.util.Consumer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.resume
 
 /**
@@ -33,15 +36,16 @@ object CaptureLocation {
             Log.i(TAG, "No location permission; returning null")
             return@withContext null
         }
-        withTimeoutOrNull(timeoutMs) {
-            tryFused(appContext) ?: tryLastKnown(appContext)
-        }.also { loc ->
-            if (loc != null) {
-                Log.i(TAG, "Got fix lat=${loc.latitude} lon=${loc.longitude} provider=${loc.provider}")
-            } else {
-                Log.w(TAG, "No location fix within ${timeoutMs}ms")
-            }
+        val active = withTimeoutOrNull(timeoutMs) {
+            tryActive(appContext)
         }
+        val loc = active ?: tryLastKnown(appContext)
+        if (loc != null) {
+            Log.i(TAG, "Got fix lat=${loc.latitude} lon=${loc.longitude} provider=${loc.provider}")
+        } else {
+            Log.w(TAG, "No location fix within ${timeoutMs}ms (and no last known)")
+        }
+        loc
     }
 
     private fun hasLocationPermission(context: Context): Boolean {
@@ -56,57 +60,97 @@ object CaptureLocation {
         return fine || coarse
     }
 
-    private suspend fun tryFused(context: Context): Location? {
+    private suspend fun tryActive(context: Context): Location? {
         return try {
-            val client = LocationServices.getFusedLocationProviderClient(context)
-            val cts = CancellationTokenSource()
-            val current = suspendCancellableCoroutine<Location?> { cont ->
-                cont.invokeOnCancellation { cts.cancel() }
+            val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+                ?: return null
+            val providers = buildList {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    add(LocationManager.FUSED_PROVIDER)
+                }
+                add(LocationManager.GPS_PROVIDER)
+                add(LocationManager.NETWORK_PROVIDER)
+            }.filter { provider ->
                 try {
-                    client.getCurrentLocation(
-                        Priority.PRIORITY_BALANCED_POWER_ACCURACY,
-                        cts.token,
-                    ).addOnSuccessListener { loc ->
-                        if (cont.isActive) cont.resume(loc)
-                    }.addOnFailureListener { e ->
-                        Log.w(TAG, "getCurrentLocation failed: ${e.message}")
-                        if (cont.isActive) cont.resume(null)
-                    }
-                // kept: failure stays on this call so the screen or caller can continue
-                } catch (e: SecurityException) {
-                    Log.w(TAG, "getCurrentLocation security: ${e.message}")
-                    if (cont.isActive) cont.resume(null)
-                // kept: failure stays on this call so the screen or caller can continue
-                } catch (e: Exception) {
-                    Log.w(TAG, "getCurrentLocation error: ${e.message}")
-                    if (cont.isActive) cont.resume(null)
+                    lm.isProviderEnabled(provider)
+                } catch (_: Exception) {
+                    false
                 }
             }
-            if (current != null) return current
+            if (providers.isEmpty()) return null
 
-            suspendCancellableCoroutine { cont ->
-                try {
-                    client.lastLocation
-                        .addOnSuccessListener { loc ->
-                            if (cont.isActive) cont.resume(loc)
+            val signals = mutableListOf<CancellationSignal>()
+            try {
+                suspendCancellableCoroutine { cont ->
+                    val done = AtomicBoolean(false)
+                    val pendingCount = AtomicInteger(providers.size)
+                    val executor = ContextCompat.getMainExecutor(context)
+
+                    cont.invokeOnCancellation {
+                        synchronized(signals) {
+                            for (sig in signals) {
+                                try { sig.cancel() } catch (_: Exception) {}
+                            }
                         }
-                        .addOnFailureListener { e ->
-                            Log.w(TAG, "lastLocation failed: ${e.message}")
-                            if (cont.isActive) cont.resume(null)
+                    }
+
+                    for (provider in providers) {
+                        val signal = CancellationSignal()
+                        synchronized(signals) {
+                            signals.add(signal)
                         }
-                // kept: failure stays on this call so the screen or caller can continue
-                } catch (e: SecurityException) {
-                    Log.w(TAG, "lastLocation security: ${e.message}")
-                    if (cont.isActive) cont.resume(null)
-                // kept: failure stays on this call so the screen or caller can continue
-                } catch (e: Exception) {
-                    Log.w(TAG, "lastLocation error: ${e.message}")
-                    if (cont.isActive) cont.resume(null)
+                        try {
+                            LocationManagerCompat.getCurrentLocation(
+                                lm,
+                                provider,
+                                signal,
+                                executor,
+                                Consumer { loc ->
+                                    if (loc != null) {
+                                        if (done.compareAndSet(false, true)) {
+                                            synchronized(signals) {
+                                                for (sig in signals) {
+                                                    try { sig.cancel() } catch (_: Exception) {}
+                                                }
+                                            }
+                                            if (cont.isActive) cont.resume(loc)
+                                        }
+                                    } else {
+                                        if (pendingCount.decrementAndGet() == 0) {
+                                            if (done.compareAndSet(false, true)) {
+                                                if (cont.isActive) cont.resume(null)
+                                            }
+                                        }
+                                    }
+                                }
+                            )
+                        } catch (e: SecurityException) {
+                            Log.w(TAG, "getCurrentLocation security exception for $provider: ${e.message}")
+                            if (pendingCount.decrementAndGet() == 0) {
+                                if (done.compareAndSet(false, true)) {
+                                    if (cont.isActive) cont.resume(null)
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Log.w(TAG, "getCurrentLocation error for $provider: ${e.message}")
+                            if (pendingCount.decrementAndGet() == 0) {
+                                if (done.compareAndSet(false, true)) {
+                                    if (cont.isActive) cont.resume(null)
+                                }
+                            }
+                        }
+                    }
+                }
+            } finally {
+                synchronized(signals) {
+                    for (sig in signals) {
+                        try { sig.cancel() } catch (_: Exception) {}
+                    }
                 }
             }
         // kept: failure stays on this call so the screen or caller can continue
         } catch (e: Exception) {
-            Log.w(TAG, "Fused path failed: ${e.message}")
+            Log.w(TAG, "Active location acquisition failed: ${e.message}")
             null
         }
     }
@@ -115,14 +159,22 @@ object CaptureLocation {
         return try {
             val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
                 ?: return null
-            val providers = listOf(
-                LocationManager.GPS_PROVIDER,
-                LocationManager.NETWORK_PROVIDER,
-                LocationManager.PASSIVE_PROVIDER,
-            )
+            val providers = buildList {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    add(LocationManager.FUSED_PROVIDER)
+                }
+                add(LocationManager.GPS_PROVIDER)
+                add(LocationManager.NETWORK_PROVIDER)
+                add(LocationManager.PASSIVE_PROVIDER)
+            }
             var best: Location? = null
             for (p in providers) {
-                if (!lm.isProviderEnabled(p)) continue
+                val enabled = try {
+                    lm.isProviderEnabled(p)
+                } catch (_: Exception) {
+                    false
+                }
+                if (!enabled) continue
                 val loc = try {
                     lm.getLastKnownLocation(p)
                 // kept: failure stays on this call so the screen or caller can continue

@@ -40,7 +40,7 @@ class GoogleDriveBrowserClient @Inject constructor(
     private fun resolveAccountName(accountHint: String?): String {
         val account = driveAuth.resolveAccountFromHint(accountHint)
             ?: throw IllegalStateException("No Google account signed in for Drive")
-        return account.name
+        return account
     }
 
     private fun buildDriveService(accountHint: String?): Drive =

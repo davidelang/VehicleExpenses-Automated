@@ -1,32 +1,32 @@
 name = "opencv"
 default = false
-git_ssh = "git@github.com:opencv/opencv.git"
-git_https = "https://github.com/opencv/opencv.git"
-git_sha = "71d3237a093b60a27601c20e9ee6c3e52154e8b1"
-git_describe = "4.10.0"
-track_branch = "4.10.0"
+git_ssh = "git@github.com:davidelang/opencv.git"
+git_https = "https://github.com/davidelang/opencv.git"
+git_sha = "738353afee48256e55ccf94175760beedb9837c8"
+git_describe = "ve-4.10.0"
+track_branch = "ve-4.10.0"
 reproducible = false
 build_time = "tens_of_minutes"
 requires_writable_src = false
 build = ["./build"]
-consumer_note = "Upstream 4.10.0 pin; fat libopencv_java4.so (core+imgproc+imgcodecs), 16KB pages, arm64+x86_64. get-artifacts can promote to app jniLibs."
+consumer_note = "Fork ve-4.10.0 pin; fat libopencv_java4.so (core+imgproc+imgcodecs), 16KB pages, arm64+armeabi-v7a+x86_64, source-built jar. artifact/ is single source of truth for Gradle and CMake."
 
 [[artifact]]
 from = "src/bin/arm64-v8a/libopencv_java4.so"
 path = "artifact/jni/arm64-v8a/libopencv_java4.so"
-sha256 = "7d57348b66aa623090a5f3474d19cd34df47ca34afe81544860a69c94501a00a"
+sha256 = "a571b12e23a8ef798e92911064777a51553eb57cf814068ca16649afa922fc99"
+
+[[artifact]]
+from = "src/bin/armeabi-v7a/libopencv_java4.so"
+path = "artifact/jni/armeabi-v7a/libopencv_java4.so"
+sha256 = "ba3203a359c2eb6f6fe0e1efe12de3bf4a119b2d88811b426d75084cc9c32e73"
 
 [[artifact]]
 from = "src/bin/x86_64/libopencv_java4.so"
 path = "artifact/jni/x86_64/libopencv_java4.so"
-sha256 = "e7f0d1b89c307d4a96168b25208651bf92a03c3148bb571adf7352143830e308"
+sha256 = "728397a9c98159d83fc8c90806148d0cf6398d1c3bad11c406c3ab982e945fbc"
 
 [[artifact]]
-from = "src/bin/arm64-v8a/libopencv_java4.so"
-path = "app/src/main/jniLibs/arm64-v8a/libopencv_java4.so"
-sha256 = "7d57348b66aa623090a5f3474d19cd34df47ca34afe81544860a69c94501a00a"
-
-[[artifact]]
-from = "src/bin/x86_64/libopencv_java4.so"
-path = "app/src/main/jniLibs/x86_64/libopencv_java4.so"
-sha256 = "e7f0d1b89c307d4a96168b25208651bf92a03c3148bb571adf7352143830e308"
+from = "src/bin/opencv-java.jar"
+path = "artifact/opencv-java.jar"
+sha256 = "8f23fee5949577de34167f82b3faf3b7a39a8878c4640217b5a9475979a4a6b1"

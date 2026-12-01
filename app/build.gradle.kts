@@ -25,15 +25,30 @@ fun sha256File(f: java.io.File): String {
     return md.digest().joinToString("") { b -> "%02x".format(b) }
 }
 
+// versionCode policy (orchestration-example android-gradle kit, canon 5147fc3; see play-publish):
+// app/versionCode.txt is the base; store versionCode = base*10 + digit (0 Play AAB, 1 armeabi-v7a,
+// 2 arm64-v8a, 3 x86_64, 4-9 reserved). ./build_app --play takes the next base from
+// play-publish --next-base. The F-Droid metadata (fdroid/com.davidlang.vehicleexpensesautomated.yml)
+// gives each ABI build entry the same code; its CurrentVersionCode is the x86_64 code (highest).
+val versionBase = file("versionCode.txt").readText().trim().toInt()
+require(versionBase in 1..210_000_000) { "app/versionCode.txt base $versionBase is out of range" }
+
 android {
     namespace = "com.davidlang.vehicleexpensesautomated"
     compileSdk = 36
+
+    dependenciesInfo {
+        // F-Droid rejects APKs with AGP's Google-encrypted DependencyInfoBlock (0x504b4453).
+        // Disabling both is standard for dual Play Store + F-Droid apps and blocks neither store.
+        includeInApk = false
+        includeInBundle = false
+    }
+
     defaultConfig {
         applicationId = "com.davidlang.vehicleexpensesautomated"
         minSdk = 26
         targetSdk = 36
-        // Must increase on every Play upload (raise app/versionCode.txt before each ./build_app --bundle).
-        versionCode = file("versionCode.txt").readText().trim().toInt()
+        versionCode = versionBase * 10          // digit 0: the Play AAB; each ABI flavor below adds its digit
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // versionName: the build kit's rule (android-build-info version-name): git describe of the
         // newest commit that changed a build input, so docs/TODO/recipe-only commits keep the name;
@@ -53,29 +68,37 @@ android {
             error("versionName: android-build-info version-name printed nothing")
         }
 
-        // Fingerprint product paddle light SOs so experiment reports self-describe the
-        // library under test (git describe alone does not encode jniLibs contents).
-        // Format: <git>+so<8> where <8> is sha256 of "abi=sha|..." over all shipped ABIs.
+        // Fingerprint product paddle light SOs for internal BuildConfig fields so QA
+        // reports and debug dumps self-describe the native library under test.
+        // Format: so<8> where <8> is sha256 of "abi=sha|..." over all shipped ABIs.
         // Paddle natives come straight from the pin artifact dir (single source of truth).
         val jniRoot = rootProject.file("third_party/paddle/artifact/jni")
         val soAbis = listOf("x86_64", "arm64-v8a", "armeabi-v7a")
         val soShaByAbi = soAbis.associateWith { abi ->
-            sha256File(file("$jniRoot/$abi/libpaddle_light_api_shared.so"))
+            val soFile = file("$jniRoot/$abi/libpaddle_light_api_shared.so")
+            if (soFile.isFile) sha256File(soFile) else "absent"
+        }
+        if (soShaByAbi.values.all { it == "absent" }) {
+            error("No Paddle light SOs found under $jniRoot (run ./third_party/fetch-deps build paddle)")
         }
         val soJoin = soAbis.joinToString("|") { abi -> "$abi=${soShaByAbi[abi]}" }
         val soStamp8 = MessageDigest.getInstance("SHA-256")
             .digest(soJoin.toByteArray(Charsets.UTF_8))
             .joinToString("") { b -> "%02x".format(b) }
             .take(8)
-        // versionName embeds SO stamp so any SO byte change is visible even before commit.
+        // versionName matches raw git describe (standard build_app / F-Droid metadata contract).
+        // PADDLE_SO_* fingerprint fields live in BuildConfig only for QA / debug reporting.
         // Per-ABI shas are recorded in third_party/paddle/libpin.toml ([[artifact]] sha256).
-        val versionWithSo = "$rawVersion+so$soStamp8"
-        versionName = versionWithSo
-        buildConfigField("String", "VERSION_NAME", "\"${versionWithSo}\"")
+        versionName = rawVersion
+        buildConfigField("String", "VERSION_NAME", "\"${rawVersion}\"")
         buildConfigField("String", "PADDLE_SO_STAMP", "\"so$soStamp8\"")
         buildConfigField("String", "PADDLE_SO_X86_64", "\"${soShaByAbi["x86_64"]}\"")
         buildConfigField("String", "PADDLE_SO_ARM64_V8A", "\"${soShaByAbi["arm64-v8a"]}\"")
         buildConfigField("String", "PADDLE_SO_ARMEABI_V7A", "\"${soShaByAbi["armeabi-v7a"]}\"")
+        val googleOAuthClientId = providers.gradleProperty("veGoogleOAuthClientId").orElse("").get()
+        val microsoftOAuthClientId = providers.gradleProperty("veMicrosoftOAuthClientId").orElse("").get()
+        buildConfigField("String", "GOOGLE_OAUTH_CLIENT_ID", "\"${googleOAuthClientId}\"")
+        buildConfigField("String", "MICROSOFT_OAUTH_CLIENT_ID", "\"${microsoftOAuthClientId}\"")
 
         externalNativeBuild {
             cmake {
@@ -91,20 +114,25 @@ android {
     productFlavors {
         create("arm64") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 2
             ndk { abiFilters += "arm64-v8a" }
         }
         create("armv7") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 1
             ndk { abiFilters += "armeabi-v7a" }
         }
         create("x86_64") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 3
             ndk { abiFilters += "x86_64" }
         }
         // Play bundle only (./build_app --bundle runs bundlePlayRelease): all three ABIs in one AAB.
         // Play splits lib/<abi>/, including libpaddle_models.so. Models are not assets.
+        // armeabi-v7a stays a product flavor for the standard build and is in this bundle.
         create("play") {
             dimension = "abi"
+            versionCode = versionBase * 10 + 0
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         }
     }
@@ -140,7 +168,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpenses\"")
             manifestPlaceholders["appLabel"] = "VehicleExpenses"
             manifestPlaceholders["appScheme"] = "vehicleexpenses"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated"
         }
         create("qa") {
             initWith(getByName("debug"))
@@ -151,7 +179,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpensestest\"")
             manifestPlaceholders["appLabel"] = "VE Test"
             manifestPlaceholders["appScheme"] = "vehicleexpensestest"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated.test"
             externalNativeBuild {
                 cmake {
                     // initWith(debug) copies OFF. qa embeds the experiment det; debug and release do not.
@@ -172,7 +200,7 @@ android {
             buildConfigField("String", "APP_SCHEME", "\"vehicleexpenses\"")
             manifestPlaceholders["appLabel"] = "VehicleExpenses"
             manifestPlaceholders["appScheme"] = "vehicleexpenses"
-            manifestPlaceholders["msalSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.davidlang.vehicleexpensesautomated"
             externalNativeBuild {
                 cmake {
                     arguments += "-DVE_EMBED_EXP_DET=OFF"
@@ -207,9 +235,10 @@ android {
     }
     sourceSets {
         getByName("main") {
-            // Paddle .so files: third_party/paddle/artifact/jni/<abi>/ (fetch-deps build paddle).
-            // src/main/jniLibs keeps only non-Paddle natives (opencv, libc++_shared).
+            // Paddle and OpenCV .so files come straight from pin artifact dirs (single source of truth).
+            // (fetch-deps build paddle, fetch-deps build opencv).
             jniLibs.srcDir(rootProject.file("third_party/paddle/artifact/jni"))
+            jniLibs.srcDir(rootProject.file("third_party/opencv/artifact/jni"))
             kotlin.srcDir(rootProject.file("build/generated/i18n/kotlin"))
         }
     }
@@ -273,8 +302,8 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
-    // Local jars (opencv-java). AARs come from third_party pins.
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    // OpenCV and Paddle jar bindings straight from pin artifact dirs (single source of truth).
+    implementation(files(rootProject.file("third_party/opencv/artifact/opencv-java.jar")))
     // PaddlePredictor.jar straight from the paddle pin artifact dir.
     implementation(files(rootProject.file("third_party/paddle/artifact/PaddlePredictor.jar")))
     implementation("androidx.core:core-ktx:1.13.1")
@@ -292,11 +321,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation("com.google.android.gms:play-services-auth:21.0.0")
-    implementation("com.google.android.gms:play-services-location:21.3.0")
-    implementation("com.microsoft.identity.client:msal:5.3.0")
+    implementation("net.openid:appauth:0.11.1")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     // Coil for image thumbnails
     implementation("io.coil-kt:coil-compose:2.6.0")
     // Vico charts (Reports Lab) — pin 3.2.3; do NOT use compose-m3 (pulls material3 1.4
@@ -321,7 +347,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
     ksp("org.jetbrains.kotlinx:kotlinx-metadata-jvm:0.9.0")
     // Google Sheets API for bidirectional sync
-    implementation("com.google.api-client:google-api-client-android:2.2.0")
+    implementation("com.google.api-client:google-api-client:2.5.0")
+    implementation("com.google.http-client:google-http-client-gson:1.44.1")
     implementation("com.google.apis:google-api-services-sheets:v4-rev20220927-2.0.0")
     // Google Drive API for photo upload
     implementation("com.google.apis:google-api-services-drive:v3-rev20240509-2.0.0")
@@ -341,9 +368,9 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$camerax")
     implementation("androidx.camera:camera-lifecycle:$camerax")
     implementation("androidx.camera:camera-view:$camerax")
-    // OpenCV Java bindings (natives: jniLibs from third_party/opencv pin artifact)
-    // Jar extracted from org.opencv:opencv:4.10.0 AAR classes.jar; natives are pin-built
-    // fat libopencv_java4.so (core+imgproc+imgcodecs, 16KB pages) under jniLibs.
+    // OpenCV Java bindings (natives and jar: third_party/opencv pin artifact).
+    // Natives are pin-built fat libopencv_java4.so (core+imgproc+imgcodecs, 16KB pages).
+    // Jar is built from source by the pin build recipe.
     // Do not re-add Maven org.opencv:opencv AAR — it ships full multi-ABI natives and would
     // override / bloat the pin .so.
     testImplementation("junit:junit:4.13.2")

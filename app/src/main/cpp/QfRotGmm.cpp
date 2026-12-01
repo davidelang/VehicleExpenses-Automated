@@ -28,10 +28,10 @@ extern "C" bool veEncodeYuvMatJpeg(const cv::Mat& y, const cv::Mat& uv, std::vec
 namespace {
 
 constexpr int kRecH = 48;
-constexpr float kVert = 0.34f;
+// Fill pump. The qa pin column stays at 0.34.
+constexpr float kVert = 0.27f;
 constexpr float kLeftFrac = 0.54f;
 constexpr float kRightFrac = 0.55f;
-constexpr int kAllowedDecimal[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 93};
 constexpr int kDetScales[] = {224, 608};
 
 
@@ -531,7 +531,22 @@ std::string decodeFull(const float* data, int seqLen, int dictSize, const std::v
     return result.substr(b, result.find_last_not_of(' ') - b + 1);
 }
 
+// Digits stay classes 1-10. The decimal class is the loaded dictionary's "." line.
+int decimalClasses(const std::vector<std::string>& dict, int* out, int cap) {
+    int n = 0;
+    for (int d = 1; d <= 10 && n < cap; ++d) out[n++] = d;
+    for (size_t i = 0; i < dict.size(); ++i) {
+        if (dict[i] == "." && n < cap) {
+            out[n++] = static_cast<int>(i) + 1;
+            break;
+        }
+    }
+    return n;
+}
+
 std::string decodeDecimal(const float* data, int seqLen, int dictSize, const std::vector<std::string>& dict, std::string* probs) {
+    int allowedClasses[11];
+    const int nAllowed = decimalClasses(dict, allowedClasses, 11);
     std::string result;
     int lastIdx = -1;
     float lastConf = 1.f;
@@ -539,7 +554,8 @@ std::string decodeDecimal(const float* data, int seqLen, int dictSize, const std
         const float* row = data + static_cast<size_t>(i) * static_cast<size_t>(dictSize);
         int maxIdx = 0;
         float maxVal = row[0];
-        for (int allowed : kAllowedDecimal) {
+        for (int ai = 0; ai < nAllowed; ++ai) {
+            const int allowed = allowedClasses[ai];
             if (allowed >= dictSize) continue;
             const float v = row[allowed];
             if (v > maxVal) {
@@ -891,11 +907,9 @@ void collectScaleBoxes(JNIEnv* env, jobject buffer, jobject context, int scale, 
     const int fullH = env->CallIntMethod(buffer, bufH);
     const int contentMax = std::max(contentW, contentH);
     const float heatToPhoto = static_cast<float>(std::max(fullW, fullH)) / static_cast<float>(std::max(1, contentMax));
-    jmethodID ctor = holdMethod(env, &qfJni.ctor, engCls, "<init>", "(Landroid/content/Context;Ljava/lang/String;)V");
+    jmethodID ctor = holdMethod(env, &qfJni.ctor, engCls, "<init>", "(Landroid/content/Context;)V");
     if (!ctor || checkExc(env)) return;
-    jstring variant = env->NewStringUTF("Numeric");
-    jobject engine = env->NewObject(engCls, ctor, context, variant);
-    env->DeleteLocalRef(variant);
+    jobject engine = env->NewObject(engCls, ctor, context);
     if (checkExc(env) || !engine) return;
     jmethodID detect = holdMethod(
         env, &qfJni.detect, engCls, "detect",
@@ -906,8 +920,12 @@ void collectScaleBoxes(JNIEnv* env, jobject buffer, jobject context, int scale, 
     if (!integerCls || !valueOf || checkExc(env)) return;
     jobject iw = env->CallStaticObjectMethod(integerCls, valueOf, S);
     jobject ih = env->CallStaticObjectMethod(integerCls, valueOf, S);
+    jfieldID heatFid = env->GetStaticFieldID(engCls, "activeDetHeat", "F");
+    if (!heatFid || checkExc(env)) return;
+    const jfloat hmThresh = env->GetStaticFloatField(engCls, heatFid);
+    if (checkExc(env)) return;
     jobject result = env->CallObjectMethod(
-        engine, detect, dest, iw, ih, JNI_FALSE, 0, nullptr, 0.f, 0, nullptr, nullptr, 0, nullptr,
+        engine, detect, dest, iw, ih, JNI_FALSE, 0, nullptr, hmThresh, 0, nullptr, nullptr, 0, nullptr,
         heatToPhoto, fullW, fullH);
     if (iw) env->DeleteLocalRef(iw);
     if (ih) env->DeleteLocalRef(ih);

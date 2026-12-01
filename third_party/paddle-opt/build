@@ -1,133 +1,324 @@
 #!/usr/bin/env bash
 # paddle-opt pin build (libpin.toml build[]): host linux-x86_64 `opt` model optimizer.
-#
-# Overlays are copied on demand every build into src/work/overlay from ../paddle
-# (patches/, patches-int8/, scripts/apply_patches.sh, scripts/apply_int8_patches.sh;
-# ../paddle stays the source of truth), then patches-opt/ (opt-only, e.g. kUInt8 in
-# paddle_place.cc; zero-padded opt_version in model_parser.cc) goes on top.
+# Built from clean 4-PR stack (zero overlays, zero Python patchers, zero sed mutations).
 #
 # Product: src/bin/linux-x86_64/opt -> get-artifacts -> artifact/linux-x86_64/opt
 # Run via:  ./third_party/fetch-deps build paddle-opt
 #
 # Env:
-#   PADDLE_DOCKER_IMAGE=ve-paddle-ndk28c   image (must exist; no fallback)
-#   PADDLE_ALLOW_FAST_MATH=1               keep upstream -ffast-math (default: stripped)
-#   PADDLE_OPT_JOBS=N                      make -j (default: nproc in the container)
+#   PADDLE_USE_DOCKER=1|0                  use Docker container (default 1 if docker info succeeds, else 0)
+#   PADDLE_DOCKER_IMAGE=ve-paddle-ndk28c   image (must exist when using Docker)
+#   PADDLE_ALLOW_FAST_MATH=1               keep upstream -ffast-math (default: stripped via -DLITE_WITH_FAST_MATH=OFF)
+#   PADDLE_OPT_JOBS=N                      make -j (default: nproc)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC="$HERE/src"
-PADDLE="$HERE/../paddle"
-PATCHES_OPT="$HERE/patches-opt"
+WORK="$SRC/work"
 OUT="$SRC/bin/linux-x86_64"
-OVL="$SRC/work/overlay"
 
 [[ -d "$SRC/lite" ]] || { echo "build-opt: no pin src at $SRC (./third_party/fetch-deps ro paddle-opt)" >&2; exit 1; }
-for need in "$PADDLE/patches" "$PADDLE/patches-int8" "$PATCHES_OPT/code/lite"; do
-  [[ -d "$need" ]] || { echo "build-opt: FAIL missing overlay dir $need" >&2; exit 1; }
-done
-for need in "$PADDLE/scripts/apply_patches.sh" "$PADDLE/scripts/apply_int8_patches.sh"; do
-  [[ -f "$need" ]] || { echo "build-opt: FAIL missing overlay script $need" >&2; exit 1; }
-done
 
-IMAGE=${PADDLE_DOCKER_IMAGE:-ve-paddle-ndk28c}
-if ! docker image inspect "$IMAGE" >/dev/null; then
-  echo "build-opt: FAIL docker image $IMAGE not found (no fallback; build it per third_party/paddle/SOURCE.md)" >&2
+# Verify checked-out pin src directly contains PR4 markers (zero overlays needed)
+grep -q VE_ZERO_PADDED_OPT_VERSION "$SRC/lite/model_parser/model_parser.cc" || {
+  echo "build-opt: FAIL pin src lacks VE_ZERO_PADDED_OPT_VERSION in lite/model_parser/model_parser.cc" >&2
   exit 1
+}
+grep -q "\"kUInt8\"" "$SRC/lite/api/paddle_place.cc" || {
+  echo "build-opt: FAIL pin src lacks \"kUInt8\" in lite/api/paddle_place.cc" >&2
+  exit 1
+}
+
+# Fast-math flag: OFF by default, ON if PADDLE_ALLOW_FAST_MATH=1
+FAST_MATH_VAL="OFF"
+if [[ "${PADDLE_ALLOW_FAST_MATH:-0}" == "1" ]]; then
+  FAST_MATH_VAL="ON"
+fi
+
+if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" ]]; then
+  [[ -f "$PADDLE_THIRD_PARTY_TARBALL" ]] || {
+    echo "build-opt: FAIL PADDLE_THIRD_PARTY_TARBALL='$PADDLE_THIRD_PARTY_TARBALL' not found" >&2
+    exit 1
+  }
 fi
 
 # RO pin: unlock only src/bin and src/work.
-chmod u+w "$SRC"
-mkdir -p "$SRC/bin" "$SRC/work"
-chmod u+w "$SRC/bin" "$SRC/work"
-mkdir -p "$OUT"; chmod -R u+w "$OUT"
-rm -f "$OUT/opt" "$OUT/opt.pin"
+chmod u+w "$SRC" 2>/dev/null || true
+mkdir -p "$SRC/bin" "$WORK" "$WORK/tmp"
+chmod u+w "$SRC/bin" "$WORK" "$WORK/tmp" 2>/dev/null || true
+mkdir -p "$OUT"; chmod -R u+w "$OUT" 2>/dev/null || true
+rm -f "$OUT/opt" "$OUT/opt.pin" 2>/dev/null || true
 
-# On-demand overlay copy (fresh each build).
-rm -rf "$OVL"
-mkdir -p "$OVL"
-cp -a "$PADDLE/patches" "$OVL/patches"
-cp -a "$PADDLE/patches-int8" "$OVL/patches-int8"
-cp -a "$PADDLE/scripts/apply_patches.sh" "$OVL/apply_patches.sh"
-cp -a "$PADDLE/scripts/apply_int8_patches.sh" "$OVL/apply_int8_patches.sh"
-cp -a "$PATCHES_OPT" "$OVL/patches-opt"
+resolve_cmake() {
+  if command -v cmake >/dev/null 2>&1; then
+    CMAKE_BIN="$(command -v cmake)"
+    export PATH="$(dirname "$CMAKE_BIN"):$PATH"
+    return 0
+  fi
 
-echo "build-opt: image=$IMAGE -> $OUT/opt"
-docker run --rm \
-  -v "$SRC:/pin-src:ro" \
-  -v "$OVL/patches:/patches:ro" \
-  -v "$OVL/patches-int8:/patches-int8:ro" \
-  -v "$OVL/patches-opt:/patches-opt:ro" \
-  -v "$OVL/apply_patches.sh:/apply_patches.sh:ro" \
-  -v "$OVL/apply_int8_patches.sh:/apply_int8_patches.sh:ro" \
-  -v "$OUT:/output" \
-  -e "PADDLE_ALLOW_FAST_MATH=${PADDLE_ALLOW_FAST_MATH:-0}" \
-  -e "HOST_UID=$(id -u)" -e "HOST_GID=$(id -g)" \
-  -e "OPT_JOBS=${PADDLE_OPT_JOBS:-}" \
-  "$IMAGE" \
-  bash -c 'set -euo pipefail
-    rm -rf /workspace/Paddle-Lite
-    cp -a /pin-src /workspace/Paddle-Lite
-    cd /workspace/Paddle-Lite
-    rm -rf bin build.*
-    git config --global --add safe.directory /workspace/Paddle-Lite
+  local sdk_dirs=()
+  [[ -n "${ANDROID_HOME:-}" && -d "${ANDROID_HOME:-}" ]] && sdk_dirs+=("$ANDROID_HOME")
+  [[ -n "${ANDROID_SDK_ROOT:-}" && -d "${ANDROID_SDK_ROOT:-}" ]] && sdk_dirs+=("$ANDROID_SDK_ROOT")
+  if [[ -f "$HERE/../../local.properties" ]]; then
+    local lp_dir
+    lp_dir=$(sed -n -E 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*(.*)/\1/p' "$HERE/../../local.properties" | tr -d '\r')
+    [[ -n "$lp_dir" && -d "$lp_dir" ]] && sdk_dirs+=("$lp_dir")
+  fi
+  [[ -d "$HOME/Android/Sdk" ]] && sdk_dirs+=("$HOME/Android/Sdk")
+
+  local cand_cmakes=()
+  for sdk in "${sdk_dirs[@]}"; do
+    [[ -d "$sdk/cmake" ]] || continue
+    while IFS= read -r bin; do
+      [[ -x "$bin" ]] && cand_cmakes+=("$bin")
+    done < <(find "$sdk/cmake" -maxdepth 3 -type f -name cmake -perm -111 2>/dev/null || true)
+  done
+
+  if [[ ${#cand_cmakes[@]} -gt 0 ]]; then
+    local sorted_cmakes=()
+    while IFS= read -r bin; do
+      sorted_cmakes+=("$bin")
+    done < <(printf '%s\n' "${cand_cmakes[@]}" | sort -uV)
+
+    local preferred=""
+    for bin in "${sorted_cmakes[@]}"; do
+      local ver_str
+      ver_str=$("$bin" --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1 || true)
+      local major="${ver_str%%.*}"
+      if [[ -n "$major" && "$major" -lt 4 ]]; then
+        preferred="$bin"
+      fi
+    done
+    if [[ -n "$preferred" ]]; then
+      CMAKE_BIN="$preferred"
+    else
+      CMAKE_BIN="${sorted_cmakes[-1]}"
+    fi
+    export PATH="$(dirname "$CMAKE_BIN"):$PATH"
+    return 0
+  fi
+
+  echo "ERROR: cmake could not be resolved from PATH or Android SDK (checked: ${sdk_dirs[*]:-none})" >&2
+  exit 1
+}
+
+resolve_python_lt314() {
+  local cand
+  if [[ -n "${PADDLE_PY:-}" ]]; then
+    if [[ ! -x "$PADDLE_PY" ]]; then
+      echo "ERROR: PADDLE_PY is not executable: $PADDLE_PY" >&2
+      exit 1
+    fi
+    if "$PADDLE_PY" -c 'import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)' >/dev/null 2>&1; then
+      echo "$PADDLE_PY"
+      return 0
+    else
+      echo "ERROR: PADDLE_PY ($PADDLE_PY) is Python >= 3.14." >&2
+      echo "  Paddle-Lite CMake (lite/tools/cmake_tools/ast.py) conflicts with Python >= 3.14." >&2
+      echo "  Set PADDLE_PY to a Python 3.10–3.13 interpreter or activate a compatible virtualenv." >&2
+      exit 1
+    fi
+  fi
+
+  local candidates=()
+  if command -v python3 >/dev/null 2>&1; then
+    candidates+=("$(command -v python3)")
+  fi
+  for v in python3.13 python3.12 python3.11 python3.10; do
+    if command -v "$v" >/dev/null 2>&1; then
+      candidates+=("$(command -v "$v")")
+    fi
+  done
+
+  for cand in "${candidates[@]}"; do
+    if "$cand" -c 'import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)' >/dev/null 2>&1; then
+      echo "$cand"
+      return 0
+    fi
+  done
+
+  echo "ERROR: no suitable Python < 3.14 interpreter found on PATH." >&2
+  echo "  Paddle-Lite CMake (lite/tools/cmake_tools/ast.py) conflicts with Python >= 3.14." >&2
+  echo "  Set PADDLE_PY to a Python 3.10–3.13 interpreter or activate a Python 3.10–3.13 environment." >&2
+  exit 1
+}
+
+if [[ -n "${PADDLE_USE_DOCKER:-}" ]]; then
+  USE_DOCKER="$PADDLE_USE_DOCKER"
+else
+  if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    USE_DOCKER=1
+  else
+    USE_DOCKER=0
+  fi
+fi
+
+if [[ "$USE_DOCKER" == "1" ]]; then
+  IMAGE=${PADDLE_DOCKER_IMAGE:-ve-paddle-ndk28c}
+  if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    echo "build-opt: FAIL docker image $IMAGE not found (no fallback; build it per third_party/paddle/SOURCE.md)" >&2
+    exit 1
+  fi
+
+  echo "build-opt: (docker) image=$IMAGE -> $OUT/opt"
+  DOCKER_ARGS=(
+    --rm
+    -v "$SRC:/pin-src:ro"
+    -v "$OUT:/output"
+    -e "FAST_MATH_VAL=$FAST_MATH_VAL"
+    -e "HOST_UID=$(id -u)"
+    -e "HOST_GID=$(id -g)"
+    -e "OPT_JOBS=${PADDLE_OPT_JOBS:-}"
+    -e "PADDLE_OFFLINE=${PADDLE_OFFLINE:-0}"
+  )
+  if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" ]]; then
+    DOCKER_ARGS+=(
+      -v "$PADDLE_THIRD_PARTY_TARBALL:/tp.tgz:ro"
+      -e "PADDLE_THIRD_PARTY_TARBALL=/tp.tgz"
+    )
+  fi
+
+  docker run "${DOCKER_ARGS[@]}" \
+    "$IMAGE" \
+    bash -c 'set -euo pipefail
+      rm -rf /workspace/Paddle-Lite
+      cp -a /pin-src /workspace/Paddle-Lite
+      cd /workspace/Paddle-Lite
+      rm -rf bin build.*
+      git config --global --add safe.directory /workspace/Paddle-Lite || true
+      FBS_SAVE=""
+      if [[ -d third-party/flatbuffers/pre-build ]]; then
+        FBS_SAVE=$(mktemp -d); cp -a third-party/flatbuffers/pre-build "$FBS_SAVE/"
+      fi
+      if [[ ! -d third-party/gflags || -z "$(ls -A third-party/gflags 2>/dev/null || true)" ]]; then
+        if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" && -f "$PADDLE_THIRD_PARTY_TARBALL" ]]; then
+          echo "build-opt: extracting mounted third-party tarball ($PADDLE_THIRD_PARTY_TARBALL) …"
+          mkdir -p third-party
+          tar -xzf "$PADDLE_THIRD_PARTY_TARBALL" -C third-party --strip-components=1
+        elif [[ "${PADDLE_OFFLINE:-0}" == "1" ]]; then
+          echo "build-opt: FAIL PADDLE_OFFLINE=1 and third-party/gflags missing; set PADDLE_THIRD_PARTY_TARBALL" >&2
+          exit 1
+        else
+          wget -q -O /tmp/tp.tgz \
+            https://paddlelite-data.bj.bcebos.com/third_party_libs/third-party-651c7c4.tar.gz
+          mkdir -p third-party
+          tar -xzf /tmp/tp.tgz -C third-party --strip-components=1
+          rm -f /tmp/tp.tgz
+        fi
+      fi
+      if [[ -n "$FBS_SAVE" && -d "$FBS_SAVE/pre-build" ]]; then
+        mkdir -p third-party/flatbuffers
+        rm -rf third-party/flatbuffers/pre-build
+        cp -a "$FBS_SAVE/pre-build" third-party/flatbuffers/pre-build
+        rm -rf "$FBS_SAVE"
+      fi
+      rm -f lite/api/paddle_use_ops.h lite/api/paddle_use_kernels.h
+      rm -rf build.opt && mkdir -p build.opt && cd build.opt
+      cmake .. \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DLITE_ON_MODEL_OPTIMIZE_TOOL=ON \
+        -DWITH_TESTING=OFF \
+        -DLITE_BUILD_EXTRA=ON \
+        -DWITH_MKL=OFF \
+        -DWITH_MKLDNN=OFF \
+        -DLITE_WITH_ARM=OFF \
+        -DLITE_WITH_X86=ON \
+        -DARM_TARGET_ARCH_ABI=x86 \
+        -DARM_TARGET_OS= \
+        -DLITE_WITH_PYTHON=OFF \
+        -DLITE_WITH_CV=OFF \
+        -DLITE_WITH_LOG=ON \
+        -DLITE_WITH_BENCHMARK=OFF \
+        -DLITE_WITH_FAST_MATH="$FAST_MATH_VAL"
+      make opt -j"${OPT_JOBS:-$(nproc)}"
+      cd ..
+      OPT=build.opt/lite/api/opt
+      [[ -x "$OPT" ]] || { echo "FAIL: no $OPT"; find build.opt -name opt -type f | head; exit 1; }
+      cp "$OPT" /output/opt
+      chown -R "$HOST_UID:$HOST_GID" /output
+    '
+else
+  resolve_cmake
+  echo "build-opt: (host-native) building into $WORK/build-opt (cmake=$CMAKE_BIN) -> $OUT/opt"
+  BUILD_OPT="$WORK/build-opt"
+  SRC_OPT="$WORK/src-opt"
+  TMP="$WORK/tmp"
+  mkdir -p "$WORK/home"
+  export HOME="$WORK/home"
+  rm -rf "$SRC_OPT" "$BUILD_OPT"
+  mkdir -p "$SRC_OPT" "$BUILD_OPT" "$TMP"
+
+  echo "build-opt: staging clean writable source into $SRC_OPT …"
+  tar -C "$SRC" --exclude=./bin --exclude=./work --exclude=./build -cf - . | tar -C "$SRC_OPT" -xf -
+  chmod -R u+w "$SRC_OPT" 2>/dev/null || true
+
+  # Resolve python interpreter (prefer python < 3.14 to avoid ast.py shadowing)
+  PADDLE_OPT_PY="$(resolve_python_lt314)"
+
+  TP_TAR=""
+  if [[ -n "${PADDLE_THIRD_PARTY_TARBALL:-}" && -f "$PADDLE_THIRD_PARTY_TARBALL" ]]; then
+    TP_TAR="$PADDLE_THIRD_PARTY_TARBALL"
+  elif [[ -f "$WORK/third-party-651c7c4.tar.gz" ]]; then
+    TP_TAR="$WORK/third-party-651c7c4.tar.gz"
+  fi
+
+  if [[ ! -d "$SRC_OPT/third-party/gflags" || -z "$(ls -A "$SRC_OPT/third-party/gflags" 2>/dev/null || true)" ]]; then
+    if [[ -z "$TP_TAR" ]]; then
+      if [[ "${PADDLE_OFFLINE:-0}" == "1" ]]; then
+        echo "build-opt: FAIL PADDLE_OFFLINE=1 and third-party/gflags missing; set PADDLE_THIRD_PARTY_TARBALL" >&2
+        exit 1
+      fi
+      echo "build-opt: fetching third-party-651c7c4.tar.gz ..."
+      wget -q -O "$WORK/third-party-651c7c4.tar.gz.tmp" https://paddlelite-data.bj.bcebos.com/third_party_libs/third-party-651c7c4.tar.gz
+      mv "$WORK/third-party-651c7c4.tar.gz.tmp" "$WORK/third-party-651c7c4.tar.gz"
+      TP_TAR="$WORK/third-party-651c7c4.tar.gz"
+    fi
     FBS_SAVE=""
-    if [[ -d third-party/flatbuffers/pre-build ]]; then
-      FBS_SAVE=$(mktemp -d); cp -a third-party/flatbuffers/pre-build "$FBS_SAVE/"
+    if [[ -d "$SRC_OPT/third-party/flatbuffers/pre-build" ]]; then
+      FBS_SAVE="$TMP/fbs_save_$$"
+      mkdir -p "$FBS_SAVE"
+      cp -a "$SRC_OPT/third-party/flatbuffers/pre-build" "$FBS_SAVE/"
     fi
-    if [[ ! -d third-party/gflags || -z "$(ls -A third-party/gflags)" ]]; then
-      wget -q -O /tmp/tp.tgz \
-        https://paddlelite-data.bj.bcebos.com/third_party_libs/third-party-651c7c4.tar.gz
-      mkdir -p third-party
-      tar -xzf /tmp/tp.tgz -C third-party --strip-components=1
-      rm -f /tmp/tp.tgz
-    fi
+    mkdir -p "$SRC_OPT/third-party"
+    tar -xzf "$TP_TAR" -C "$SRC_OPT/third-party" --strip-components=1
     if [[ -n "$FBS_SAVE" && -d "$FBS_SAVE/pre-build" ]]; then
-      mkdir -p third-party/flatbuffers
-      rm -rf third-party/flatbuffers/pre-build
-      cp -a "$FBS_SAVE/pre-build" third-party/flatbuffers/pre-build
+      mkdir -p "$SRC_OPT/third-party/flatbuffers"
+      rm -rf "$SRC_OPT/third-party/flatbuffers/pre-build"
+      cp -a "$FBS_SAVE/pre-build" "$SRC_OPT/third-party/flatbuffers/pre-build"
       rm -rf "$FBS_SAVE"
     fi
-    bash /apply_patches.sh
-    PATCH_ROOT=/patches-int8 bash /apply_int8_patches.sh
-    cp -r /patches-opt/code/lite/. lite/
-    grep -q "\"kUInt8\"" lite/api/paddle_place.cc || { echo "FAIL: patches-opt kUInt8 not applied"; exit 1; }
-    grep -q VE_ZERO_PADDED_OPT_VERSION lite/model_parser/model_parser.cc || { echo "FAIL: patches-opt zero-padded opt_version not applied"; exit 1; }
-    if [[ "${PADDLE_ALLOW_FAST_MATH:-0}" != "1" ]]; then
-      for f in cmake/os/common.cmake cmake/linux.cmake; do
-        if [[ -f "$f" ]]; then sed -i "s/-ffast-math//g; s/-Ofast/-O2/g" "$f"; fi
-      done
-    fi
-    # Configure like upstream build_linux.sh build_optimize_tool (LITE_ON_MODEL_OPTIMIZE_TOOL,
-    # WITH_TESTING=OFF, LITE_BUILD_EXTRA, WITH_MKL=OFF; make opt), plus the host-x86 target
-    # defines that build_linux.sh --arch=x86 passes (as the host light build does). Without
-    # ARM_TARGET_ARCH_ABI the VE overlay lite/api/tools/benchmark/CMakeLists.txt:53 expands
-    # an unquoted empty ${ARM_TARGET_ARCH_ABI} and configure aborts. benchmark_bin is only
-    # configured, never built (make opt).
-    rm -f lite/api/paddle_use_ops.h lite/api/paddle_use_kernels.h
-    rm -rf build.opt && mkdir -p build.opt && cd build.opt
-    cmake .. \
-      -DCMAKE_BUILD_TYPE=Release \
-      -DLITE_ON_MODEL_OPTIMIZE_TOOL=ON \
-      -DWITH_TESTING=OFF \
-      -DLITE_BUILD_EXTRA=ON \
-      -DWITH_MKL=OFF \
-      -DWITH_MKLDNN=OFF \
-      -DLITE_WITH_ARM=OFF \
-      -DLITE_WITH_X86=ON \
-      -DARM_TARGET_ARCH_ABI=x86 \
-      -DARM_TARGET_OS= \
-      -DLITE_WITH_PYTHON=OFF \
-      -DLITE_WITH_CV=OFF \
-      -DLITE_WITH_LOG=ON
-    make opt -j"${OPT_JOBS:-$(nproc)}"
-    cd ..
-    OPT=build.opt/lite/api/opt
-    [[ -x "$OPT" ]] || { echo "FAIL: no $OPT"; find build.opt -name opt -type f | head; exit 1; }
-    cp "$OPT" /output/opt
-    chown -R "$HOST_UID:$HOST_GID" /output
-  '
+  fi
 
-# Gate: explicit-norm analytic pass, output calib pass, and the patches-opt kUInt8 name.
+  rm -f "$SRC_OPT/lite/api/paddle_use_ops.h" "$SRC_OPT/lite/api/paddle_use_kernels.h"
+  cd "$BUILD_OPT"
+  export CXXFLAGS="-include cstdint -std=c++14"
+  cmake "$SRC_OPT" \
+    ${PADDLE_OPT_PY:+-DPYTHON_EXECUTABLE="$PADDLE_OPT_PY"} \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS="-include cstdint -std=c++14" \
+    -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -Wno-error" \
+    -DLITE_ON_MODEL_OPTIMIZE_TOOL=ON \
+    -DWITH_TESTING=OFF \
+    -DLITE_BUILD_EXTRA=ON \
+    -DWITH_MKL=OFF \
+    -DWITH_MKLDNN=OFF \
+    -DLITE_WITH_ARM=OFF \
+    -DLITE_WITH_X86=ON \
+    -DARM_TARGET_ARCH_ABI=x86 \
+    -DARM_TARGET_OS= \
+    -DLITE_WITH_PYTHON=OFF \
+    -DLITE_WITH_CV=OFF \
+    -DLITE_WITH_LOG=ON \
+    -DLITE_WITH_BENCHMARK=OFF \
+    -DLITE_WITH_FAST_MATH="$FAST_MATH_VAL"
+  make opt -j"${PADDLE_OPT_JOBS:-$(nproc)}"
+  cd "$HERE"
+
+  OPT="$BUILD_OPT/lite/api/opt"
+  [[ -x "$OPT" ]] || { echo "FAIL: no $OPT"; find "$BUILD_OPT" -name opt -type f | head; exit 1; }
+  cp "$OPT" "$OUT/opt"
+fi
+
+# Gate: explicit-norm analytic pass, output calib pass, and the kUInt8 name.
 for need in analytic_input_mean analytic_input_std analytic_input_quant_pass output_calib_pass kUInt8; do
   grep -q "$need" <<<"$(strings "$OUT/opt")" || { echo "build-opt: FAIL $OUT/opt lacks $need" >&2; exit 1; }
 done
@@ -136,6 +327,6 @@ help_txt=$("$OUT/opt" --help 2>&1) || help_rc=$?
 echo "build-opt: opt --help exit $help_rc"
 grep -q analytic_input_mean <<<"$help_txt" \
   || { echo "build-opt: FAIL opt --help has no --analytic_input_mean" >&2; exit 1; }
-git -C "$SRC" rev-parse HEAD > "$OUT/opt.pin"
+git -c safe.directory="*" -C "$SRC" rev-parse HEAD > "$OUT/opt.pin"
 sha256sum "$OUT/opt"
 echo "build-opt: OK"

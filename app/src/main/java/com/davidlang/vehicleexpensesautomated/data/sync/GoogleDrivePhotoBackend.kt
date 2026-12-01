@@ -28,13 +28,12 @@ class GoogleDrivePhotoBackend @Inject constructor(
     override suspend fun testConnection(dest: PhotoDestination, accountHint: String?): PhotoBackupResult =
         withContext(Dispatchers.IO) {
             val hint = accountHint?.takeIf { it.isNotBlank() } ?: dest.accountHint
-            if (driveAuth.resolveAccountFromHint(hint) == null) {
+            val account = driveAuth.resolveAccountFromHint(hint)
+            if (account == null) {
                 return@withContext PhotoBackupResult(false, "Sign in with Google (Drive) first")
             }
             try {
-                val drive = driveAuth.buildDriveServiceForAccountName(
-                    driveAuth.resolveAccountFromHint(hint)!!.name,
-                )
+                val drive = driveAuth.buildDriveServiceForAccountName(account)
                 val folderId = photoStorage.resolveFolderId(hint, dest)
                 val probeName = ".ve_probe_${System.currentTimeMillis()}.txt"
                 val probeContent = "VehicleExpenses connection test"

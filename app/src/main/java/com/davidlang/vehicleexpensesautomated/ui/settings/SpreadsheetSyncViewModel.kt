@@ -1,6 +1,7 @@
 package com.davidlang.vehicleexpensesautomated.ui.settings
 
 import android.content.Context
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.davidlang.vehicleexpensesautomated.data.batch.BatchFuelImportCoordinator
@@ -153,4 +154,17 @@ class SpreadsheetSyncViewModel @Inject constructor(
 
     fun rescheduleBackgroundSync() = syncManager.scheduleFromDestination()
 
+    suspend fun completeConsentRecovery(data: Intent?): Boolean {
+        return try {
+            auth.completeSignIn(data)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun getGoogleUserClientId(): String = auth.getUserClientId()
+    fun setGoogleUserClientId(id: String) = auth.setUserClientId(id)
+    fun getMicrosoftUserClientId(): String = msAuth.getUserClientId()
+    fun setMicrosoftUserClientId(id: String) = msAuth.setUserClientId(id)
 }

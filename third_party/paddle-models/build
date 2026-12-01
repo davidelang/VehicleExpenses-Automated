@@ -8,8 +8,17 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 SRC="$HERE/src"
 WORK="$SRC/work"
 OUT="$SRC/out"
-PADDLE_PY="${PADDLE_PY:-/home/dlang/miniconda3/envs/paddle_env_v3/bin/python}"
-OPT="$SRC/tools/opt"
+if [[ -n "${PADDLE_PY:-}" ]]; then
+  PADDLE_PY="$PADDLE_PY"
+elif command -v python3 >/dev/null 2>&1 && python3 -c 'import paddle' >/dev/null 2>&1; then
+  PADDLE_PY="$(command -v python3)"
+else
+  echo "ERROR: no suitable Python interpreter with paddle installed found." >&2
+  echo "  Set PADDLE_PY or install PaddlePaddle in python3:" >&2
+  echo "    python3 -m venv ~/paddle_env && source ~/paddle_env/bin/activate && pip install paddlepaddle" >&2
+  exit 1
+fi
+OPT="${PADDLE_OPT:-$SRC/tools/opt}"
 CONVERT="$HERE/convert_mono.py"
 DET_SHAPE="x:1,1,128,128:1,1,1280,1280:1,1,4000,4000"
 REC_SHAPE="x:1,1,48,32:1,1,48,320:1,1,48,1280"
@@ -41,6 +50,7 @@ fi
 
 convert_one() {
   local model=$1 preset=$2
+  shift 2
   local src_dir="$SRC/weights/$model"
   local out_dir="$WORK/${model}_mono"
   if [[ ! -f "$src_dir/inference.pdmodel" || ! -f "$src_dir/inference.pdiparams" ]]; then
@@ -49,8 +59,8 @@ convert_one() {
   fi
   mkdir -p "$out_dir"
   rm -f "$out_dir/inference.pdmodel" "$out_dir/inference.pdiparams" "$out_dir/mono_norm.json"
-  echo "=== convert_mono $model preset=$preset ==="
-  "$PADDLE_PY" "$CONVERT" --model-dir "$src_dir" --out-dir "$out_dir" --preset "$preset"
+  echo "=== convert_mono $model preset=$preset $* ==="
+  "$PADDLE_PY" "$CONVERT" --model-dir "$src_dir" --out-dir "$out_dir" --preset "$preset" "$@"
   if [[ ! -f "$out_dir/inference.pdmodel" || ! -f "$out_dir/inference.pdiparams" || ! -f "$out_dir/mono_norm.json" ]]; then
     echo "ERROR: convert_mono did not write $out_dir" >&2
     exit 1
@@ -61,8 +71,9 @@ expect_norm() {
   local d=$1 mean std base
   base=$(basename "$d")
   case "$base" in
-    det_mono)                     mean=128;   std=58.395 ;;
-    rec_v3_mono|rec_numeric_mono) mean=127.5; std=127.5 ;;
+    det_mono|PP-OCRv6_tiny_det_mono) mean=128; std=58.395 ;;
+    rec_v3_mono) mean=127.5; std=127.5 ;;
+    en_PP-OCRv5_mobile_rec_mono|PP-OCRv6_tiny_rec_mono) mean=128; std=127.5 ;;
     *) echo "ERROR: no normalisation entry for $base" >&2; exit 1 ;;
   esac
   python3 - "$d/mono_norm.json" "$mean" "$std" <<'PY'
@@ -116,11 +127,14 @@ opt_one() {
     "${norm[@]}"
     --record_tailoring_info=true
   )
-  if [[ "$name" == det ]]; then
-    export NNADAPTER_DYNAMIC_SHAPE_INFO="$DET_SHAPE"
-  else
-    export NNADAPTER_DYNAMIC_SHAPE_INFO="$REC_SHAPE"
-  fi
+  case "$name" in
+    det|PP-OCRv6_tiny_det)
+      export NNADAPTER_DYNAMIC_SHAPE_INFO="$DET_SHAPE"
+      ;;
+    *)
+      export NNADAPTER_DYNAMIC_SHAPE_INFO="$REC_SHAPE"
+      ;;
+  esac
   if [[ "$fp16" == "1" ]]; then
     args+=(--enable_fp16=true)
   else
@@ -146,9 +160,12 @@ opt_one() {
         exit 1
       fi
     done
-    mkdir -p "$(dirname "$dest")"
-    rm -f "$dest"
-    cp -a "${out_base}.nb" "$dest"
+    # List-only jobs already wrote dest. Copying onto that path deletes it.
+    if [[ "${out_base}.nb" != "$dest" ]]; then
+      mkdir -p "$(dirname "$dest")"
+      rm -f "$dest"
+      cp -a "${out_base}.nb" "$dest"
+    fi
   fi
   if [[ ! -f "$dest" ]]; then
     echo "FAIL missing $dest" >&2
@@ -156,26 +173,46 @@ opt_one() {
   fi
 }
 
-# merge_lists <lists dir> <out dir>: union per-model tailoring lists
-# (det, rec_v3, rec_numeric) into one set for the tailor CMake.
+# merge_lists <lists dir> <out dir> <baseline dir> <model...>:
+# union today's published baseline with each model's opt lists.
+# Ops lists are a sorted unique union. Kernel lists keep pairs aligned,
+# first-seen order baseline then models.
 merge_lists() {
-  local lists=$1 out=$2
-  local f m kl ks nk ns dest pairs union dups
-  mkdir -p "$out"
-  for m in det rec_v3 rec_numeric; do
+  local lists=$1 out=$2 baseline=$3
+  shift 3
+  local -a models=("$@")
+  local -a dirs=() labels=()
+  local f dir label kl ks nk ns dest pairs union dups i
+  if [[ ! -d "$baseline" ]]; then
+    echo "FAIL missing tailor baseline $baseline" >&2
+    exit 1
+  fi
+  dirs+=("$baseline")
+  labels+=(baseline)
+  for label in "${models[@]}"; do
+    dirs+=("$lists/$label")
+    labels+=("$label")
+  done
+  for i in "${!dirs[@]}"; do
+    dir="${dirs[$i]}"
+    label="${labels[$i]}"
     for f in .tailored_kernels_list .tailored_kernels_source_list .tailored_ops_list .tailored_ops_source_list; do
-      if [[ ! -f "$lists/$m/$f" ]]; then
-        echo "FAIL missing $lists/$m/$f" >&2
+      if [[ ! -f "$dir/$f" ]]; then
+        echo "FAIL missing $dir/$f" >&2
         exit 1
       fi
     done
   done
 
-  # Ops lists: plain sorted union.
+  mkdir -p "$out"
   for f in .tailored_ops_list .tailored_ops_source_list; do
     dest="$out/$f"
     rm -f "$dest"
-    sort -u "$lists/det/$f" "$lists/rec_v3/$f" "$lists/rec_numeric/$f" >"$dest"
+    local -a files=()
+    for dir in "${dirs[@]}"; do
+      files+=("$dir/$f")
+    done
+    sort -u "${files[@]}" >"$dest"
     if [[ ! -s "$dest" ]]; then
       echo "FAIL empty ops list $dest" >&2
       exit 1
@@ -183,13 +220,16 @@ merge_lists() {
   done
 
   # Kernel lists: line i of .tailored_kernels_list pairs with line i of
-  # .tailored_kernels_source_list. Keep pairs together, first-seen order det, rec_v3, rec_numeric.
+  # .tailored_kernels_source_list. Keep pairs together, first-seen order
+  # baseline, then the named models.
   pairs="$lists/kernel_pairs"
   union="$lists/kernel_pairs.union"
   rm -f "$pairs" "$union"
-  for m in det rec_v3 rec_numeric; do
-    kl="$lists/$m/.tailored_kernels_list"
-    ks="$lists/$m/.tailored_kernels_source_list"
+  for i in "${!dirs[@]}"; do
+    dir="${dirs[$i]}"
+    label="${labels[$i]}"
+    kl="$dir/.tailored_kernels_list"
+    ks="$dir/.tailored_kernels_source_list"
     for f in "$kl" "$ks"; do
       if grep -q '^[[:space:]]*$' "$f"; then
         echo "FAIL blank line in $f" >&2
@@ -197,17 +237,17 @@ merge_lists() {
       fi
     done
     if grep -n ',kARM,,' "$kl" >&2; then
-      echo "FAIL $m: empty precision (',kARM,,') in $kl" >&2
+      echo "FAIL $label: empty precision (',kARM,,') in $kl" >&2
       exit 1
     fi
     nk=$(wc -l <"$kl")
     ns=$(wc -l <"$ks")
     if [[ "$nk" -ne "$ns" ]]; then
-      echo "FAIL $m: $kl has $nk lines, $ks has $ns (pairs would misalign)" >&2
+      echo "FAIL $label: $kl has $nk lines, $ks has $ns (pairs would misalign)" >&2
       exit 1
     fi
     if grep -q '|' "$kl" "$ks"; then
-      echo "FAIL $m: '|' in kernel list (used as pair separator)" >&2
+      echo "FAIL $label: '|' in kernel list (used as pair separator)" >&2
       exit 1
     fi
     paste -d'|' "$kl" "$ks" >>"$pairs"
@@ -230,11 +270,40 @@ merge_lists() {
   echo "merged tailor lists -> $out: kernels=$(wc -l <"$out/.tailored_kernels_list") ops=$(wc -l <"$out/.tailored_ops_list")"
 }
 
+add_kernel_pair() {
+  local out=$1 k=$2 s=$3 n have
+  if grep -Fxq "$k" "$out/.tailored_kernels_list"; then
+    n=$(grep -Fxn "$k" "$out/.tailored_kernels_list" | head -n1 | cut -d: -f1)
+    have=$(awk -v n="$n" 'NR==n { print; exit }' "$out/.tailored_kernels_source_list")
+    if [[ "$have" != "$s" ]]; then
+      echo "FAIL kernel paired with more than one source line: $k" >&2
+      echo "  $have" >&2
+      echo "  $s" >&2
+      exit 1
+    fi
+    return 0
+  fi
+  printf '%s\n' "$k" >>"$out/.tailored_kernels_list"
+  printf '%s\n' "$s" >>"$out/.tailored_kernels_source_list"
+}
+
+add_sorted_line() {
+  local file=$1 line=$2
+  grep -Fxq "$line" "$file" && return 0
+  printf '%s\n' "$line" >>"$file"
+  sort -u -o "$file" "$file"
+}
+
 convert_one det det
 convert_one rec_v3 rec
-convert_one rec_numeric rec
+convert_one PP-OCRv6_tiny_det det
+convert_one en_PP-OCRv5_mobile_rec rec --mono-mean 128
+# List-only. Mean 128 / std 127.5 is the research mono. Mean 128 makes the
+# fp16 analytic offset zero, so opt records kernels without a fused Bias.
+convert_one PP-OCRv6_tiny_rec rec --mono-mean 128
 
 # fp32: app armv7 (kernel lists), host armv8, app x86_64. fp16: app armv8 (kernel lists) and host x86_64.
+# Production pair: armv8 fp16, armv7 fp32, x86_64 fp32. PP-OCRv6_tiny_rec records the armv8 list only.
 run_model() {
   local model=$1 name=$2 target=$3 abi=$4 fp16=$5 calib=$6 kind=$7
   local prec dest list_prefix=""
@@ -242,6 +311,9 @@ run_model() {
   if [[ "$fp16" == "1" ]]; then prec=16; else prec=32; fi
   if [[ "$kind" == host ]]; then
     dest="$OUT/host/prod_u8fp${prec}_${name}_${abi}.nb"
+  elif [[ "$kind" == list ]]; then
+    dest="$WORK/lists/${abi}/${model}.nb"
+    list_prefix="$WORK/lists/${abi}/${model}"
   else
     dest="$OUT/app/${abi}/${name}_${abi}.nb"
   fi
@@ -256,43 +328,60 @@ run_model() {
 for spec in \
   "det det arm armv7 0 uint8 app" \
   "rec_v3 rec_v3 arm armv7 0 - app" \
-  "rec_numeric rec_numeric arm armv7 0 - app" \
   "det det arm armv8 0 uint8 host" \
   "rec_v3 rec_v3 arm armv8 0 - host" \
-  "rec_numeric rec_numeric arm armv8 0 - host" \
   "det det x86 x86_64 0 uint8 app" \
   "rec_v3 rec_v3 x86 x86_64 0 - app" \
-  "rec_numeric rec_numeric x86 x86_64 0 - app" \
   "det det arm armv8 1 uint8 app" \
   "rec_v3 rec_v3 arm armv8 1 - app" \
-  "rec_numeric rec_numeric arm armv8 1 - app" \
   "det det x86 x86_64 1 uint8 host" \
   "rec_v3 rec_v3 x86 x86_64 1 - host" \
-  "rec_numeric rec_numeric x86 x86_64 1 - host"
+  "PP-OCRv6_tiny_det PP-OCRv6_tiny_det arm armv7 0 uint8 app" \
+  "en_PP-OCRv5_mobile_rec en_PP-OCRv5_mobile_rec arm armv7 0 - app" \
+  "PP-OCRv6_tiny_det PP-OCRv6_tiny_det x86 x86_64 0 uint8 app" \
+  "en_PP-OCRv5_mobile_rec en_PP-OCRv5_mobile_rec x86 x86_64 0 - app" \
+  "PP-OCRv6_tiny_det PP-OCRv6_tiny_det arm armv8 1 uint8 app" \
+  "en_PP-OCRv5_mobile_rec en_PP-OCRv5_mobile_rec arm armv8 1 - app" \
+  "PP-OCRv6_tiny_rec PP-OCRv6_tiny_rec arm armv8 1 - list"
  do
   # shellcheck disable=SC2086
   run_model $spec
 done
 
-merge_lists "$WORK/lists/armv8" "$OUT/tailor/armv8"
-merge_lists "$WORK/lists/armv7" "$OUT/tailor/armv7"
+merge_lists "$WORK/lists/armv8" "$OUT/tailor/armv8" "$HERE/artifact/tailor/armv8" \
+  det rec_v3 PP-OCRv6_tiny_det en_PP-OCRv5_mobile_rec PP-OCRv6_tiny_rec
+add_kernel_pair "$OUT/tailor/armv8" "elementwise_pow,kARM,kFloat,kNCHW,def" "elementwise_compute.cc"
+add_kernel_pair "$OUT/tailor/armv8" "elementwise_sub,kARM,kFP16,kNCHW,def_fp16" "elementwise_compute.cc"
+add_kernel_pair "$OUT/tailor/armv8" "sqrt,kARM,kFloat,kNCHW,def" "activation_extra_compute.cc"
+add_kernel_pair "$OUT/tailor/armv8" "strided_slice,kHost,kFloat,kNCHW,def_int64" "strided_slice_compute.cc"
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_list" elementwise_pow
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_list" elementwise_sub
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_list" sqrt
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_list" strided_slice
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_source_list" elementwise_ops.cc
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_source_list" activation_ops.cc
+add_sorted_line "$OUT/tailor/armv8/.tailored_ops_source_list" strided_slice_op.cc
+
+merge_lists "$WORK/lists/armv7" "$OUT/tailor/armv7" "$HERE/artifact/tailor/armv7" \
+  det rec_v3 PP-OCRv6_tiny_det en_PP-OCRv5_mobile_rec
 
 for f in \
   app/armv8/det_armv8.nb \
   app/armv8/rec_v3_armv8.nb \
-  app/armv8/rec_numeric_armv8.nb \
   app/armv7/det_armv7.nb \
   app/armv7/rec_v3_armv7.nb \
-  app/armv7/rec_numeric_armv7.nb \
   app/x86_64/det_x86_64.nb \
   app/x86_64/rec_v3_x86_64.nb \
-  app/x86_64/rec_numeric_x86_64.nb \
+  app/armv8/PP-OCRv6_tiny_det_armv8.nb \
+  app/armv8/en_PP-OCRv5_mobile_rec_armv8.nb \
+  app/armv7/PP-OCRv6_tiny_det_armv7.nb \
+  app/armv7/en_PP-OCRv5_mobile_rec_armv7.nb \
+  app/x86_64/PP-OCRv6_tiny_det_x86_64.nb \
+  app/x86_64/en_PP-OCRv5_mobile_rec_x86_64.nb \
   host/prod_u8fp32_det_armv8.nb \
   host/prod_u8fp32_rec_v3_armv8.nb \
-  host/prod_u8fp32_rec_numeric_armv8.nb \
   host/prod_u8fp16_det_x86_64.nb \
-  host/prod_u8fp16_rec_v3_x86_64.nb \
-  host/prod_u8fp16_rec_numeric_x86_64.nb
+  host/prod_u8fp16_rec_v3_x86_64.nb
  do
   if [[ ! -f "$OUT/$f" ]]; then
     echo "FAIL missing $OUT/$f" >&2

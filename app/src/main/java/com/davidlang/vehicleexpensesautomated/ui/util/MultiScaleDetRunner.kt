@@ -38,6 +38,7 @@ object MultiScaleDetRunner {
     private var alignDetPred: MonoDetPredictor? = null
     private var alignDetHeat: Mat? = null
     private var alignDetRec: BufferSet? = null
+    private var alignDetNbPath: String? = null
 
     /**
      * production det at long-edge 2048 plus rot-G-- recognition on [gray].
@@ -61,11 +62,18 @@ object MultiScaleDetRunner {
     }
 
     private fun alignDetSession(context: Context): Pair<MonoDetPredictor, BufferSet> {
+        val nb = NativePaddleEngine.defaultDetFile(context)
         val pred = alignDetPred
         val rec = alignDetRec
-        if (pred != null && rec != null) return pred to rec
+        if (pred != null && rec != null && alignDetNbPath == nb.absolutePath) return pred to rec
+        pred?.close()
+        alignDetHeat?.release()
+        alignDetRec?.release()
+        alignDetPred = null
+        alignDetHeat = null
+        alignDetRec = null
+        alignDetNbPath = null
         val side = ALIGN_DET_LONG_EDGE
-        val nb = NativePaddleEngine.productionDetFile(context)
         val heat = Mat(side, side, CvType.CV_8UC1)
         alignDetHeat = heat
         val created = MonoDetPredictor(nb, mapOf(side to ByteArray(side * side)), heat)
@@ -73,7 +81,8 @@ object MultiScaleDetRunner {
         val recH = RecBufferFeed.DEFAULT_REC_H
         val recBuf = BufferSet(2, recH)
         alignDetRec = recBuf
-        Log.i(TAG, "production det 2048 loaded ${nb.name}")
+        alignDetNbPath = nb.absolutePath
+        Log.i(TAG, "tiny det 2048 loaded ${nb.name}")
         return created to recBuf
     }
 
@@ -340,7 +349,7 @@ object MultiScaleDetRunner {
             }
             val nativeRes = NativeImageUtils.processHeatmap(
                 tensor = output,
-                threshold = HEAT_THR_U8_GE1,
+                threshold = NativePaddleEngine.TINY_DET_HEAT,
                 minArea = HEAT_MIN_AREA,
                 boxMode = NativeImageUtils.HEATMAP_BOX_MIN_AREA_RECT,
                 maskDilatePasses = 0,

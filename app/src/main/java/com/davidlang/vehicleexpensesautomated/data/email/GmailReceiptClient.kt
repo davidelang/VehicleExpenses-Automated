@@ -1,10 +1,9 @@
 package com.davidlang.vehicleexpensesautomated.data.email
 
-import android.accounts.Account
 import android.content.Context
 import android.util.Log
-import com.davidlang.vehicleexpensesautomated.data.sync.GoogleLegacySignIn
-import com.google.api.client.googleapis.extensions.android.gms.auth.UserRecoverableAuthIOException
+import com.davidlang.vehicleexpensesautomated.data.sync.GoogleOAuthClient
+import com.davidlang.vehicleexpensesautomated.data.sync.OAuthRecoverableException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -18,12 +17,12 @@ import javax.inject.Singleton
 /**
  * Minimal Gmail REST client: list messages under a user label (mixed vendors), fetch HTML body.
  * Vendor filter is autodetect at parse time — not a Gmail From: restriction.
- * Uses OAuth via [GoogleLegacySignIn] with gmail.readonly only (no send/delete).
+ * Uses OAuth via [GoogleOAuthClient] with gmail.readonly only (no send/delete).
  */
 @Singleton
 class GmailReceiptClient @Inject constructor(
     @param:ApplicationContext private val context: Context,
-    private val legacy: GoogleLegacySignIn,
+    private val googleOAuthClient: GoogleOAuthClient,
 ) {
     data class GmailMessage(
         val id: String,
@@ -35,23 +34,18 @@ class GmailReceiptClient @Inject constructor(
 
     class NeedsConsentException(val recoverIntent: android.content.Intent?) : Exception("Gmail consent required")
 
-    fun resolveAccount(emailHint: String?): Account? =
-        legacy.resolveAccountFromHint(emailHint, EmailReceiptPrefs.KEY_ACCOUNT)
-            ?: legacy.resolveAccount(legacy.lastAccount())
-
+    fun resolveAccount(emailHint: String?): String? =
+        googleOAuthClient.resolveAccountFromHint(emailHint, EmailReceiptPrefs.KEY_ACCOUNT)
 
     /**
      * Label-only query (no Shell-only from:). Autodetect vendor after fetch.
      * @return messages (may be empty). Throws [NeedsConsentException] if user must re-auth.
      */
-    fun listLabeledReceipts(account: Account, labelName: String, maxResults: Int = 25): List<GmailMessage> {
-        val credential = legacy.oauthCredential(EmailReceiptPrefs.GMAIL_READONLY_SCOPE, account)
+    fun listLabeledReceipts(account: String, labelName: String, maxResults: Int = 25): List<GmailMessage> {
         val token = try {
-            credential.token
-        // kept: failure stays on this call so the screen or caller can continue
-        } catch (e: UserRecoverableAuthIOException) {
-            throw NeedsConsentException(e.intent)
-        // kept: failure stays on this call so the screen or caller can continue
+            googleOAuthClient.blockingAccessToken(account, EmailReceiptPrefs.GMAIL_READONLY_SCOPE)
+        } catch (e: OAuthRecoverableException) {
+            throw NeedsConsentException(e.recoveryIntent)
         } catch (e: Exception) {
             Log.w(TAG, "token failed", e)
             throw e
@@ -74,10 +68,8 @@ class GmailReceiptClient @Inject constructor(
             try {
                 val full = fetchMessage(token, id) ?: continue
                 out.add(full)
-            // kept: failure stays on this call so the screen or caller can continue
-            } catch (e: UserRecoverableAuthIOException) {
-                throw NeedsConsentException(e.intent)
-            // kept: failure stays on this call so the screen or caller can continue
+            } catch (e: OAuthRecoverableException) {
+                throw NeedsConsentException(e.recoveryIntent)
             } catch (e: Exception) {
                 Log.w(TAG, "fetch message $id failed: ${e.message}")
             }

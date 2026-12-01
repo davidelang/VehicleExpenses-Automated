@@ -31,6 +31,24 @@ static cv::Mat g_jpegBgr;
 static std::mutex g_jpegMu;
 static cv::Mat jpegBgrScratch(int w, int h);
 
+static cv::Mat g_ccLabels;
+
+static cv::Mat ccLabelsScratch(int h, int w) {
+    if (h < 1) h = 1;
+    if (w < 1) w = 1;
+    if (g_ccLabels.empty() || g_ccLabels.type() != CV_32S ||
+        g_ccLabels.rows < h || g_ccLabels.cols < w) {
+        const int nr = std::max(h, g_ccLabels.rows);
+        const int nc = std::max(w, g_ccLabels.cols);
+        veAllocLog("g_ccLabels",
+                   static_cast<size_t>(nr) * static_cast<size_t>(nc) * sizeof(int32_t),
+                   nr, nc, CV_32S);
+        g_ccLabels.create(nr, nc, CV_32S);
+    }
+    if (!g_ccLabels.data) return cv::Mat();
+    return g_ccLabels(cv::Rect(0, 0, w, h));
+}
+
 
 
 static void logMatHeader(const char* tag, const cv::Mat* m) {
@@ -583,6 +601,7 @@ Java_com_davidlang_vehicleexpensesautomated_ui_util_NativeImageUtils_nativeShare
     void* data = reinterpret_cast<uint8_t*>(elems) + static_cast<size_t>(offset);
     (*uptr)->ShareExternalMemory(
         data, static_cast<size_t>(nbytes), paddle::lite_api::TargetType::kHost);
+    (*uptr)->SetPrecision(paddle::lite_api::PrecisionType::kUInt8);
 
     g_tensor_u8_share.arr_global = reinterpret_cast<jbyteArray>(env->NewGlobalRef(arr));
     g_tensor_u8_share.elems = elems;
@@ -631,6 +650,7 @@ Java_com_davidlang_vehicleexpensesautomated_ui_util_NativeImageUtils_nativeShare
     void* data = reinterpret_cast<uint8_t*>(base) + static_cast<size_t>(offset);
     (*uptr)->ShareExternalMemory(
         data, static_cast<size_t>(nbytes), paddle::lite_api::TargetType::kHost);
+    (*uptr)->SetPrecision(paddle::lite_api::PrecisionType::kUInt8);
 
     g_tensor_u8_share.buf_global = env->NewGlobalRef(buf);
     g_tensor_u8_share.held = 1;
@@ -1125,7 +1145,11 @@ Java_com_davidlang_vehicleexpensesautomated_ui_util_NativeImageUtils_nativeProce
     std::vector<float> results;
     results.reserve(128);
 
-    cv::Mat labels(h, w, CV_32S);
+    cv::Mat labels = ccLabelsScratch(h, w);
+    if (labels.empty()) {
+        throwIllegalState(env, "nativeProcessHeatmap: labels scratch");
+        return nullptr;
+    }
     std::vector<HeatBlob> blobs;
 
     if (prec == PrecisionType::kUInt8) {
@@ -1236,7 +1260,12 @@ Java_com_davidlang_vehicleexpensesautomated_ui_util_NativeImageUtils_nativeProce
     std::vector<float> results;
     results.reserve(128);
 
-    cv::Mat labels(h, w, CV_32S);
+    cv::Mat labels = ccLabelsScratch(h, w);
+    if (labels.empty()) {
+        env->ReleaseByteArrayElements(heatU8, raw, JNI_ABORT);
+        throwIllegalState(env, "nativeProcessHeatmapU8: labels scratch");
+        return nullptr;
+    }
     const double thrU = static_cast<double>(threshold) * 255.0;
     cv::Mat heatMat(h, w, CV_8UC1, const_cast<uint8_t*>(data));
     std::vector<HeatBlob> blobs;

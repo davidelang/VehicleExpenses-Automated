@@ -18,8 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.davidlang.vehicleexpensesautomated.data.sync.DriveAuthRecovery
-import com.davidlang.vehicleexpensesautomated.data.sync.DriveRecoverableAuthException
 import com.davidlang.vehicleexpensesautomated.data.sync.PhotoDestination
 import com.davidlang.vehicleexpensesautomated.data.sync.PhotoProvider
 import com.davidlang.vehicleexpensesautomated.data.sync.RcloneDestConfig
@@ -111,7 +109,7 @@ private fun PhotoDestList(
     val vmStatus by viewModel.manualSyncStatus.collectAsState()
     val vmIsError by viewModel.manualSyncIsError.collectAsState()
     val syncResult by viewModel.manualSyncResult.collectAsState()
-    val consentRecovery = rememberConsentRecoveryHandle()
+    val consentRecovery = rememberConsentRecoveryHandle { data -> viewModel.completeConsentRecovery(data) }
 
     // Prefer ViewModel status while a ViewModel-scoped sync is active or just finished.
     val displayStatus = if (syncInProgress || vmStatus.isNotBlank()) vmStatus else statusText

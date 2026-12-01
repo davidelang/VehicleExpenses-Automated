@@ -50,7 +50,7 @@ object BackupContents {
     /**
      * Keys those classes write into `vehicle_settings`.
      * [MicrosoftOneDriveAuth.PREFS_ONEDRIVE_ACCOUNT] is an account email, not a token.
-     * [GoogleLegacySignIn.persistEmail] has no fixed key. Its callers store account emails at
+     * [GoogleOAuthClient.persistEmail] has no fixed key. Its callers store account emails at
      * [GoogleDriveAuth.PREFS_DRIVE_ACCOUNT] and [GoogleSheetsAuth.PREFS_SHEETS_ACCOUNT].
      * None of those three values are tokens, so export does not blank them.
      * Token values that are blanked are [CONFIG_JSON_TOKEN_KEYS] inside `configJson`.
@@ -82,6 +82,7 @@ object BackupContents {
         }
         if (tarPath.startsWith("$ROOT_DATABASES/androidx.work.workdb")) return true
         if (tarPath == "$ROOT_PREFS/email_receipt_imap_secrets.xml") return true
+        if (tarPath == "$ROOT_PREFS/oauth_token_secrets.xml") return true
         if (leaf.startsWith("__androidx_security_crypto_encrypted_prefs__")) return true
         if (leaf.startsWith("com.microsoft.identity")) return true
         if (!rawFiles && tarPath.startsWith("$ROOT_DATABASES/")) {
@@ -97,6 +98,7 @@ object BackupContents {
         if (tarPath.startsWith("$ROOT_FILES/exp_det_") && tarPath.endsWith(".nb")) return true
         if (tarPath.startsWith("$ROOT_FILES/rclone/") || tarPath == "$ROOT_FILES/rclone") return true
         if (tarPath == "$ROOT_PREFS/email_receipt_imap_secrets.xml") return true
+        if (tarPath == "$ROOT_PREFS/oauth_token_secrets.xml") return true
         val leaf = tarPath.substringAfterLast('/')
         if (leaf.startsWith("__androidx_security_crypto_encrypted_prefs__")) return true
         if (leaf.startsWith("com.microsoft.identity")) return true

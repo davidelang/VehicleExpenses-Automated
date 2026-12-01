@@ -16,7 +16,7 @@ import javax.inject.Singleton
 
 /**
  * Excel Online (excel-graph) via **remotetable** AAR.
- * MSAL token still from [MicrosoftOneDriveAuth].
+ * AppAuth token still from [MicrosoftOneDriveAuth].
  */
 @Singleton
 class ExcelGraphTabularBackend @Inject constructor(

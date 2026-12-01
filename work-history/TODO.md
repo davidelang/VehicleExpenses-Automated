@@ -22,7 +22,7 @@ Backlog only. Completed items → `CHANGELOG.md` § Backlog completed. Journal �
 - [ ] Import **fill data** and **expense receipts** from email and/or file pickers (not only camera / gallery)
 - [ ] **Email hook:** receive/import fill and expense data via email intent or similar
 - [ ] **OnlyOffice / Collabora** tabular sync (catalog + DeferredTabularBackendStub present; **real backends still TODO** — prior “spike NO-GO” was API approach; product still wanted)
-- [ ] **MSAL app registration:** replace placeholder `msal_auth_config.json` with real Azure app registration for managed OneDrive
+- [x] **MSAL app registration:** obsolete; MSAL removed in ed4bef694 (replaced by AppAuth), no placeholder `msal_auth_config.json` remains
 - [ ] **Deep linking** (not implemented per `docs/reference/NAVIGATION_MAP.md`)
 
 ## Backlog (location)
@@ -85,6 +85,16 @@ Review the user manual against the current app (screenshots and behavior may be 
 
 - [ ] Test the remotetable (including Zoho Sheet) and rclone sync backends, after the code-review bugs are fixed (dev-ai-interaction/research/fix-plan-post-impl-20261028.md)
 
-- [ ] First-party libs / row-db backends still need live verification (dev-ai-interaction/plans/first-party-libs-m3-full-migration-roadmap-20260802-plan.md)
+- [x] First-party libs / row-db backends still need live verification (dev-ai-interaction/plans/first-party-libs-m3-full-migration-roadmap-20260802-plan.md)
 
 - [ ] Sync/fuel merge conflict UI: a reachable resolution screen when one fill's fields contradict (dev-ai-interaction/research/code-review-conflict-resolution-mining-20261015-1905.md)
+
+- [ ] Live verification of remotetable row-db/Firebase backends and standalone Google/Excel CLIs (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Port HTML field extraction to pure Kotlin in extractmail.aar to replace in-app Shell/Sam's parsers (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Package and document extractmail Google Apps Script no-install path (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Package standalone remotetable and extractmail host CLIs (tgz/deb/rpm/OpenWrt/LuCI) (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)
+
+- [ ] Standalone-library OAuth/token handoff for remotetable and extractmail CLIs (dev-ai-interaction/research/first-party-libs-remaining-20261125.md)

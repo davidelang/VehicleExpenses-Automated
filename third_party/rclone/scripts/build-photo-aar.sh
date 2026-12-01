@@ -1,8 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Curated rclone backends for VehicleExpenses photo backup.
 # Expects: writable WORKDIR (rclone tree), outputs AAR to OUT_AAR.
+# Curated backends are committed directly to branch ve-photo on davidelang/rclone.
 #
-# Compile-out (must NOT appear in patched gomobile.go — see RcloneProviderCatalog.COMPILED_OUT_TYPES):
+# Compile-out backends (must NOT appear in gomobile.go — see RcloneProviderCatalog.COMPILED_OUT_TYPES):
 #   local, memory, http, doi, imagekit, cloudinary, sharefile, linkbox, googlephotos,
 #   hdfs, netstorage, qingstor, swift, filefabric, quatrix, internetarchive
 set -euo pipefail
@@ -31,9 +32,47 @@ COMPILE_OUT_PATHS=(
     "github.com/rclone/rclone/backend/internetarchive"
 )
 
-export ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
-export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-export ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/21.4.7075529}"
+REQUIRED_BACKENDS=(
+    "github.com/rclone/rclone/backend/drive"
+    "github.com/rclone/rclone/backend/onedrive"
+    "github.com/rclone/rclone/backend/s3"
+    "github.com/rclone/rclone/backend/webdav"
+    "github.com/rclone/rclone/backend/sftp"
+)
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." 2>/dev/null && pwd || true)"
+
+if [[ -z "${ANDROID_HOME:-}" ]]; then
+    if [[ -n "$REPO_ROOT" && -f "$REPO_ROOT/local.properties" ]]; then
+        ANDROID_HOME=$(sed -n -e 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*//p' "$REPO_ROOT/local.properties" | tr -d '\r' | tail -n 1)
+    fi
+    if [[ -z "${ANDROID_HOME:-}" && -f "$WORKDIR/../../local.properties" ]]; then
+        ANDROID_HOME=$(sed -n -e 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*//p' "$WORKDIR/../../local.properties" | tr -d '\r' | tail -n 1)
+    fi
+    ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
+fi
+
+[[ -d "$ANDROID_HOME" ]] || {
+    echo "ERROR: ANDROID_HOME does not exist: $ANDROID_HOME" >&2
+    exit 1
+}
+
+export ANDROID_HOME
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+
+if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
+    if [[ -d "$ANDROID_HOME/ndk" ]]; then
+        ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME/ndk"/* 2>/dev/null | sort -V | tail -n 1 || true)
+    fi
+fi
+
+[[ -n "${ANDROID_NDK_HOME:-}" && -d "$ANDROID_NDK_HOME" ]] || {
+    echo "ERROR: ANDROID_NDK_HOME not found under $ANDROID_HOME/ndk" >&2
+    exit 1
+}
+export ANDROID_NDK_HOME
+
 # 16KB ELF max-page-size for Android 15+ devices (cgo linker)
 export CGO_LDFLAGS="${CGO_LDFLAGS:--Wl,-z,max-page-size=16384}"
 
@@ -44,81 +83,29 @@ if [[ ! -f "$GOMOBILE_GO" ]]; then
     exit 1
 fi
 
-cp "$GOMOBILE_GO" "${GOMOBILE_GO}.bak"
-
-IMPORTS_FILE="$(mktemp)"
-cat > "$IMPORTS_FILE" <<'IMPORTS'
-// Photo-curated backends (build-photo-aar.sh; see RcloneProviderCatalog.COMPILED_OUT_TYPES)
-_ "github.com/rclone/rclone/backend/alias"
-_ "github.com/rclone/rclone/backend/archive"
-_ "github.com/rclone/rclone/backend/azureblob"
-_ "github.com/rclone/rclone/backend/azurefiles"
-_ "github.com/rclone/rclone/backend/b2"
-_ "github.com/rclone/rclone/backend/box"
-_ "github.com/rclone/rclone/backend/cache"
-_ "github.com/rclone/rclone/backend/chunker"
-_ "github.com/rclone/rclone/backend/combine"
-_ "github.com/rclone/rclone/backend/compress"
-_ "github.com/rclone/rclone/backend/crypt"
-_ "github.com/rclone/rclone/backend/drive"
-_ "github.com/rclone/rclone/backend/dropbox"
-_ "github.com/rclone/rclone/backend/fichier"
-_ "github.com/rclone/rclone/backend/ftp"
-_ "github.com/rclone/rclone/backend/googlecloudstorage"
-_ "github.com/rclone/rclone/backend/hasher"
-_ "github.com/rclone/rclone/backend/hidrive"
-_ "github.com/rclone/rclone/backend/iclouddrive"
-_ "github.com/rclone/rclone/backend/jottacloud"
-_ "github.com/rclone/rclone/backend/koofr"
-_ "github.com/rclone/rclone/backend/mailru"
-_ "github.com/rclone/rclone/backend/mega"
-_ "github.com/rclone/rclone/backend/onedrive"
-_ "github.com/rclone/rclone/backend/opendrive"
-_ "github.com/rclone/rclone/backend/oracleobjectstorage"
-_ "github.com/rclone/rclone/backend/pcloud"
-_ "github.com/rclone/rclone/backend/pikpak"
-_ "github.com/rclone/rclone/backend/premiumizeme"
-_ "github.com/rclone/rclone/backend/protondrive"
-_ "github.com/rclone/rclone/backend/putio"
-_ "github.com/rclone/rclone/backend/s3"
-_ "github.com/rclone/rclone/backend/seafile"
-_ "github.com/rclone/rclone/backend/sftp"
-_ "github.com/rclone/rclone/backend/sia"
-_ "github.com/rclone/rclone/backend/smb"
-_ "github.com/rclone/rclone/backend/storj"
-_ "github.com/rclone/rclone/backend/union"
-_ "github.com/rclone/rclone/backend/webdav"
-_ "github.com/rclone/rclone/backend/yandex"
-_ "github.com/rclone/rclone/backend/zoho"
-IMPORTS
-
-PATCHED_FILE="$(mktemp)"
-awk -v imports="$IMPORTS_FILE" '
-    /backend\/all/ {
-        while ((getline line < imports) > 0) print line
-        close(imports)
-        next
-    }
-    { print }
-' "$GOMOBILE_GO" > "$PATCHED_FILE"
-mv "$PATCHED_FILE" "$GOMOBILE_GO"
-rm -f "$IMPORTS_FILE"
-
+# Pre-build validation (no source patching; curated file lives on ve-photo)
 if grep -q 'backend/all' "$GOMOBILE_GO"; then
-    echo "ERROR: backend/all still present after patch — aborting" >&2
-    mv "${GOMOBILE_GO}.bak" "$GOMOBILE_GO"
+    echo "ERROR: backend/all is present in $GOMOBILE_GO" >&2
     exit 1
 fi
 
 for path in "${COMPILE_OUT_PATHS[@]}"; do
     if grep -q "$path" "$GOMOBILE_GO"; then
-        echo "ERROR: compile-out import still present: $path" >&2
-        mv "${GOMOBILE_GO}.bak" "$GOMOBILE_GO"
+        echo "ERROR: compile-out import present in $GOMOBILE_GO: $path" >&2
         exit 1
     fi
 done
 
-echo "Post-patch validation OK: backend/all removed; compile-out imports absent"
+for req in "${REQUIRED_BACKENDS[@]}"; do
+    if ! grep -q "$req" "$GOMOBILE_GO"; then
+        echo "ERROR: required curated backend missing in $GOMOBILE_GO: $req" >&2
+        exit 1
+    fi
+done
+
+echo "Validation OK: backend/all absent, 16 compile-outs absent, core backends present"
+echo "ANDROID_HOME=$ANDROID_HOME"
+echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
 echo "CGO_LDFLAGS=$CGO_LDFLAGS"
 
 mkdir -p "$(dirname "$OUT_AAR")"
@@ -132,9 +119,58 @@ gomobile bind -v \
     -o "$OUT_AAR" \
     ./librclone/gomobile
 
-# Restore tree if bak still present (container copy; host pin stays clean)
-if [[ -f "${GOMOBILE_GO}.bak" ]]; then
-    mv "${GOMOBILE_GO}.bak" "$GOMOBILE_GO"
+if [[ ! -f "$OUT_AAR" ]]; then
+    echo "ERROR: gomobile bind failed to produce $OUT_AAR" >&2
+    exit 1
 fi
+
+echo "Verifying $OUT_AAR (classes.jar, ABIs, and 16KB ELF alignment)..."
+python3 - "$OUT_AAR" <<'PY'
+import sys, zipfile, struct, io
+
+aar_path = sys.argv[1]
+with zipfile.ZipFile(aar_path, "r") as z:
+    names = z.namelist()
+    assert "classes.jar" in names, "classes.jar missing in AAR"
+    with zipfile.ZipFile(io.BytesIO(z.read("classes.jar"))) as cz:
+        assert "gomobile/Gomobile.class" in cz.namelist(), "gomobile/Gomobile.class missing in classes.jar"
+
+    expected_abis = ["armeabi-v7a", "arm64-v8a", "x86_64"]
+    for abi in expected_abis:
+        so_name = f"jni/{abi}/libgojni.so"
+        assert so_name in names, f"missing {so_name} in AAR"
+        data = z.read(so_name)
+        assert data[:4] == b"\x7fELF", f"invalid ELF magic in {so_name}"
+        ei_class = data[4]
+        endian = "<" if data[5] == 1 else ">"
+        pt_loads = []
+        if ei_class == 1:  # 32-bit
+            e_phoff, = struct.unpack_from(f"{endian}I", data, 28)
+            e_phentsize, e_phnum = struct.unpack_from(f"{endian}HH", data, 42)
+            for i in range(e_phnum):
+                off = e_phoff + i * e_phentsize
+                p_type, = struct.unpack_from(f"{endian}I", data, off)
+                if p_type == 1:  # PT_LOAD
+                    p_align, = struct.unpack_from(f"{endian}I", data, off + 28)
+                    pt_loads.append(p_align)
+        elif ei_class == 2:  # 64-bit
+            e_phoff, = struct.unpack_from(f"{endian}Q", data, 32)
+            e_phentsize, e_phnum = struct.unpack_from(f"{endian}HH", data, 54)
+            for i in range(e_phnum):
+                off = e_phoff + i * e_phentsize
+                p_type, = struct.unpack_from(f"{endian}I", data, off)
+                if p_type == 1:  # PT_LOAD
+                    p_align, = struct.unpack_from(f"{endian}Q", data, off + 48)
+                    pt_loads.append(p_align)
+        else:
+            raise ValueError(f"Unknown EI_CLASS {ei_class} in {so_name}")
+
+        assert pt_loads, f"no PT_LOAD segments found in {so_name}"
+        for a in pt_loads:
+            assert a >= 0x4000, f"{so_name} PT_LOAD alignment {hex(a)} < 0x4000 (16KB)"
+        print(f"Verified {abi}: {len(pt_loads)} PT_LOAD segments all >= 16KB")
+
+print("OK: AAR verified successfully (classes.jar, ABIs, 16KB alignment)")
+PY
 
 echo "Built $OUT_AAR ($(du -h "$OUT_AAR" | cut -f1))"

@@ -490,7 +490,7 @@ class MainActivity : ComponentActivity() {
                     currentRoute == "experiment_heatmap_stage" -> S("Heatmap stage")
                     currentRoute == "experiment_multiscale_det" ||
                         currentRoute?.startsWith("experiment_multiscale_det") == true ->
-                        S("Dash paddle long-edge det/rec")
+                        S("Multi-Scale Det Experiment")
                     else -> S("Vehicle Expenses")
                 }
 
@@ -604,7 +604,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 )
                                 NavigationDrawerItem(
-                                    label = { Text(S("Dash paddle long-edge det/rec")) },
+                                    label = { Text(S("Multi-Scale Det Experiment")) },
                                     selected = false,
                                     onClick = {
                                         navController.navigate("experiment_multiscale_det?auto=")

@@ -26,5 +26,12 @@ softmax_compute.cc
 squeeze_compute.cc
 activation_extra_compute.cc
 transpose_compute.cc
-fill_constant_batch_size_like_compute.cc
-rnn_compute.cc
+clip_compute.cc
+elementwise_compute.cc
+activation_extra_compute.cc
+elementwise_compute.cc
+reduce_compute.cc
+cast_compute.cc
+shape_compute.cc
+slice_compute.cc
+strided_slice_compute.cc

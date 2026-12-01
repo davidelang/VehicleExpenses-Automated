@@ -1,17 +1,17 @@
 name = "rclone"
 default = false
-git_ssh = "git@github.com:rclone/rclone.git"
-git_https = "https://github.com/rclone/rclone.git"
-git_sha = "3f9d583cffd94105f3ae2cde2cc6c0d5a2c9d631"
-git_describe = "3f9d583"
-track_branch = "master"
+git_ssh = "git@github.com:davidelang/rclone.git"
+git_https = "https://github.com/davidelang/rclone.git"
+git_sha = "d0a70a2bcdce2e15ab737f7eaa631e5d937a4538"
+git_describe = "v1.76.0-ve-photo"
+track_branch = "ve-photo"
 reproducible = false
 build_time = "tens_of_minutes"
 requires_writable_src = false
 build = ["./build"]
-consumer_note = "Photo-curated librclone.aar via Docker+gomobile wrapper (scripts/). Backend list patched at build time in a container copy; pin src stays clean. 16KB max-page-size. ABIs: arm, arm64, amd64."
+consumer_note = "Photo-curated librclone.aar via host-native gomobile build (scripts/). Curated backend list committed on davidelang/rclone ve-photo branch. 16KB max-page-size. ABIs: arm, arm64, amd64."
 
 [[artifact]]
 path = "artifact/librclone.aar"
 from = "src/build/out/librclone_photo.aar"
-sha256 = "e4f26a7d1d5acf4baa69e242c141aaff0e675058f0e472c743857dc007337580"
+sha256 = "509bdd64d70dab2deb49d6511b4bf1183ae2a0b529a41713b66da42827764a1a"

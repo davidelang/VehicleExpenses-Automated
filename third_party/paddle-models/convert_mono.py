@@ -111,13 +111,21 @@ def convert_to_monochrome(model_dir, output_dir, preset, legacy_mean=False,
             mname = op.input("Mean")[0]
             _set(scope, mname, (_tensor(scope, mname).astype(np.float64) - d).astype(np.float32))
             print(f"folded offset into batch_norm Mean '{mname}'")
-        elif op.type == "elementwise_add" and block.var(op.input("Y")[0]).persistable:
+        elif op.type == "elementwise_add":
             yname = op.input("Y")[0]
-            y = _tensor(scope, yname).astype(np.float64)
+            bname = yname
+            if not block.var(yname).persistable:
+                producers = [p for p in block.ops if yname in p.output_arg_names]
+                if (len(producers) != 1 or producers[0].type not in ("reshape", "reshape2")
+                        or producers[0].input("X") is None or len(producers[0].input("X")) != 1
+                        or not block.var(producers[0].input("X")[0]).persistable):
+                    sys.exit(f"cannot fold offset into {op.type}")
+                bname = producers[0].input("X")[0]
+            y = _tensor(scope, bname).astype(np.float64)
             if y.size != d.size:
-                sys.exit(f"bias '{yname}' shape {y.shape} does not match {d.shape}")
-            _set(scope, yname, (y + d.reshape(y.shape)).astype(np.float32))
-            print(f"folded offset into bias '{yname}'")
+                sys.exit(f"bias '{bname}' shape {y.shape} does not match {d.shape}")
+            _set(scope, bname, (y + d.reshape(y.shape)).astype(np.float32))
+            print(f"folded offset into bias '{bname}'")
         else:
             sys.exit(f"cannot fold offset into {op.type}")
 
@@ -137,7 +145,6 @@ def convert_to_monochrome(model_dir, output_dir, preset, legacy_mean=False,
 MODELS = {
     "det": ("models/det/inference", "det"),
     "rec_v3": ("models/rec_v3/inference", "rec"),
-    "rec_numeric": ("models/en_number/en_number_mobile_v2.0_rec_infer/inference", "rec"),
 }
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ fun AboutScreen() {
             Text(S("Version %1\$s", version), style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(32.dp))
             Text(S("Open Source Libraries"), style = MaterialTheme.typography.titleMedium)
-            Text(S("• Room\n• Hilt\n• Jetpack Compose\n• WorkManager\n• Google Sign-In\n• kotlinx-serialization"))
+            Text(S("• Room\n• Hilt\n• Jetpack Compose\n• WorkManager\n• AppAuth\n• kotlinx-serialization"))
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/davidelang/VehicleExpenses-Automated"))) }) { Text(S("GitHub Repository")) }
             Button(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/davidelang/VehicleExpenses-Automated/blob/master/LICENSE"))) }) { Text(S("License (Apache 2.0)")) }

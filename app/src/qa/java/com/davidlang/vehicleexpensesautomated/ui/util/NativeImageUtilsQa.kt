@@ -15,20 +15,20 @@ object NativeImageUtilsQa {
     init {
         System.loadLibrary("native_ocr_qa")
     }
-    internal external fun nativeIngestArgbToYuv(bitmap: Bitmap, handlePtr: Long)
-    internal external fun nativeTestImread(path: String): String
-    internal external fun nativeProbeDngResolution(path: String): String
-    internal external fun nativeIngestJpegToYuv(path: String, handlePtr: Long): Boolean
-    internal external fun nativeIngestDngToYuv(path: String, handlePtr: Long): Boolean
-    internal external fun nativeDumpDngDevelopStages(path: String, rgbPath: String, yPath: String): String
-    internal external fun nativeWrapPackedU8(matPtr: Long, buf: ByteBuffer, s: Int): Boolean
-    internal external fun nativeExpandByValleyDiagnostic(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): Array<Any>?
-    internal external fun nativeExpandByCharacterAwareDiagnostic(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): Array<Any>?
-    internal external fun nativeExpandByUniformity(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): IntArray?
+    external fun nativeIngestArgbToYuv(bitmap: Bitmap, handlePtr: Long)
+    external fun nativeTestImread(path: String): String
+    external fun nativeProbeDngResolution(path: String): String
+    external fun nativeIngestJpegToYuv(path: String, handlePtr: Long): Boolean
+    external fun nativeIngestDngToYuv(path: String, handlePtr: Long): Boolean
+    external fun nativeDumpDngDevelopStages(path: String, rgbPath: String, yPath: String): String
+    external fun nativeWrapPackedU8(matPtr: Long, buf: ByteBuffer, s: Int): Boolean
+    external fun nativeExpandByValleyDiagnostic(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): Array<Any>?
+    external fun nativeExpandByCharacterAwareDiagnostic(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): Array<Any>?
+    external fun nativeExpandByUniformity(matPtr: Long, l: Int, t: Int, r: Int, b: Int, threshold: Float): IntArray?
 
-    internal external fun nativeFillEnergyLookU8(grayPtr: Long, destPtr: Long): Boolean
+    external fun nativeFillEnergyLookU8(grayPtr: Long, destPtr: Long): Boolean
 
-    internal external fun nativeProbeSeedInk(
+    external fun nativeProbeSeedInk(
         grayPtr: Long,
         uvPtr: Long,
         l: Int,
@@ -48,120 +48,105 @@ object NativeImageUtilsQa {
         destH: Int,
     ): Array<Any>?
 
-    internal external fun nativeEnergyAabbTight(
+    external fun nativeEnergyAabbTight(
         grayPtr: Long, uvPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, scratchPtr: Long,
     ): IntArray?
-    internal external fun nativeEnergyAabbRetract(
+    external fun nativeEnergyAabbRetract(
         grayPtr: Long, uvPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, scratchPtr: Long,
     ): IntArray?
-    internal external fun nativeEnergyOrientTight(
+    external fun nativeEnergyOrientTight(
         grayPtr: Long, seeds: FloatArray, sweepArr: ShortArray?, scratchPtr: Long,
     ): FloatArray?
-    internal external fun nativeEnergyOrientRetract(
-        grayPtr: Long, seeds: FloatArray, sweepArr: ShortArray?, scratchPtr: Long,
-    ): FloatArray?
-
-    internal external fun nativeEnergyOrientExpand(
+    external fun nativeEnergyOrientRetract(
         grayPtr: Long, seeds: FloatArray, sweepArr: ShortArray?, scratchPtr: Long,
     ): FloatArray?
 
-    internal external fun nativeEnergyAabbExpand(
+    external fun nativeEnergyOrientExpand(
+        grayPtr: Long, seeds: FloatArray, sweepArr: ShortArray?, scratchPtr: Long,
+    ): FloatArray?
+
+    external fun nativeEnergyAabbExpand(
         grayPtr: Long, uvPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, scratchPtr: Long,
     ): IntArray?
 
-    internal external fun nativeGrayAabbTight(
+    external fun nativeGrayAabbTight(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
-    internal external fun nativeGrayAabbRetract(
-        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
-        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
-        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
-        histArr: ShortArray?,
-    ): IntArray?
-
-    internal external fun nativeGrayAabbExpand(
+    external fun nativeGrayAabbRetract(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeColorAabbTight(
+    external fun nativeGrayAabbExpand(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeColorAabbRetract(
+    external fun nativeColorAabbTight(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeColorAabbTightVsp(
+    external fun nativeColorAabbRetract(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeColorAabbRetractVsp(
+    external fun nativeColorAabbTightVsp(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeColorAabbExpand(
+    external fun nativeColorAabbRetractVsp(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): IntArray?
 
-    internal external fun nativeGrayOrientTight(
+    external fun nativeColorAabbExpand(
+        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: IntArray,
+        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
+        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
+        histArr: ShortArray?,
+    ): IntArray?
+
+    external fun nativeGrayOrientTight(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): FloatArray?
-    internal external fun nativeGrayOrientRetract(
+    external fun nativeGrayOrientRetract(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): FloatArray?
-    internal external fun nativeColorOrientTight(
-        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
-        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
-        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
-        tintPtr: Long,
-        histArr: ShortArray?,
-    ): FloatArray?
-    internal external fun nativeColorOrientRetract(
+    external fun nativeColorOrientTight(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         tintPtr: Long,
         histArr: ShortArray?,
     ): FloatArray?
-
-    internal external fun nativeColorOrientTightVsp(
-        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
-        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
-        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
-        tintPtr: Long,
-        histArr: ShortArray?,
-    ): FloatArray?
-    internal external fun nativeColorOrientRetractVsp(
+    external fun nativeColorOrientRetract(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
@@ -169,13 +154,28 @@ object NativeImageUtilsQa {
         histArr: ShortArray?,
     ): FloatArray?
 
-    internal external fun nativeGrayOrientExpand(
+    external fun nativeColorOrientTightVsp(
+        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
+        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
+        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
+        tintPtr: Long,
+        histArr: ShortArray?,
+    ): FloatArray?
+    external fun nativeColorOrientRetractVsp(
+        grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
+        teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
+        overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
+        tintPtr: Long,
+        histArr: ShortArray?,
+    ): FloatArray?
+
+    external fun nativeGrayOrientExpand(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
         histArr: ShortArray?,
     ): FloatArray?
-    internal external fun nativeColorOrientExpand(
+    external fun nativeColorOrientExpand(
         grayPtr: Long, uvPtr: Long, scratchPtr: Long, seeds: FloatArray,
         teleArr: FloatArray?, sweepArr: ShortArray?, dumpPtr: Long,
         overlayYPtr: Long, overlayUvPtr: Long, poisonArr: IntArray?,
@@ -184,7 +184,7 @@ object NativeImageUtilsQa {
     ): FloatArray?
 
     /** Packed n×8 quads. Jump-retract along ±u. scratch = BufferSet.s. */
-    internal external fun nativeCountPullbackOriented(
+    external fun nativeCountPullbackOriented(
         matPtr: Long,
         seedPts: FloatArray,
         existPts: FloatArray,
@@ -195,25 +195,25 @@ object NativeImageUtilsQa {
         growFrac: Float,
         maxHFrac: Float,
     ): FloatArray?
-    internal external fun nativeHeatmapToAngle(tensor: Any, threshold: Float, scratchPtr: Long): Float
-    internal external fun nativeHeatmapToAngleU8(
+    external fun nativeHeatmapToAngle(tensor: Any, threshold: Float, scratchPtr: Long): Float
+    external fun nativeHeatmapToAngleU8(
         heatU8: ByteArray,
         width: Int,
         height: Int,
         threshold: Float,
         scratchPtr: Long,
     ): Float
-    internal external fun nativeVeRssSetPath(path: String)
+    external fun nativeVeRssSetPath(path: String)
 
-    internal external fun nativeConnectSegmentsH(matPtr: Long, vSW: Float, hSW: Float): Int
-    internal external fun nativeFilterComponents(matPtr: Long, vSW: Float, hSW: Float, mode: Int)
-    internal external fun nativeCalculateHistogramWithThresholdH(
+    external fun nativeConnectSegmentsH(matPtr: Long, vSW: Float, hSW: Float): Int
+    external fun nativeFilterComponents(matPtr: Long, vSW: Float, hSW: Float, mode: Int)
+    external fun nativeCalculateHistogramWithThresholdH(
         matPtr: Long, rects: IntArray, thresholdFactor: Float,
         outH: IntArray, outV: IntArray, outMeta: IntArray
     ): Boolean
-    internal external fun nativeFindAllComponentsH(matPtr: Long, vSW: Float, hSW: Float): IntArray?
-    internal external fun nativeBlackOutLargeAndSmallComponentsH(matPtr: Long, vSW: Float, hSW: Float, maxWidth: Float): IntArray?
-    internal external fun nativeBlackOutRollingDigitsH(matPtr: Long, vSW: Float, hSW: Float)
+    external fun nativeFindAllComponentsH(matPtr: Long, vSW: Float, hSW: Float): IntArray?
+    external fun nativeBlackOutLargeAndSmallComponentsH(matPtr: Long, vSW: Float, hSW: Float, maxWidth: Float): IntArray?
+    external fun nativeBlackOutRollingDigitsH(matPtr: Long, vSW: Float, hSW: Float)
 }
 
 

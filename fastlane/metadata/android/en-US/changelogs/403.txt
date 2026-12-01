@@ -1,0 +1,1 @@
+This release is the on-device reader, the three ABI release APKs, and the build with no GMS, ML Kit, or MSAL.

@@ -71,6 +71,7 @@ object HeatmapStageDump {
             forceArch = arch,
             forceProdDir = forceProdDir,
         )
+        try {
 
         val srcDir = photoDir
             ?: File(context.getExternalFilesDir(null), "pump_photos").also { it.mkdirs() }
@@ -97,7 +98,7 @@ object HeatmapStageDump {
 
         // 2048 = deskew-class long edge; large path may be tiled (see det_mode in per-scale JSON).
         val scales = listOf(224, 608, 1024, 2048)
-        val paddleEngine = NativePaddleEngine(context, "V3")
+        val paddleEngine = NativePaddleEngine(context)
         val master = BufferSet(1, 1)
 
         File(outDir, "00_manifest.json").writeText(
@@ -303,16 +304,13 @@ object HeatmapStageDump {
         jsonl.close()
         master.release()
 
-        try {
-            NativePaddleEngine.loadProductionModels(context)
-        } catch (t: Throwable) {
-            Log.w(TAG, "restore models: ${t.message}")
-        }
-
         val msg = "STAGE_DONE path=$pathId n=$done out=${outDir.absolutePath}"
         Log.i(TAG, msg)
         onLog(msg)
         Result(outDir, done, pathId, msg)
+        } finally {
+            NativePaddleEngine.loadProductionModels(context)
+        }
     }
 
     private fun sha256(data: ByteArray): String {

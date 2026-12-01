@@ -1,11 +1,6 @@
-@file:Suppress("DEPRECATION")
-
 package com.davidlang.vehicleexpensesautomated.data.sync
 
-import android.accounts.Account
 import android.content.Intent
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.services.drive.Drive
@@ -14,61 +9,47 @@ import javax.inject.Singleton
 
 @Singleton
 class GoogleDriveAuth @Inject constructor(
-    private val legacy: GoogleLegacySignIn,
+    private val googleOAuthClient: GoogleOAuthClient,
 ) {
-    fun getSignInClient(): GoogleSignInClient = legacy.signInClient(DRIVE_SCOPE)
+    fun signInIntent(loginHint: String? = null): Intent =
+        googleOAuthClient.buildSignInIntent(listOf(DRIVE_SCOPE), loginHint)
 
     /** Sign-in that adds [DRIVE_READONLY_SCOPE] for hybrid browse (all + shared files). */
-    fun getReadonlyBrowseSignInClient(): GoogleSignInClient =
-        legacy.signInClient(listOf(DRIVE_SCOPE, DRIVE_READONLY_SCOPE))
+    fun readonlyBrowseSignInIntent(loginHint: String? = null): Intent =
+        googleOAuthClient.buildSignInIntent(listOf(DRIVE_SCOPE, DRIVE_READONLY_SCOPE), loginHint)
 
-    fun readonlyBrowseSignInIntent(): Intent = getReadonlyBrowseSignInClient().signInIntent
+    fun hasReadonlyBrowseScope(accountEmail: String? = null): Boolean =
+        googleOAuthClient.hasScope(DRIVE_READONLY_SCOPE, accountEmail)
 
-    fun hasReadonlyBrowseScope(): Boolean = legacy.hasScope(DRIVE_READONLY_SCOPE)
+    fun getLastAccount(): String? = googleOAuthClient.lastAccountEmail()
 
-    fun getLastAccount(): GoogleSignInAccount? = legacy.lastAccount()
+    suspend fun completeSignIn(data: Intent?): String = googleOAuthClient.completeSignIn(data)
 
-    fun signInIntent(): Intent = getSignInClient().signInIntent
+    fun persistAccountEmail(email: String) = googleOAuthClient.persistEmail(PREFS_DRIVE_ACCOUNT, email)
 
-    fun parseSignInResult(data: Intent?): GoogleSignInAccount = legacy.parseSignInResult(data)
+    fun getPersistedAccountEmail(): String? = googleOAuthClient.persistedEmail(PREFS_DRIVE_ACCOUNT)
 
-    fun persistAccountEmail(email: String) = legacy.persistEmail(PREFS_DRIVE_ACCOUNT, email)
+    fun resolveAccountFromHint(hint: String?): String? =
+        googleOAuthClient.resolveAccountFromHint(hint, PREFS_DRIVE_ACCOUNT)
 
-    fun getPersistedAccountEmail(): String? = legacy.persistedEmail(PREFS_DRIVE_ACCOUNT)
+    fun getUserClientId(): String = googleOAuthClient.getUserClientId()
 
-    fun buildDriveService(account: GoogleSignInAccount): Drive {
-        val resolved = legacy.resolveAccount(account)
-            ?: throw IllegalStateException("No Google account signed in for Drive")
-        return buildDriveServiceForAccount(resolved)
-    }
+    fun setUserClientId(id: String) = googleOAuthClient.setUserClientId(id)
 
     fun buildDriveServiceForAccountName(accountName: String): Drive {
-        val resolved = legacy.accountFromEmail(accountName)
+        val resolved = resolveAccountFromHint(accountName)
             ?: throw IllegalStateException("No Google account signed in for Drive")
-        return buildDriveServiceForAccount(resolved)
-    }
-
-    fun resolveAccount(signInAccount: GoogleSignInAccount?): Account? = legacy.resolveAccount(signInAccount)
-
-    fun resolveAccountFromHint(hint: String?): Account? =
-        legacy.resolveAccountFromHint(hint, PREFS_DRIVE_ACCOUNT)
-
-    fun buildDriveServiceReadOnlyForAccountName(accountName: String): Drive {
-        val resolved = legacy.accountFromEmail(accountName)
-            ?: throw IllegalStateException("No Google account signed in for Drive")
-        return buildDriveServiceReadOnlyForAccount(resolved)
-    }
-
-    private fun buildDriveServiceForAccount(account: Account): Drive {
-        val credential = legacy.oauthCredential(DRIVE_SCOPE, account)
-        return Drive.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), credential)
+        val initializer = googleOAuthClient.bearerRequestInitializer(resolved, DRIVE_SCOPE)
+        return Drive.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), initializer)
             .setApplicationName("VehicleExpenses-Automated")
             .build()
     }
 
-    private fun buildDriveServiceReadOnlyForAccount(account: Account): Drive {
-        val credential = legacy.oauthCredential(DRIVE_READONLY_SCOPE, account)
-        return Drive.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), credential)
+    fun buildDriveServiceReadOnlyForAccountName(accountName: String): Drive {
+        val resolved = resolveAccountFromHint(accountName)
+            ?: throw IllegalStateException("No Google account signed in for Drive")
+        val initializer = googleOAuthClient.bearerRequestInitializer(resolved, DRIVE_READONLY_SCOPE)
+        return Drive.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance(), initializer)
             .setApplicationName("VehicleExpenses-Automated")
             .build()
     }

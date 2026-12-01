@@ -7,8 +7,22 @@ ROOT=$(cd "$(dirname "$0")" && pwd)
 SRC="$ROOT/src"
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
 export PATH="$JAVA_HOME/bin:$PATH"
-export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-[[ -d "$ANDROID_HOME" ]] || export ANDROID_HOME=/home/dlang/Android/Sdk
+
+if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME" ]]; then
+  if [[ -n "${ANDROID_SDK_ROOT:-}" && -d "$ANDROID_SDK_ROOT" ]]; then
+    ANDROID_HOME="$ANDROID_SDK_ROOT"
+  elif [[ -f "$ROOT/../../local.properties" ]]; then
+    lp_sdk=$(sed -n -E 's/^[[:space:]]*sdk\.dir[[:space:]]*=[[:space:]]*(.*)/\1/p' "$ROOT/../../local.properties" | tr -d '\r')
+    if [[ -n "$lp_sdk" && -d "$lp_sdk" ]]; then
+      ANDROID_HOME="$lp_sdk"
+    fi
+  fi
+fi
+if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME" ]]; then
+  echo "ERROR: ANDROID_HOME is not set to a valid Android SDK directory (set ANDROID_HOME or ANDROID_SDK_ROOT, or configure local.properties)" >&2
+  exit 1
+fi
+export ANDROID_HOME
 
 [[ -d "$SRC" ]] || { echo "ERROR: no src — run: ./third_party/fetch-deps ro remotetable" >&2; exit 1; }
 [[ -f "$SRC/scripts/build-aar.sh" ]] || { echo "ERROR: missing src/scripts/build-aar.sh" >&2; exit 1; }
