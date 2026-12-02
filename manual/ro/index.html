@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cheltuieli automate pentru vehicule — Manual de utilizare</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="cheltuieli-automate-pentru-vehicule-manual-de-utilizare"><a id="vehicle-expenses-automated--user-manual"></a>Cheltuieli automate pentru vehicule — Manual de utilizare</h1>
+<blockquote>
+<p><strong>Editați sursa (Markdown).</strong> Browserele și cititorul din aplicație deschid <strong>HTML redat</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regenerează cu <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplicație: Ajutor / Despre → manual complet (HTML pachet + capturi de ecran)</p>
+<p>Nu indicați utilizatorii finali către adrese URL brute <code>.md</code> — browserele afișează doar text simplu.</p>
+</blockquote>
+<p>Urmărirea în primul rând a camerei pentru umplerile cu combustibil și cheltuielile vehiculului, cu sincronizare opțională pe mai multe dispozitive și backup în conturile dvs. cloud ****.</p>
+<p>Acesta este <strong>manualul complet</strong> (capturi de ecran + fiecare pas). La telefon, <strong>Meniu → Ajutor</strong> este un ghid introductiv mai scurt.</p>
+<p><strong>Nu este acoperit aici:</strong> Importați imagini vechi, Experiment de aliniere și Experiment cu pompă (instrumente pentru dezvoltatori / avansate).</p>
+<hr />
+<h2 id="cuprins"><a id="table-of-contents"></a>Cuprins</h2>
+<ol>
+<li><a href="#what-you-need">De ce ai nevoie</a></li>
+<li><a href="#icons-at-a-glance">Icoane dintr-o privire</a></li>
+<li><a href="#open-the-menu">Deschide meniul</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Configurare pentru prima dată: Gestionați vehiculele</a></li>
+<li><a href="#backups-and-multi-device-sync">Backup-uri și sincronizare cu mai multe dispozitive</a></li>
+<li><a href="#fill-up-fuel">Umplere (combustibil)</a></li>
+<li><a href="#start-trip">Începe călătoria</a></li>
+<li><a href="#expenses">Cheltuieli</a></li>
+<li><a href="#reports">Rapoarte</a></li>
+<li><a href="#settings-local-preferences">Setări (preferințe locale)</a></li>
+<li><a href="#syncing">Sincronizare</a></li>
+<li><a href="#help--about">Ajutor și Despre</a></li>
+<li><a href="#related-docs">Documente similare</a></li>
+</ol>
+<hr />
+<h2 id="de-ce-ai-nevoie"><a id="what-you-need"></a>De ce ai nevoie</h2>
+<ul>
+<li>telefon sau tabletă Android.</li>
+<li>Pentru cel mai bun OCR: o vedere clară a <strong>odometrului de pe tabloul de bord</strong> și a <strong>totalurilor pompei</strong> (sau introduceți numerele manual).</li>
+<li>Opțional: conturi <strong>pe care le controlați</strong> pentru datele din foile de calcul și/sau copiile de rezervă ale fotografiilor (consultați <a href="#backups-and-multi-device-sync">Backup-uri și sincronizare cu mai multe dispozitive</a>).</li>
+</ul>
+<hr />
+<h2 id="icoane-dintr-o-privire"><a id="icons-at-a-glance"></a>Icoane dintr-o privire</h2>
+<p>Acestea apar pe ecranele principale. Cunoașterea lor salvează multă vânătoare.</p>
+<table>
+<thead>
+<tr>
+<th>Unde</th>
+<th>Pictogramă / control</th>
+<th>Ce face</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bara de sus</td>
+<td><strong>☰ Meniu</strong> (hamburger)</td>
+<td>Deschide sertarul de navigare</td>
+</tr>
+<tr>
+<td>Bara de sus</td>
+<td><strong>ⓘ</strong> (ajutor în pagină)</td>
+<td>Ajutor scurt pentru pagina <strong>actuală</strong> (lângă meniu când este disponibil)</td>
+</tr>
+<tr>
+<td>Bara de sus</td>
+<td><strong><code>?N</code></strong> (galben)</td>
+<td>Întrebări de examinare a importului în așteptare — deschide Examinare import</td>
+</tr>
+<tr>
+<td>Bara de sus</td>
+<td><strong>!</strong> (roșu)</td>
+<td>O foaie de calcul sau o destinație de fotografie a eșuat recent — deschideți <strong>Sincronizare</strong> pentru a remedia</td>
+</tr>
+<tr>
+<td>Bara de sus</td>
+<td><strong>☰ + ←</strong></td>
+<td>Raportați copiii și Lista de cheltuieli arată <strong>meniul și înapoi</strong> împreună; Centrul de rapoarte este doar meniu</td>
+</tr>
+<tr>
+<td>Setări / modificare combustibil</td>
+<td><strong>←</strong></td>
+<td>Înapoi (setările foaia de calcul/fotografie și editarea combustibilului rămân concentrate în spate)</td>
+</tr>
+<tr>
+<td>Umpleți</td>
+<td><strong>Cerc alb</strong> (oblon)</td>
+<td>Capturați afișajul contorului de parcurs sau al pompei pentru OCR</td>
+</tr>
+<tr>
+<td>Umpleți</td>
+<td><strong>Disc / Salvare</strong></td>
+<td>Salvați umplerea (necesită un vehicul și cel puțin unul de odo/volum/cost)</td>
+</tr>
+<tr>
+<td>Umpleți</td>
+<td><strong>↕ săgeți</strong> (comutator de mod)</td>
+<td>Comutați <strong>modul contorului de parcurs</strong> față de <strong>modul pompă (cost/volum)</strong>. Chenarul verde evidențiază grupul de câmpuri activ</td>
+</tr>
+<tr>
+<td>Umpleți</td>
+<td><strong>↔ săgeți</strong> (între cost și volum)</td>
+<td>Schimbați costul și volumul dacă OCR le pune în câmpurile greșite</td>
+</tr>
+<tr>
+<td>Umpleți</td>
+<td><strong>Mărire 1x / …</strong></td>
+<td>Ratele de zoom ale camerei când obiectivul le acceptă</td>
+</tr>
+<tr>
+<td>Umplere (după capturare)</td>
+<td><strong>Reîmprospătați</strong> pe butonul principal</td>
+<td>Renunțați la previzualizare și reveniți la camera live</td>
+</tr>
+<tr>
+<td>Umplere (în timpul procesării)</td>
+<td><strong>X</strong> pe butonul principal</td>
+<td>Anulați captura în curs/OCR</td>
+</tr>
+<tr>
+<td>Cheltuieli</td>
+<td><strong>Salvează</strong></td>
+<td>Economisiți cheltuiala</td>
+</tr>
+<tr>
+<td>Cheltuieli</td>
+<td><strong>Cercul obturator</strong></td>
+<td>Faceți o fotografie de chitanță</td>
+</tr>
+<tr>
+<td>Cheltuieli</td>
+<td><strong>Galerie</strong></td>
+<td>Alegeți o imagine de chitanță din bibliotecă</td>
+</tr>
+<tr>
+<td>Cheltuieli</td>
+<td><strong>Reluare</strong></td>
+<td>Ștergeți fotografia actuală a chitanței și fotografiați din nou</td>
+</tr>
+<tr>
+<td>Cheltuiala / Gestionarea vehiculelor</td>
+<td><strong>+ / −</strong> FAB-uri</td>
+<td>Măriți previzualizarea fotografiei</td>
+</tr>
+<tr>
+<td>Dialog Repere</td>
+<td><strong>Editare OCR</strong> ​​</td>
+<td>Corectați sau adăugați textul de reper pe care motoarele au ratat</td>
+</tr>
+<tr>
+<td>Foi de calcul / Formulare foto</td>
+<td><strong>🔍 Căutare</strong></td>
+<td>Răsfoiți Google Drive pentru o foaie sau un dosar (după conectare)</td>
+</tr>
+</tbody>
+</table>
+<p>Simbolurile valutare în câmpurile de cost și <strong>G/L</strong> în câmpurile de volum sunt apasabile: deschideți un meniu mic pentru a schimba moneda sau galoane vs litri pentru acea intrare.</p>
+<hr />
+<h2 id="deschide-meniul"><a id="open-the-menu"></a>Deschide meniul</h2>
+<ol>
+<li>Atingeți <strong>☰</strong> în stânga sus.</li>
+<li>Alegeți o pagină.</li>
+</ol>
+<p><img alt="Sertar de navigare" src="../images/01-drawer.jpg" /></p>
+<p><strong>Stader principal:</strong> Umpleți · Începeți călătoria · Gestionați vehiculele · Cheltuieli noi · <strong>Rapoarte</strong> · Setări · Sincronizare · Ajutor · Despre.</p>
+<p><strong>Sertarul de experimente</strong> (Setări → Afișați ecranele de experiment): Experiment de aliniere · Experiment cu pompă · <strong>Importați imagini vechi</strong>.</p>
+<p><strong>Prin centrul de rapoarte (nu sertarul principal):</strong> Lista de cheltuieli · Istoricul de completare.</p>
+<hr />
+<h2 id="configurare-pentru-prima-data-gestionati-vehiculele"><a id="first-time-setup-manage-vehicles"></a>Configurare pentru prima dată: Gestionați vehiculele</h2>
+<p>OCR și <strong>potrivirea automată a vehiculelor</strong> funcționează cel mai bine după ce înregistrați fiecare vehicul cu o <strong>fotografie de referință din tabloul de bord</strong>, rulați <strong>Discovery</strong>, setați decuparea contorului de parcurs dintr-o sămânță cu palete și salvați reperele pentru acel bord.</p>
+<h3 id="deschideti-gestionati-vehicule"><a id="open-manage-vehicles"></a>Deschideți Gestionați vehicule</h3>
+<p>Meniu → <strong>Manage Vehicles</strong>. Alegeți un vehicul (sau <strong>Adăugați un vehicul nou</strong>).</p>
+<p><img alt="Gestionați vehiculele cu liniuță de referință, decupări și descoperire" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="adaugati-sau-editati-un-vehicul"><a id="add-or-edit-a-vehicle"></a>Adăugați sau editați un vehicul</h3>
+<ol>
+<li>Deschideți meniul derulant <strong>Vehicul</strong> → alegeți un vehicul sau <strong>Adăugați un vehicul nou</strong>.</li>
+<li>Capturați sau alegeți o <strong>fotografie cu bordura de referință</strong> clară (grup de instrumente complet, bine iluminat, telefonul aproximativ pătrat). Folosiți <strong>Fă fotografie</strong> sau <strong>Galerie</strong>.</li>
+<li>Atingeți <strong>Run Discovery</strong> — detectarea paletei plasează <strong>semințe</strong> galbene pe fotografie (reperele folosesc același <code>"ML Kit"</code> JSON ca înainte).</li>
+<li>Atingeți <strong>Selectați Odo</strong>, atingeți semințele de pe cifre, reglați mânerele, apoi <strong>Salvați</strong>.</li>
+<li><strong>Edit Odo</strong> ajustează o casetă care este deja acolo. <strong>Clear Odo</strong> îl elimină, iar butonul apoi citește <strong>Select Odo</strong>.</li>
+<li>Examinați cu <strong>Afișați repere</strong>. Utilizați <strong>Editați OCR</strong> ​​pentru a remedia citirile greșite sau <strong>adăugați</strong> text care a fost omis.</li>
+<li>Completați <strong>Numele vehiculului</strong> (obligatoriu), plus marca/modelul/anul/placuța după cum doriți.</li>
+<li>Atingeți <strong>Creați vehicul</strong> sau <strong>Salvați modificările</strong> (necesită nume + fotografie de referință pentru un vehicul nou).</li>
+</ol>
+<p><img alt="Adăugați câmpuri noi pentru formularul vehiculului" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="repere-remediati-ce-a-omis-discovery"><a id="landmarks-fix-what-discovery-missed"></a>Repere: remediați ce a omis Discovery</h3>
+<p>După <strong>Afișați reperele</strong>, derulați lista și corectați valorile. Motoarele ratează uneori cifre mici (de exemplu, un ceas <strong>60</strong> în partea dreaptă jos a clusterului). Utilizați <strong>Editați OCR</strong> ​​pentru a le adăuga sau a le remedia, astfel încât identitatea vehiculului să rămână de încredere.</p>
+<p><img alt="Dialog Repere — revizuiți și editați OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tastarea-fara-o-fotografie-perfecta"><a id="typing-without-a-perfect-photo"></a>Tastarea fără o fotografie perfectă</h3>
+<p>Puteți folosi aplicația în continuare selectând un vehicul și <strong>tastând</strong> contorul de parcurs, volumul și costul pe Umplere — OCR este opțional pentru fiecare câmp. Importul galeriei funcționează pentru fotografia de referință când preferați să nu fotografiați în aplicație.</p>
+<p><strong>Sfat:</strong> După sincronizarea foii de calcul, definițiile vehiculelor (culturi, repere) se află în baza de date locală - nu este nevoie să redeschideți Gestionați vehiculele pentru umplere pentru a le utiliza.</p>
+<hr />
+<h2 id="backup-uri-si-sincronizare-cu-mai-multe-dispozitive"><a id="backups-and-multi-device-sync"></a>Backup-uri și sincronizare cu mai multe dispozitive</h2>
+<p>Aplicația este construită astfel încât <strong>mai multe telefoane sau tablete să poată partaja aceleași date despre flotă</strong> și astfel încât să puteți păstra o <strong>copie a datelor și fotografiilor dvs. de pe dispozitiv</strong>. Acest lucru se face cu destinațiile pe care le configurați în <strong>conturile dvs.</strong> sau **serverele dvs. auto-găzduite – nu un „nor pentru cheltuielile vehiculelor” administrat de companie pe care îl pot vedea alți oameni.</p>
+<h3 id="ce-ruleaza-unde"><a id="what-runs-where"></a>Ce rulează unde</h3>
+<table>
+<thead>
+<tr>
+<th>amabil</th>
+<th>Ce stochează</th>
+<th>Utilizare tipică</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sincronizare foaie de calcul / tabelar</strong></td>
+<td>Vehicule, umpleri cu combustibil, cheltuieli (rânduri și file)</td>
+<td>Îmbinare cu mai multe dispozitive + backup structurat</td>
+</tr>
+<tr>
+<td><strong>Copia de rezervă foto</strong></td>
+<td>Imagini binare (liniuță/pompă/chitanță/fotografii de referință)</td>
+<td>Backup fotografii + restaurare fișiere lipsă</td>
+</tr>
+</tbody>
+</table>
+<p>Puteți configura <strong>mai multe destinații</strong> de fiecare fel (limită moale pe tip). Lucrătorii manuali <strong>Sincronizați acum</strong> și <strong>de fundal</strong> îi execută pe cei activați.</p>
+<h3 id="offline-mai-intai"><a id="offline-first"></a>Offline mai întâi</h3>
+<ul>
+<li><strong>Nu este necesară nicio rețea</strong> pentru a adăuga o completare, o cheltuială sau o chitanță. Totul este salvat <strong>mai întâi local</strong>.</li>
+<li>Când rețeaua este disponibilă, sincronizarea și copierea de rezervă a fotografiilor rulează ca <strong>sarcini de fundal</strong> (în baza unui program pe care l-ați stabilit și când atingeți <strong>Sincronizați acum</strong>). Eșecurile apar ca text roșu sub rândurile Setări și un <strong>!</strong> în bara de titlu a aplicației.</li>
+</ul>
+<h3 id="numai-conturile-dvs"><a id="your-accounts-only"></a>Numai conturile dvs</h3>
+<p>Conectarea și simbolurile rămân pe dispozitiv pentru furnizorii pe care îi alegeți (chei Google, Microsoft, S3, adrese URL găzduite de sine și așa mai departe). Destinațiile sunt sub <strong>controlul deplin al utilizatorului</strong> — contul dvs. Google, OneDrive, compartimentul dvs. MinIO, gazda EtherCalc etc. Nimic nu este partajat cu alți utilizatori Vehicle Expenses printr-un backend partajat.</p>
+<h3 id="tinte-acceptate-date-foaie-de-calcul-tabelar"><a id="supported-targets--data-spreadsheet--tabular"></a>Tinte acceptate — date (foaie de calcul / tabelar)</h3>
+<p>Configurat în <strong>Meniu → Sincronizare → Sincronizare foi de calcul</strong> (accesibil și din rândurile rezumate Setări). Opțiuni de selecție de primă clasă:</p>
+<table>
+<thead>
+<tr>
+<th>Țintă</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foi de calcul Google</strong></td>
+<td>Implicit comun; file pentru Vehicule, Cheltuieli și combustibil per vehicul</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Registrul de lucru Microsoft prin legarea în stil Graph / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Săli de foi de calcul colaborative auto-găzduite</td>
+</tr>
+<tr>
+<td><strong>Alte →</strong> backend-uri implementate</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Amânat/nu este încă fără cap (listat la Altele, dar nu a fost implementat complet): OnlyOffice, Collabora. Vezi și <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">index de auto-gazdă</a>.</p>
+<p>CSV <strong>export/import</strong> (ZIP al aceluiași aspect al filei) este disponibil din Setări ca backup portabil, independent de sincronizarea live.</p>
+<h3 id="tinte-acceptate-fotografii-backup-imagine"><a id="supported-targets--photos-image-backup"></a>Ținte acceptate — fotografii (backup imagine)</h3>
+<p>Configurat în <strong>Meniu → Sincronizare → Backup fotografii</strong> (de asemenea, din rândurile rezumate Setări):</p>
+<table>
+<thead>
+<tr>
+<th>Țintă</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Dosarul pe care îl alegeți (răsfoiți sau inserați adresa URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Cont Microsoft + prefix cale</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO și alte puncte finale compatibile cu S3</td>
+</tr>
+<tr>
+<td><strong>Altele</strong></td>
+<td>Stocare susținută de rclone (de exemplu, WebDAV, SFTP și alte telecomenzi selectate disponibile în selectorul în aplicație)</td>
+</tr>
+</tbody>
+</table>
+<p>Configurați cheatsheets pentru fotografii auto-găzduite și ținte tabelare: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">index de auto-găzduire</a>.</p>
+<h3 id="comportament-pe-mai-multe-dispozitive-scurt"><a id="multi-device-behavior-short"></a>Comportament pe mai multe dispozitive (scurt)</h3>
+<ul>
+<li>Rândurile îmbinate prin <strong>ID de sincronizare</strong> cu <strong>last-write-wins</strong> pe marcajele de timp <strong>Actualizate</strong>.</li>
+<li>Ștergerile sunt moi; o editare mai nouă pe alt dispozitiv poate restabili un rând.</li>
+<li>Introducerea <strong>aceeași umplere de două ori</strong> pe două dispozitive creează <strong>două rânduri</strong> - ștergeți suplimentar când observați.</li>
+<li>Mai multe detalii: <a href="#sync-behavior-notes">Sync behavior notes</a> și <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="exemplu-adaugati-foi-de-calcul-google-date"><a id="example-add-google-sheets-data"></a>Exemplu: adăugați Foi de calcul Google (date)</h3>
+<ol>
+<li><strong>Meniu → Sincronizare → Sincronizare foi de calcul</strong> (sau Setări → Sincronizare foi de calcul).</li>
+</ol>
+<p><img alt="Lista de sincronizare cu foi de calcul" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Atingeți <strong>Adăugați destinația foii de calcul</strong>.</li>
+</ol>
+<p><img alt="Selector de furnizor" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Alegeți <strong>Foi de calcul Google</strong>.</li>
+</ol>
+<p><img alt="Formular Foi de calcul Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Conectează-te cu Google</strong> o singură dată — această conectare vă permite și să navigați. Nume afișat → inserați o <strong>Adresă URL pentru foaie</strong> (încă valabilă) sau <strong>🔍</strong> răsfoiți. Răsfoiți se deschide pe <strong>Toate și partajate</strong>, astfel încât să puteți alege o foaie de calcul existentă pe care o dețineți sau care este partajată cu dvs. Apoi programați opțiuni → activați → salvați.</li>
+<li><strong>Sincronizează acum</strong> o dată pentru a crea/actualiza file: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="exemplu-adaugati-google-drive-fotografii"><a id="example-add-google-drive-photos"></a>Exemplu: adăugați Google Drive (fotografii)</h3>
+<ol>
+<li><strong>Meniu → Sincronizare → Backup fotografii</strong> (sau Setări → Backup fotografii).</li>
+</ol>
+<p><img alt="Lista de copii de rezervă pentru fotografii" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Atingeți <strong>Adăugați destinația fotografiei</strong>.</li>
+</ol>
+<p><img alt="Selector de furnizor de fotografii" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Alegeți <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Formular Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Conectați-vă cu Google (Drive)</strong> → URL opțional al folderului/răsfoiți → activați → salvați → <strong>Sincronizați acum</strong>.</li>
+</ol>
+<p>Manual <strong>Sincronizare acum</strong> pentru fotografii este o trecere completă; backup în fundal procesează în mod obișnuit încărcări <strong>numai în așteptare</strong> la o programare.</p>
+<h3 id="sincronizati-notele-de-comportament"><a id="sync-behavior-notes"></a>Sincronizați notele de comportament</h3>
+<ul>
+<li>După actualizarea aplicației, este posibil să vedeți pentru scurt timp <strong>„Actualizarea bazei de date după actualizare…”</strong> (completare locală a codului de sincronizare).</li>
+<li>Dacă o sincronizare este întreruptă, următoarea sincronizare <strong>reușită</strong> se reunește și repară filele de la distanță.</li>
+<li>Eșecuri: rezumat roșu pe cardurile de sincronizare + <strong>!</strong> în bara de aplicații.</li>
+</ul>
+<hr />
+<h2 id="umplere-combustibil"><a id="fill-up-fuel"></a>Umplere (combustibil)</h2>
+<p>Acesta este <strong>ecranul de pornire</strong> când deschideți aplicația.</p>
+<h3 id="selectarea-vehiculului-de-obicei-automata"><a id="vehicle-selection-usually-automatic"></a>Selectarea vehiculului (de obicei automată)</h3>
+<p><strong>Nu</strong> trebuie să alegeți mai întâi vehiculul. Când vehiculele au <strong>repere</strong> configurate în Gestionare vehicule, Completați <strong>detectă automat ce vehicul</strong> din imaginea bordului după ce capturați contorul de parcurs. Puteți deschide în continuare meniul derulant <strong>Vehicul</strong> pentru a înlocui dacă este necesar.</p>
+<h3 id="tinteste-contorul-de-parcurs"><a id="aim-at-the-odometer"></a>Țintește contorul de parcurs</h3>
+<p>Rămâneți în modul odometru și încadrați grupul. Instrucțiuni: <em>Țintește odometrul. Atingeți declanșatorul pentru a captura.</em></p>
+<p><img alt="Umplere — cameră live pe contorul de parcurs (exemplu imagine liniuță în previzualizare)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="dupa-obturatorul-odometrului"><a id="after-the-odometer-shutter"></a>După obturatorul odometrului</h3>
+<p>OCR umple <strong>Odo</strong> și încearcă să se potrivească cu vehiculul din repere (revizuiți ambele dacă este necesar). Butonul principal devine <strong>Reîncercați</strong> pentru a reînregistra. Instrucțiunea rezumă lectura.</p>
+<p><img alt="Umplere — rezultat OCR al contorului de parcurs" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="mod-pompa-cost-si-volum"><a id="pump-mode-cost-and-volume"></a>Mod pompă (cost și volum)</h3>
+<ol>
+<li>Atingeți <strong>↕</strong> pentru a comuta în modul pompă: <em>Vizați afișarea pompei (cost/volum). Atingeți declanșatorul.</em></li>
+<li>Captați totalurile pompei. Câmpurile de cost și volum sunt completate; utilizați <strong>↔</strong> dacă sunt schimbate.</li>
+<li>Atingeți valută sau <strong>G/L</strong> dacă este necesar, apoi <strong>Salvare</strong> (disc). Câmpurile goale fac o <strong>completare parțială</strong> (încă este permisă).</li>
+</ol>
+<p><img alt="Umplere — previzualizare pompa / totaluri (exemplu imagine pompa în previzualizare)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Rămâneți pe Fill pentru următoarea oprire (câmpurile șterge după salvare). Lucrați complet <strong>offline</strong>; sincronizarea rulează mai târziu în fundal când este configurată.</p>
+<h3 id="introducere-manuala-fara-cameraocr-prost"><a id="manual-entry-no-camera--bad-ocr"></a>Introducere manuală (fără cameră/OCR prost)</h3>
+<ol>
+<li>Atingeți <strong>Odo</strong>, <strong>cost</strong> sau <strong>volum</strong> și introduceți valori (portret folosește tastatura de sistem; peisaj folosește o tastatură pe ecran).</li>
+<li>Alegeți sau confirmați <strong>Vehiculul</strong> dacă detectarea automată nu a rulat.</li>
+<li>Salvați ca mai sus.</li>
+</ol>
+<h3 id="moduri-si-margini"><a id="modes-and-borders"></a>Moduri și margini</h3>
+<ul>
+<li><strong>Chenar verde</strong> în jurul vehiculului+odo → capturare/editare odometru.</li>
+<li><strong>Chenar verde</strong> în jurul cost+volum → modul pompă.</li>
+<li><strong>Salvare</strong> rămâne dezactivat până când este selectat un vehicul și cel puțin unul dintre odo/cost/volum are date, iar OCR nu mai rulează.</li>
+</ul>
+<p>Sfat de pe ecran (sub linia de instrucțiuni): <em>Declanșator = capturare · Disc = salvare · ↕ = modul odo/pompă · ↔ = cost/volum de schimb.</em></p>
+<hr />
+<h2 id="cheltuieli"><a id="expenses"></a>Cheltuieli</h2>
+<h3 id="cheltuiala-noua"><a id="new-expense"></a>Cheltuială nouă</h3>
+<p>Meniu → <strong>Cheltuială nouă</strong>.</p>
+<p><img alt="Formular nou de cheltuieli și comenzi ale camerei (exemplu imagine liniuță în banda camerei când este goală)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Salvează</strong> (disc), <strong>obturator</strong> (fotografie chitanță) sau <strong>galerie</strong> (alege imaginea).</li>
+<li>Completați <strong>Data</strong>, <strong>Vehicul</strong>, <strong>Vânzător</strong>, <strong>Descriere</strong>, <strong>Sumă</strong> (simbol valutar care se poate atinge), <strong>Categorie</strong>, <strong>Contor de parcurs</strong> opțional.</li>
+<li>Chitanțe cu mai multe pagini: capturați pagini suplimentare dacă UI oferă paginare (pagina 0 este chitanța principală).</li>
+<li><strong>Salvați</strong> în stocare (în primul rând local; copierea de rezervă a fotografiilor și sincronizarea foii de calcul au loc în fundal când sunt configurate).</li>
+</ol>
+<h3 id="lista-de-cheltuieli"><a id="expense-list"></a>Lista de cheltuieli</h3>
+<p>Meniu → <strong>Rapoarte</strong> → <strong>Lista de cheltuieli</strong> — răsfoiește cheltuielile anterioare care nu sunt legate de combustibil; deschideți un articol de editat.</p>
+<p><img alt="Lista de cheltuieli" src="../images/05-expense-list.jpg" /></p>
+<h3 id="editati-cheltuiala"><a id="edit-expense"></a>Editați cheltuiala</h3>
+<p>Deschideți un rând din listă. Vânzătorul corect, cantitatea, categoria, vehiculul și descrierea. Dacă chitanța se află doar în copierea de rezervă a fotografiilor (fără fișier local care poate fi citit), utilizați <strong>Preluare imagine din arhivă</strong> când este afișată (funcționează în toate destinațiile configurate pentru fotografii).</p>
+<p><img alt="Editați cheltuieli" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="incepe-calatoria"><a id="start-trip"></a>Începe călătoria</h2>
+<p>Meniu → <strong>Începe călătoria</strong> (după umpleți sertarul). Capturați sau introduceți contorul de parcurs, alegeți tipul de călătorie, salvați cu pictograma <strong>disc</strong>. <strong>Stop</strong> este o comandă rapidă pentru Personal acum la locația GPS reținută. Folosiți <strong>ⓘ</strong> pentru mementouri de control.</p>
+<p><img alt="Începe călătoria" src="../images/start-trip.jpg" /></p>
+<p>Pornirile de călătorie sunt stocate ca rânduri de combustibil cu un <strong>Tip de călătorie</strong> (nu umplerile normale). Acestea apar sub <strong>Rapoarte → Mile de călătorie</strong>, nu sub Istoricul combustibilului.</p>
+<hr />
+<h2 id="rapoarte"><a id="reports"></a>Rapoarte</h2>
+<p>Meniu → <strong>Rapoarte</strong> deschide centrul de produse (rezumat permanent + carduri de catalog). Aceasta este singura suprafață a rapoartelor de produs - nu există un element separat de sertar „Rapoarte și diagrame”.</p>
+<p><img alt="Centrul de rapoarte" src="../images/06-reports.jpg" /></p>
+<p>Deschideți un card pentru modul vehicul (<strong>Toate / Fiecare / Singur</strong>), filtre de perioadă, diagrame și partajați (<strong>TEXT / CSV / PDF</strong>). Bara de sus a copiilor raportați: <strong>☰ + ←</strong> (și <strong>ⓘ</strong> când sunteți înregistrat).</p>
+<h3 id="rapoarte-bazate-pe-timp"><a id="time-based-reports"></a>Rapoarte bazate pe timp</h3>
+<p>Cartea de carte principală. Valori opționale (mpg, volum/distanță, cum ar fi G/mi, preț unitar, cum ar fi $/G, cost/distanță, $ lunar, mile de călătorie, % călătorie după tip) cu coșuri <strong>Smooth</strong> și <strong>scări Y independente</strong> (economie stânga; bani și familii de călătorii în dreapta).</p>
+<p><img alt="Rapoarte bazate pe timp" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Rapoarte bazate pe timp — valori derulate" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detalii de matematică economică: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="umplerea-istoricului-vs-istoricul-combustibilului"><a id="fill-history-vs-fuel-history"></a>Umplerea istoricului vs Istoricul combustibilului</h3>
+<ul>
+<li><strong>Rapoarte → Istoric completare</strong> — completări cronologice pentru filtrele de raport (<strong>numai completări</strong>; nicio călătorie nu începe).</li>
+</ul>
+<p><img alt="Completați raportul istoric" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Istoricul combustibilului</strong> (dacă este prezent în navigarea construcției dvs.) - inventarul de umplere per vehicul, de asemenea, numai umpleri; atingeți un rând pentru a edita.</li>
+</ul>
+<h3 id="trip-mile"><a id="trip-miles"></a>Trip mile</h3>
+<p><strong>Rapoarte → Mile de călătorie</strong> — mile după tip, diagrame și o <strong>început/listă de segmente</strong> cronologic. Atingeți un început real pentru a deschide <strong>Editați umplerea</strong> pentru acel rând.</p>
+<p><img alt="Trip mile" src="../images/trip-miles.jpg" /></p>
+<h3 id="editati-umplere"><a id="edit-fill"></a>Editați umplere</h3>
+<p>Din Istoricul umplerii, Istoricul combustibilului sau Milele călătoriei, deschideți o umplere. Aspect: vehicul și odometru, <strong>valută înainte de cost</strong>, volum, note. Tipul de călătorie apare numai atunci când rândul este un început de călătorie. Locația are un rezumat plus <strong>Detalii despre locație</strong>. Lipsește o fotografie locală cu identitatea cloud: <strong>Preluează imaginea din arhivă</strong>.</p>
+<p><img alt="Editați umplere — Preluați din arhivă când lipsește fotografia locală" src="../images/fuel-edit.jpg" /></p>
+<p>Alte carduri de catalog includ cheltuieli pe categorii, rezumatul vehiculului și lista de cheltuieli.</p>
+<p>Money folosește moneda fiecărui rând atunci când este setată. Totalurile în valută mixtă arată <strong>subtotaluri pe monedă</strong> (fără conversie valutară silențioasă).</p>
+<hr />
+<h2 id="sincronizare"><a id="syncing"></a>Sincronizare</h2>
+<p>Meniu → <strong>Sincronizare</strong> este centrul destinațiilor pentru foile de calcul și fotografiile (nu doar îngropate în Setări).</p>
+<p><img alt="Hub de sincronizare" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Carduri pentru <strong>Sincronizarea foii de calcul</strong> și <strong>Copia de rezervă pentru fotografii</strong> cu stare scurtă, <strong>Sincronizare</strong> pentru acest tip și <strong>›</strong> în lista de destinații.</li>
+<li>Deschideți o destinație pentru <strong>Testați conexiunea</strong> și <strong>Sincronizați acum (această destinație)</strong> / toate configurate.</li>
+<li>Eșecul <strong>Detalii</strong> și roșul <strong>!</strong> din bara de titlu aterizează aici.</li>
+<li>Configurare pas cu pas pentru Foi de calcul Google și Drive: <a href="#backups-and-multi-device-sync">Backup-uri și sincronizare pe mai multe dispozitive</a>.</li>
+</ul>
+<hr />
+<h2 id="setari-preferinte-locale"><a id="settings-local-preferences"></a>Setări (preferințe locale)</h2>
+<p>Meniu → <strong>Setări</strong>.</p>
+<p><img alt="Setări" src="../images/07-settings.jpg" /></p>
+<p><img alt="Mai multe setări (defilate)" src="../images/07b-settings-more.jpg" /></p>
+<p>Pentru destinații, preferați <strong>Meniu → Sincronizare</strong>. Setările pot afișa în continuare rânduri rezumate care deschid aceleași liste.</p>
+<h3 id="preferinte-locale-comune"><a id="local-preferences-common"></a>Preferințe locale (comune)</h3>
+<ul>
+<li><strong>Salvează fotografiile chitanței de combustibil</strong> / <strong>Salvează fotografiile cheltuielilor local</strong> — păstrează imaginile pe dispozitiv (poate solicita permisiunea Fotografii).</li>
+<li><strong>Reda sunet obturator</strong></li>
+<li><strong>Monetă</strong> / <strong>Unitate de volum</strong> — aplicații implicite (sistem sau explicite). Schimbarea unității de volum cu datele de combustibil existente poate oferi un dialog de conversie.</li>
+<li><strong>Mod întunecat</strong></li>
+<li><strong>Sfaturi de configurare</strong> — redeschideți tutorialele de sincronizare a vehiculului pentru prima rulare.</li>
+<li><strong>Debug Fill</strong> / <strong>Afișează ecrane de experiment (dev)</strong> — avansat; lăsați-l pentru uz zilnic. Ecranele de experiment nu sunt documentate aici.</li>
+</ul>
+<p>CSV <strong>export/import</strong> (ZIP de Vehicule / Cheltuieli / Filele Combustibil) este disponibil din Setări atunci când este oferit de versiunea curentă.</p>
+<hr />
+<h2 id="ajutor-si-despre"><a id="help--about"></a>Ajutor și Despre</h2>
+<p><img alt="Ajutor" src="../images/14-help.jpg" /></p>
+<p><img alt="Despre" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Ajutor</strong> — pornire rapidă pe dispozitiv, tutoriale de configurare, link către acest manual, index de configurare auto-gazdă.</li>
+<li><strong>Despre</strong> — versiune, licențe, GitHub, acest manual (pachet offline + HTML online când este publicat).</li>
+</ul>
+<hr />
+<h2 id="documente-inrudite"><a id="related-docs"></a>Documente înrudite</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — scurt ghid zilnic</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — fotografie auto-găzduită/configurare tabulară</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — îmbinare, recuperare, duplicate</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detalii despre valorile economiei</li>
+</ul>
+</body>
+</html>

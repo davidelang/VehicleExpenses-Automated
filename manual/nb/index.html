@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatiserte kjøretøyutgifter — brukerhåndbok</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatiserte-kjretyutgifter-brukerhandbok"><a id="vehicle-expenses-automated--user-manual"></a>Automatiserte kjøretøyutgifter — brukerhåndbok</h1>
+<blockquote>
+<p><strong>Rediger kilde (Markdown).</strong> Nettlesere og i-app-leseren åpner <strong>gjengitt HTML</strong>:<br />
+- Nett: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regenerer med <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Hjelp / Om → full manual (medfølger HTML + skjermbilder)</p>
+<p>Ikke pek sluttbrukere på ubehandlede <code>.md</code>-URLer – nettlesere viser kun ren tekst.</p>
+</blockquote>
+<p>Kamera-første sporing for drivstoffpåfylling og kjøretøyutgifter, med valgfri synkronisering og sikkerhetskopiering av flere enheter under <strong>dine</strong> skykontoer.</p>
+<p>Dette er den <strong>fullstendige manualen</strong> (skjermbilder + hvert trinn). På telefonen er <strong>Meny → Hjelp</strong> en kortere startveiledning.</p>
+<p><strong>Ikke dekket her:</strong> Importer gamle bilder, justeringseksperiment og pumpeeksperiment (utvikler/avanserte verktøy).</p>
+<hr />
+<h2 id="innholdsfortegnelse"><a id="table-of-contents"></a> Innholdsfortegnelse</h2>
+<ol>
+<li><a href="#what-you-need">Det du trenger</a></li>
+<li><a href="#icons-at-a-glance">Ikoner på et øyeblikk</a></li>
+<li><a href="#open-the-menu">Åpne menyen</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Førstegangsoppsett: Administrer kjøretøy</a></li>
+<li><a href="#backups-and-multi-device-sync">Sikkerhetskopier og synkronisering av flere enheter</a></li>
+<li><a href="#fill-up-fuel">Fyll (drivstoff)</a></li>
+<li><a href="#start-trip">Start turen</a></li>
+<li><a href="#expenses">Utgifter</a></li>
+<li><a href="#reports">Rapporter</a></li>
+<li><a href="#settings-local-preferences">Innstillinger (lokale preferanser)</a></li>
+<li><a href="#syncing">Synkronisering</a></li>
+<li><a href="#help--about">Hjelp og om</a></li>
+<li><a href="#related-docs">Relaterte dokumenter</a></li>
+</ol>
+<hr />
+<h2 id="hva-du-trenger"><a id="what-you-need"></a>Hva du trenger</h2>
+<ul>
+<li>Android-telefon eller nettbrett.</li>
+<li>For best OCR: en klar visning av <strong>dashboardets kilometerteller</strong> og <strong>pumpetotaler</strong> (eller skriv inn tallene for hånd).<br />
+– Valgfritt: kontoer <strong>du kontrollerer</strong> for regnearkdata og/eller sikkerhetskopiering av bilder (se <a href="#backups-and-multi-device-sync">Sikkerhetskopiering og synkronisering av flere enheter</a>).</li>
+</ul>
+<hr />
+<h2 id="ikoner-pa-et-yeblikk"><a id="icons-at-a-glance"></a>Ikoner på et øyeblikk</h2>
+<p>Disse vises på hovedskjermene. Å kjenne dem sparer mye jakt.</p>
+<table>
+<thead>
+<tr>
+<th>Hvor</th>
+<th>Ikon / kontroll</th>
+<th>Hva den gjør</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topp bar</td>
+<td><strong>☰ Meny</strong> (hamburger)</td>
+<td>Åpner navigasjonsskuffen</td>
+</tr>
+<tr>
+<td>Topp bar</td>
+<td><strong>ⓘ</strong> (sidehjelp)</td>
+<td>Kort hjelp for den <strong>nåværende</strong> siden (ved siden av menyen når tilgjengelig)</td>
+</tr>
+<tr>
+<td>Topp bar</td>
+<td><strong><code>?N</code></strong> (gul)</td>
+<td>Ventende spørsmål om importgjennomgang – åpner Importer gjennomgang</td>
+</tr>
+<tr>
+<td>Topp bar</td>
+<td><strong>!</strong> (rød)</td>
+<td>Et regneark eller bildemål mislyktes nylig — åpne <strong>Synkroniserer</strong> for å fikse</td>
+</tr>
+<tr>
+<td>Topp bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Rapporter barn og utgifter liste vis <strong>meny og tilbake</strong> sammen; Rapportsenter er kun meny</td>
+</tr>
+<tr>
+<td>Innstillinger / drivstoffredigering</td>
+<td><strong>←</strong></td>
+<td>Tilbake (innstillingsregneark/foto og drivstoffredigering forblir tilbakefokusert)</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Hvit sirkel</strong> (lukker)</td>
+<td>Registrer kilometerteller eller pumpevisning for OCR</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Disk / Lagre</strong></td>
+<td>Lagre påfyllingen (trenger et kjøretøy og minst en av odo / volum / kostnad)</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>↕ piler</strong> (modusbryter)</td>
+<td>Veksle mellom <strong>kilometertellermodus</strong> og <strong>pumpemodus (kostnad/volum)</strong>. Grønn kant markerer den aktive feltgruppen</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>↔ piler</strong> (mellom kostnad og volum)</td>
+<td>Bytt kostnad og volum hvis OCR legger dem i feil felt</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Zoom 1x / …</strong></td>
+<td>Kameraets zoomforhold når objektivet støtter dem</td>
+</tr>
+<tr>
+<td>Fyll (etter fangst)</td>
+<td><strong>Oppdater</strong> på hovedknapp</td>
+<td>Forkast forhåndsvisning og gå tilbake til live kamera</td>
+</tr>
+<tr>
+<td>Fyll (under behandling)</td>
+<td><strong>X</strong> på hovedknappen</td>
+<td>Avbryt pågående opptak/OCR</td>
+</tr>
+<tr>
+<td>Utgifter</td>
+<td><strong>Lagre</strong></td>
+<td>Spar utgiftene</td>
+</tr>
+<tr>
+<td>Utgifter</td>
+<td><strong>Lukkersirkel</strong></td>
+<td>Ta et kvitteringsbilde</td>
+</tr>
+<tr>
+<td>Utgifter</td>
+<td><strong>Galleri</strong></td>
+<td>Velg et kvitteringsbilde fra biblioteket</td>
+</tr>
+<tr>
+<td>Utgifter</td>
+<td><strong>Reta</strong></td>
+<td>Fjern gjeldende kvitteringsbilde og ta bilder på nytt</td>
+</tr>
+<tr>
+<td>Utgifter / Administrer kjøretøy</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zoom forhåndsvisningen av bildet</td>
+</tr>
+<tr>
+<td>Landemerker dialog</td>
+<td><strong>Rediger OCR</strong> ​​</td>
+<td>Korriger eller legg til landemerketekst motorene gikk glipp av</td>
+</tr>
+<tr>
+<td>Regneark / bildeskjemaer</td>
+<td>** søk**</td>
+<td>Bla gjennom Google Disk for et ark eller en mappe (etter pålogging)</td>
+</tr>
+</tbody>
+</table>
+<p>Valutasymboler på kostnadsfelt og <strong>G/L</strong> på volumfelt kan trykkes: åpne en liten meny for å endre valuta eller gallons vs liter for den oppføringen.</p>
+<hr />
+<h2 id="apne-menyen"><a id="open-the-menu"></a>Åpne menyen</h2>
+<ol>
+<li>Trykk på <strong>☰</strong> øverst til venstre.</li>
+<li>Velg en side.</li>
+</ol>
+<p><img alt="Navigasjonsskuff" src="../images/01-drawer.jpg" /></p>
+<p><strong>Hovedskuff:</strong> Fyll · Start tur · Administrer kjøretøy · Ny utgift · <strong>Rapporter</strong> · Innstillinger · Synkronisering · Hjelp · Om.</p>
+<p><strong>Eksperimentskuff</strong> (Innstillinger → Vis eksperimentskjermer): Justeringseksperiment · Pumpeeksperiment · <strong>Importer gamle bilder</strong>.</p>
+<p><strong>Via Reports hub (ikke hovedskuff):</strong> Utgiftsliste · Fyll historikk.</p>
+<hr />
+<h2 id="frstegangsoppsett-administrer-kjrety"><a id="first-time-setup-manage-vehicles"></a>Førstegangsoppsett: Administrer kjøretøy</h2>
+<p>OCR og <strong>automatisk kjøretøytilpasning</strong> fungerer best etter at du har registrert hvert kjøretøy med et <strong>referansebilde på dashbord</strong>, kjører <strong>Discovery</strong>, setter kilometertelleravlingen fra et årefrø og lagrer landemerker for den dashbordet.</p>
+<h3 id="apne-administrer-kjrety"><a id="open-manage-vehicles"></a>Åpne Administrer kjøretøy</h3>
+<p>Meny → <strong>Administrer kjøretøy</strong>. Velg et kjøretøy (eller <strong>Legg til nytt kjøretøy</strong>).</p>
+<p><img alt="Administrer kjøretøy med referansestrek, avlinger og oppdagelse" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="legg-til-eller-rediger-et-kjrety"><a id="add-or-edit-a-vehicle"></a>Legg til eller rediger et kjøretøy</h3>
+<ol>
+<li>Åpne rullegardinmenyen <strong>Kjøretøy</strong> → velg et kjøretøy eller <strong>Legg til nytt kjøretøy</strong>.</li>
+<li>Ta eller velg et tydelig <strong>referansestrekbilde</strong> (full instrumentklynge, godt opplyst, telefon omtrent kvadratisk). Bruk <strong>Ta bilde</strong> eller <strong>Galleri</strong>.</li>
+<li>Trykk på <strong>Kjør Discovery</strong> — padle-deteksjon plasserer gule <strong>frø</strong> på bildet (landemerker bruker samme <code>"ML Kit"</code> JSON som før).</li>
+<li>Trykk på <strong>Velg Odo</strong>, trykk på frøet på sifrene, juster håndtakene og deretter <strong>Lagre</strong>.</li>
+<li><strong>Rediger Odo</strong> justerer en boks som allerede er der. <strong>Tøm Odo</strong> fjerner den, og knappen viser deretter <strong>Velg Odo</strong>.</li>
+<li>Gjennomgå med <strong>Vis landemerker</strong>. Bruk <strong>Rediger OCR</strong> ​​for å fikse feillesing eller <strong>legge til</strong> tekst som ble savnet.</li>
+<li>Fyll inn <strong>Kjøretøysnavn</strong> (påkrevd), pluss merke/modell/år/skilt som du vil.</li>
+<li>Trykk på <strong>Opprett kjøretøy</strong> eller <strong>Lagre endringer</strong> (krever navn + referansebilde for et nytt kjøretøy).</li>
+</ol>
+<p><img alt="Legg til nye kjøretøyskjemafelt" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landemerker-fiks-det-discovery-gikk-glipp-av"><a id="landmarks-fix-what-discovery-missed"></a>Landemerker: fiks det Discovery gikk glipp av</h3>
+<p>Etter <strong>Vis landemerker</strong>, bla gjennom listen og korriger verdiene. Noen ganger savner motorer små sifre (for eksempel en klokke <strong>60</strong> nederst til høyre i klyngen). Bruk <strong>Rediger OCR</strong> ​​for å legge til eller fikse dem slik at kjøretøyets identitet forblir pålitelig.</p>
+<p><img alt="Landemerker-dialog – se gjennom og rediger OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tatter-uten-et-perfekt-bilde"><a id="typing-without-a-perfect-photo"></a>Tatter uten et perfekt bilde</h3>
+<p>Du kan fortsatt bruke appen ved å velge et kjøretøy og <strong>skrive</strong> kilometerteller, volum og pris på Fyll — OCR er valgfritt for hvert felt. Galleriimport fungerer for referansestrekbildet når du foretrekker å ikke ta bilder i appen.</p>
+<p><strong>Tips:</strong> Etter regnearksynkronisering, finnes kjøretøydefinisjoner (avlinger, landemerker) i den lokale databasen – du trenger ikke å åpne Administrer kjøretøy for fyll på nytt for å bruke dem.</p>
+<hr />
+<h2 id="sikkerhetskopier-og-synkronisering-av-flere-enheter"><a id="backups-and-multi-device-sync"></a>Sikkerhetskopier og synkronisering av flere enheter</h2>
+<p>Appen er bygget slik at <strong>flere telefoner eller nettbrett kan dele de samme flåtedataene</strong>, og slik at du kan holde en <strong>kopi av dataene og bildene dine utenfor enheten</strong>. Dette gjøres med destinasjoner <strong>du</strong> konfigurerer under <strong>dine</strong> kontoer eller <strong>dine</strong> selvvertsbaserte servere – ikke en bedriftsdrevet "Vehicle Expenses-sky" som andre kan se.</p>
+<h3 id="hva-gar-hvor"><a id="what-runs-where"></a>Hva går hvor</h3>
+<table>
+<thead>
+<tr>
+<th>Snill</th>
+<th>Hva den lagrer</th>
+<th>Typisk bruk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Regneark / tabellsynkronisering</strong></td>
+<td>Kjøretøy, drivstofffyllinger, utgifter (rader og faner)</td>
+<td>Sammenslåing av flere enheter + strukturert sikkerhetskopiering</td>
+</tr>
+<tr>
+<td><strong>Sikkerhetskopiering av bilder</strong></td>
+<td>Binære bilder (dash/pumpe/kvittering/referansebilder)</td>
+<td>Sikkerhetskopiering av bilder + gjenopprett manglende filer</td>
+</tr>
+</tbody>
+</table>
+<p>Du kan konfigurere <strong>flere destinasjoner</strong> av hver type (soft cap per type). Manuelle <strong>Synkroniser nå</strong> og **bakgrunnsarbeidere kjører de aktiverte.</p>
+<h3 id="frakoblet-frst"><a id="offline-first"></a>Frakoblet først</h3>
+<ul>
+<li><strong>Ingen nettverk er nødvendig</strong> for å legge til en påfylling, utgift eller kvittering. Alt lagres <strong>lokalt først</strong>.<br />
+– Når nettverket er tilgjengelig, kjøres synkronisering og sikkerhetskopiering av bilder som <strong>bakgrunnsoppgaver</strong> (i henhold til en tidsplan du angir, og når du trykker på <strong>Synkroniser nå</strong>). Feil vises som rød tekst under Innstillinger-radene og et <strong>!</strong> i appens tittellinje.</li>
+</ul>
+<h3 id="kun-kontoene-dine"><a id="your-accounts-only"></a> Kun kontoene dine</h3>
+<p>Pålogging og tokens forblir på enheten for leverandørene du velger (Google, Microsoft, S3-nøkler, webadresser som er vert for selv, og så videre). Destinasjoner er under <strong>full kontroll av brukeren</strong> - Google-kontoen din, OneDrive, MinIO-bøtten din, EtherCalc-verten, osv. Ingenting deles med andre brukere av kjøretøyutgifter via en delt backend.</p>
+<h3 id="stttede-mal-data-regnearktabell"><a id="supported-targets--data-spreadsheet--tabular"></a>Støttede mål — data (regneark/tabell)</h3>
+<p>Konfigurert under <strong>Meny → Synkronisering → Regnearksynkronisering</strong> (også tilgjengelig fra rader med sammendrag av innstillinger). Førsteklasses plukkealternativer:</p>
+<table>
+<thead>
+<tr>
+<th>Mål</th>
+<th>Merknader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Regneark</strong></td>
+<td>Vanlig standard; faner for kjøretøy, utgifter og drivstoff per kjøretøy</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-arbeidsbok via Graph / OneDrive-stil binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Selvdrevne samarbeidende regnearkrom</td>
+</tr>
+<tr>
+<td><strong>Andre →</strong> implementerte backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Utsatt / ikke hodeløs ennå (oppført under Annet, men ikke fullt implementert): OnlyOffice, Collabora. Se også <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">selvvertsindeks</a>.</p>
+<p>CSV <strong>eksport/import</strong> (ZIP med samme faneoppsett) er tilgjengelig fra Innstillinger som en bærbar sikkerhetskopi, uavhengig av live-synkronisering.</p>
+<h3 id="stttede-mal-bilder-bildesikkerhetskopi"><a id="supported-targets--photos-image-backup"></a>Støttede mål — bilder (bildesikkerhetskopi)</h3>
+<p>Konfigurert under <strong>Meny → Synkronisering → Bildesikkerhetskopiering</strong> (også fra innstillingssammendragsrader):</p>
+<table>
+<thead>
+<tr>
+<th>Mål</th>
+<th>Merknader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Disk</strong></td>
+<td>Mappe du velger (bla gjennom eller lim inn URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-konto + baneprefiks</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO og andre S3-kompatible endepunkter</td>
+</tr>
+<tr>
+<td><strong>Annet</strong></td>
+<td>rclone-støttet lagring (f.eks. WebDAV, SFTP og andre kurerte fjernkontroller tilgjengelig i app-velgeren)</td>
+</tr>
+</tbody>
+</table>
+<p>Sett opp jukseark for bilde- og tabellmål som er vert for selv: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">selvvertsindeks</a>.</p>
+<h3 id="multi-enhetsadferd-kort"><a id="multi-device-behavior-short"></a>Multi-enhetsadferd (kort)</h3>
+<ul>
+<li>Rader slås sammen med <strong>Synkroniserings-ID</strong> med <strong>siste-skriv-vinner</strong> på <strong>Oppdaterte</strong> tidsstempler.</li>
+<li>Deletes er myke; en nyere redigering på en annen enhet kan gjenopprette en rad.</li>
+<li>Hvis du skriver inn <strong>samme fyll to ganger</strong> på to enheter, opprettes <strong>to rader</strong> — slett det ekstra når du legger merke til det.</li>
+<li>Flere detaljer: <a href="#sync-behavior-notes">Synkroniser adferdsnotater</a> og <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="eksempel-legg-til-google-sheets-data"><a id="example-add-google-sheets-data"></a>Eksempel: legg til Google Sheets (data)</h3>
+<ol>
+<li><strong>Meny → Synkronisering → Regnearksynkronisering</strong> (eller Innstillinger → Regnearksynkronisering).</li>
+</ol>
+<p><img alt="Synkroniseringsliste for regneark" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Trykk på <strong>Legg til regnearkdestinasjon</strong>.</li>
+</ol>
+<p><img alt="Leverandørvelger" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Velg <strong>Google Regneark</strong>.</li>
+</ol>
+<p><img alt="Google Regneark-skjema" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logg på med Google</strong> én gang — den påloggingen lar deg også surfe. Visningsnavn → lim inn en <strong>Arknettadresse</strong> (fortsatt gyldig) eller <strong><em>*</em>* bla gjennom. Bla gjennom åpnes på </strong>Alle og delte** slik at du kan velge et eksisterende regneark du eier eller som deles med deg. Deretter planlegge alternativer → aktiver → lagre.</li>
+<li><strong>Synkroniser nå</strong> én gang for å opprette/oppdatere faner: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="eksempel-legg-til-google-disk-bilder"><a id="example-add-google-drive-photos"></a>Eksempel: legg til Google Disk (bilder)</h3>
+<ol>
+<li><strong>Meny → Synkronisering → Bildesikkerhetskopiering</strong> (eller Innstillinger → Bildesikkerhetskopiering).</li>
+</ol>
+<p><img alt="Sikkerhetskopieringsliste for bilder" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Trykk på <strong>Legg til bildedestinasjon</strong>.</li>
+</ol>
+<p><img alt="Fotoleverandørvelger" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Velg <strong>Google Disk</strong>.</li>
+</ol>
+<p><img alt="Google Disk-skjema" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logg på med Google (Drive)</strong> → valgfri mappe-URL/Bla gjennom → aktiver → lagre → <strong>Synkroniser nå</strong>.</li>
+</ol>
+<p>Manuell <strong>Synkroniser nå</strong> for bilder er en full pass; bakgrunnssikkerhetskopiering behandler vanligvis <strong>bare ventende</strong> opplastinger etter en tidsplan.</p>
+<h3 id="synkroniser-atferdsnotater"><a id="sync-behavior-notes"></a>Synkroniser atferdsnotater</h3>
+<ul>
+<li>Etter appoppgradering kan du kort se <strong>“Oppdaterer database etter oppgradering...”</strong> (lokal synkroniserings-ID-utfylling).</li>
+<li>Hvis en synkronisering blir avbrutt, slår den neste <strong>vellykkede</strong> synkroniseringen sammen og reparerer eksterne faner.</li>
+<li>Feil: rødt sammendrag på synkroniseringskort + <strong>!</strong> i applinjen.</li>
+</ul>
+<hr />
+<h2 id="fyll-drivstoff"><a id="fill-up-fuel"></a>Fyll (drivstoff)</h2>
+<p>Dette er <strong>hjemmeskjermen</strong> når du åpner appen.</p>
+<h3 id="valg-av-kjrety-vanligvis-automatisk"><a id="vehicle-selection-usually-automatic"></a>Valg av kjøretøy (vanligvis automatisk)</h3>
+<p>Du trenger <strong>ikke</strong> å velge kjøretøyet først. Når kjøretøyer har <strong>landemerker</strong> satt opp i Administrer kjøretøy, oppdager Fill <strong>automatisk hvilket kjøretøy</strong> fra dash-bildet etter at du fanger kilometertelleren. Du kan fortsatt åpne rullegardinmenyen <strong>Kjøretøy</strong> for å overstyre om nødvendig.</p>
+<h3 id="sikt-pa-kilometertelleren"><a id="aim-at-the-odometer"></a> Sikt på kilometertelleren</h3>
+<p>Hold deg i kilometertellermodus og ramme inn klyngen. Instruksjon: <em>Sikt mot kilometerteller. Trykk på lukkeren for å ta bilder.</em></p>
+<p><img alt="Fyll — live kamera på kilometerteller (eksempel på strekbilde i forhåndsvisning)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="etter-kilometertellerutlseren"><a id="after-the-odometer-shutter"></a>Etter kilometertellerutløseren</h3>
+<p>OCR fyller <strong>Odo</strong> og prøver å matche kjøretøyet fra landemerker (gjennomgå begge om nødvendig). Hovedknappen blir <strong>Prøv på nytt</strong> for å ta bilder på nytt. Instruksjonen oppsummerer lesingen.</p>
+<p><img alt="Fyll — OCR-resultat for kilometerteller" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumpemodus-kostnad-og-volum"><a id="pump-mode-cost-and-volume"></a>Pumpemodus (kostnad og volum)</h3>
+<ol>
+<li>Trykk på <strong>↕</strong> for å bytte til pumpemodus: <em>Sikt mot pumpevisning (kostnad/volum). Trykk på lukkeren.</em></li>
+<li>Registrer pumpetotalene. Kostnads- og volumfelt fylles ut; bruk <strong>↔</strong> hvis de byttes.</li>
+<li>Trykk på valuta eller <strong>G/L</strong> om nødvendig, deretter <strong>Lagre</strong> (disk). Tomme felt utgjør en <strong>delvis utfylling</strong> (fortsatt tillatt).</li>
+</ol>
+<p><img alt="Fyll — pumpe forhåndsvisning / totaler (eksempel pumpebilde i forhåndsvisning)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Du holder deg på Fill til neste stopp (feltene fjernes etter lagring). Arbeid fullt <strong>offline</strong>; synkronisering kjører senere i bakgrunnen når den er konfigurert.</p>
+<h3 id="manuell-inntasting-ingen-kamera-darlig-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuell inntasting (ingen kamera / dårlig OCR)</h3>
+<ol>
+<li>Trykk på <strong>Odo</strong>, <strong>kostnad</strong> eller <strong>volum</strong> og typeverdier (stående bruker systemtastaturet; liggende bruker et skjermtastatur).</li>
+<li>Velg eller bekreft <strong>Kjøretøy</strong> hvis autodeteksjon ikke kjørte.</li>
+<li>Lagre som ovenfor.</li>
+</ol>
+<h3 id="modi-og-grenser"><a id="modes-and-borders"></a>Modi og grenser</h3>
+<ul>
+<li><strong>Grønn kant</strong> rundt kjøretøy+odo → fange/redigere kilometerteller.</li>
+<li><strong>Grønn kant</strong> rundt kostnad+volum → pumpemodus.</li>
+<li><strong>Lagre</strong> forblir deaktivert til et kjøretøy velges og minst én av odo/kostnad/volum har data, og OCR fortsatt ikke kjører.</li>
+</ul>
+<p>Tips på skjermen (under instruksjonslinjen): <em>Lukker = fangst · Disk = lagre · ↕ = odo/pumpe-modus · ↔ = bytte kostnad/volum.</em></p>
+<hr />
+<h2 id="utgifter"><a id="expenses"></a>Utgifter</h2>
+<h3 id="ny-utgift"><a id="new-expense"></a>Ny utgift</h3>
+<p>Meny → <strong>Ny utgift</strong>.</p>
+<p><img alt="Nytt utgiftsskjema og kamerakontroller (eksempel dash-bilde i kamerabåndet når det er tomt)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Lagre</strong> (diskett), <strong>lukker</strong> (kvitteringsbilde) eller <strong>galleri</strong> (velg bilde).</li>
+<li>Fyll <strong>Dato</strong>, <strong>Kjøretøy</strong>, <strong>Leverandør</strong>, <strong>Beskrivelse</strong>, <strong>Beløp</strong> (kan trykkes på valutasymbol), <strong>Kategori</strong>, valgfri <strong>Kilometerteller</strong>.</li>
+<li>Kvitteringer på flere sider: ta opp flere sider hvis brukergrensesnittet tilbyr personsøking (side 0 er den primære kvitteringen).</li>
+<li><strong>Lagre</strong> for å lagre (lokal først; sikkerhetskopiering av bilder og regnearksynkronisering skjer i bakgrunnen når konfigurert).</li>
+</ol>
+<h3 id="utgiftsliste"><a id="expense-list"></a>Utgiftsliste</h3>
+<p>Meny → <strong>Rapporter</strong> → <strong>Utgiftsliste</strong> — bla gjennom tidligere ikke-drivstoffutgifter; åpne et element for å redigere.</p>
+<p><img alt="Utgiftsliste" src="../images/05-expense-list.jpg" /></p>
+<h3 id="rediger-utgift"><a id="edit-expense"></a>Rediger utgift</h3>
+<p>Åpne en rad fra listen. Riktig leverandør, beløp, kategori, kjøretøy og beskrivelse. Hvis kvitteringen kun er i bildesikkerhetskopiering (ingen lesbar lokal fil), bruk <strong>Hent bilde fra arkiv</strong> når den vises (fungerer på tvers av konfigurerte fotodestinasjoner).</p>
+<p><img alt="Rediger utgift" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="start-turen"><a id="start-trip"></a>Start turen</h2>
+<p>Meny → <strong>Start tur</strong> (etter Fyll i skuffen). Registrer eller skriv inn kilometerteller, velg turtype, lagre med <strong>disk</strong>-ikonet. <strong>Stopp</strong> er en snarvei for Personlig nå på den holdte GPS-posisjonen. Bruk <strong>ⓘ</strong> for kontrollpåminnelser.</p>
+<p><img alt="Start turen" src="../images/start-trip.jpg" /></p>
+<p>Turstarter lagres som drivstoffrader med en <strong>Trip Type</strong> (ikke normal fylling). De vises under <strong>Rapporter → Reisemil</strong>, ikke under Drivstoffhistorikk.</p>
+<hr />
+<h2 id="rapporter"><a id="reports"></a>Rapporter</h2>
+<p>Meny → <strong>Rapporter</strong> åpner produkthuben (oppsummering av alle tider + katalogkort). Dette er den eneste produktrapportoverflaten - det er ingen separat "Rapporter og diagrammer"-skuffelement.</p>
+<p><img alt="Rapportsenter" src="../images/06-reports.jpg" /></p>
+<p>Åpne et kort for kjøretøymodus (<strong>Alle / Hver / Enkelt</strong>), periodefiltre, diagrammer og del (<strong>TEKST / CSV / PDF</strong>). Øverste stolpe på rapporteringsbarn: <strong>☰ + ←</strong> (og <strong>ⓘ</strong> når registrert).</p>
+<h3 id="tidsbaserte-rapporter"><a id="time-based-reports"></a>Tidsbaserte rapporter</h3>
+<p>Hovedkartkortet. Valgfrie beregninger (mpg, volum/distanse som G/mi, enhetspris som $/G, kostnad/distanse, månedlige $, reisemil, reise % etter type) med <strong>Glatt</strong> søppelkasser og <strong>uavhengige Y-skalaer</strong> (økonomi til venstre; penger og reisefamilier til høyre).</p>
+<p><img alt="Tidsbaserte rapporter" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Tidsbaserte rapporter – rullede beregninger" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detaljer om økonomi matematikk: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fyllhistorikk-vs-drivstoffhistorikk"><a id="fill-history-vs-fuel-history"></a>Fyllhistorikk vs drivstoffhistorikk</h3>
+<ul>
+<li><strong>Rapporter → Fyllhistorikk</strong> — kronologiske fyllinger for rapportfiltrene (<strong>kun fyller</strong>; ingen tur starter).</li>
+</ul>
+<p><img alt="Fyll historierapport" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Brivstoffhistorikk</strong> (hvis den finnes i navigasjonen til bygningen din) - fyllebeholdning per kjøretøy, fylles også kun; trykk på en rad for å redigere.</li>
+</ul>
+<h3 id="tur-miles"><a id="trip-miles"></a>Tur miles</h3>
+<p><strong>Rapporter → Turmil</strong> — miles etter type, diagrammer og en kronologisk <strong>turstart-/segmentliste</strong>. Trykk på en skikkelig start for å åpne <strong>Rediger fyll</strong> for den raden.</p>
+<p><img alt="Tur miles" src="../images/trip-miles.jpg" /></p>
+<h3 id="rediger-fyll"><a id="edit-fill"></a>Rediger fyll</h3>
+<p>Åpne en fylling fra Fyllhistorikk, Drivstoffhistorikk eller Tripmil. Layout: kjøretøy og kilometerteller, <strong>valuta før kostnad</strong>, volum, notater. Turtype vises bare når raden er en turstart. Plasseringen har et sammendrag pluss <strong>Plasseringsdetaljer</strong>. Mangler lokalt bilde med skyidentitet: <strong>Hent bilde fra arkiv</strong>.</p>
+<p><img alt="Rediger fyll — Hent fra arkiv når lokalt bilde mangler" src="../images/fuel-edit.jpg" /></p>
+<p>Andre katalogkort inkluderer utgifter etter kategori, kjøretøysammendrag og utgiftsliste.</p>
+<p>Penger bruker hver rads valuta når den er angitt. Totaler for blandet valuta viser <strong>subtotaler per valuta</strong> (ingen stille valutakonvertering).</p>
+<hr />
+<h2 id="synkroniserer"><a id="syncing"></a>Synkroniserer</h2>
+<p>Meny → <strong>Synkronisering</strong> er knutepunktet for regneark- og bildemål (ikke bare begravet under Innstillinger).</p>
+<p><img alt="Synkroniseringshub" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kort for <strong>Synkronisering av regneark</strong> og <strong>Fotosikkerhetskopiering</strong> med kort status, <strong>Synkronisering</strong> for den typen, og <strong>›</strong> til destinasjonslisten.</li>
+<li>Åpne en destinasjon for <strong>Testforbindelse</strong> og <strong>Synkroniser nå (denne destinasjonen)</strong> / alt konfigurert.</li>
+<li>Feil <strong>Detaljer</strong> og den røde <strong>!</strong> i tittellinjen lander her.<br />
+– Trinn-for-trinn oppsett av Google Regneark og Disk: <a href="#backups-and-multi-device-sync">Sikkerhetskopier og synkronisering av flere enheter</a>.</li>
+</ul>
+<hr />
+<h2 id="innstillinger-lokale-preferanser"><a id="settings-local-preferences"></a>Innstillinger (lokale preferanser)</h2>
+<p>Meny → <strong>Innstillinger</strong>.</p>
+<p><img alt="Innstillinger" src="../images/07-settings.jpg" /></p>
+<p><img alt="Flere innstillinger (rullet)" src="../images/07b-settings-more.jpg" /></p>
+<p>For destinasjoner, foretrekk <strong>Meny → Synkronisering</strong>. Innstillinger kan fortsatt vise sammendragsrader som åpner de samme listene.</p>
+<h3 id="lokale-preferanser-vanlig"><a id="local-preferences-common"></a>Lokale preferanser (vanlig)</h3>
+<ul>
+<li><strong>Lagre bilder for drivstoffkvittering</strong> / <strong>Lagre utgiftsbilder lokalt</strong> — hold bilder på enheten (kan be om tillatelse til bilder).</li>
+<li><strong>Spill av lukkerlyd</strong></li>
+<li><strong>Valuta</strong> / <strong>Volumenhet</strong> — appstandarder (system eller eksplisitt). Endring av volumenhet med eksisterende drivstoffdata kan tilby en konverteringsdialog.</li>
+<li><strong>Mørk modus</strong></li>
+<li><strong>Oppsetttips</strong> — gjenåpne førstegangskjøretøy / synkroniseringsveiledninger.</li>
+<li><strong>Debug Fill</strong> / <strong>Vis eksperimentskjermer (dev)</strong> — avansert; la være til daglig bruk. Eksperimentskjermer er ikke dokumentert her.</li>
+</ul>
+<p>CSV <strong>eksport/import</strong> (ZIP of Vehicles / Expenses / Fuel-fanene) er tilgjengelig fra Innstillinger når det tilbys av gjeldende versjon.</p>
+<hr />
+<h2 id="hjelp-og-om"><a id="help--about"></a>Hjelp og om</h2>
+<p><img alt="Hjelp" src="../images/14-help.jpg" /></p>
+<p><img alt="Om" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Hjelp</strong> — hurtigstart på enheten, oppsettveiledninger, lenke til denne håndboken, selvvertsoppsettindeks.</li>
+<li><strong>Om</strong> — versjon, lisenser, GitHub, denne håndboken (kombinert offline + online HTML når publisert).</li>
+</ul>
+<hr />
+<h2 id="relaterte-dokumenter"><a id="related-docs"></a>Relaterte dokumenter</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — kort daglig guide</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">selvvert/INDEX.md</a> — selvvertert bilde/tabelloppsett</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — slå sammen, gjenoppretting, duplikater</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detaljer om økonomiberegninger</li>
+</ul>
+</body>
+</html>

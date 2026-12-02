@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatizuotos transporto priemonės išlaidos – naudotojo vadovas</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatizuotos-transporto-priemones-islaidos-naudotojo-vadovas"><a id="vehicle-expenses-automated--user-manual"></a>Automatizuotos transporto priemonės išlaidos – naudotojo vadovas</h1>
+<blockquote>
+<p><strong>Redaguoti šaltinį (žymėjimas).</strong> Naršyklės ir programoje esantis skaitytuvas atidaro <strong>pateiktą HTML</strong>:<br />
+– Žiniatinklis: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (generuoti naudojant <code>./scripts/render-user-manual.sh</code>)<br />
+- Programa: Pagalba / Apie → visas vadovas (sudėtas HTML + ekrano kopijos)</p>
+<p>Nenukreipkite galutinių vartotojų į neapdorotus <code>.md</code> URL – naršyklės rodo tik paprastą tekstą.</p>
+</blockquote>
+<p>Pirmoji kamera kuro pildymo ir transporto priemonių išlaidų stebėjimas su pasirenkamu kelių įrenginių sinchronizavimu ir atsargine kopija <strong>jūsų</strong> debesies paskyrose.</p>
+<p>Tai yra <strong>visas vadovas</strong> (ekrano kopijos + kiekvienas veiksmas). Telefone <strong>Meniu → Žinynas</strong> yra trumpesnis darbo pradžios vadovas.</p>
+<p><strong>Čia neapima:</strong> Importuokite senus paveikslėlius, lygiavimo eksperimentą ir siurblio eksperimentą (kūrėjo / išplėstiniai įrankiai).</p>
+<hr />
+<h2 id="turinys"><a id="table-of-contents"></a>Turinys</h2>
+<ol>
+<li><a href="#what-you-need">Ko jums reikia</a></li>
+<li><a href="#icons-at-a-glance">Piktogramos trumpai</a></li>
+<li>[Atidaryti meniu] (#open-the-menu)</li>
+<li><a href="#first-time-setup-manage-vehicles">Sąranka pirmą kartą: tvarkykite transporto priemones</a></li>
+<li><a href="#backups-and-multi-device-sync">Atsarginės kopijos ir kelių įrenginių sinchronizavimas</a></li>
+<li><a href="#fill-up-fuel">Užpildykite (degalai)</a></li>
+<li><a href="#start-trip">Pradėti kelionę</a></li>
+<li><a href="#expenses">Išlaidos</a></li>
+<li><a href="#reports">Ataskaitos</a></li>
+<li><a href="#settings-local-preferences">Nustatymai (vietinės nuostatos)</a></li>
+<li><a href="#syncing">Sinchronizavimas</a></li>
+<li><a href="#help--about">Pagalba ir apie</a></li>
+<li><a href="#related-docs">Susiję dokumentai</a></li>
+</ol>
+<hr />
+<h2 id="ko-jums-reikia"><a id="what-you-need"></a>Ko jums reikia</h2>
+<p>– Android telefonas arba planšetinis kompiuteris.<br />
+– geriausias OCR: aiškus <strong>prietaisų skydelio odometro</strong> ir <strong>siurblio sumų</strong> vaizdas (arba įveskite skaičius ranka).<br />
+– neprivaloma: paskyros, kurias <strong>valdote</strong> skaičiuoklės duomenims ir (arba) nuotraukų atsarginėms kopijoms (žr. <a href="#backups-and-multi-device-sync">Atsarginės kopijos ir kelių įrenginių sinchronizavimas</a>).</p>
+<hr />
+<h2 id="piktogramos-trumpai"><a id="icons-at-a-glance"></a> Piktogramos trumpai</h2>
+<p>Jie rodomi pagrindiniuose ekranuose. Žinant juos, sutaupoma daug medžioklės.</p>
+<table>
+<thead>
+<tr>
+<th>Kur</th>
+<th>Piktograma / valdiklis</th>
+<th>Ką tai daro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viršutinė juosta</td>
+<td><strong>☰ Meniu</strong> (mėsainis)</td>
+<td>Atidaro naršymo stalčių</td>
+</tr>
+<tr>
+<td>Viršutinė juosta</td>
+<td><strong>ⓘ</strong> (puslapio žinynas)</td>
+<td>Trumpa <strong>dabartinio</strong> puslapio pagalba (šalia meniu, kai yra)</td>
+</tr>
+<tr>
+<td>Viršutinė juosta</td>
+<td><strong><code>?N</code></strong> (geltona)</td>
+<td>Laukiami importo peržiūros klausimai – atidaroma Importavimo peržiūra</td>
+</tr>
+<tr>
+<td>Viršutinė juosta</td>
+<td><strong>!</strong> (raudona)</td>
+<td>Neseniai nepavyko sukurti skaičiuoklės arba nuotraukos – atidarykite <strong>Sinchronizuojama</strong>, kad ištaisytumėte</td>
+</tr>
+<tr>
+<td>Viršutinė juosta</td>
+<td><strong>☰ + ←</strong></td>
+<td>Ataskaitoje apie vaikus ir išlaidų sąraše rodomas <strong>meniu ir atgal</strong> kartu; Ataskaitų centras yra tik meniu</td>
+</tr>
+<tr>
+<td>Nustatymai / kuro redagavimas</td>
+<td><strong>←</strong></td>
+<td>Atgal (nustatymų skaičiuoklė / nuotrauka ir degalų redagavimas išlieka nukreiptas atgal)</td>
+</tr>
+<tr>
+<td>Užpildykite</td>
+<td><strong>Baltas apskritimas</strong> (užraktas)</td>
+<td>Užfiksuokite odometro arba siurblio ekraną OCR</td>
+</tr>
+<tr>
+<td>Užpildykite</td>
+<td><strong>Diskas / Išsaugoti</strong></td>
+<td>Išsaugokite pildymą (reikia transporto priemonės ir bent vieno iš odo / apimties / kainos)</td>
+</tr>
+<tr>
+<td>Užpildykite</td>
+<td><strong>↕ rodyklės</strong> (režimo jungiklis)</td>
+<td>Perjungti <strong>odometro režimą</strong> ir <strong>siurblio (kaina / tūris) režimą</strong>. Žalia kraštinė paryškina aktyvią laukų grupę</td>
+</tr>
+<tr>
+<td>Užpildykite</td>
+<td><strong>↔ rodyklės</strong> (tarp kainos ir apimties)</td>
+<td>Sukeitimo kaina ir apimtis, jei OCR juos įvedė neteisinguose laukuose</td>
+</tr>
+<tr>
+<td>Užpildykite</td>
+<td><strong>Mastelio keitimas 1x / …</strong></td>
+<td>Fotoaparato priartinimo koeficientai, kai objektyvas juos palaiko</td>
+</tr>
+<tr>
+<td>Užpildymas (po fiksavimo)</td>
+<td><strong>Atnaujinti</strong> pagrindiniame mygtuke</td>
+<td>Atmesti peržiūrą ir grįžti į tiesioginį fotoaparatą</td>
+</tr>
+<tr>
+<td>Užpildykite (apdorojant)</td>
+<td><strong>X</strong> pagrindiniame mygtuke</td>
+<td>Atšaukti vykstantį fiksavimą / OCR</td>
+</tr>
+<tr>
+<td>Išlaidos</td>
+<td><strong>Išsaugoti</strong></td>
+<td>Taupykite išlaidas</td>
+</tr>
+<tr>
+<td>Išlaidos</td>
+<td><strong>Užrakto ratas</strong></td>
+<td>Padarykite kvito nuotrauką</td>
+</tr>
+<tr>
+<td>Išlaidos</td>
+<td><strong>Galerija</strong></td>
+<td>Pasirinkite kvito vaizdą iš bibliotekos</td>
+</tr>
+<tr>
+<td>Išlaidos</td>
+<td><strong>Pakartoti</strong></td>
+<td>Išvalykite esamo kvito nuotrauką ir fotografuokite dar kartą</td>
+</tr>
+<tr>
+<td>Išlaidos / Tvarkyti transporto priemones</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Padidinkite nuotraukos peržiūrą</td>
+</tr>
+<tr>
+<td>Orientyrų dialogas</td>
+<td><strong>Redaguoti OCR</strong> ​​</td>
+<td>Pataisykite arba pridėkite orientyrinį tekstą, kurio varikliai praleido</td>
+</tr>
+<tr>
+<td>Skaičiuoklė / Nuotraukų formos</td>
+<td><strong>🔍 Ieškoti</strong></td>
+<td>Naršykite „Google“ diske lapą arba aplanką (prisijungę)</td>
+</tr>
+</tbody>
+</table>
+<p>Valiutos simbolius kainos laukuose ir <strong>G/L</strong> apimties laukuose galima paliesti: atidarykite nedidelį meniu, kad pakeistumėte to įrašo valiutą arba galonus, palyginti su litrais.</p>
+<hr />
+<h2 id="atidarykite-meniu"><a id="open-the-menu"></a>Atidarykite meniu</h2>
+<ol>
+<li>Viršutiniame kairiajame kampe palieskite <strong>☰</strong>.</li>
+<li>Pasirinkite puslapį.</li>
+</ol>
+<p><img alt="Naršymo stalčius" src="../images/01-drawer.jpg" /></p>
+<p><strong>Pagrindinis stalčius:</strong> Užpildykite · Pradėkite kelionę · Tvarkykite transporto priemones · Naujos išlaidos · <strong>Ataskaitos</strong> · Nustatymai · Sinchronizavimas · Pagalba · Apie.</p>
+<p><strong>Eksperimentų stalčius</strong> (Nustatymai → Rodyti eksperimento ekranus): Lygiavimo eksperimentas · Siurblio eksperimentas · <strong>Importuoti senus paveikslėlius</strong>.</p>
+<p><strong>Per ataskaitų centrą (ne pagrindinį stalčių):</strong> Išlaidų sąrašas · Užpildykite istoriją.</p>
+<hr />
+<h2 id="pirma-karta-saranka-tvarkykite-transporto-priemones"><a id="first-time-setup-manage-vehicles"></a> Pirmą kartą sąranka: tvarkykite transporto priemones</h2>
+<p>OCR ir <strong>automatinis transporto priemonių derinimas</strong> veikia geriausiai, kai užregistruojate kiekvieną transporto priemonę su <strong>nuoroda prietaisų skydelio nuotrauka</strong>, paleidžiate <strong>Discovery</strong>, nustatote odometro pasėlius iš irklentės sėklos ir išsaugote to brūkšnio orientyrus.</p>
+<h3 id="atidarykite-tvarkyti-transporto-priemones"><a id="open-manage-vehicles"></a> Atidarykite Tvarkyti transporto priemones</h3>
+<p>Meniu → <strong>Tvarkyti transporto priemones</strong>. Pasirinkite transporto priemonę (arba <strong>Pridėti naują transporto priemonę</strong>).</p>
+<p><img alt="Tvarkykite transporto priemones su nuorodomis, pasėliais ir atradimais" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="pridekite-arba-redaguokite-transporto-priemone"><a id="add-or-edit-a-vehicle"></a>Pridėkite arba redaguokite transporto priemonę</h3>
+<ol>
+<li>Atidarykite išskleidžiamąjį meniu <strong>Transporto priemonė</strong> → pasirinkite transporto priemonę arba <strong>Pridėti naują transporto priemonę</strong>.</li>
+<li>Užfiksuokite arba pasirinkite aiškią <strong>referencinio brūkšnio nuotrauką</strong> (visa prietaisų grupė, gerai apšviesta, telefonas maždaug kvadratinis). Naudokite <strong>Fotografuoti</strong> arba <strong>Galerija</strong>.</li>
+<li>Bakstelėkite <strong>Vykdyti atradimą</strong> – irklų aptikimas ant nuotraukos uždeda geltonas <strong>sėklas</strong> (orientyrai naudoja tą patį <code>"ML Kit"</code> JSON kaip ir anksčiau).</li>
+<li>Bakstelėkite <strong>Pasirinkite Odo</strong>, bakstelėkite skaitmenų sėklą, sureguliuokite rankenas, tada <strong>Išsaugoti</strong>.</li>
+<li><strong>Redaguoti Odo</strong> pakoreguoja jau esantį langelį. <strong>Clear Odo</strong> pašalina jį, o mygtukas rodo <strong>Pasirinkite Odo</strong>.</li>
+<li>Peržiūrėkite naudodami <strong>Rodyti orientyrus</strong>. Naudokite <strong>Redaguoti OCR</strong>, kad ištaisytumėte klaidingus skaitymus arba <strong>pridėkite</strong> praleistą tekstą.</li>
+<li>Užpildykite <strong>Transporto priemonės pavadinimą</strong> (būtina) ir kaip norite, nurodykite markę/modelį/metus/plokštę.</li>
+<li>Bakstelėkite <strong>Sukurti transporto priemonę</strong> arba <strong>Išsaugoti pakeitimus</strong> (reikalingas naujos transporto priemonės vardas ir nuoroda).</li>
+</ol>
+<p><img alt="Pridėti naujus transporto priemonės formos laukus" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="orientyrai-pataisykite-tai-ko-discovery-praleido"><a id="landmarks-fix-what-discovery-missed"></a> Orientyrai: pataisykite tai, ko „Discovery“ praleido</h3>
+<p>Po <strong>Rodyti orientyrus</strong> slinkite sąrašu ir pataisykite reikšmes. Varikliai kartais praleidžia mažus skaitmenis (pvz., laikrodis <strong>60</strong> apatiniame dešiniajame grupės kampe). Naudokite <strong>Redaguoti OCR</strong>, kad juos pridėtumėte arba pataisytumėte, kad transporto priemonės tapatybė išliktų patikima.</p>
+<p><img alt="Dialogo langas su orientyrais – peržiūrėkite ir redaguokite OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="rasykite-be-tobulos-nuotraukos"><a id="typing-without-a-perfect-photo"></a>Rašykite be tobulos nuotraukos</h3>
+<p>Vis tiek galite naudoti programą pasirinkę transporto priemonę ir užpildydami <strong>įvesdami</strong> odometrą, tūrį ir kainą – OCR pasirenkamas kiekviename lauke. Galerijos importavimas veikia su nuoroda brūkšnelio nuotrauka, kai nenorite fotografuoti programoje.</p>
+<p><strong>Patarimas:</strong> sinchronizavus skaičiuoklę, transporto priemonių apibrėžimai (pasėliai, orientyrai) yra vietinėje duomenų bazėje – norint juos naudoti, nereikia iš naujo atidaryti Tvarkyti transporto priemones.</p>
+<hr />
+<h2 id="atsargines-kopijos-ir-keliu-irenginiu-sinchronizavimas"><a id="backups-and-multi-device-sync"></a>Atsarginės kopijos ir kelių įrenginių sinchronizavimas</h2>
+<p>Programa sukurta taip, kad <strong>keli telefonai ar planšetiniai kompiuteriai galėtų bendrinti tuos pačius duomenų parko duomenis</strong>, kad galėtumėte <strong>savo duomenų ir nuotraukų kopijas ne įrenginyje</strong>. Tai daroma su paskirties vietomis, kurias <strong>jūs</strong> konfigūruojate <strong>jūsų</strong> paskyrose arba <strong>savo</strong> savarankiškai priglobtus serverius – ne įmonės valdomą „Transporto priemonių išlaidų debesį“, kurį gali matyti kiti žmonės.</p>
+<h3 id="kas-kur-veikia"><a id="what-runs-where"></a>Kas kur veikia</h3>
+<table>
+<thead>
+<tr>
+<th>Natūralus</th>
+<th>Kas jame saugoma</th>
+<th>Įprastas naudojimas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skaičiuoklės / lentelės sinchronizavimas</strong></td>
+<td>Transporto priemonės, degalų pildymas, išlaidos (eilutės ir skirtukai)</td>
+<td>Kelių įrenginių sujungimas + struktūrinė atsarginė kopija</td>
+</tr>
+<tr>
+<td><strong>Nuotraukų atsarginė kopija</strong></td>
+<td>Dvejetainiai vaizdai (prietaisas / pompa / kvitas / nuorodos nuotraukos)</td>
+<td>Nuotraukų atsarginė kopija + trūkstamų failų atkūrimas</td>
+</tr>
+</tbody>
+</table>
+<p>Galite konfigūruoti <strong>kelias kiekvienos rūšies paskirties vietas</strong> (kiekvieno tipo minkštas dangtelis). Rankinis <strong>Sinchronizavimas dabar</strong> ir <strong>fono</strong> darbuotojai vykdo įgalintus.</p>
+<h3 id="pirmiausia-neprisijunge"><a id="offline-first"></a> Pirmiausia neprisijungę</h3>
+<p>– <strong>Jokio tinklo nereikia</strong> norint pridėti užpildymą, išlaidas ar kvitą. Viskas išsaugoma <strong>pirmiausia vietoje</strong>.<br />
+– kai pasiekiamas tinklas, sinchronizavimas ir nuotraukų atsarginė kopija vykdoma kaip <strong>fono užduotys</strong> (pagal jūsų nustatytą tvarkaraštį ir kai paliesite <strong>Sinchronizuoti dabar</strong>). Gedimai rodomi kaip raudonas tekstas nustatymų eilutėse ir <strong>!</strong> programos pavadinimo juostoje.</p>
+<h3 id="tik-jusu-paskyros"><a id="your-accounts-only"></a>Tik jūsų paskyros</h3>
+<p>Jūsų pasirinktų teikėjų (Google, Microsoft, S3 raktai, savarankiškai priglobti URL ir pan.) prisijungimas ir prieigos raktai lieka įrenginyje. Paskirties vietas <strong>visiškai valdo vartotojas</strong> – jūsų „Google“ paskyra, „OneDrive“, „MinIO bucket“, „EtherCalc“ priegloba ir kt. Niekas nėra bendrinamas su kitais „Vehicle Expenses“ naudotojais per bendrą užpakalinę programą.</p>
+<h3 id="palaikomi-tikslai-duomenys-skaiciuokle-lentele"><a id="supported-targets--data-spreadsheet--tabular"></a>Palaikomi tikslai – duomenys (skaičiuoklė / lentelė)</h3>
+<p>Konfigūruojama <strong>Meniu → Sinchronizavimas → Skaičiuoklės sinchronizavimas</strong> (taip pat pasiekiama nustatymų suvestinės eilutėse). Pirmos klasės rinkiklio parinktys:</p>
+<table>
+<thead>
+<tr>
+<th>Tikslas</th>
+<th>Pastabos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>„Google“ skaičiuoklės</strong></td>
+<td>Įprastas nutylėjimas; skirtukai transporto priemonėms, išlaidoms ir degalams vienai transporto priemonei</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>„Microsoft“ darbaknygė naudojant „Graph“ / „OneDrive“ stiliaus įrišimą</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Savarankiškai priglobtos bendradarbiavimo skaičiuoklių patalpos</td>
+</tr>
+<tr>
+<td><strong>Kitos →</strong> įdiegtos užpakalinės programos</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Atidėtas / dar ne be galvos (išvardytas skiltyje Kita, bet ne visiškai įgyvendintas): OnlyOffice, Collabora. Taip pat žr. <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>CSV <strong>eksportavimas / importavimas</strong> (to paties skirtuko išdėstymo ZIP kodas) pasiekiamas nustatymuose kaip nešiojama atsarginė kopija, neatsižvelgiant į tiesioginį sinchronizavimą.</p>
+<h3 id="palaikomi-tikslai-nuotraukos-atsargine-vaizdo-kopija"><a id="supported-targets--photos-image-backup"></a>Palaikomi tikslai – nuotraukos (atsarginė vaizdo kopija)</h3>
+<p>Sukonfigūruota <strong>Meniu → Sinchronizavimas → Nuotraukų atsarginė kopija</strong> (taip pat iš nustatymų suvestinės eilučių):</p>
+<table>
+<thead>
+<tr>
+<th>Tikslas</th>
+<th>Pastabos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>„Google“ diskas</strong></td>
+<td>Pasirinktas aplankas (naršykite arba įklijuokite URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>„Microsoft“ paskyra + kelio priešdėlis</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO ir kiti su S3 suderinami galutiniai taškai</td>
+</tr>
+<tr>
+<td><strong>Kita</strong></td>
+<td>rclone palaikoma saugykla (pvz., WebDAV, SFTP ir kiti kuruojami nuotolinio valdymo pultai, pasiekiami programoje esančiame rinkiklyje)</td>
+</tr>
+</tbody>
+</table>
+<p>Nustatyti savarankiškai priglobtų nuotraukų ir lentelių taikinius: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="keliu-irenginiu-veikimas-trumpai"><a id="multi-device-behavior-short"></a>Kelių įrenginių veikimas (trumpai)</h3>
+<p>– eilutės sujungiamos naudojant <strong>sinchronizavimo ID</strong> su <strong>paskutinės rašymo laimėjimai</strong> <strong>Atnaujintose</strong> laiko žymose.<br />
+– ištrynimai yra minkšti; naujesnis redagavimas kitame įrenginyje gali atkurti eilutę.<br />
+– įvedus <strong>tą patį užpildymą du kartus</strong> dviejuose įrenginiuose sukuriamos <strong>dvi eilutės</strong> – pastebėję papildomus elementus ištrinkite.<br />
+– daugiau informacijos: <a href="#sync-behavior-notes">Sinchronizavimo pastabos</a> ir <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="pavyzdys-pridekite-google-skaiciuokles-duomenis"><a id="example-add-google-sheets-data"></a>Pavyzdys: pridėkite „Google“ skaičiuokles (duomenis)</h3>
+<ol>
+<li><strong>Meniu → Sinchronizavimas → Skaičiuoklės sinchronizavimas</strong> (arba Nustatymai → Skaičiuoklės sinchronizavimas).</li>
+</ol>
+<p><img alt="Skaičiuoklės sinchronizavimo sąrašas" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Bakstelėkite <strong>Pridėti skaičiuoklės paskirties vietą</strong>.</li>
+</ol>
+<p><img alt="Teikėjo rinkiklis" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pasirinkite <strong>„Google“ skaičiuoklės</strong>.</li>
+</ol>
+<p><img alt="„Google“ skaičiuoklių forma" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prisijunkite naudodami „Google“</strong> vieną kartą – prisijungę taip pat galite naršyti. Rodomas pavadinimas → įklijuokite <strong>Lakšto URL</strong> (vis dar galioja) arba <strong>🔍</strong> naršykite. Naršymas atidaromas skiltyje <strong>Visi ir bendrinami</strong>, kad galėtumėte pasirinkti esamą skaičiuoklę, kuri jums priklauso arba kuri yra bendrinama su jumis. Tada suplanuokite parinktis → įgalinti → išsaugoti.</li>
+<li><strong>Sinchronizuokite dabar</strong> vieną kartą, kad sukurtumėte / atnaujintumėte skirtukus: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="pavyzdys-pridekite-google-diska-nuotraukas"><a id="example-add-google-drive-photos"></a>Pavyzdys: pridėkite „Google“ diską (nuotraukas)</h3>
+<ol>
+<li><strong>Meniu → Sinchronizavimas → Nuotraukų atsarginė kopija</strong> (arba Nustatymai → Nuotraukos atsarginė kopija).</li>
+</ol>
+<p><img alt="Atsarginių nuotraukų sąrašas" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Bakstelėkite <strong>Pridėti nuotraukos paskirties vietą</strong>.</li>
+</ol>
+<p><img alt="Nuotraukų teikėjo rinkiklis" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pasirinkite <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="„Google“ disko forma" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prisijunkite naudodami „Google“ (Drive)</strong> → pasirenkamas aplanko URL / naršyti → įgalinti → išsaugoti → <strong>Sinchronizuoti dabar</strong>.</li>
+</ol>
+<p>Rankinis <strong>Sinchronizuoti dabar</strong> nuotraukoms yra pilnas leidimas; fono atsarginė kopija paprastai apdoroja <strong>tik laukiančius</strong> įkėlimus pagal tvarkaraštį.</p>
+<h3 id="sinchronizavimo-elgesio-pastabos"><a id="sync-behavior-notes"></a> Sinchronizavimo elgesio pastabos</h3>
+<p>– atnaujinę programą galite trumpam pamatyti <strong>„Duomenų bazės atnaujinimas po naujovinimo…“</strong> (vietinis sinchronizavimo ID užpildymas).<br />
+– jei sinchronizavimas nutrūksta, kitas <strong>sėkmingas</strong> sinchronizavimas iš naujo sujungiamas ir taisomi nuotoliniai skirtukai.<br />
+– gedimai: raudona suvestinė sinchronizuojamose kortelėse + <strong>!</strong> programų juostoje.</p>
+<hr />
+<h2 id="uzpildykite-degalai"><a id="fill-up-fuel"></a> Užpildykite (degalai)</h2>
+<p>Tai yra <strong>pagrindinis ekranas</strong>, kai atidarote programą.</p>
+<h3 id="transporto-priemones-pasirinkimas-dazniausiai-automatinis"><a id="vehicle-selection-usually-automatic"></a>Transporto priemonės pasirinkimas (dažniausiai automatinis)</h3>
+<p>Pirmiausia <strong>ne</strong>reikia pasirinkti transporto priemonės. Kai transporto priemonėse yra nustatyti <strong>orientyrai</strong> skiltyje „Tvarkyti transporto priemones“, užpildymas <strong>automatiškai aptinka, kuri transporto priemonė</strong> iš brūkšninio vaizdo, kai užfiksuojate odometrą. Vis tiek galite atidaryti išskleidžiamąjį meniu <strong>Transporto priemonė</strong>, kad prireikus nepaisytumėte.</p>
+<h3 id="nukreipkite-i-odometra"><a id="aim-at-the-odometer"></a> Nukreipkite į odometrą</h3>
+<p>Likite odometro režimu ir įrėminkite grupę. Instrukcija: * Nukreipkite į odometrą. Norėdami užfiksuoti, palieskite užraktą.*</p>
+<p><img alt="Užpildykite – tiesioginė odometro kamera (pavyzdys brūkšnelio vaizdas peržiūroje)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="po-odometro-sklendes"><a id="after-the-odometer-shutter"></a>Po odometro sklendės</h3>
+<p>OCR užpildo <strong>Odo</strong> ir bando suderinti transporto priemonę pagal orientyrus (jei reikia, peržiūrėkite abu). Pagrindinis mygtukas tampa <strong>Retry</strong>, kad fotografuotumėte iš naujo. Instrukcija apibendrina skaitymą.</p>
+<p><img alt="Užpildykite – odometro OCR rezultatas" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="siurblio-rezimas-kaina-ir-turis"><a id="pump-mode-cost-and-volume"></a>Siurblio režimas (kaina ir tūris)</h3>
+<ol>
+<li>Bakstelėkite <strong>↕</strong>, kad įjungtumėte siurblio režimą: * Nukreipkite į siurblio ekraną (kaina / tūris). Bakstelėkite užraktą.*</li>
+<li>Užfiksuokite siurblio sumas. Kainos ir apimties laukai užpildomi; naudokite <strong>↔</strong>, jei jie yra pakeisti.</li>
+<li>Palieskite valiutą arba <strong>G/L</strong>, jei reikia, tada <strong>Išsaugoti</strong> (diske). Tušti laukai užpildomi <strong>dalinai</strong> (vis dar leidžiama).</li>
+</ol>
+<p><img alt="Užpildyti – siurblio peržiūra / sumos (siurblio vaizdo pavyzdys peržiūroje)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Jūs liekate užpildyti iki kitos stotelės (laukai išvalomi po išsaugojimo). Darbas visiškai neprisijungęs**; sinchronizavimas veikia vėliau fone, kai sukonfigūruotas.</p>
+<h3 id="rankinis-ivedimas-be-kameros-blogas-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Rankinis įvedimas (be kameros / blogas OCR)</h3>
+<ol>
+<li>Palieskite <strong>Odo</strong>, <strong>cost</strong> arba <strong>volume</strong> ir įveskite reikšmes (stačias naudoja sistemos klaviatūrą, gulsčias – ekrano klaviatūrą).</li>
+<li>Pasirinkite arba patvirtinkite <strong>Transporto priemonė</strong>, jei automatinis aptikimas neveikia.</li>
+<li>Išsaugokite kaip nurodyta aukščiau.</li>
+</ol>
+<h3 id="rezimai-ir-krastines"><a id="modes-and-borders"></a>Režimai ir kraštinės</h3>
+<p>– <strong>Žalia kraštinė</strong> aplink transporto priemonę+odo → odometro fiksavimas / redagavimas.<br />
+– <strong>Žalias kraštelis</strong> aplink sąnaudas+tūrį → siurblio režimas.<br />
+– <strong>Išsaugoti</strong> lieka išjungta, kol pasirenkama transporto priemonė ir bent vienas iš odo/cost/volume turi duomenų, o OCR vis dar neveikia.</p>
+<p>Patarimas ekrane (po instrukcijų eilute): <em>Užraktas = užfiksuoti · Diskas = išsaugoti · ↕ = odo / siurblio režimas · ↔ = apsikeitimo kaina / apimtis.</em></p>
+<hr />
+<h2 id="islaidos"><a id="expenses"></a>Išlaidos</h2>
+<h3 id="naujos-islaidos"><a id="new-expense"></a>Naujos išlaidos</h3>
+<p>Meniu → <strong>Naujos išlaidos</strong>.</p>
+<p><img alt="Nauja išlaidų forma ir fotoaparato valdikliai (pavyzdys brūkšnelio vaizdas kameros juostoje, kai tuščia)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Išsaugoti</strong> (diske), <strong>užraktas</strong> (kvito nuotrauka) arba <strong>galerija</strong> (pasirinkite vaizdą).</li>
+<li>Užpildykite <strong>Data</strong>, <strong>Transporto priemonė</strong>, <strong>Pardavėjas</strong>, <strong>Aprašymas</strong>, <strong>Suma</strong> (valiutos simbolis, palieskite), <strong>Kategorija</strong>, neprivaloma <strong>Odometras</strong>.</li>
+<li>Kelių puslapių kvitai: užfiksuokite papildomus puslapius, jei vartotojo sąsaja siūlo puslapius (0 puslapis yra pagrindinis kvitas).</li>
+<li><strong>Išsaugoti</strong>, kad būtų galima saugoti (pirmiausia vietoje; nuotraukų atsarginė kopija ir skaičiuoklės sinchronizavimas vyksta fone, kai sukonfigūruota).</li>
+</ol>
+<h3 id="islaidu-sarasas"><a id="expense-list"></a> Išlaidų sąrašas</h3>
+<p>Meniu → <strong>Ataskaitos</strong> → <strong>Išlaidų sąrašas</strong> — naršyti ankstesnes ne kuro išlaidas; atidaryti elementą, kurį norite redaguoti.</p>
+<p><img alt="Išlaidų sąrašas" src="../images/05-expense-list.jpg" /></p>
+<h3 id="redaguoti-islaidas"><a id="edit-expense"></a>Redaguoti išlaidas</h3>
+<p>Atidarykite eilutę iš sąrašo. Teisingas pardavėjas, kiekis, kategorija, transporto priemonė ir aprašymas. Jei kvitas yra tik atsarginėje nuotraukos kopijoje (nėra skaitomo vietinio failo), naudokite <strong>Gauti vaizdą iš archyvo</strong>, kai rodoma (veikia sukonfigūruotose nuotraukų paskirties vietose).</p>
+<p><img alt="Redaguoti išlaidas" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="pradekite-kelione"><a id="start-trip"></a>Pradėkite kelionę</h2>
+<p>Meniu → <strong>Pradėti kelionę</strong> (po Užpildykite stalčių). Užfiksuokite arba įveskite odometrą, pasirinkite kelionės tipą, išsaugokite naudodami <strong>disko</strong> piktogramą. <strong>Stop</strong> yra nuoroda į asmeninį dabar sulaikytoje GPS vietoje. Valdymo priminimams naudokite <strong>ⓘ</strong>.</p>
+<p><img alt="Pradėti kelionę" src="../images/start-trip.jpg" /></p>
+<p>Kelionės startai išsaugomi kaip kuro eilutės su <strong>Kelionės tipas</strong> (ne įprastas užpildymas). Jie rodomi skiltyje <strong>Ataskaitos → Kelionės mylios</strong>, o ne kuro istorija.</p>
+<hr />
+<h2 id="ataskaitos"><a id="reports"></a>Ataskaitos</h2>
+<p>Meniu → <strong>Ataskaitos</strong> atidaromas produktų centras (visų laikų suvestinė + katalogo kortelės). Tai vienintelis gaminio ataskaitų paviršius – nėra atskiro „Ataskaitų ir diagramų“ stalčiaus elemento.</p>
+<p><img alt="Ataskaitų centras" src="../images/06-reports.jpg" /></p>
+<p>Atidarykite kortelę, skirtą transporto priemonės režimui (<strong>Visi / Kiekvienas / vienas</strong>), laikotarpio filtrus, diagramas ir bendrinimą (<strong>TEXT / CSV / PDF</strong>). Viršutinė pranešimų apie vaikus juosta: <strong>☰ + ←</strong> (ir <strong>ⓘ</strong> registruojantis).</p>
+<h3 id="laiku-pagristos-ataskaitos"><a id="time-based-reports"></a>Laiku pagrįstos ataskaitos</h3>
+<p>Pagrindinė diagramos kortelė. Pasirenkama metrika (mpg, tūris / atstumas, pvz., G/my, vieneto kaina, pvz., $ / G, kaina / atstumas, mėnesio $, kelionės mylios, kelionės % pagal tipą) su <strong>Smooth</strong> dėžėmis ir <strong>nepriklausomomis Y svarstyklėmis</strong> (ekonomiška kairėje; pinigų ir kelionių šeimos dešinėje).</p>
+<p><img alt="Laiku pagrįstos ataskaitos" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Laiku pagrįstos ataskaitos – slenkama metrika" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Ekonomikos matematikos informacija: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="pildymo-istorija-ir-degalu-istorija"><a id="fill-history-vs-fuel-history"></a> Pildymo istorija ir degalų istorija</h3>
+<p>– <strong>Ataskaitos → Pildymo istorija</strong> – chronologinis ataskaitų filtrų užpildymas (<strong>tik pildymai</strong>; kelionė neprasideda).</p>
+<p><img alt="Užpildyti istorijos ataskaitą" src="../images/fill-history.jpg" /></p>
+<p>– <strong>Degalų istorija</strong> (jei yra jūsų versijos navigacijoje) – kiekvienos transporto priemonės užpildymo inventorius, taip pat tik pildomas; bakstelėkite eilutę, kad galėtumėte redaguoti.</p>
+<h3 id="keliones-mylios"><a id="trip-miles"></a>Kelionės mylios</h3>
+<p><strong>Ataskaitos → Kelionės mylios</strong> – mylios pagal tipą, diagramos ir chronologinis <strong>kelionės pradžios / segmentų sąrašas</strong>. Palieskite tikrą pradžią, kad atidarytumėte tos eilutės <strong>Redaguoti užpildymą</strong>.</p>
+<p><img alt="Kelionės mylios" src="../images/trip-miles.jpg" /></p>
+<h3 id="redaguoti-uzpildyma"><a id="edit-fill"></a>Redaguoti užpildymą</h3>
+<p>Skiltyje Pildymo istorija, Degalų istorija arba Kelionės mylios atidarykite užpildymą. Išdėstymas: transporto priemonė ir odometras, <strong>valiuta prieš savikainą</strong>, tūris, pastabos. Kelionės tipas rodomas tik tada, kai eilutė yra kelionės pradžia. Vietovėje yra santrauka ir <strong>Vietos informacija</strong>. Trūksta vietinės nuotraukos su debesies tapatybe: <strong>Gauti vaizdą iš archyvo</strong>.</p>
+<p><img alt="Redaguoti užpildą – gauti iš archyvo, kai trūksta vietos nuotraukos" src="../images/fuel-edit.jpg" /></p>
+<p>Kitose katalogų kortelėse pateikiamos išlaidos pagal kategorijas, transporto priemonės suvestinė ir išlaidų sąrašas.</p>
+<p>Pinigai naudoja kiekvienos eilutės valiutą, kai ji nustatyta. Mišrios valiutos sumos rodo <strong>valiutos tarpines sumas</strong> (be tylaus FX konvertavimo).</p>
+<hr />
+<h2 id="sinchronizuojama"><a id="syncing"></a> Sinchronizuojama</h2>
+<p>Meniu → <strong>Sinchronizavimas</strong> yra skaičiuoklių ir nuotraukų paskirties vietų centras (ne tik paslėptas skiltyje Nustatymai).</p>
+<p><img alt="Sinchronizavimo centras" src="../images/syncing-hub.jpg" /></p>
+<p>– kortelės, skirtos <strong>Skaičiuoklės sinchronizavimui</strong> ir <strong>Nuotraukų atsarginei kopijai</strong> su trumpa būsena, <strong>Sinchronizacija</strong> šiai rūšiai ir <strong>›</strong> į paskirties sąrašą.<br />
+– atidarykite paskirties vietą <strong>Tikrinti ryšį</strong> ir <strong>Sinchronizuoti dabar (šią paskirties vietą)</strong> / viskas sukonfigūruota.<br />
+– gedimas <strong>Išsami informacija</strong> ir raudona <strong>!</strong> pavadinimo juostoje patenka čia.<br />
+– Žingsnis po žingsnio „Google“ skaičiuoklių ir disko sąranka: [Atsarginės kopijos ir kelių įrenginių sinchronizavimas] (#backups-and-multi-device-sync).</p>
+<hr />
+<h2 id="nustatymai-vietines-nuostatos"><a id="settings-local-preferences"></a>Nustatymai (vietinės nuostatos)</h2>
+<p>Meniu → <strong>Nustatymai</strong>.</p>
+<p><img alt="Nustatymai" src="../images/07-settings.jpg" /></p>
+<p><img alt="Daugiau nustatymų (slinkta)" src="../images/07b-settings-more.jpg" /></p>
+<p>Tikslams rinkitės <strong>Meniu → Sinchronizavimas</strong>. Nustatymuose vis tiek gali būti rodomos suvestinės eilutės, kurios atidaro tuos pačius sąrašus.</p>
+<h3 id="vietines-nuostatos-daznos"><a id="local-preferences-common"></a>Vietinės nuostatos (dažnos)</h3>
+<p>– <strong>Taupykite kuro kvito nuotraukas</strong> / ** Išsaugokite išlaidų nuotraukas vietoje<strong> – laikykite vaizdus įrenginyje (galite paprašyti nuotraukų leidimo).<br />
+– </strong>Leiskite užrakto garsą<strong><br />
+– </strong>Valiuta<strong> / </strong>Tūrio vienetas<strong> – programos numatytieji nustatymai (sisteminiai arba aiškūs). Pakeitus tūrio vienetą su esamais degalų duomenimis, gali atsirasti konvertavimo dialogo langas.<br />
+– </strong>Tamsus režimas<strong><br />
+– </strong>Sąrankos patarimai<strong> – iš naujo atidarykite pirmojo paleidimo transporto priemonės / sinchronizavimo mokymo programas.<br />
+– </strong>Debug Fill<strong> / </strong>Rodyti eksperimento ekranus (dev)** – išplėstinis; palikite kasdieniniam naudojimui. Eksperimento ekranai čia nėra dokumentuojami.</p>
+<p>CSV <strong>eksportavimas / importas</strong> (transporto priemonių / išlaidų / degalų ZIP) pasiekiamas nustatymuose, kai tai siūlo dabartinė versija.</p>
+<hr />
+<h2 id="pagalba-ir-apie"><a id="help--about"></a>Pagalba ir apie</h2>
+<p><img alt="Pagalba" src="../images/14-help.jpg" /></p>
+<p><img alt="Apie" src="../images/15-about.jpg" /></p>
+<p>– <strong>Pagalba</strong> – įrenginio greita pradžia, sąrankos vadovėliai, nuoroda į šį vadovą, savarankiškos prieglobos sąrankos rodyklė.<br />
+– <strong>Apie</strong> – versija, licencijos, „GitHub“, šis vadovas (sudėtas neprisijungus + internetinis HTML, kai paskelbiamas).</p>
+<hr />
+<h2 id="susije-dokumentai"><a id="related-docs"></a>Susiję dokumentai</h2>
+<p>– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> – trumpas kasdienis vadovas<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> – savarankiškai priglobtos nuotraukos / lentelės sąranka<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> – sujungimas, atkūrimas, dublikatai<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> – išsami ekonominės metrikos informacija</p>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ibilgailuen gastuak automatizatuak — Erabiltzailearen eskuliburua</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="ibilgailuen-gastuak-automatizatuak-erabiltzailearen-eskuliburua"><a id="vehicle-expenses-automated--user-manual"></a>Ibilgailuen gastuak automatizatuak — Erabiltzailearen eskuliburua</h1>
+<blockquote>
+<p><strong>Editatu iturria (Markdown).</strong> Arakatzaileek eta aplikazioko irakurgailuak <strong>errendatutako HTML</strong> irekitzen dute:<br />
+- Weba: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (birsortu <code>./scripts/render-user-manual.sh</code>-rekin)<br />
+- Aplikazioa: Laguntza / Honi buruz → eskuliburu osoa (HTML bilduta + pantaila-argazkiak)</p>
+<p>Ez jarri azken erabiltzaileei <code>.md</code> URL gordinak — arakatzaileek testu arrunta soilik erakusten dute.</p>
+</blockquote>
+<p>Kameraren lehen jarraipena erregaia betetzeko eta ibilgailuen gastuetarako, aukerako gailu anitzeko sinkronizazioa eta babeskopia <strong>zure</strong> hodeiko kontuetan.</p>
+<p>Hau <strong>eskuliburu osoa</strong> da (pantaila-argazkiak + urrats guztiak). Telefonoan, <strong>Menua → Laguntza</strong> hasteko gida laburragoa da.</p>
+<p><strong>Ez dago hemen estalita:</strong> Inportatu Irudi zaharrak, Lerrokatze esperimentua eta Pump Esperimentua (garatzaile/tresna aurreratuak).</p>
+<hr />
+<h2 id="aurkibidea"><a id="table-of-contents"></a>Aurkibidea</h2>
+<ol>
+<li><a href="#what-you-need">Behar duzuna</a></li>
+<li><a href="#icons-at-a-glance">Ikonoak begirada batean</a></li>
+<li><a href="#open-the-menu">Ireki menua</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Lehenengo konfigurazioa: Kudeatu Ibilgailuak</a></li>
+<li><a href="#backups-and-multi-device-sync">Bakopia eta gailu anitzeko sinkronizazioa</a></li>
+<li><a href="#fill-up-fuel">Bete (erregaia)</a></li>
+<li><a href="#start-trip">Hasi bidaia</a></li>
+<li><a href="#expenses">Gastuak</a></li>
+<li><a href="#reports">Txostenak</a></li>
+<li><a href="#settings-local-preferences">Ezarpenak (tokiko hobespenak)</a></li>
+<li><a href="#syncing">Sinkronizatzen</a></li>
+<li><a href="#help--about">Laguntza eta buruz</a></li>
+<li><a href="#related-docs">Erlazionatutako dokumentuak</a></li>
+</ol>
+<hr />
+<h2 id="behar-duzuna"><a id="what-you-need"></a>Behar duzuna</h2>
+<ul>
+<li>Android telefonoa edo tableta.</li>
+<li>OCR onena lortzeko: zure <strong>arbel-odometroa</strong> eta <strong>ponpa totalak</strong> ikusteko argia (edo idatzi zenbakiak eskuz).</li>
+<li>Aukerakoa: <strong>zuk kontrolatzen dituzun kontuak</strong> kalkulu-orrien datuetarako eta/edo argazkien babeskopietarako (ikusi <a href="#backups-and-multi-device-sync">Babeskopiak eta gailu anitzeko sinkronizazioa</a>).</li>
+</ul>
+<hr />
+<h2 id="ikonoak-begirada-batean"><a id="icons-at-a-glance"></a>Ikonoak begirada batean</h2>
+<p>Hauek pantaila nagusietan agertzen dira. Horiek ezagutzeak ehiza asko aurrezten du.</p>
+<table>
+<thead>
+<tr>
+<th>Non</th>
+<th>Ikonoa / kontrola</th>
+<th>Zer egiten du</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goiko barra</td>
+<td><strong>☰ Menua</strong> (hanburgesa)</td>
+<td>Nabigazio tiradera</td>
+</tr>
+<tr>
+<td>Goiko barra</td>
+<td><strong>ⓘ</strong> (orriaren laguntza)</td>
+<td>Laguntza laburra <strong>uneko</strong> orrialderako (menuaren ondoan dagoenean)</td>
+</tr>
+<tr>
+<td>Goiko barra</td>
+<td><strong><code>?N</code></strong> (horia)</td>
+<td>Inportazioen berrikuspen galderak zain — Inportatu berrikuspena</td>
+</tr>
+<tr>
+<td>Goiko barra</td>
+<td><strong>!</strong> (gorria)</td>
+<td>Kalkulu-orri batek edo argazki-helmuga batek huts egin du duela gutxi — ireki <strong>Syncing</strong> konpontzeko</td>
+</tr>
+<tr>
+<td>Goiko barra</td>
+<td><strong>☰ + ←</strong></td>
+<td>Umeen txostena eta Gastuen zerrenda erakutsi <strong>menua eta atzera</strong> elkarrekin; Txostenen gunea menua soilik da</td>
+</tr>
+<tr>
+<td>Ezarpenak / erregaia editatzea</td>
+<td><strong>←</strong></td>
+<td>Atzera (ezarpenen kalkulu-orria/argazkia eta erregaiaren edizioa atzera begira geratzen dira)</td>
+</tr>
+<tr>
+<td>Bete</td>
+<td><strong>Zirkulu zuria</strong> (pertsiana)</td>
+<td>Harrapatu odometroa edo ponpa pantaila OCR</td>
+</tr>
+<tr>
+<td>Bete</td>
+<td><strong>Disko / Gorde</strong></td>
+<td>Gorde betetzea (ibilgailu bat behar du eta gutxienez odo / bolumena / kostua)</td>
+</tr>
+<tr>
+<td>Bete</td>
+<td><strong>↕ geziak</strong> (modu etengailua)</td>
+<td>Aldatu <strong>odometro modua</strong> eta <strong>ponpa (kostua/bolumena) modua</strong>. Ertz berdeak eremu aktiboaren taldea nabarmentzen du</td>
+</tr>
+<tr>
+<td>Bete</td>
+<td><strong>↔ geziak</strong> (kostuaren eta bolumenaren artean)</td>
+<td>Trukatu kostua eta bolumena OCR-k okerreko eremuetan jartzen baditu</td>
+</tr>
+<tr>
+<td>Bete</td>
+<td><strong>Zokatu 1x / …</strong></td>
+<td>Kameraren zoom-erlazioak lenteak onartzen dituenean</td>
+</tr>
+<tr>
+<td>Bete (harrapatu ondoren)</td>
+<td><strong>Freskatu</strong> botoi nagusian</td>
+<td>Baztertu aurrebista eta itzuli zuzeneko kamerara</td>
+</tr>
+<tr>
+<td>Bete (prozesatzen ari zaren bitartean)</td>
+<td><strong>X</strong> botoi nagusian</td>
+<td>Utzi abian dagoen harrapaketa/OCR</td>
+</tr>
+<tr>
+<td>Gastua</td>
+<td><strong>Gorde</strong></td>
+<td>Gorde gastua</td>
+</tr>
+<tr>
+<td>Gastua</td>
+<td><strong>Obturadorearen zirkulua</strong></td>
+<td>Atera ordainagiria argazki bat</td>
+</tr>
+<tr>
+<td>Gastua</td>
+<td><strong>Galeria</strong></td>
+<td>Aukeratu liburutegiko ordainagiria irudi bat</td>
+</tr>
+<tr>
+<td>Gastua</td>
+<td><strong>Berrekuratu</strong></td>
+<td>Garbitu uneko ordainagiriaren argazkia eta atera berriro</td>
+</tr>
+<tr>
+<td>Gastua / Kudeatu Ibilgailuak</td>
+<td><strong>+ / −</strong> FABak</td>
+<td>Handitu argazkiaren aurrebista</td>
+</tr>
+<tr>
+<td>Mugarriak elkarrizketa-koadroa</td>
+<td><strong>Editatu OCR</strong> ​​</td>
+<td>Zuzendu edo gehitu mugarri testua motorrak galdutako</td>
+</tr>
+<tr>
+<td>Kalkulu-orria / Argazki-inprimakiak</td>
+<td><strong>🔍 Bilatu</strong></td>
+<td>Arakatu Google Drive orri bat edo karpeta bat (saioa hasi ondoren)</td>
+</tr>
+</tbody>
+</table>
+<p>Moneta-ikurrak kostu-eremuetan eta <strong>G/L</strong> bolumen-eremuetan sakatu daitezke: ireki menu txiki bat sarrera horretarako moneta edo litroak eta litroak aldatzeko.</p>
+<hr />
+<h2 id="ireki-menua"><a id="open-the-menu"></a>Ireki menua</h2>
+<ol>
+<li>Sakatu <strong>☰</strong> goiko ezkerrean.</li>
+<li>Aukeratu orrialde bat.</li>
+</ol>
+<p><img alt="Nabigazio tiradera" src="../images/01-drawer.jpg" /></p>
+<p><strong>Tirader nagusia:</strong> Bete · Bidaia hasi · Ibilgailuak kudeatu · Gastu berriak · <strong>Txostenak</strong> · Ezarpenak · Sinkronizazioa · Laguntza · Honi buruz.</p>
+<p><strong>Esperimentuen tiradera</strong> (Ezarpenak → Erakutsi esperimentu-pantailak): Lerrokatzeko esperimentua · Pump esperimentua · <strong>Inportatu Argazki zaharrak</strong>.</p>
+<p><strong>Txostenen zentroaren bidez (ez tiradera nagusia):</strong> Gastuen zerrenda · Bete historia.</p>
+<hr />
+<h2 id="lehenengo-konfigurazioa-ibilgailuak-kudeatu"><a id="first-time-setup-manage-vehicles"></a>Lehenengo konfigurazioa: Ibilgailuak kudeatu</h2>
+<p>OCR eta <strong>ibilgailuen bat etortze automatikoa</strong> funtzionatzen dute hobekien ibilgailu bakoitza <strong>erreferentzia-arbeleko argazki batekin</strong> erregistratu ondoren, <strong>Discovery</strong> exekutatu, kilometrajearen uzta pala-hazi batetik ezarri eta marra horretarako mugarriak gorde ondoren.</p>
+<h3 id="ireki-kudeatu-ibilgailuak"><a id="open-manage-vehicles"></a>Ireki Kudeatu Ibilgailuak</h3>
+<p>Menua → <strong>Kudeatu ibilgailuak</strong>. Aukeratu ibilgailu bat (edo <strong>Gehitu ibilgailu berria</strong>).</p>
+<p><img alt="Kudeatu ibilgailuak erreferentziazko marra, laborantza eta aurkikuntzarekin" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="gehitu-edo-editatu-ibilgailu-bat"><a id="add-or-edit-a-vehicle"></a>Gehitu edo editatu ibilgailu bat</h3>
+<ol>
+<li>Ireki <strong>Ibilgailua</strong> goitibeherako menua → aukeratu ibilgailu bat edo <strong>Gehitu ibilgailu berria</strong>.</li>
+<li>Hartu edo aukeratu <strong>erreferentziazko marratxoko argazki</strong> argi bat (tresna multzo osoa, ondo argiztatuta, telefonoa gutxi gorabehera koadroa). Erabili <strong>Atera argazkia</strong> edo <strong>Galeria</strong>.</li>
+<li>Sakatu <strong>Exekutatu Discovery</strong> — paleta detektatzeko <strong>haziak</strong> horiak jartzen ditu argazkian (mugarriek lehengo <code>"ML Kit"</code> JSON bera erabiltzen dute).</li>
+<li>Ukitu <strong>Hautatu Odo</strong>, sakatu zifren hazia, egokitu heldulekuak eta, ondoren, <strong>Gorde</strong>.</li>
+<li><strong>Editatu Odo</strong> dagoeneko hor dagoen koadro bat doitzen du. <strong>Garbitu Odo</strong> kentzen du, eta botoiak <strong>Hautatu Odo</strong> irakurtzen du.</li>
+<li>Berrikusi <strong>Erakutsi mugarriak</strong>-rekin. Erabili <strong>Editatu OCR</strong> ​​gaizki irakurriak konpontzeko edo galdutako testua <strong>gehitu</strong>.</li>
+<li>Bete <strong>Ibilgailuaren izena</strong> (beharrezkoa), gehi marka/eredua/urtea/plaka nahi duzun moduan.</li>
+<li>Sakatu <strong>Sortu ibilgailua</strong> edo <strong>Gorde aldaketak</strong> (izena + erreferentziako argazkia behar dira ibilgailu berri baterako).</li>
+</ol>
+<p><img alt="Gehitu ibilgailuaren inprimaki-eremu berriak" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="mugarriak-konpondu-discovery-k-galdutakoa"><a id="landmarks-fix-what-discovery-missed"></a>Mugarriak: konpondu Discovery-k galdutakoa</h3>
+<p><strong>Erakutsi mugarriak</strong> ondoren, joan zerrendan eta zuzendu balioak. Zenbaki txikiak galdu egiten dituzte motorrek batzuetan (adibidez, klusterraren beheko eskuinean dagoen erlojua <strong>60</strong>). Erabili <strong>Editatu OCR</strong> ​​horiek gehitzeko edo konpontzeko, ibilgailuaren identitatea fidagarria izan dadin.</p>
+<p><img alt="Mugarrien elkarrizketa — berrikusi eta editatu OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="argazki-perfekturik-gabe-idazten"><a id="typing-without-a-perfect-photo"></a>Argazki perfekturik gabe idazten</h3>
+<p>Oraindik ere erabil dezakezu aplikazioa ibilgailu bat hautatuz eta <strong>idatzi</strong> kilometroa, bolumena eta kostua Betean — OCR aukerakoa da eremu guztietan. Galeria inportatzeak erreferentziako marratxoaren argazkirako funtzionatzen du aplikazioan ez filmatzea nahiago duzunean.</p>
+<p><strong>Aholkua:</strong> Kalkulu-orriaren sinkronizazioaren ondoren, ibilgailuen definizioak (laboreak, mugarriak) tokiko datu-basean bizi dira; ez duzu berriro ireki behar Kudeatu ibilgailuak Beterako horiek erabiltzeko.</p>
+<hr />
+<h2 id="babeskopia-eta-gailu-anitzeko-sinkronizazioa"><a id="backups-and-multi-device-sync"></a>Babeskopia eta gailu anitzeko sinkronizazioa</h2>
+<p>Aplikazioa <strong>zenbait telefonok edo tabletak flotaren datu berdinak parteka ditzakete</strong> eraikita dago, eta <strong>zure datuen eta argazkien kopia bat gorde dezakezu gailutik</strong><strong>. Hori </strong>zuk<strong> konfiguratzen dituzun helmugekin egiten da </strong>zure<strong> kontuetan edo </strong>zure** norberak ostatutako zerbitzarietan, ez beste pertsonek ikus dezaketen konpainiak zuzendutako "Ibilgailuen gastuen hodeia".</p>
+<h3 id="zer-doa-nondik"><a id="what-runs-where"></a>Zer doa nondik</h3>
+<table>
+<thead>
+<tr>
+<th>Mota</th>
+<th>Zer gordetzen duen</th>
+<th>Erabilera tipikoa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kalkulu-orria / sinkronizazio tabularra</strong></td>
+<td>Ibilgailuak, erregai betetzeak, gastuak (lerroak eta fitxak)</td>
+<td>Gailu anitzeko konbinazioa + babeskopia egituratua</td>
+</tr>
+<tr>
+<td><strong>Argazkiaren babeskopia</strong></td>
+<td>Irudi bitarrak (marra/ponpa/ordainagiria/erreferentzia argazkiak)</td>
+<td>Argazkien babeskopia + falta diren fitxategiak leheneratu</td>
+</tr>
+</tbody>
+</table>
+<p>Mota bakoitzeko <strong>helmuga anitz</strong> konfigura ditzakezu (mota bakoitzeko txano biguna). Eskuzko <strong>Sync now</strong> eta <strong>background</strong> langileek gaituta daudenak exekutatzen dituzte.</p>
+<h3 id="lineaz-kanpo-lehenik"><a id="offline-first"></a>Lineaz kanpo lehenik</h3>
+<ul>
+<li><strong>Ez da sarerik behar</strong> betetzea, gastua edo ordainagiria gehitzeko. Dena gordetzen da <strong>lokalki lehenik</strong>.</li>
+<li>Sarea erabilgarri dagoenean, sinkronizazioa eta argazkien babeskopia <strong>atzeko zereginak</strong> gisa exekutatzen dira (zuk ezarritako ordutegian eta <strong>Sinkronizatu orain</strong> sakatzen duzunean). Hutsegiteak Ezarpenen errenkadetan eta <strong>!</strong> baten azpian testu gorri gisa agertzen dira aplikazioaren izenburu-barran.</li>
+</ul>
+<h3 id="zure-kontuak-bakarrik"><a id="your-accounts-only"></a>Zure kontuak bakarrik</h3>
+<p>Saio-hasiera eta tokenak gailuan geratzen dira aukeratzen dituzun hornitzaileentzat (Google, Microsoft, S3 gakoak, auto-ostatatutako URLak, eta abar). Helmugak <strong>erabiltzailearen kontrol osoa</strong> daude: zure Google kontua, zure OneDrive, zure MinIO kuboa, zure EtherCalc ostalaria, etab. Ez da ezer partekatzen Ibilgailuen Gastuetako beste erabiltzaile batzuekin partekatutako backend baten bidez.</p>
+<h3 id="onartutako-helburuak-datuak-kalkulu-orria-taula"><a id="supported-targets--data-spreadsheet--tabular"></a>Onartutako helburuak — datuak (kalkulu-orria / taula)</h3>
+<p><strong>Menua → Sinkronizatzea → Kalkulu-orrien sinkronizazioa</strong> atalean konfiguratuta (Ezarpenen laburpen-lerroetatik ere eskura daiteke). Lehen mailako hautatzaileen aukerak:</p>
+<table>
+<thead>
+<tr>
+<th>Helburua</th>
+<th>Oharrak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Orriak</strong></td>
+<td>Lehenetsi arrunta; Ibilgailuetarako fitxak, Gastuak eta ibilgailu bakoitzeko erregaia</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft lan-koadernoa Graph / OneDrive estiloko lotura bidez</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Norberak ostatutako kalkulu-orri kolaboratiboko gelak</td>
+</tr>
+<tr>
+<td><strong>Beste batzuk →</strong> inplementatutako backendak</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Atzeratua / oraindik ez dago bururik gabe (Beste batzuk atalean ageri da baina ez da guztiz inplementatu): OnlyOffice, Collabora. Ikusi ere <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">auto-ostalari indizea</a>.</p>
+<p>CSV <strong>esportatu/inportatu</strong> (fitxa-diseinu bereko ZIPa) Ezarpenetan eskuragarri dago babeskopia eramangarri gisa, zuzeneko sinkronizaziotik independentea.</p>
+<h3 id="onartutako-helburuak-argazkiak-irudien-babeskopia"><a id="supported-targets--photos-image-backup"></a>Onartutako helburuak — argazkiak (irudien babeskopia)</h3>
+<p><strong>Menua → Sinkronizazioa → Argazkien babeskopia</strong> atalean konfiguratuta (Ezarpenen laburpen-lerroetatik ere):</p>
+<table>
+<thead>
+<tr>
+<th>Helburua</th>
+<th>Oharrak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Aukeratzen duzun karpeta (arakatu edo itsatsi URLa)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft kontua + bide-aurrizkia</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO eta S3-rekin bateragarriak diren beste puntu batzuk</td>
+</tr>
+<tr>
+<td><strong>Besteak</strong></td>
+<td>rclone-k babestutako biltegiratzea (adibidez, WebDAV, SFTP eta beste urruneko kudeatzaile batzuk eskuragarri daude aplikazio barruko hautatzailean)</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguratu iruzur-orriak norberak ostatutako argazkietarako eta helburu taularetarako: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">auto-ostalari-indizea</a>.</p>
+<h3 id="gailu-anitzeko-portaera-laburra"><a id="multi-device-behavior-short"></a>Gailu anitzeko portaera (laburra)</h3>
+<ul>
+<li>Errenkadak <strong>Sync ID</strong> bidez batu <strong>azken idazketa-irabaziak</strong>-ekin <strong>Eguneratuta</strong> denbora-zigiluetan.</li>
+<li>Ezabaketak bigunak dira; beste gailu batean egindako edizio berri batek errenkada bat leheneratu dezake.</li>
+<li>Bi gailutan <strong>betegarri bera bi aldiz</strong> sartzean <strong>bi errenkada</strong> sortzen dira — ezabatu gehigarria ohartzen zarenean.</li>
+<li>Xehetasun gehiago: <a href="#sync-behavior-notes">Sync portaera oharrak</a> eta <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="adibidea-gehitu-google-sheets-datuak"><a id="example-add-google-sheets-data"></a>Adibidea: gehitu Google Sheets (datuak)</h3>
+<ol>
+<li><strong>Menua → Sinkronizazioa → Kalkulu-orrien sinkronizazioa</strong> (edo Ezarpenak → Kalkulu-orrien sinkronizazioa).</li>
+</ol>
+<p><img alt="Kalkulu-orrien sinkronizazio-zerrenda" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Sakatu <strong>Gehitu kalkulu-orriaren helmuga</strong>.</li>
+</ol>
+<p><img alt="Hornitzaile-hautatzailea" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Aukeratu <strong>Google Orriak</strong>.</li>
+</ol>
+<p><img alt="Google Sheets inprimakia" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Hasi saioa Google-rekin</strong> behin — saioa haste horrek arakatzeko ere aukera ematen dizu. Bistaratzeko izena → itsatsi <strong>Orriaren URLa</strong> (balioa da oraindik) edo <strong>🔍</strong> arakatu. Arakatu <strong>Guztiak eta partekatuak</strong> aukeran irekitzen da, zure jabea zaren edo zurekin partekatzen den kalkulu-orri bat hauta dezazun. Ondoren, programatu aukerak → gaitu → gorde.</li>
+<li><strong>Sinkronizatu orain</strong> behin fitxak sortzeko/eguneratzeko: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="adibidea-gehitu-google-drive-argazkiak"><a id="example-add-google-drive-photos"></a>Adibidea: gehitu Google Drive (argazkiak)</h3>
+<ol>
+<li><strong>Menua → Sinkronizazioa → Argazkien babeskopia</strong> (edo Ezarpenak → Argazkien babeskopia).</li>
+</ol>
+<p><img alt="Argazkiaren babeskopien zerrenda" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Sakatu <strong>Gehitu argazki-helmuga</strong>.</li>
+</ol>
+<p><img alt="Argazki-hornitzailearen hautatzailea" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Aukeratu <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive inprimakia" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Hasi saioa Google-rekin (Drive)</strong> → aukerako karpeta URL/arakatu → gaitu → gorde → <strong>Sinkronizatu orain</strong>.</li>
+</ol>
+<p>Eskuliburua <strong>Sinkronizatu orain</strong> argazkietarako pase osoa da; atzeko planoko babeskopiak normalean <strong>zain daudenak</strong> soilik kargatzen ditu programazio batean.</p>
+<h3 id="sinkronizatu-portaera-oharrak"><a id="sync-behavior-notes"></a>Sinkronizatu portaera-oharrak</h3>
+<ul>
+<li>Aplikazioa eguneratu ondoren, labur-labur ikus dezakezu <strong>"Berritu ondoren datu-basea eguneratzen..."</strong> (sinkronizazio-identifikazio lokala betetzea).</li>
+<li>Sinkronizazioa eteten bada, hurrengo sinkronizazio <strong>arrakastatsua</strong> berriro batu eta urruneko fitxak konpontzen ditu.</li>
+<li>Hutsegiteak: laburpen gorria Sinkronizatzeko txarteletan + <strong>!</strong> aplikazioen barran.</li>
+</ul>
+<hr />
+<h2 id="bete-erregai"><a id="fill-up-fuel"></a>Bete (erregai)</h2>
+<p>Hau da <strong>hasierako pantaila</strong> aplikazioa irekitzen duzunean.</p>
+<h3 id="ibilgailuen-hautaketa-normalean-automatikoa"><a id="vehicle-selection-usually-automatic"></a>Ibilgailuen hautaketa (normalean automatikoa)</h3>
+<p>Ez duzu <strong>ez</strong> lehenik ibilgailua hartu behar. Ibilgailuek <strong>mugarriak</strong> ezarrita dituztenean Ibilgailuak Kudeatu atalean, bete <strong>automatikoki detektatzen du zein ibilgailu</strong> marratxoaren iruditik odometroa atera ondoren. Hala ere, <strong>Ibilgailua</strong> goitibeherako aukera ireki dezakezu behar izanez gero gainidazteko.</p>
+<h3 id="jokatu-odometrora"><a id="aim-at-the-odometer"></a>Jokatu odometrora</h3>
+<p>Egon odometro moduan eta markatu klusterra. Argibidea: <em>Kilometrora jo. Sakatu obturagailua ateratzeko.</em></p>
+<p><img alt="Bete — zuzeneko kamera odometroan (adibide marra-irudia aurrebistan)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="kilometroaren-obturadorearen-ondoren"><a id="after-the-odometer-shutter"></a>Kilometroaren obturadorearen ondoren</h3>
+<p>OCR <strong>Odo</strong> betetzen du eta ibilgailua mugarriekin bat egiten saiatzen da (berrikusi biak behar izanez gero). Botoi nagusia <strong>Berriro saiatu</strong> bihurtzen da berriro filmatzeko. Instrukzioak irakurketa laburtzen du.</p>
+<p><img alt="Bete — odometroaren OCR emaitza" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="ponpa-modua-kostua-eta-bolumena"><a id="pump-mode-cost-and-volume"></a>Ponpa modua (kostua eta bolumena)</h3>
+<ol>
+<li>Ukitu <strong>↕</strong> ponpa modura aldatzeko: <em>Pumparen pantailara zuzendu (kostua/bolumena). Sakatu obturagailua.</em></li>
+<li>Harrapatu ponparen totalak. Kostu eta bolumen eremuak bete; erabili <strong>↔</strong> trukatzen badira.</li>
+<li>Sakatu moneta edo <strong>G/L</strong> behar izanez gero, eta gero <strong>Gorde</strong> (disko). Eremu hutsek <strong>betetze partziala</strong> egiten dute (oraindik onartzen da).</li>
+</ol>
+<p><img alt="Bete — ponparen aurrebista / guztirakoak (adibidea ponparen irudia aurrebistan)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Bete aukeran geratzen zara hurrengo geldialdirako (eremuak garbitu ondoren gorde ondoren). Lan egin guztiz <strong>konexiorik gabe</strong>; sinkronizazioa geroago exekutatzen da atzeko planoan konfiguratuta dagoenean.</p>
+<h3 id="eskuzko-sarrera-kamerarik-gabeocr-txarra"><a id="manual-entry-no-camera--bad-ocr"></a>Eskuzko sarrera (kamerarik gabe/OCR txarra)</h3>
+<ol>
+<li>Sakatu <strong>Odo</strong>, <strong>cost</strong> edo <strong>bolumena</strong> eta idatzi balioak (erretratuak sistemako teklatua erabiltzen du; horizontalak pantailako teklatua erabiltzen du).</li>
+<li>Aukeratu edo berretsi <strong>Ibilgailua</strong> detekzio automatikoa abiarazi ez bada.</li>
+<li>Gorde goiko moduan.</li>
+</ol>
+<h3 id="moduak-eta-ertzak"><a id="modes-and-borders"></a>Moduak eta ertzak</h3>
+<ul>
+<li><strong>Ertz berdea</strong> ibilgailuaren+odoaren inguruan → kilometroa atera/editatu.</li>
+<li><strong>Ertz berdea</strong> kostu+bolumenaren inguruan → ponpa modua.</li>
+<li><strong>Gorde</strong> desgaituta egongo da ibilgailu bat hautatu arte eta gutxienez odo/kostu/bolumenetako batek datuak dituen arte, eta OCR oraindik ez dabil martxan.</li>
+</ul>
+<p>Pantailako aholkua (argibide-lerroaren azpian): <em>Obtiragailua = harrapatzea · Diskoa = gorde · ↕ = odo/ponpa modua · ↔ = trukatzeko kostua/bolumena.</em></p>
+<hr />
+<h2 id="gastuak"><a id="expenses"></a>Gastuak</h2>
+<h3 id="gastu-berria"><a id="new-expense"></a>Gastu berria</h3>
+<p>Menua → <strong>Gastu berria</strong>.</p>
+<p><img alt="Gastu inprimaki berria eta kameraren kontrolak (adibide marra-irudia kameraren bandan hutsik dagoenean)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Gorde</strong> (disko), <strong>obturagailua</strong> (ordainagiriaren argazkia) edo <strong>galeria</strong> (aukeratu irudia).</li>
+<li>Bete <strong>Data</strong>, <strong>Ibilgailua</strong>, <strong>Saltzailea</strong>, <strong>Deskribapena</strong>, <strong>Kopurua</strong> (dibisaren ikurra sakatu daiteke), <strong>Kategoria</strong>, aukerakoa <strong>Kilometroa</strong>.</li>
+<li>Orrialde anitzeko ordainagiriak: atera orri gehigarriak UI-ak orria eskaintzen badu (0 orria da ordainagiri nagusia).</li>
+<li><strong>Gorde</strong> gordetzeko (lehenengo tokikoa; argazkien babeskopia eta kalkulu-orrien sinkronizazioa atzeko planoan gertatzen da konfiguratuta dagoenean).</li>
+</ol>
+<h3 id="gastuen-zerrenda"><a id="expense-list"></a>Gastuen zerrenda</h3>
+<p>Menua → <strong>Txostenak</strong> → <strong>Gastuen zerrenda</strong> — arakatu iraganeko erregaiak ez diren gastuak; ireki elementu bat editatzeko.</p>
+<p><img alt="Gastuen zerrenda" src="../images/05-expense-list.jpg" /></p>
+<h3 id="editatu-gastua"><a id="edit-expense"></a>Editatu gastua</h3>
+<p>Ireki zerrendako errenkada bat. Zuzendu saltzailea, zenbatekoa, kategoria, ibilgailua eta deskribapena. Ordainagiria argazkien babeskopian soilik badago (ez dago irakur daitekeen tokiko fitxategirik), erabili <strong>Lortu irudia artxibotik</strong> erakusten denean (konfiguratutako argazkien helmuga guztietan funtzionatzen du).</p>
+<p><img alt="Editatu gastua" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="hasi-bidaia"><a id="start-trip"></a>Hasi bidaia</h2>
+<p>Menua → <strong>Hasi bidaia</strong> (tiradera bete ondoren). Hartu edo sartu kilometro-kontagailua, aukeratu bidaia mota, gorde <strong>disko</strong> ikonoarekin. <strong>Gelditu</strong> Pertsonalerako lasterbidea da orain atxikitako GPS kokapenan. Erabili <strong>ⓘ</strong> kontrol-abisuak egiteko.</p>
+<p><img alt="Hasi bidaia" src="../images/start-trip.jpg" /></p>
+<p>Bidaien abiapuntuak erregai-lerro gisa gordetzen dira <strong>Bidaia mota</strong> batekin (ez betetze normalak). <strong>Txostenak → Bidaiaren kilometroak</strong> atalean agertzen dira, ez Erregaiaren historia atalean.</p>
+<hr />
+<h2 id="txostenak"><a id="reports"></a>Txostenak</h2>
+<p>Menua → <strong>Txostenak</strong> produktuen zentroa irekitzen du (betirako laburpena + katalogo-txartelak). Hau da produktuen txostenen azalera bakarra; ez dago aparteko "Txostenak eta diagramak" tiradera-elementurik.</p>
+<p><img alt="Txostenen zentroa" src="../images/06-reports.jpg" /></p>
+<p>Ireki txartel bat ibilgailuaren modurako (<strong>Guztiak / Bakoitza / Bakarra</strong>), aldi-iragazkiak, grafikoak eta partekatzeko (<strong>TESTU / CSV / PDF</strong>). Erreportajearen haurren goiko barra: <strong>☰ + ←</strong> (eta <strong>ⓘ</strong> erregistratuta dagoenean).</p>
+<h3 id="denboran-oinarritutako-txostenak"><a id="time-based-reports"></a>Denboran oinarritutako txostenak</h3>
+<p>Grafiko-txartel nagusia. Aukerako neurriak (mpg, bolumena/distantzia, adibidez, G/mi, unitateko prezioa, hala nola, $/G, kostua/distantzia, hileroko $, bidaia-mila, bidaiaren % motaren arabera) <strong>Smooth</strong> edukiontziekin eta <strong>Y eskala independenteak</strong> (ekonomia ezkerrean; dirua eta bidaia-familiak eskuinean).</p>
+<p><img alt="Denboran oinarritutako txostenak" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Denboran oinarritutako txostenak — korritutako metrika" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Ekonomia matematikaren xehetasunak: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="bete-historia-vs-erregaiaren-historia"><a id="fill-history-vs-fuel-history"></a>Bete historia vs Erregaiaren historia</h3>
+<ul>
+<li><strong>Txostenak → Bete historia</strong> — txostenen iragazkien betetze kronologikoak (<strong>betetzen soilik</strong>; bidaiarik ez da hasten).</li>
+</ul>
+<p><img alt="Bete historia-txostena" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Erregaiaren historia</strong> (zure eraikuntzako nabigazioan badago) - ibilgailu bakoitzeko betetze-inbentarioa, bakarrik betetzen du; sakatu errenkada bat editatzeko.</li>
+</ul>
+<h3 id="bidaia-kilometroak"><a id="trip-miles"></a>Bidaia kilometroak</h3>
+<p><strong>Txostenak → Bidaiaren kilometroak</strong> — kilometroak motaren, diagramen eta <strong>bidaien hasiera/segmentuen zerrenda</strong> kronologikoaren arabera. Sakatu benetako hasiera bat errenkada horretako <strong>Editatu betetzea</strong> irekitzeko.</p>
+<p><img alt="Bidaia milia" src="../images/trip-miles.jpg" /></p>
+<h3 id="editatu-betetzea"><a id="edit-fill"></a>Editatu betetzea</h3>
+<p>Beteren historia, Erregaiaren historia edo Bidaia-mila ataletan, ireki betegarri bat. Diseinua: ibilgailua eta kilometro-kontagailua, <strong>kostu aurretik moneta</strong>, bolumena, oharrak. Bidaia mota errenkada bidaiaren hasiera denean bakarrik agertzen da. Kokapenaren laburpena gehi <strong>Kokapenaren xehetasunak</strong> ditu. Hodeiko identitatea duen tokiko argazkia falta da: <strong>Lortu irudia artxibotik</strong>.</p>
+<p><img alt="Editatu betetzea — Lortu artxibotik tokiko argazkia falta denean" src="../images/fuel-edit.jpg" /></p>
+<p>Beste katalogo txartelek kategoriaka, ibilgailuen laburpena eta gastuen zerrenda biltzen dituzte.</p>
+<p>Diruak errenkada bakoitzaren moneta erabiltzen du ezartzen denean. Moneta mistoen guztizkoek <strong>dibisa bakoitzeko azpitotalak</strong> erakusten dituzte (ez dago FX bihurketa isilean).</p>
+<hr />
+<h2 id="sinkronizatzen"><a id="syncing"></a>Sinkronizatzen</h2>
+<p>Menua → <strong>Sinkronizazioa</strong> kalkulu-orrien eta argazkien helmugetarako gunea da (ez bakarrik Ezarpenetan lurperatuta).</p>
+<p><img alt="Sinkronizatzen ari den zentroa" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li><strong>Kalkulu-orriaren sinkronizazioa</strong> eta <strong>Argazkien babeskopiak</strong> egoera laburrerako txartelak, <strong>Sinkronizatu</strong> mota horretako eta <strong>›</strong> helmuga zerrendan.</li>
+<li>Ireki helmuga bat <strong>Probatu konexioa</strong> eta <strong>Sinkronizatu orain (helmuga hau)</strong> / guztiak konfiguratuta.</li>
+<li>Hutsegitea <strong>Xehetasunak</strong> eta ** gorria!** izenburu-barran hemen lehorreratzen dira.</li>
+<li>Urratsez urrats Google Sheets eta Drive konfigurazioa: <a href="#backups-and-multi-device-sync">Bakopia eta gailu anitzeko sinkronizazioa</a>.</li>
+</ul>
+<hr />
+<h2 id="ezarpenak-tokiko-hobespenak"><a id="settings-local-preferences"></a>Ezarpenak (tokiko hobespenak)</h2>
+<p>Menua → <strong>Ezarpenak</strong>.</p>
+<p><img alt="Ezarpenak" src="../images/07-settings.jpg" /></p>
+<p><img alt="Ezarpen gehiago (korrituta)" src="../images/07b-settings-more.jpg" /></p>
+<p>Helmugetarako, nahiago <strong>Menua → Sinkronizatzea</strong>. Baliteke ezarpenek oraindik zerrenda berdinak irekitzen dituzten laburpen errenkadak erakustea.</p>
+<h3 id="tokiko-hobespenak-ohikoak"><a id="local-preferences-common"></a>Tokiko hobespenak (ohikoak)</h3>
+<ul>
+<li><strong>Gorde erregaiaren ordainagiria argazkiak</strong> / <strong>Gorde gastuen argazkiak lokalean</strong> — gorde irudiak gailuan (Argazkiak baimena eska dezake).</li>
+<li><strong>Erreproduzi obturadorearen soinua</strong></li>
+<li><strong>Moneta</strong> / <strong>Bolumen unitatea</strong> — aplikazioaren lehenetsiak (sistema edo esplizitua). Erregaiaren datuekin bolumen-unitatea aldatzeak bihurtzeko elkarrizketa-koadroa eskain dezake.</li>
+<li><strong>Modu iluna</strong></li>
+<li><strong>Konfiguratzeko aholkuak</strong> - ireki berriro ibilgailuak martxan jarritako / sinkronizatzeko tutorialak.</li>
+<li><strong>Araztu betetzea</strong> / <strong>Erakutsi esperimentu-pantailak (garapena)</strong> — aurreratua; utzi off eguneroko erabilerarako. Esperimentuen pantailak ez daude hemen dokumentatuta.</li>
+</ul>
+<p>CSV <strong>esportazioa/inportazioa</strong> (Ibilgailuen ZIP / Gastuak / Erregai fitxak) Ezarpenetan dago eskuragarri uneko eraikuntzak eskaintzen duenean.</p>
+<hr />
+<h2 id="laguntza-eta-buruz"><a id="help--about"></a>Laguntza eta buruz</h2>
+<p><img alt="Laguntza" src="../images/14-help.jpg" /></p>
+<p><img alt="Hori buruz" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Laguntza</strong> — gailuko hasiera azkarra, konfigurazio tutorialak, eskuliburu honetarako esteka, auto-ostalariaren konfigurazio indizea.</li>
+<li><strong>Hori buruz</strong> — bertsioa, lizentziak, GitHub, eskuliburu hau (lineaz kanpo + sareko HTMLa argitaratzen denean).</li>
+</ul>
+<hr />
+<h2 id="erlazionatutako-dokumentuak"><a id="related-docs"></a>Erlazionatutako dokumentuak</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — eguneroko gida laburra</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">auto-ostalari/INDEX.md</a> — norberak ostatutako argazkia/taularen konfigurazioa</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — bateratzea, berreskuratzea, bikoiztuak</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ekonomia-neurrien xehetasuna</li>
+</ul>
+</body>
+</html>

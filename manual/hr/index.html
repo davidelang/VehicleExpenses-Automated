@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatizirani troškovi vozila — korisnički priručnik</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatizirani-troskovi-vozila-korisnicki-prirucnik"><a id="vehicle-expenses-automated--user-manual"></a>Automatizirani troškovi vozila — korisnički priručnik</h1>
+<blockquote>
+<p><strong>Uredi izvor (Markdown).</strong> Preglednici i čitač unutar aplikacije otvaraju <strong>renderirani HTML</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regeneriraj s <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplikacija: Pomoć / O → cijeli priručnik (u paketu HTML + snimke zaslona)</p>
+<p>Nemojte usmjeravati krajnje korisnike na neobrađene <code>.md</code> URL-ove — preglednici prikazuju samo običan tekst.</p>
+</blockquote>
+<p>Praćenje najprije kamerom za točenje goriva i troškove vozila, s dodatnom sinkronizacijom na više uređaja i sigurnosnom kopijom pod <strong>vašim</strong> računima u oblaku.</p>
+<p>Ovo je <strong>potpuni priručnik</strong> (snimke zaslona + svaki korak). Na telefonu, <strong>Izbornik → Pomoć</strong> je kraći vodič za početak.</p>
+<p><strong>Ovdje nije obuhvaćeno:</strong> Uvoz starih slika, eksperiment poravnanja i eksperiment pumpanja (razvojni/napredni alati).</p>
+<hr />
+<h2 id="sadrzaj"><a id="table-of-contents"></a>Sadržaj</h2>
+<ol>
+<li><a href="#what-you-need">Što trebate</a></li>
+<li><a href="#icons-at-a-glance">Ikone na prvi pogled</a></li>
+<li><a href="#open-the-menu">Otvori izbornik</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Prvo postavljanje: Upravljanje vozilima</a></li>
+<li><a href="#backups-and-multi-device-sync">Sigurnosne kopije i sinkronizacija s više uređaja</a></li>
+<li><a href="#fill-up-fuel">Napunite (gorivo)</a></li>
+<li><a href="#start-trip">Početak putovanja</a></li>
+<li><a href="#expenses">Troškovi</a></li>
+<li><a href="#reports">Izvješća</a></li>
+<li><a href="#settings-local-preferences">Postavke (lokalne postavke)</a></li>
+<li><a href="#syncing">Sinkronizacija</a></li>
+<li><a href="#help--about">Pomoć i o</a></li>
+<li><a href="#related-docs">Povezani dokumenti</a></li>
+</ol>
+<hr />
+<h2 id="sto-vam-treba"><a id="what-you-need"></a>Što vam treba</h2>
+<ul>
+<li>Android telefon ili tablet.</li>
+<li>Za najbolji OCR: jasan prikaz vašeg <strong>odometra na upravljačkoj ploči</strong> i <strong>ukupnih vrijednosti pumpe</strong> (ili upišite brojeve rukom).</li>
+<li>Izborno: računi koje <strong>vi kontrolirate</strong> za podatke proračunske tablice i/ili sigurnosne kopije fotografija (pogledajte <a href="#backups-and-multi-device-sync">Sigurnosne kopije i sinkronizacija s više uređaja</a>).</li>
+</ul>
+<hr />
+<h2 id="ikone-na-prvi-pogled"><a id="icons-at-a-glance"></a>Ikone na prvi pogled</h2>
+<p>Oni se pojavljuju na glavnim zaslonima. Poznavanje njih štedi mnogo lova.</p>
+<table>
+<thead>
+<tr>
+<th>Gdje</th>
+<th>Ikona / kontrola</th>
+<th>Što radi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gornja traka</td>
+<td><strong>☰ Jelovnik</strong> (hamburger)</td>
+<td>Otvara navigacijsku ladicu</td>
+</tr>
+<tr>
+<td>Gornja traka</td>
+<td><strong>ⓘ</strong> (pomoć za stranicu)</td>
+<td>Kratka pomoć za <strong>trenutačnu</strong> stranicu (pored izbornika ako je dostupan)</td>
+</tr>
+<tr>
+<td>Gornja traka</td>
+<td><strong><code>?N</code></strong> (žuto)</td>
+<td>Pitanja za pregled uvoza na čekanju — otvara pregled uvoza</td>
+</tr>
+<tr>
+<td>Gornja traka</td>
+<td><strong>!</strong> (crveno)</td>
+<td>Odredište proračunske tablice ili fotografije nedavno nije uspjelo — otvorite <strong>Sinkronizaciju</strong> da popravite</td>
+</tr>
+<tr>
+<td>Gornja traka</td>
+<td><strong>☰ + ←</strong></td>
+<td>Izvješće o djeci i Popis troškova prikazuju <strong>izbornik i natrag</strong> zajedno; Središte izvješća je samo izbornik</td>
+</tr>
+<tr>
+<td>Postavke / uređivanje goriva</td>
+<td>** ←**</td>
+<td>Natrag (uređivanje proračunske tablice s postavkama/fotografija i goriva ostaje fokusirano)</td>
+</tr>
+<tr>
+<td>Ispuni</td>
+<td><strong>Bijeli krug</strong> (zatvarač)</td>
+<td>Snimite prikaz brojača kilometara ili pumpe za OCR</td>
+</tr>
+<tr>
+<td>Ispuni</td>
+<td><strong>Disk / Spremi</strong></td>
+<td>Sačuvajte punjenje (potrebno je vozilo i barem jedno odo / volumen / cijena)</td>
+</tr>
+<tr>
+<td>Ispuni</td>
+<td><strong>↕ strelice</strong> (prekidač načina)</td>
+<td>Prebacite <strong>način brojača kilometara</strong> na <strong>način rada pumpe (cijena/volumen)</strong>. Zeleni obrub ističe aktivnu grupu polja</td>
+</tr>
+<tr>
+<td>Ispuni</td>
+<td><strong>↔ strelice</strong> (između cijene i količine)</td>
+<td>Zamijenite cijenu i količinu ako ih OCR stavi u pogrešna polja</td>
+</tr>
+<tr>
+<td>Ispuni</td>
+<td><strong>Zumiranje 1x / …</strong></td>
+<td>Omjeri zumiranja fotoaparata kada ih leća podržava</td>
+</tr>
+<tr>
+<td>Ispunite (nakon snimanja)</td>
+<td><strong>Osvježi</strong> na glavnom gumbu</td>
+<td>Odbaci pregled i vrati se na kameru uživo</td>
+</tr>
+<tr>
+<td>Fill (tijekom obrade)</td>
+<td><strong>X</strong> na glavnom gumbu</td>
+<td>Otkaži snimanje/OCR u tijeku</td>
+</tr>
+<tr>
+<td>Trošak</td>
+<td><strong>Spremi</strong></td>
+<td>Uštedite troškove</td>
+</tr>
+<tr>
+<td>Trošak</td>
+<td><strong>Krug zatvarača</strong></td>
+<td>Snimite fotografiju računa</td>
+</tr>
+<tr>
+<td>Trošak</td>
+<td><strong>Galerija</strong></td>
+<td>Odaberite sliku računa iz knjižnice</td>
+</tr>
+<tr>
+<td>Trošak</td>
+<td><strong>Ponovo snimi</strong></td>
+<td>Izbrišite trenutnu fotografiju računa i ponovno snimite</td>
+</tr>
+<tr>
+<td>Troškovi / Upravljanje vozilima</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Zumirajte pregled fotografije</td>
+</tr>
+<tr>
+<td>Dijaloški okvir Orijentiri</td>
+<td><strong>Uredi OCR</strong> ​​</td>
+<td>Ispravite ili dodajte tekst orijentira koji su motori propustili</td>
+</tr>
+<tr>
+<td>Proračunska tablica / Obrasci za fotografije</td>
+<td><strong>🔍 Traži</strong></td>
+<td>Pregledajte Google Drive za list ili mapu (nakon prijave)</td>
+</tr>
+</tbody>
+</table>
+<p>Simboli valute u poljima cijene i <strong>G/L</strong> u poljima volumena mogu se dodirnuti: otvorite mali izbornik za promjenu valute ili galona u odnosu na litre za taj unos.</p>
+<hr />
+<h2 id="otvori-izbornik"><a id="open-the-menu"></a>Otvori izbornik</h2>
+<ol>
+<li>Dodirnite <strong>☰</strong> gore lijevo.</li>
+<li>Odaberite stranicu.</li>
+</ol>
+<p><img alt="Navigacijska ladica" src="../images/01-drawer.jpg" /></p>
+<p><strong>Glavna ladica:</strong> Ispuni · Započni putovanje · Upravljaj vozilima · Novi trošak · <strong>Izvješća</strong> · Postavke · Sinkronizacija · Pomoć · O.</p>
+<p><strong>Eksperimentalna ladica</strong> (Postavke → Prikaži ekrane eksperimenta): Eksperiment poravnanja · Eksperiment pumpe · <strong>Uvoz starih slika</strong>.</p>
+<p><strong>Putem čvorišta Izvješća (ne glavne ladice):</strong> Popis troškova · Ispuni povijest.</p>
+<hr />
+<h2 id="prvo-postavljanje-upravljanje-vozilima"><a id="first-time-setup-manage-vehicles"></a>Prvo postavljanje: Upravljanje vozilima</h2>
+<p>OCR i <strong>automatsko uparivanje vozila</strong> najbolje funkcioniraju nakon što registrirate svako vozilo s <strong>referentnom fotografijom nadzorne ploče</strong>, pokrenete <strong>Discovery</strong>, postavite usjev na brojaču kilometara i spremite orijentire za tu crticu.</p>
+<h3 id="otvorite-upravljanje-vozilima"><a id="open-manage-vehicles"></a>Otvorite Upravljanje vozilima</h3>
+<p>Izbornik → <strong>Upravljanje vozilima</strong>. Odaberite vozilo (ili <strong>Dodaj novo vozilo</strong>).</p>
+<p><img alt="Upravljajte vozilima pomoću referentne crtice, usjeva i otkrića" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="dodajte-ili-uredite-vozilo"><a id="add-or-edit-a-vehicle"></a>Dodajte ili uredite vozilo</h3>
+<ol>
+<li>Otvorite padajući izbornik <strong>Vozilo</strong> → odaberite vozilo ili <strong>Dodaj novo vozilo</strong>.</li>
+<li>Snimite ili odaberite jasnu <strong>fotografiju referentne crtice</strong> (puna ploča s instrumentima, dobro osvijetljena, telefon otprilike u obliku kvadrata). Koristite <strong>Snimi fotografiju</strong> ili <strong>Galeriju</strong>.</li>
+<li>Dodirnite <strong>Pokreni otkrivanje</strong> — detekcija lopatice postavlja žuta <strong>sjemena</strong> na fotografiju (orijentiri koriste isti <code>"ML Kit"</code> JSON kao prije).</li>
+<li>Dodirnite <strong>Odaberi Odo</strong>, dodirnite početnu vrijednost na znamenkama, podesite ručke, zatim <strong>Spremi</strong>.</li>
+<li><strong>Edit Odo</strong> prilagođava okvir koji je već tamo. <strong>Clear Odo</strong> ga uklanja, a gumb zatim glasi <strong>Select Odo</strong>.</li>
+<li>Pregledajte pomoću <strong>Prikaži orijentire</strong>. Upotrijebite <strong>Uredi OCR</strong> ​​da popravite pogrešno čitanje ili <strong>dodate</strong> tekst koji je propušten.</li>
+<li>Ispunite <strong>Naziv vozila</strong> (obavezno), plus marku/model/godinu/pločicu po želji.</li>
+<li>Dodirnite <strong>Kreiraj vozilo</strong> ili <strong>Spremi promjene</strong> (potrebno je ime + referentna fotografija za novo vozilo).</li>
+</ol>
+<p><img alt="Dodaj nova polja obrasca vozila" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="orijentiri-popravi-ono-sto-je-discovery-propustio"><a id="landmarks-fix-what-discovery-missed"></a>Orijentiri: popravi ono što je Discovery propustio</h3>
+<p>Nakon <strong>Prikaži orijentire</strong>, pomaknite se popisom i ispravite vrijednosti. Motorima ponekad nedostaju male znamenke (na primjer sat <strong>60</strong> u donjem desnom kutu klastera). Upotrijebite <strong>Edit OCR</strong> ​​da ih dodate ili popravite kako bi identitet vozila ostao pouzdan.</p>
+<p><img alt="Dijalog Orijentiri — pregledajte i uredite OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="pisanje-bez-savrsene-fotografije"><a id="typing-without-a-perfect-photo"></a>Pisanje bez savršene fotografije</h3>
+<p>I dalje možete koristiti aplikaciju odabirom vozila i <strong>upisivanjem</strong> brojača kilometara, volumena i cijene na Ispuni — OCR nije obavezan za svako polje. Uvoz galerije radi za referentnu crtičastu fotografiju kada radije ne snimate u aplikaciji.</p>
+<p><strong>Savjet:</strong> Nakon sinkronizacije proračunske tablice, definicije vozila (usjevi, znamenitosti) žive u lokalnoj bazi podataka — ne morate ponovno otvarati Upravljanje vozilima za Ispunu da biste ih koristili.</p>
+<hr />
+<h2 id="sigurnosne-kopije-i-sinkronizacija-na-vise-ureaja"><a id="backups-and-multi-device-sync"></a>Sigurnosne kopije i sinkronizacija na više uređaja</h2>
+<p>Aplikacija je napravljena tako da <strong>nekoliko telefona ili tableta može dijeliti iste podatke o voznom parku</strong> i tako da možete zadržati <strong>kopiju svojih podataka i fotografija s uređaja</strong>. To se radi s odredištima koja <strong>vi</strong> konfigurirate pod <strong>vašim</strong> računima ili <strong>vašim</strong> poslužiteljima koji sami hostiraju — a ne "oblakom troškova vozila" kojim upravlja tvrtka i koji drugi ljudi mogu vidjeti.</p>
+<h3 id="sto-kamo-trci"><a id="what-runs-where"></a>Što kamo trči</h3>
+<table>
+<thead>
+<tr>
+<th>Ljubazni</th>
+<th>Što pohranjuje</th>
+<th>Tipična upotreba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proračunska tablica/tabelarna sinkronizacija</strong></td>
+<td>Vozila, goriva, troškovi (redovi i kartice)</td>
+<td>Spajanje više uređaja + strukturirana sigurnosna kopija</td>
+</tr>
+<tr>
+<td><strong>Sigurnosna kopija fotografija</strong></td>
+<td>Binarne slike (fotografije ploče/pumpe/potvrde/referentne slike)</td>
+<td>Sigurnosna kopija fotografija + vraćanje datoteka koje nedostaju</td>
+</tr>
+</tbody>
+</table>
+<p>Možete konfigurirati <strong>više odredišta</strong> svake vrste (soft cap po vrsti). Ručni <strong>Sinkroniziraj sada</strong> i <strong>pozadinski</strong> radnici pokreću one omogućene.</p>
+<h3 id="prvo-izvan-mreze"><a id="offline-first"></a>Prvo izvan mreže</h3>
+<ul>
+<li><strong>Nije potrebna mreža</strong> za dodavanje dopune, troška ili računa. Sve se sprema <strong>prvo lokalno</strong>.</li>
+<li>Kada je mreža dostupna, sinkronizacija i sigurnosno kopiranje fotografija pokreću se kao <strong>zadaci u pozadini</strong> (po rasporedu koji postavite i kada dodirnete <strong>Sinkroniziraj sada</strong>). Pogreške se prikazuju kao crveni tekst ispod redaka postavki i <strong>!</strong> u naslovnoj traci aplikacije.</li>
+</ul>
+<h3 id="samo-vasi-racuni"><a id="your-accounts-only"></a>Samo vaši računi</h3>
+<p>Prijava i tokeni ostaju na uređaju za pružatelje usluga koje odaberete (Google, Microsoft, S3 ključevi, URL-ovi s vlastitim hostingom itd.). Odredišta su pod <strong>potpunom kontrolom korisnika</strong> — vaš Google račun, vaš OneDrive, vaš MinIO spremnik, vaš EtherCalc host, itd. Ništa se ne dijeli s drugim korisnicima Troškova vozila putem dijeljene pozadine.</p>
+<h3 id="podrzani-ciljevi-podaci-proracunska-tablicatabelarni"><a id="supported-targets--data-spreadsheet--tabular"></a>Podržani ciljevi — podaci (proračunska tablica/tabelarni)</h3>
+<p>Konfigurirano pod <strong>Izbornik → Sinkronizacija → Sinkronizacija proračunske tablice</strong> (dostupno i iz redaka sažetka postavki). Mogućnosti berača prve klase:</p>
+<table>
+<thead>
+<tr>
+<th>Cilj</th>
+<th>Bilješke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google tablice</strong></td>
+<td>Uobičajena zadana vrijednost; kartice za Vozila, Troškove i gorivo po vozilu</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoftova radna knjiga putem povezivanja u stilu Grapha/OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Samostalne sobe za suradnju s proračunskim tablicama</td>
+</tr>
+<tr>
+<td><strong>Ostalo →</strong> implementirane pozadine</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Odgođeno / još nije bez glave (navedeno pod Ostalo, ali nije u potpunosti implementirano): OnlyOffice, Collabora. Vidi također <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks samodomaćina</a>.</p>
+<p>CSV <strong>izvoz/uvoz</strong> (ZIP istog izgleda kartice) dostupan je u postavkama kao prijenosna sigurnosna kopija, neovisno o sinkronizaciji uživo.</p>
+<h3 id="podrzani-ciljevi-fotografije-sigurnosna-kopija-slike"><a id="supported-targets--photos-image-backup"></a>Podržani ciljevi — fotografije (sigurnosna kopija slike)</h3>
+<p>Konfigurirano pod <strong>Izbornik → Sinkronizacija → Sigurnosna kopija fotografija</strong> (također iz redaka sažetka postavki):</p>
+<table>
+<thead>
+<tr>
+<th>Cilj</th>
+<th>Bilješke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Mapa koju odaberete (pregledajte ili zalijepite URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoftov račun + prefiks puta</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO i druge krajnje točke kompatibilne sa S3</td>
+</tr>
+<tr>
+<td><strong>Ostalo</strong></td>
+<td>pohrana podržana rclone (npr. WebDAV, SFTP i drugi odabrani daljinski upravljači dostupni u biraču unutar aplikacije)</td>
+</tr>
+</tbody>
+</table>
+<p>Postavite varalice za vlastite fotografije i tablične ciljeve: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks samodomaćina</a>.</p>
+<h3 id="ponasanje-na-vise-ureaja-kratko"><a id="multi-device-behavior-short"></a>Ponašanje na više uređaja (kratko)</h3>
+<ul>
+<li>Redovi se spajaju prema <strong>ID-u sinkronizacije</strong> s <strong>pobjedama zadnjeg pisanja</strong> na vremenskim oznakama <strong>Ažurirano</strong>.</li>
+<li>Brisanja su mekana; novije uređivanje na drugom uređaju može vratiti redak.</li>
+<li>Unos <strong>istog punjenja dvaput</strong> na dva uređaja stvara <strong>dva retka</strong> — izbrišite višak kada primijetite.</li>
+<li>Više detalja: <a href="#sync-behavior-notes">Napomene o sinkroniziranju ponašanja</a> i <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="primjer-dodajte-google-tablice-podaci"><a id="example-add-google-sheets-data"></a>Primjer: dodajte Google tablice (podaci)</h3>
+<ol>
+<li><strong>Izbornik → Sinkronizacija → Sinkronizacija proračunske tablice</strong> (ili Postavke → Sinkronizacija proračunske tablice).</li>
+</ol>
+<p><img alt="Popis za sinkronizaciju proračunske tablice" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Dodirnite <strong>Dodaj odredište proračunske tablice</strong>.</li>
+</ol>
+<p><img alt="Odabir davatelja" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Odaberite <strong>Google tablice</strong>.</li>
+</ol>
+<p><img alt="obrazac Google tablica" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prijavite se s Googleom</strong> jednom — ta vam prijava također omogućuje pregledavanje. Ime za prikaz → zalijepite <strong>URL lista</strong> (još uvijek vrijedi) ili <strong>🔍</strong> pregledajte. Pregledavanje se otvara na <strong>Sve i zajedničko</strong> tako da možete odabrati postojeću proračunsku tablicu koju posjedujete ili koja je podijeljena s vama. Zatim opcije rasporeda → omogući → spremi.</li>
+<li><strong>Sinkronizirajte sada</strong> jednom za izradu/ažuriranje kartica: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="primjer-dodajte-google-drive-fotografije"><a id="example-add-google-drive-photos"></a>Primjer: dodajte Google Drive (fotografije)</h3>
+<ol>
+<li><strong>Izbornik → Sinkronizacija → Sigurnosna kopija fotografije</strong> (ili Postavke → Sigurnosna kopija fotografije).</li>
+</ol>
+<p><img alt="Popis sigurnosnih kopija fotografija" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Dodirnite <strong>Dodaj odredište fotografije</strong>.</li>
+</ol>
+<p><img alt="Odabir davatelja fotografija" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Odaberite <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive obrazac" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prijavite se s Google (Drive)</strong> → izborna mapa URL/pretraži → omogući → spremi → <strong>Sinkroniziraj sada</strong>.</li>
+</ol>
+<p>Ručno <strong>Sinkroniziraj sada</strong> za fotografije je pun prolaz; sigurnosna kopija u pozadini obično obrađuje prijenose <strong>samo na čekanju</strong> prema rasporedu.</p>
+<h3 id="sinkroniziraj-biljeske-o-ponasanju"><a id="sync-behavior-notes"></a>Sinkroniziraj bilješke o ponašanju</h3>
+<ul>
+<li>Nakon nadogradnje aplikacije možete nakratko vidjeti <strong>"Ažuriranje baze podataka nakon nadogradnje..."</strong> (lokalno popunjavanje id-a sinkronizacije).</li>
+<li>Ako se sinkronizacija prekine, sljedeća <strong>uspješna</strong> sinkronizacija ponovno spaja i popravlja udaljene kartice.</li>
+<li>Neuspjesi: crveni sažetak na karticama za sinkronizaciju + <strong>!</strong> na traci aplikacije.</li>
+</ul>
+<hr />
+<h2 id="napunite-gorivo"><a id="fill-up-fuel"></a>Napunite (gorivo)</h2>
+<p>Ovo je <strong>početni zaslon</strong> kada otvorite aplikaciju.</p>
+<h3 id="odabir-vozila-obicno-automatski"><a id="vehicle-selection-usually-automatic"></a>Odabir vozila (obično automatski)</h3>
+<p><strong>Ne</strong> trebate prvo odabrati vozilo. Kada vozila imaju <strong>orijentire</strong> postavljene u Upravljanju vozilima, Fill <strong>automatski otkriva koje vozilo</strong> sa slike na ploči nakon što snimite brojač kilometara. I dalje možete otvoriti padajući izbornik <strong>Vozilo</strong> da biste ga nadjačali ako je potrebno.</p>
+<h3 id="naciljaj-na-brojac-kilometara"><a id="aim-at-the-odometer"></a>Naciljaj na brojač kilometara</h3>
+<p>Ostanite u načinu rada brojača kilometara i uokvirite grupu. Uputa: <em>Naciljajte na brojač kilometara. Dodirnite okidač za snimanje.</em></p>
+<p><img alt="Ispuni — kamera uživo na brojaču kilometara (primjer slike crtice u pregledu)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="nakon-zatvaraca-brojaca-kilometara"><a id="after-the-odometer-shutter"></a>Nakon zatvarača brojača kilometara</h3>
+<p>OCR ispunjava <strong>Odo</strong> i pokušava usporediti vozilo s orijentirima (pregledajte oba ako je potrebno). Glavni gumb postaje <strong>Pokušaj ponovno</strong> za ponovno snimanje. Uputa sažima pročitano.</p>
+<p><img alt="Popunite — OCR rezultat brojača kilometara" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="nacin-pumpanja-cijena-i-kolicina"><a id="pump-mode-cost-and-volume"></a>Način pumpanja (cijena i količina)</h3>
+<ol>
+<li>Dodirnite <strong>↕</strong> za prebacivanje u način rada pumpe: <em>Ciljajte na prikaz pumpe (cijena/volumen). Okidač na dodir.</em></li>
+<li>Zabilježite ukupne vrijednosti pumpe. Ispunite polja za cijenu i količinu; koristite <strong>↔</strong> ako su zamijenjeni.</li>
+<li>Dodirnite valutu ili <strong>G/L</strong> ako je potrebno, zatim <strong>Spremi</strong> (disk). Prazna polja čine <strong>djelomično popunjavanje</strong> (još uvijek dopušteno).</li>
+</ol>
+<p><img alt="Punjenje — pregled pumpe / ukupni iznosi (primjer slike pumpe u pregledu)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Ostajete na Ispuni za sljedeću stanicu (polja se brišu nakon spremanja). Radite potpuno <strong>offline</strong>; sinkronizacija se izvodi kasnije u pozadini kada se konfigurira.</p>
+<h3 id="rucni-unos-nema-kamere-los-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Ručni unos (nema kamere / loš OCR)</h3>
+<ol>
+<li>Dodirnite <strong>Odo</strong>, <strong>cijena</strong> ili <strong>volumen</strong> i upišite vrijednosti (portret koristi tipkovnicu sustava; pejzaž koristi tipkovnicu na zaslonu).</li>
+<li>Odaberite ili potvrdite <strong>Vozilo</strong> ako se automatsko otkrivanje nije pokrenulo.</li>
+<li>Spremite kao gore.</li>
+</ol>
+<h3 id="modovi-i-granice"><a id="modes-and-borders"></a>Modovi i granice</h3>
+<ul>
+<li><strong>Zelena granica</strong> oko vozila+odo → snimanje/uređivanje brojača kilometara.</li>
+<li><strong>Zeleni obrub</strong> oko cijene+volumena → način rada pumpe.</li>
+<li><strong>Spremi</strong> ostaje onemogućeno sve dok se ne odabere vozilo i barem jedno odo/cijena/volumen ima podatke, a OCR još uvijek nije pokrenut.</li>
+</ul>
+<p>Savjet na zaslonu (ispod retka s uputama): <em>Zatvaranje = snimanje · Disk = spremanje · ↕ = odo/pump mod · ↔ = zamjena troškova/volumena.</em></p>
+<hr />
+<h2 id="troskovi"><a id="expenses"></a>Troškovi</h2>
+<h3 id="novi-trosak"><a id="new-expense"></a>Novi trošak</h3>
+<p>Izbornik → <strong>Novi trošak</strong>.</p>
+<p><img alt="Novi obrazac za troškove i kontrole kamere (primjer slike crtice na traci kamere kada je prazna)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Spremi</strong> (disk), <strong>zatvor</strong> (fotografija računa) ili <strong>galerija</strong> (odaberi sliku).</li>
+<li>Ispunite <strong>Datum</strong>, <strong>Vozilo</strong>, <strong>Dobavljač</strong>, <strong>Opis</strong>, <strong>Iznos</strong> (može se dodirnuti simbol valute), <strong>Kategorija</strong>, opcijski <strong>Odometar</strong>.</li>
+<li>Potvrde s više stranica: uhvatite dodatne stranice ako korisničko sučelje nudi straničenje (stranica 0 je primarna potvrda).</li>
+<li><strong>Spremi</strong> za pohranu (prvo lokalno; sigurnosna kopija fotografija i sinkronizacija proračunske tablice odvijaju se u pozadini kada se konfigurira).</li>
+</ol>
+<h3 id="popis-troskova"><a id="expense-list"></a>Popis troškova</h3>
+<p>Izbornik → <strong>Izvješća</strong> → <strong>Popis troškova</strong> — pregledajte prošle troškove koji nisu za gorivo; otvoriti stavku za uređivanje.</p>
+<p><img alt="Popis troškova" src="../images/05-expense-list.jpg" /></p>
+<h3 id="uredi-trosak"><a id="edit-expense"></a>Uredi trošak</h3>
+<p>Otvaranje retka s popisa. Točan dobavljač, iznos, kategorija, vozilo i opis. Ako je račun samo u sigurnosnoj kopiji fotografije (nema čitljive lokalne datoteke), upotrijebite <strong>Dohvati sliku iz arhive</strong> kada se prikaže (radi na svim konfiguriranim odredištima fotografija).</p>
+<p><img alt="Uredi trošak" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="pocni-putovanje"><a id="start-trip"></a>Počni putovanje</h2>
+<p>Izbornik → <strong>Pokreni putovanje</strong> (nakon Ispuni ladicu). Snimite ili unesite brojač kilometara, odaberite vrstu putovanja, spremite s ikonom <strong>disk</strong>. <strong>Zaustavi</strong> je prečac za Osobno sada na zadržanoj GPS lokaciji. Koristite <strong>ⓘ</strong> za podsjetnike za kontrolu.</p>
+<p><img alt="Početak putovanja" src="../images/start-trip.jpg" /></p>
+<p>Početci putovanja pohranjuju se kao redovi goriva s <strong>Tipom putovanja</strong> (ne normalno punjenje). Pojavljuju se pod <strong>Izvješća → Putne milje</strong>, a ne pod Povijest goriva.</p>
+<hr />
+<h2 id="izvjesca"><a id="reports"></a>Izvješća</h2>
+<p>Izbornik → <strong>Izvješća</strong> otvara središte proizvoda (sažetak svih vremena + kataloške kartice). Ovo je jedina površina za izvješća o proizvodu — nema zasebne stavke u ladici "Izvješća i grafikoni".</p>
+<p><img alt="Središte izvješća" src="../images/06-reports.jpg" /></p>
+<p>Otvorite karticu za način vozila (<strong>Svi / Svaki / Pojedinačno</strong>), filtre razdoblja, grafikone i dijeljenje (<strong>TEKST / CSV / PDF</strong>). Gornja traka na djeci izvješća: <strong>☰ + ←</strong> (i <strong>ⓘ</strong> kada su registrirani).</p>
+<h3 id="izvjesca-temeljena-na-vremenu"><a id="time-based-reports"></a>Izvješća temeljena na vremenu</h3>
+<p>Glavna karta karte. Dodatna metrika (mpg, obujam/udaljenost kao što je G/mi, jedinična cijena kao što je $/G, cijena/udaljenost, mjesečni $, milje putovanja, % putovanja po vrsti) s <strong>Glatkim</strong> spremnicima i <strong>nezavisnim Y skalama</strong> (ekonomija lijevo; novac i obitelji putovanja desno).</p>
+<p><img alt="Vremenska izvješća" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Izvješća temeljena na vremenu — klizajuće metrike" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Pojedinosti ekonomske matematike: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="povijest-punjenja-u-odnosu-na-povijest-goriva"><a id="fill-history-vs-fuel-history"></a>Povijest punjenja u odnosu na povijest goriva</h3>
+<ul>
+<li><strong>Izvješća → Popuni povijest</strong> — kronološka popuna za filtre izvješća (<strong>samo popuna</strong>; bez pokretanja putovanja).</li>
+</ul>
+<p><img alt="Ispunite izvješće o povijesti" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Povijest goriva</strong> (ako postoji u navigaciji vaše konstrukcije) — popis punjenja po vozilu, također samo punjenja; dodirnite redak za uređivanje.</li>
+</ul>
+<h3 id="milje-putovanja"><a id="trip-miles"></a>Milje putovanja</h3>
+<p><strong>Izvješća → Prijeđene milje</strong> — milje prema vrsti, karte i kronološki <strong>popis početaka/segmenta putovanja</strong>. Dodirnite pravi početak da biste otvorili <strong>Uređivanje ispune</strong> za taj redak.</p>
+<p><img alt="putne milje" src="../images/trip-miles.jpg" /></p>
+<h3 id="uredi-ispunu"><a id="edit-fill"></a>Uredi ispunu</h3>
+<p>U Povijest punjenja, Povijest goriva ili Putne milje, otvorite punjenje. Izgled: vozilo i brojač kilometara, <strong>valuta prije troška</strong>, volumen, bilješke. Vrsta putovanja pojavljuje se samo kada je red početak putovanja. Lokacija ima sažetak plus <strong>Pojedinosti o lokaciji</strong>. Nedostaje lokalna fotografija s identitetom u oblaku: <strong>Dohvati sliku iz arhive</strong>.</p>
+<p><img alt="Uredi ispunu — dohvati iz arhive ako nedostaje lokalna fotografija" src="../images/fuel-edit.jpg" /></p>
+<p>Ostale kataloške kartice uključuju troškove po kategorijama, sažetak vozila i popis troškova.</p>
+<p>Novac koristi valutu svakog retka kada je postavljen. Ukupni iznosi u mješovitim valutama prikazuju <strong>podzbrojeve po valuti</strong> (bez tihe konverzije valuta).</p>
+<hr />
+<h2 id="sinkronizacija"><a id="syncing"></a>Sinkronizacija</h2>
+<p>Izbornik → <strong>Sinkronizacija</strong> je središte za proračunske tablice i odredišta za fotografije (ne samo u Postavkama).</p>
+<p><img alt="Sinkronizirajuće središte" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kartice za <strong>Sinkronizaciju proračunske tablice</strong> i <strong>Sigurnosno kopiranje fotografija</strong> s kratkim statusom, <strong>Sinkronizacija</strong> za tu vrstu i <strong>›</strong> u popis odredišta.</li>
+<li>Otvorite odredište za <strong>Test veze</strong> i <strong>Sinkroniziraj sada (ovo odredište)</strong> / sve je konfigurirano.</li>
+<li>Greška <strong>Detalji</strong> i crveno <strong>!</strong> u naslovnoj traci padaju ovdje.</li>
+<li>Korak po korak postavljanje Google tablica i Diska: <a href="#backups-and-multi-device-sync">Sigurnosne kopije i sinkronizacija na više uređaja</a>.</li>
+</ul>
+<hr />
+<h2 id="postavke-lokalne-postavke"><a id="settings-local-preferences"></a>Postavke (lokalne postavke)</h2>
+<p>Izbornik → <strong>Postavke</strong>.</p>
+<p><img alt="Postavke" src="../images/07-settings.jpg" /></p>
+<p><img alt="Više postavki (pomicano)" src="../images/07b-settings-more.jpg" /></p>
+<p>Za odredišta preferirajte <strong>Izbornik → Sinkronizacija</strong>. Postavke mogu i dalje prikazivati ​​retke sa sažetkom koji otvaraju iste popise.</p>
+<h3 id="lokalne-postavke-uobicajeno"><a id="local-preferences-common"></a>Lokalne postavke (uobičajeno)</h3>
+<ul>
+<li><strong>Spremi fotografije računa za gorivo</strong> / <strong>Spremi fotografije troškova lokalno</strong> — čuvajte slike na uređaju (može zahtijevati dopuštenje za fotografije).</li>
+<li><strong>Reproduciraj zvuk okidača</strong></li>
+<li><strong>Valuta</strong> / <strong>Jedinica volumena</strong> — zadane postavke aplikacije (sustavne ili eksplicitne). Promjena jedinice volumena s postojećim podacima o gorivu može ponuditi dijaloški okvir za pretvorbu.</li>
+<li><strong>Tamni način rada</strong></li>
+<li><strong>Savjeti za postavljanje</strong> — ponovno otvorite vodiče za prvo pokretanje vozila / sinkronizaciju.</li>
+<li><strong>Debug Fill</strong> / <strong>Prikaži eksperimentalne zaslone (dev)</strong> — napredno; ostaviti za svakodnevnu upotrebu. Eksperimentalni zasloni nisu ovdje dokumentirani.</li>
+</ul>
+<p>CSV <strong>izvoz/uvoz</strong> (ZIP kartice Vozila / Troškovi / Gorivo) dostupan je u Postavkama kada to nudi trenutna verzija.</p>
+<hr />
+<h2 id="pomoc-i-o"><a id="help--about"></a>Pomoć i o</h2>
+<p><img alt="Pomoć" src="../images/14-help.jpg" /></p>
+<p><img alt="O" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Pomoć</strong> — brzi početak na uređaju, vodiči za postavljanje, poveznica na ovaj priručnik, indeks postavljanja na samom hostu.</li>
+<li><strong>O</strong> — verzija, licence, GitHub, ovaj priručnik (u paketu offline + online HTML kada se objavi).</li>
+</ul>
+<hr />
+<h2 id="povezani-dokumenti"><a id="related-docs"></a>Povezani dokumenti</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — kratki svakodnevni vodič</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — fotografije/tabelarne postavke koje sami hostirate</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — spajanje, oporavak, duplikati</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — pojedinosti o ekonomskoj metrici</li>
+</ul>
+</body>
+</html>

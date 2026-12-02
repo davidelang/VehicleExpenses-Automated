@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>যানবাহন খরচ স্বয়ংক্রিয় — ব্যবহারকারী ম্যানুয়াল</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a> যানবাহন খরচ স্বয়ংক্রিয় — ব্যবহারকারী ম্যানুয়াল</h1>
+<blockquote>
+<p><strong>উৎস সম্পাদনা করুন (মার্কডাউন)।</strong> ব্রাউজার এবং ইন-অ্যাপ রিডার <strong>রেন্ডার করা HTML</strong> খুলবে:<br />
+- ওয়েব: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> দিয়ে পুনরায় তৈরি করুন)<br />
+- অ্যাপ: সহায়তা / সম্বন্ধে → সম্পূর্ণ ম্যানুয়াল (বান্ডিল HTML + স্ক্রিনশট)</p>
+<p>কাঁচা <code>.md</code> ইউআরএল-এ শেষ ব্যবহারকারীদের নির্দেশ করবেন না — ব্রাউজার শুধুমাত্র প্লেইন টেক্সট দেখায়।</p>
+</blockquote>
+<p><strong>আপনার</strong> ক্লাউড অ্যাকাউন্টের অধীনে ঐচ্ছিক মাল্টি-ডিভাইস সিঙ্ক এবং ব্যাকআপ সহ জ্বালানী ফিল-আপ এবং গাড়ির খরচের জন্য ক্যামেরা-প্রথম ট্র্যাকিং।</p>
+<p>এটি <strong>সম্পূর্ণ ম্যানুয়াল</strong> (স্ক্রিনশট + প্রতিটি ধাপ)। ফোনে, <strong>মেনু → সহায়তা</strong> হল একটি সংক্ষিপ্ত শুরুর নির্দেশিকা।</p>
+<p><strong>এখানে কভার করা নেই:</strong> পুরানো ছবি, প্রান্তিককরণ পরীক্ষা, এবং পাম্প পরীক্ষা (বিকাশকারী / উন্নত সরঞ্জাম) আমদানি করুন।</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a> বিষয়বস্তুর সারণী</h2>
+<ol>
+<li><a href="#what-you-need">আপনার যা প্রয়োজন</a></li>
+<li><a href="#icons-at-a-glance">এক নজরে আইকন</a></li>
+<li><a href="#open-the-menu">মেনু খুলুন</a></li>
+<li><a href="#first-time-setup-manage-vehicles">প্রথমবার সেটআপ: যানবাহন পরিচালনা করুন</a></li>
+<li><a href="#backups-and-multi-device-sync">ব্যাকআপ এবং মাল্টি-ডিভাইস সিঙ্ক</a></li>
+<li><a href="#fill-up-fuel">ফিল (জ্বালানি)</a></li>
+<li><a href="#start-trip">যাত্রা শুরু করুন</a></li>
+<li><a href="#expenses">ব্যয়</a></li>
+<li><a href="#reports">প্রতিবেদন</a></li>
+<li><a href="#settings-local-preferences">সেটিংস (স্থানীয় পছন্দ)</a></li>
+<li><a href="#syncing">সিঙ্ক করা হচ্ছে</a></li>
+<li><a href="#help--about">সহায়তা এবং সম্পর্কে</a></li>
+<li><a href="#related-docs">সম্পর্কিত ডক্স</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a> আপনার যা প্রয়োজন</h2>
+<ul>
+<li>Android ফোন বা ট্যাবলেট।</li>
+<li>সেরা OCR-এর জন্য: আপনার <strong>ড্যাশবোর্ড ওডোমিটার</strong> এবং <strong>পাম্প টোটাল</strong> এর একটি পরিষ্কার দৃশ্য (বা হাত দিয়ে সংখ্যা টাইপ করুন)।</li>
+<li>ঐচ্ছিক: স্প্রেডশীট ডেটা এবং/অথবা ফটো ব্যাকআপের জন্য অ্যাকাউন্টগুলি <strong>আপনি নিয়ন্ত্রণ করেন</strong> (দেখুন <a href="#backups-and-multi-device-sync">ব্যাকআপ এবং মাল্টি-ডিভাইস সিঙ্ক</a>)।</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a> এক নজরে আইকন</h2>
+<p>এগুলি প্রধান স্ক্রিনে উপস্থিত হয়৷ তাদের জানা অনেক শিকার বাঁচায়।</p>
+<p>| কোথায় | আইকন/নিয়ন্ত্রণ | এটা কি করে |<br />
+|---------|-----------------|<br />
+| শীর্ষ বার | <strong>☰ মেনু</strong> (হ্যামবার্গার) | নেভিগেশন ড্রয়ার খোলে |<br />
+| শীর্ষ বার | <strong>ⓘ</strong> (পৃষ্ঠা সহায়তা) | <strong>বর্তমান</strong> পৃষ্ঠার জন্য সংক্ষিপ্ত সহায়তা (উপলব্ধ হলে মেনুর পাশে) |<br />
+| শীর্ষ বার | <strong><code>?N</code></strong> (হলুদ) | মুলতুবি আমদানি পর্যালোচনা প্রশ্ন — আমদানি পর্যালোচনা খোলে |<br />
+| শীর্ষ বার | <strong>!</strong> (লাল) | একটি স্প্রেডশীট বা ফটো গন্তব্য সম্প্রতি ব্যর্থ হয়েছে — ঠিক করতে <strong>সিঙ্কিং</strong> খুলুন |<br />
+| শীর্ষ বার | <strong>☰ + ←</strong> | রিপোর্ট শিশু এবং খরচ তালিকা <strong>মেনু এবং পিছনে</strong> একসাথে দেখায়; রিপোর্ট হাব শুধুমাত্র মেনু |<br />
+| সেটিংস / জ্বালানী সম্পাদনা | <strong>←</strong> | পিছনে (সেটিংস স্প্রেডশীট/ফটো এবং জ্বালানী সম্পাদনা ব্যাক-ফোকাসড থাকুন) |<br />
+| ভরাট | <strong>সাদা বৃত্ত</strong> (শাটার) | OCR এর জন্য ওডোমিটার বা পাম্প ডিসপ্লে ক্যাপচার করুন |<br />
+| ভরাট | <strong>ডিস্ক/সংরক্ষণ</strong> | ফিল-আপ সংরক্ষণ করুন (একটি যানবাহন প্রয়োজন এবং কমপক্ষে একটি ওডো / ভলিউম / খরচ) |<br />
+| ভরাট | <strong>↕ তীর</strong> (মোড সুইচ) | <strong>ওডোমিটার মোড</strong> বনাম <strong>পাম্প (খরচ/ভলিউম) মোড</strong> টগল করুন। সবুজ সীমানা সক্রিয় ফিল্ড গ্রুপ হাইলাইট করে |<br />
+| ভরাট | <strong>↔ তীর</strong> (খরচ এবং আয়তনের মধ্যে) | OCR ভুল ক্ষেত্রগুলিতে রাখলে খরচ এবং ভলিউম অদলবদল করে |<br />
+| ভরাট | <strong>জুম 1x / …</strong> | ক্যামেরা জুম অনুপাত যখন লেন্স তাদের সমর্থন করে |<br />
+| পূরণ করুন (ক্যাপচারের পরে) | প্রধান বোতামে <strong>রিফ্রেশ করুন | পূর্বরূপ বাতিল করুন এবং লাইভ ক্যামেরায় ফিরে যান |<br />
+| পূরণ করুন (প্রক্রিয়া করার সময়) | </strong>X<strong> প্রধান বোতামে | অগ্রগতিতে ক্যাপচার/OCR বাতিল করুন |<br />
+| খরচ | </strong>সংরক্ষণ<strong> | খরচ বাঁচান |<br />
+| খরচ | </strong>শাটার সার্কেল<strong> | একটি রসিদ ছবি তুলুন |<br />
+| খরচ | </strong>গ্যালারি<strong> | লাইব্রেরি থেকে একটি রসিদ ছবি বাছুন |<br />
+| খরচ | </strong>পুনরায় গ্রহণ<strong> | বর্তমান প্রাপ্তির ছবি সাফ করুন এবং আবার শুটিং করুন |<br />
+| খরচ / যানবাহন পরিচালনা | </strong>+ / −<strong> FABs | ছবির পূর্বরূপ জুম করুন |<br />
+| ল্যান্ডমার্ক ডায়ালগ | </strong>ওসিআর সম্পাদনা করুন<strong> | ইঞ্জিন মিস করা ল্যান্ডমার্ক টেক্সট ঠিক করুন বা যোগ করুন |<br />
+| স্প্রেডশীট / ছবির ফর্ম | </strong>🔍 অনুসন্ধান** | একটি শীট বা ফোল্ডারের জন্য Google ড্রাইভ ব্রাউজ করুন (সাইন-ইন করার পরে) |</p>
+<p>খরচের ক্ষেত্রে মুদ্রার চিহ্ন এবং ভলিউম ক্ষেত্রে <strong>G/L</strong> ট্যাপ করা যায়: মুদ্রা বা গ্যালন বনাম লিটার পরিবর্তন করতে একটি ছোট মেনু খুলুন।</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>মেনুটি খুলুন</h2>
+<ol>
+<li>উপরের বাম দিকে <strong>☰</strong> আলতো চাপুন।</li>
+<li>একটি পৃষ্ঠা চয়ন করুন।</li>
+</ol>
+<p><img alt="নেভিগেশন ড্রয়ার" src="../images/01-drawer.jpg" /></p>
+<p><strong>প্রধান ড্রয়ার:</strong> পূরণ করুন · যাত্রা শুরু করুন · যানবাহন পরিচালনা করুন · নতুন খরচ · <strong>রিপোর্ট</strong> · সেটিংস · সিঙ্কিং · সহায়তা · সম্পর্কে।</p>
+<p><strong>পরীক্ষার ড্রয়ার</strong> (সেটিংস → পরীক্ষার পর্দা দেখান): অ্যালাইনমেন্ট পরীক্ষা · পাম্প পরীক্ষা · <strong>পুরনো ছবি আমদানি করুন</strong>।</p>
+<p><strong>রিপোর্ট হাবের মাধ্যমে (প্রধান ড্রয়ার নয়):</strong> খরচের তালিকা · ইতিহাস পূরণ করুন।</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>প্রথমবার সেটআপ: যানবাহন পরিচালনা করুন</h2>
+<p>OCR এবং <strong>স্বয়ংক্রিয় যানবাহন ম্যাচিং</strong> আপনি একটি <strong>রেফারেন্স ড্যাশবোর্ড ফটো</strong> দিয়ে প্রতিটি গাড়ি নিবন্ধন করার পরে, <strong>আবিষ্কার</strong> চালান, একটি প্যাডেল বীজ থেকে ওডোমিটার ক্রপ সেট করার পরে এবং সেই ড্যাশের জন্য ল্যান্ডমার্ক সংরক্ষণ করার পরে সবচেয়ে ভাল কাজ করে৷</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a> যানবাহন পরিচালনা করুন</h3>
+<p>মেনু → <strong>যানবাহন পরিচালনা করুন</strong>। একটি যান চয়ন করুন (বা <strong>নতুন যান যোগ করুন</strong>)।</p>
+<p><img alt="রেফারেন্স ড্যাশ, ফসল এবং আবিষ্কার সহ যানবাহন পরিচালনা করুন" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>একটি গাড়ি যোগ করুন বা সম্পাদনা করুন</h3>
+<ol>
+<li><strong>যানবাহন</strong> ড্রপডাউন খুলুন → একটি যান বাছাই করুন বা <strong>নতুন যান যোগ করুন</strong>।</li>
+<li>ক্যাপচার করুন বা একটি পরিষ্কার <strong>রেফারেন্স ড্যাশ ফটো</strong> বাছাই করুন (সম্পূর্ণ ইন্সট্রুমেন্ট ক্লাস্টার, ভাল আলো, ফোন মোটামুটি স্কোয়ার-অন)। <strong>ফটো তুলুন</strong> বা <strong>গ্যালারি</strong> ব্যবহার করুন।</li>
+<li><strong>Run Discovery</strong> এ আলতো চাপুন — প্যাডেল সনাক্তকরণ ফটোতে হলুদ <strong>বীজ</strong> রাখে (ল্যান্ডমার্কগুলি আগের মতো একই <code>"ML Kit"</code> JSON ব্যবহার করে)।</li>
+<li><strong>Odo নির্বাচন করুন</strong> আলতো চাপুন, অঙ্কগুলিতে বীজে আলতো চাপুন, হ্যান্ডলগুলি সামঞ্জস্য করুন, তারপর <strong>সংরক্ষণ করুন</strong>।</li>
+<li><strong>ওডো সম্পাদনা করুন</strong> একটি বাক্সকে সামঞ্জস্য করে যা আগে থেকেই আছে। <strong>ক্লিয়ার ওডো</strong> এটিকে সরিয়ে দেয় এবং বোতামটি পরে <strong>ওডো নির্বাচন করুন</strong> পড়ে।</li>
+<li><strong>ল্যান্ডমার্ক দেখান</strong> দিয়ে পর্যালোচনা করুন। ভুল পড়া ঠিক করতে <strong>ওসিআর সম্পাদনা করুন</strong> ব্যবহার করুন বা মিস করা পাঠ্য <strong>যোগ করুন</strong>।</li>
+<li><strong>গাড়ির নাম</strong> পূরণ করুন (প্রয়োজনীয়), প্লাস আপনার পছন্দ মতো তৈরি করুন/মডেল/বছর/প্লেট।</li>
+<li><strong>যানবাহন তৈরি করুন</strong> বা <strong>পরিবর্তনগুলি সংরক্ষণ করুন</strong> (নতুন গাড়ির জন্য নাম + রেফারেন্স ফটো প্রয়োজন) আলতো চাপুন।</li>
+</ol>
+<p><img alt="নতুন যানবাহনের ফর্ম ক্ষেত্র যোগ করুন" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="_9"><a id="landmarks-fix-what-discovery-missed"></a>ল্যান্ডমার্ক: ডিসকভারি যা মিস করেছে তা ঠিক করুন</h3>
+<p><strong>ল্যান্ডমার্ক দেখান</strong> এর পরে, তালিকাটি স্ক্রোল করুন এবং মানগুলি সঠিক করুন। ইঞ্জিন কখনও কখনও ছোট অঙ্কগুলি মিস করে (উদাহরণস্বরূপ ক্লাস্টারের নীচে ডানদিকে একটি ঘড়ি <strong>60</strong>)। এগুলি যোগ করতে বা ঠিক করতে <strong>সম্পাদনা OCR</strong> ​​ব্যবহার করুন যাতে গাড়ির পরিচয় নির্ভরযোগ্য থাকে৷</p>
+<p><img alt="ল্যান্ডমার্ক ডায়ালগ — পর্যালোচনা করুন এবং OCR সম্পাদনা করুন" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_10"><a id="typing-without-a-perfect-photo"></a> একটি নিখুঁত ছবি ছাড়া টাইপিং</h3>
+<p>আপনি এখনও একটি গাড়ি নির্বাচন করে অ্যাপটি ব্যবহার করতে পারেন এবং <strong>টাইপ</strong> ওডোমিটার, ভলিউম, এবং ফিল-এ খরচ — OCR প্রতিটি ক্ষেত্রের জন্য ঐচ্ছিক। গ্যালারি আমদানি রেফারেন্স ড্যাশ ছবির জন্য কাজ করে যখন আপনি অ্যাপ-মধ্যস্থ শুট করতে পছন্দ করেন না।</p>
+<p><strong>টিপ:</strong> স্প্রেডশীট সিঙ্ক করার পরে, গাড়ির সংজ্ঞাগুলি (ফসল, ল্যান্ডমার্ক) স্থানীয় ডাটাবেসে থাকে — সেগুলি ব্যবহার করার জন্য আপনাকে ভরাট করার জন্য যানবাহনগুলিকে পুনরায় খোলার দরকার নেই৷</p>
+<hr />
+<h2 id="-"><a id="backups-and-multi-device-sync"></a>ব্যাকআপ এবং মাল্টি-ডিভাইস সিঙ্ক</h2>
+<p>অ্যাপটি এমনভাবে তৈরি করা হয়েছে যাতে <strong>বেশ কয়েকটি ফোন বা ট্যাবলেট একই ফ্লিট ডেটা ভাগ করতে পারে</strong>, এবং তাই আপনি <strong>আপনার ডেটা এবং ফটোগুলির একটি অনুলিপি ডিভাইসের বাইরে রাখতে পারেন</strong>। এটি গন্তব্যগুলির সাথে করা হয় <strong>আপনি</strong> <strong>আপনার</strong> অ্যাকাউন্ট বা <strong>আপনার</strong> স্ব-হোস্ট করা সার্ভারের অধীনে কনফিগার করেন — কোনো কোম্পানি-চালিত "ভেহিক্যাল এক্সপেনস ক্লাউড" নয় যা অন্য লোকেরা দেখতে পারে।</p>
+<h3 id="_11"><a id="what-runs-where"></a>কি চলে কোথায়</h3>
+<table>
+<thead>
+<tr>
+<th>সদয়</th>
+<th>এটা কি সঞ্চয় করে</th>
+<th>সাধারণ ব্যবহার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>স্প্রেডশীট/টেবুলার সিঙ্ক</strong></td>
+<td>যানবাহন, জ্বালানি ভর্তি, খরচ (সারি এবং ট্যাব)</td>
+<td>মাল্টি-ডিভাইস মার্জ + স্ট্রাকচার্ড ব্যাকআপ</td>
+</tr>
+<tr>
+<td><strong>ফটো ব্যাকআপ</strong></td>
+<td>বাইনারি ছবি (ড্যাশ/পাম্প/রসিদ/রেফারেন্স ফটো)</td>
+<td>ফটো ব্যাকআপ + অনুপস্থিত ফাইল পুনরুদ্ধার</td>
+</tr>
+</tbody>
+</table>
+<p>আপনি প্রতিটি ধরণের <strong>একাধিক গন্তব্য</strong> কনফিগার করতে পারেন (প্রতি প্রকার নরম ক্যাপ)। ম্যানুয়াল <strong>এখনই সিঙ্ক করুন</strong> এবং <strong>ব্যাকগ্রাউন্ড</strong> কর্মীরা সক্রিয়গুলি চালান।</p>
+<h3 id="_12"><a id="offline-first"></a>অফলাইন প্রথমে</h3>
+<ul>
+<li>একটি ফিল-আপ, খরচ বা রসিদ যোগ করতে <strong>কোন নেটওয়ার্কের প্রয়োজন নেই। সবকিছু </strong>স্থানীয়ভাবে প্রথমে** সংরক্ষিত হয়।</li>
+<li>নেটওয়ার্ক উপলব্ধ হলে, সিঙ্ক এবং ফটো ব্যাকআপ <strong>ব্যাকগ্রাউন্ড টাস্ক</strong> হিসাবে চলে (আপনার সেট করা একটি সময়সূচীতে, এবং যখন আপনি <strong>এখনই সিঙ্ক করুন</strong> আলতো চাপুন)। ব্যর্থতাগুলি সেটিংস সারির নীচে লাল টেক্সট এবং অ্যাপ শিরোনাম বারে একটি <strong>!</strong> হিসাবে দেখায়৷</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a> শুধুমাত্র আপনার অ্যাকাউন্ট</h3>
+<p>সাইন-ইন এবং টোকেন আপনার চয়ন করা প্রদানকারীদের জন্য ডিভাইসে থাকে (Google, Microsoft, S3 কী, স্ব-হোস্ট করা URL, এবং আরও অনেক কিছু)। গন্তব্যগুলি <strong>ব্যবহারকারীর সম্পূর্ণ নিয়ন্ত্রণের অধীনে</strong> — আপনার Google অ্যাকাউন্ট, আপনার OneDrive, আপনার MinIO বালতি, আপনার EtherCalc হোস্ট, ইত্যাদি। শেয়ার্ড ব্যাকএন্ডের মাধ্যমে অন্য যানবাহন খরচ ব্যবহারকারীদের সাথে কিছুই ভাগ করা হয় না।</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>সমর্থিত লক্ষ্য — ডেটা (স্প্রেডশীট/টেবুলার)</h3>
+<p><strong>মেনু → সিঙ্কিং → স্প্রেডশীট সিঙ্ক</strong> এর অধীনে কনফিগার করা হয়েছে (সেটিংস সারাংশ সারি থেকেও পৌঁছানো যায়)। প্রথম-শ্রেণীর চয়নকারী বিকল্প:</p>
+<table>
+<thead>
+<tr>
+<th>লক্ষ্য</th>
+<th>নোট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>গুগল শীট</strong></td>
+<td>সাধারণ ডিফল্ট; যানবাহন, খরচ, এবং প্রতি যানবাহনের জ্বালানীর জন্য ট্যাব</td>
+</tr>
+<tr>
+<td><strong>এক্সেল</strong></td>
+<td>গ্রাফ / ওয়ানড্রাইভ-স্টাইল বাইন্ডিংয়ের মাধ্যমে মাইক্রোসফ্ট ওয়ার্কবুক</td>
+</tr>
+<tr>
+<td><strong>ইথারক্যালক</strong></td>
+<td>স্ব-হোস্টেড সহযোগী স্প্রেডশীট রুম</td>
+</tr>
+<tr>
+<td><strong>অন্যান্য →</strong> বাস্তবায়িত ব্যাকএন্ড</td>
+<td><strong>বেসরো</strong>, <strong>নোকোডিবি</strong>, <strong>এয়ারটেবল</strong>, <strong>পকেটবেস</strong>, <strong>সুপাবেস</strong>, <strong>ফায়ারবেস</strong>, <strong>জোহো শিট</strong></td>
+</tr>
+</tbody>
+</table>
+<p>বিলম্বিত / এখনও মাথাবিহীন নয় (অন্যান্যের অধীনে তালিকাভুক্ত কিন্তু সম্পূর্ণরূপে বাস্তবায়িত নয়): OnlyOffice, Collabora. এছাড়াও <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">স্ব-হোস্ট সূচক</a> দেখুন।</p>
+<p>CSV <strong>এক্সপোর্ট/আমদানি</strong> (একই ট্যাব লেআউটের জিপ) সেটিংস থেকে পোর্টেবল ব্যাকআপ হিসেবে পাওয়া যায়, লাইভ সিঙ্ক থেকে স্বাধীন।</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>সমর্থিত লক্ষ্য — ফটো (ছবির ব্যাকআপ)</h3>
+<p><strong>মেনু → সিঙ্কিং → ফটো ব্যাকআপ</strong> এর অধীনে কনফিগার করা হয়েছে (সেটিংস সারাংশ সারি থেকেও):</p>
+<table>
+<thead>
+<tr>
+<th>লক্ষ্য</th>
+<th>নোট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>গুগল ড্রাইভ</strong></td>
+<td>আপনি যে ফোল্ডারটি বেছে নিয়েছেন (ব্রউজ বা পেস্ট URL)</td>
+</tr>
+<tr>
+<td><strong>ওয়ানড্রাইভ</strong></td>
+<td>মাইক্রোসফট অ্যাকাউন্ট + পাথ উপসর্গ</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, এবং অন্যান্য S3-সামঞ্জস্যপূর্ণ শেষ পয়েন্ট</td>
+</tr>
+<tr>
+<td><strong>অন্যান্য</strong></td>
+<td>rclone-ব্যাকড স্টোরেজ (যেমন WebDAV, SFTP, এবং অন্যান্য কিউরেটেড রিমোট ইন-অ্যাপ পিকারে উপলব্ধ)</td>
+</tr>
+</tbody>
+</table>
+<p>স্ব-হোস্ট করা ফটো এবং ট্যাবুলার লক্ষ্যগুলির জন্য চিটশিট সেটআপ করুন: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">সেলফ-হোস্ট ইনডেক্স</a>।</p>
+<h3 id="-_1"><a id="multi-device-behavior-short"></a>মাল্টি-ডিভাইস আচরণ (সংক্ষিপ্ত)</h3>
+<ul>
+<li><strong>আপডেট করা</strong> টাইমস্ট্যাম্পগুলিতে <strong>শেষ-লেখা-জিত</strong> সহ <strong>সিঙ্ক আইডি</strong> দ্বারা সারিগুলি একত্রিত হয়।</li>
+<li>মুছে ফেলা নরম; অন্য ডিভাইসে একটি নতুন সম্পাদনা একটি সারি পুনরুদ্ধার করতে পারে।</li>
+<li>দুটি ডিভাইসে <strong>একই ফিল দুইবার</strong> প্রবেশ করালে <strong>দুটি সারি</strong> তৈরি হয় — আপনি যখন লক্ষ্য করবেন তখন অতিরিক্ত মুছে ফেলুন।</li>
+<li>আরও বিশদ: <a href="#sync-behavior-notes">সিঙ্ক আচরণ নোট</a> এবং <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>।</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a> উদাহরণ: Google পত্রক যোগ করুন (ডেটা)</h3>
+<ol>
+<li><strong>মেনু → সিঙ্কিং → স্প্রেডশীট সিঙ্ক</strong> (বা সেটিংস → স্প্রেডশীট সিঙ্ক)।</li>
+</ol>
+<p><img alt="স্প্রেডশীট সিঙ্ক তালিকা" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>স্প্রেডশীট গন্তব্য যোগ করুন</strong> আলতো চাপুন।</li>
+</ol>
+<p><img alt="প্রোভাইডার পিকার" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>গুগল শীট</strong> বেছে নিন।</li>
+</ol>
+<p><img alt="গুগল শিট ফর্ম" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google দিয়ে সাইন ইন করুন</strong> একবার — সেই সাইন-ইন আপনাকে ব্রাউজ করতেও দেয়। প্রদর্শনের নাম → একটি <strong>শীট URL</strong> পেস্ট করুন (এখনও বৈধ) অথবা <strong>🔍</strong> ব্রাউজ করুন। ব্রাউজ <strong>সব এবং ভাগ করা</strong> এ খোলে যাতে আপনি একটি বিদ্যমান স্প্রেডশীট বাছাই করতে পারেন যা আপনার মালিকানাধীন বা আপনার সাথে ভাগ করা হয়েছে৷ তারপর সময়সূচী বিকল্প → সক্ষম → সংরক্ষণ করুন.</li>
+<li><strong>এখনই সিঙ্ক করুন</strong> একবার ট্যাব তৈরি/আপডেট করতে: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>।</li>
+</ol>
+<h3 id="_16"><a id="example-add-google-drive-photos"></a> উদাহরণ: গুগল ড্রাইভ যোগ করুন (ফটো)</h3>
+<ol>
+<li><strong>মেনু → সিঙ্কিং → ফটো ব্যাকআপ</strong> (বা সেটিংস → ফটো ব্যাকআপ)।</li>
+</ol>
+<p><img alt="ফটো ব্যাকআপ তালিকা" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>ফটো গন্তব্য যোগ করুন</strong> আলতো চাপুন।</li>
+</ol>
+<p><img alt="ফটো প্রদানকারী পিকার" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google ড্রাইভ</strong> চয়ন করুন।</li>
+</ol>
+<p><img alt="গুগল ড্রাইভ ফর্ম" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (ড্রাইভ) দিয়ে সাইন ইন করুন</strong> → ঐচ্ছিক ফোল্ডার URL/ব্রাউজ করুন → সক্ষম করুন → সংরক্ষণ করুন → <strong>এখনই সিঙ্ক করুন</strong>।</li>
+</ol>
+<p>ম্যানুয়াল <strong>এখনই সিঙ্ক করুন</strong> ফটোগুলির জন্য একটি সম্পূর্ণ পাস; ব্যাকগ্রাউন্ড ব্যাকআপ সাধারণত <strong>শুধুমাত্র</strong> আপলোডগুলি একটি সময়সূচীতে প্রক্রিয়া করে।</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a> সিঙ্ক আচরণ নোট</h3>
+<ul>
+<li>অ্যাপ আপগ্রেড করার পরে আপনি সংক্ষেপে দেখতে পাবেন <strong>"আপগ্রেডের পরে ডেটাবেস আপডেট হচ্ছে..."</strong> (স্থানীয় সিঙ্ক-আইডি ব্যাকফিল)।</li>
+<li>যদি একটি সিঙ্ক বাধাপ্রাপ্ত হয়, পরবর্তী <strong>সফল</strong> সিঙ্ক রিমোট ট্যাবগুলিকে পুনরায় মার্জ করে এবং মেরামত করে।</li>
+<li>ব্যর্থতা: অ্যাপ বারে সিঙ্কিং কার্ড + <strong>!</strong>-এ লাল সারাংশ।</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>ফিল (জ্বালানি)</h2>
+<p>আপনি অ্যাপটি খুললে এটিই <strong>হোম স্ক্রিন</strong>।</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a> যানবাহন নির্বাচন (সাধারণত স্বয়ংক্রিয়)</h3>
+<p>আপনাকে প্রথমে যানবাহন বাছাই করার প্রয়োজন নেই। যানবাহনগুলির পরিচালনায় <strong>ল্যান্ডমার্ক</strong> সেট আপ করা থাকলে, আপনি ওডোমিটার ক্যাপচার করার পরে ড্যাশ চিত্র থেকে <strong>কোন যানবাহনটি স্বয়ংক্রিয়ভাবে সনাক্ত করে</strong> পূরণ করুন৷ প্রয়োজনে ওভাররাইড করার জন্য আপনি এখনও <strong>গাড়ি</strong> ড্রপডাউন খুলতে পারেন।</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a> ওডোমিটারের দিকে লক্ষ্য করুন</h3>
+<p>ওডোমিটার মোডে থাকুন এবং ক্লাস্টার ফ্রেম করুন। নির্দেশনা: <em>ওডোমিটারে লক্ষ্য করুন। ক্যাপচার করতে শাটারে আলতো চাপুন।</em></p>
+<p><img alt="পূর্ণ করুন — ওডোমিটারে লাইভ ক্যামেরা (প্রিভিউতে ড্যাশ চিত্রের উদাহরণ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>ওডোমিটার শাটার পরে</h3>
+<p>OCR <strong>Odo</strong> পূরণ করে এবং ল্যান্ডমার্ক থেকে গাড়ির সাথে মিল করার চেষ্টা করে (প্রয়োজন হলে উভয়ের পর্যালোচনা করুন)। মূল বোতামটি পুনরায় শ্যুট করার জন্য <strong>পুনরায় চেষ্টা করুন</strong> হয়ে যায়। নির্দেশ পাঠের সংক্ষিপ্ত বিবরণ.</p>
+<p><img alt="ফিল — ওডোমিটার ওসিআর ফলাফল" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>পাম্প মোড (খরচ এবং ভলিউম)</h3>
+<ol>
+<li>পাম্প মোডে স্যুইচ করতে <strong>↕</strong> আলতো চাপুন: <em>পাম্প ডিসপ্লেতে লক্ষ্য করুন (খরচ/ভলিউম)। শাটারে ট্যাপ করুন।</em></li>
+<li>পাম্পের মোট সংখ্যা ক্যাপচার করুন। খরচ এবং ভলিউম ক্ষেত্র পূরণ; <strong>↔</strong> ব্যবহার করুন যদি সেগুলি অদলবদল করা হয়।</li>
+<li>প্রয়োজনে মুদ্রা বা <strong>G/L</strong> ট্যাপ করুন, তারপর <strong>সংরক্ষণ করুন</strong> (ডিস্ক)। খালি ক্ষেত্রগুলি একটি <strong>আংশিক পূরণ</strong> করে (এখনও অনুমোদিত)।</li>
+</ol>
+<p><img alt="পূর্ণ করুন — পাম্প প্রিভিউ / মোট (প্রিভিউতে পাম্পের ছবি উদাহরণ)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>আপনি পরবর্তী স্টপের জন্য Fill এ থাকুন (সংরক্ষণের পরে ক্ষেত্রগুলি পরিষ্কার করুন)। সম্পূর্ণরূপে <strong>অফলাইনে</strong> কাজ করুন; কনফিগার করা হলে সিঙ্ক পরে ব্যাকগ্রাউন্ডে চলে।</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>ম্যানুয়াল এন্ট্রি (কোন ক্যামেরা নেই / খারাপ OCR)</h3>
+<ol>
+<li><strong>ওডো</strong>, <strong>কস্ট</strong>, বা <strong>ভলিউম</strong> ট্যাপ করুন এবং মান টাইপ করুন (প্রতিকৃতি সিস্টেম কীবোর্ড ব্যবহার করে; ল্যান্ডস্কেপ একটি অন-স্ক্রীন কীপ্যাড ব্যবহার করে)।</li>
+<li>স্বয়ংক্রিয় সনাক্তকরণ চালু না হলে <strong>যানবাহন</strong> চয়ন করুন বা নিশ্চিত করুন।</li>
+<li>উপরের মত সংরক্ষণ করুন।</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>মোড এবং সীমানা</h3>
+<ul>
+<li>গাড়ির চারপাশে <strong>সবুজ সীমানা</strong>+ওডো → ক্যাপচারিং/এডিটিং ওডোমিটার।</li>
+<li><strong>সবুজ বর্ডার</strong> খরচ+ভলিউম → পাম্প মোডের চারপাশে।</li>
+<li><strong>সংরক্ষণ</strong> অক্ষম থাকে যতক্ষণ না একটি গাড়ি নির্বাচন করা হয় এবং অন্তত একটি ওডো/কস্ট/ভলিউমের ডেটা থাকে এবং OCR এখনও চালু না হয়।</li>
+</ul>
+<p>অন-স্ক্রীন টিপ (নির্দেশ লাইনের নীচে): <em>শাটার = ক্যাপচার · ডিস্ক = সংরক্ষণ · ↕ = ওডো/পাম্প মোড · ↔ = অদলবদল খরচ/ভলিউম।</em></p>
+<hr />
+<h2 id="_24"><a id="expenses"></a> খরচ</h2>
+<h3 id="_25"><a id="new-expense"></a>নতুন খরচ</h3>
+<p>মেনু → <strong>নতুন খরচ</strong>।</p>
+<p><img alt="নতুন খরচের ফর্ম এবং ক্যামেরা নিয়ন্ত্রণ (ক্যামেরা ব্যান্ডে ড্যাশ ছবি খালি থাকলে উদাহরণ)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>সংরক্ষণ করুন</strong> (ডিস্ক), <strong>শাটার</strong> (রসিদের ছবি), অথবা <strong>গ্যালারি</strong> (ছবি বাছুন)।</li>
+<li><strong>তারিখ</strong>, <strong>যানবাহন</strong>, <strong>বিক্রেতা</strong>, <strong>বিবরণ</strong>, <strong>অ্যামাউন্ট</strong> (মুদ্রার প্রতীক ট্যাপযোগ্য), <strong>বিভাগ</strong>, ঐচ্ছিক <strong>ওডোমিটার</strong> পূরণ করুন।</li>
+<li>বহু-পৃষ্ঠার রসিদ: অতিরিক্ত পৃষ্ঠাগুলি ক্যাপচার করুন যদি UI পেজিং অফার করে (পৃষ্ঠা 0 প্রাথমিক রসিদ)।</li>
+<li><strong>সংরক্ষণ করুন</strong> সংরক্ষণ করুন (স্থানীয় প্রথমে; কনফিগার করা হলে পটভূমিতে ফটো ব্যাকআপ এবং স্প্রেডশীট সিঙ্ক হয়)।</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a> ব্যয় তালিকা</h3>
+<p>মেনু → <strong>প্রতিবেদন</strong> → <strong>ব্যয়ের তালিকা</strong> — অতীতের অ-জ্বালানি খরচ ব্রাউজ করুন; সম্পাদনা করতে একটি আইটেম খুলুন।</p>
+<p><img alt="ব্যয়ের তালিকা" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a> সম্পাদনা ব্যয়</h3>
+<p>তালিকা থেকে একটি সারি খুলুন। সঠিক বিক্রেতা, পরিমাণ, বিভাগ, যানবাহন এবং বিবরণ। যদি রসিদটি শুধুমাত্র ফটো ব্যাকআপে থাকে (কোন পঠনযোগ্য স্থানীয় ফাইল নেই), দেখানো হলে <strong>আর্কাইভ থেকে ছবি আনুন</strong> ব্যবহার করুন (কনফিগার করা ফটো গন্তব্য জুড়ে কাজ করে)।</p>
+<p><img alt="সম্পাদনা ব্যয়" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a> ট্রিপ শুরু করুন</h2>
+<p>মেনু → <strong>যাত্রা শুরু করুন</strong> (ড্রয়ার পূরণ করার পরে)। ওডোমিটার ক্যাপচার করুন বা এন্টার করুন, ট্রিপ টাইপ বেছে নিন, <strong>ডিস্ক</strong> আইকন দিয়ে সেভ করুন। <strong>স্টপ</strong> হল ব্যক্তিগত জন্য একটি শর্টকাট এখন অনুষ্ঠিত GPS অবস্থানে। কন্ট্রোল রিমাইন্ডারের জন্য <strong>ⓘ</strong> ব্যবহার করুন।</p>
+<p><img alt="ভ্রমণ শুরু করুন" src="../images/start-trip.jpg" /></p>
+<p>ট্রিপ স্টার্ট <strong>ট্রিপ টাইপ</strong> সহ জ্বালানী সারি হিসাবে সংরক্ষণ করা হয় (সাধারণ ফিল নয়)। এগুলি <strong>রিপোর্ট → ট্রিপ মাইলস</strong> এর অধীনে প্রদর্শিত হয়, জ্বালানী ইতিহাসের অধীনে নয়।</p>
+<hr />
+<h2 id="_29"><a id="reports"></a> প্রতিবেদন</h2>
+<p>মেনু → <strong>রিপোর্ট</strong> প্রোডাক্ট হাব খোলে (সর্বকালীন সারাংশ + ক্যাটালগ কার্ড)। এটিই একমাত্র পণ্যের প্রতিবেদনের সারফেস — কোন আলাদা "রিপোর্ট এবং চার্ট" ড্রয়ার আইটেম নেই।</p>
+<p><img alt="রিপোর্ট হাব" src="../images/06-reports.jpg" /></p>
+<p>গাড়ির মোড (<strong>সমস্ত / প্রতিটি / একক</strong>), পিরিয়ড ফিল্টার, চার্ট এবং শেয়ার (<strong>TEXT / CSV / PDF</strong>) এর জন্য একটি কার্ড খুলুন। রিপোর্ট শিশুদের শীর্ষ বার: <strong>☰ + ←</strong> (এবং <strong>ⓘ</strong> নিবন্ধিত হলে)।</p>
+<h3 id="_30"><a id="time-based-reports"></a>সময় ভিত্তিক প্রতিবেদন</h3>
+<p>প্রধান চার্ট কার্ড। ঐচ্ছিক মেট্রিক্স (mpg, ভলিউম/দূরত্ব যেমন G/mi, ইউনিট মূল্য যেমন $/G, খরচ/দূরত্ব, মাসিক $, ট্রিপ মাইল, প্রকার অনুসারে ট্রিপ) <strong>মসৃণ</strong> বিন এবং <strong>স্বাধীন Y স্কেল</strong> সহ (বামে অর্থনীতি; অর্থ এবং ডানদিকে ট্রিপ পরিবার)।</p>
+<p><img alt="সময় ভিত্তিক প্রতিবেদন" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="সময় ভিত্তিক প্রতিবেদন — স্ক্রোল করা মেট্রিক্স" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>অর্থনীতির গণিতের বিবরণ: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>।</p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>ফিল ইতিহাস বনাম জ্বালানির ইতিহাস</h3>
+<ul>
+<li><strong>রিপোর্ট → ফিল হিস্ট্রি</strong> — রিপোর্ট ফিল্টারগুলির জন্য কালানুক্রমিক ফিল (<strong>শুধুমাত্র ফিল</strong>; কোন ট্রিপ শুরু হয় না)।</li>
+</ul>
+<p><img alt="ইতিহাসের প্রতিবেদন পূরণ করুন" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>জ্বালানির ইতিহাস</strong> (যদি আপনার বিল্ডের নেভিগেশনে উপস্থিত থাকে) — প্রতি যানবাহন ফিল ইনভেন্টরি, এছাড়াও শুধুমাত্র পূরণ করে; সম্পাদনা করতে একটি সারিতে আলতো চাপুন।</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a>ট্রিপ মাইল</h3>
+<p><strong>রিপোর্ট → ট্রিপ মাইলস</strong> — ধরন, চার্ট এবং একটি কালানুক্রমিক <strong>ট্রিপ শুরু/সেগমেন্ট তালিকা</strong> অনুসারে মাইল। সেই সারির জন্য <strong>সম্পাদনা পূরণ</strong> খুলতে একটি আসল শুরুতে ট্যাপ করুন।</p>
+<p><img alt="ট্রিপ মাইলস" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>সম্পাদনা পূরণ করুন</h3>
+<p>ফিল হিস্ট্রি, ফুয়েল হিস্ট্রি, বা ট্রিপ মাইলস থেকে একটি ফিল খুলুন। লেআউট: যানবাহন এবং ওডোমিটার, <strong>মূল্যের আগে মুদ্রা</strong>, ভলিউম, নোট। সারিটি ট্রিপ শুরু হলেই ট্রিপের ধরন দেখা যায়। অবস্থানের একটি সারাংশ এবং <strong>অবস্থানের বিবরণ</strong> রয়েছে। ক্লাউড পরিচয় সহ স্থানীয় ফটো অনুপস্থিত: <strong>আর্কাইভ থেকে ছবি আনুন</strong>।</p>
+<p><img alt="সম্পাদনা পূরণ করুন — স্থানীয় ফটো অনুপস্থিত হলে সংরক্ষণাগার থেকে আনুন" src="../images/fuel-edit.jpg" /></p>
+<p>অন্যান্য ক্যাটালগ কার্ডের মধ্যে রয়েছে বিভাগ অনুযায়ী খরচ, গাড়ির সারাংশ এবং খরচের তালিকা।</p>
+<p>টাকা সেট করার সময় প্রতিটি সারির মুদ্রা ব্যবহার করে। মিশ্র-মুদ্রার মোট <strong>প্রতি-মুদ্রার সাবটোটাল</strong> দেখায় (কোন নীরব FX রূপান্তর নেই)।</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a> সিঙ্ক করা হচ্ছে</h2>
+<p>মেনু → <strong>সিঙ্কিং</strong> হল স্প্রেডশীট এবং ছবির গন্তব্যের হাব (কেবল সেটিংসের অধীনে নয়)।</p>
+<p><img alt="সিঙ্কিং হাব" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>সংক্ষিপ্ত স্থিতি সহ <strong>স্প্রেডশীট সিঙ্ক</strong> এবং <strong>ফটো ব্যাকআপ</strong> এর জন্য কার্ড, এই ধরণের জন্য <strong>সিঙ্ক</strong> এবং গন্তব্য তালিকায় <strong>›</strong>।</li>
+<li><strong>টেস্ট কানেকশন</strong> এবং <strong>এখনই সিঙ্ক করুন (এই গন্তব্য)</strong> / সমস্ত কনফিগার করার জন্য একটি গন্তব্য খুলুন।</li>
+<li>ব্যর্থতা <strong>বিশদ বিবরণ</strong> এবং লাল <strong>!</strong> এখানে টাইটেল বারে ল্যান্ড করুন।</li>
+<li>ধাপে ধাপে Google পত্রক এবং ড্রাইভ সেটআপ: <a href="#backups-and-multi-device-sync">ব্যাকআপ এবং মাল্টি-ডিভাইস সিঙ্ক</a>।</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>সেটিংস (স্থানীয় পছন্দ)</h2>
+<p>মেনু → <strong>সেটিংস</strong>।</p>
+<p><img alt="সেটিংস" src="../images/07-settings.jpg" /></p>
+<p><img alt="আরো সেটিংস (স্ক্রোল করা)" src="../images/07b-settings-more.jpg" /></p>
+<p>গন্তব্যের জন্য, <strong>মেনু → সিঙ্ক</strong> পছন্দ করুন। সেটিংস এখনও সারাংশের সারিগুলি দেখাতে পারে যা একই তালিকাগুলি খোলে৷</p>
+<h3 id="_36"><a id="local-preferences-common"></a>স্থানীয় পছন্দ (সাধারণ)</h3>
+<ul>
+<li><strong>জ্বালানি রসিদ ফটো সংরক্ষণ করুন</strong> / <strong>ব্যয় ফটো স্থানীয়ভাবে সংরক্ষণ করুন</strong> — ডিভাইসে ছবি রাখুন (ফটোর অনুমতির অনুরোধ করতে পারে)।</li>
+<li><strong>শাটার সাউন্ড চালান</strong></li>
+<li><strong>মুদ্রা</strong> / <strong>ভলিউম ইউনিট</strong> — অ্যাপ ডিফল্ট (সিস্টেম বা স্পষ্ট)। বিদ্যমান জ্বালানী ডেটা সহ ভলিউম ইউনিট পরিবর্তন করা একটি রূপান্তর ডায়ালগ অফার করতে পারে।</li>
+<li><strong>ডার্ক মোড</strong></li>
+<li><strong>সেটআপ টিপস</strong> — প্রথম-চালিত যানবাহন / সিঙ্ক টিউটোরিয়ালগুলি পুনরায় খুলুন।</li>
+<li><strong>ডিবাগ ফিল</strong> / <strong>পরীক্ষামূলক স্ক্রিনগুলি দেখান (dev)</strong> — উন্নত; দৈনন্দিন ব্যবহারের জন্য ছেড়ে দিন। পরীক্ষার পর্দা এখানে নথিভুক্ত করা হয় না.</li>
+</ul>
+<p>CSV <strong>রপ্তানি/আমদানি</strong> (যানবাহন / খরচ / জ্বালানী ট্যাবের জিপ) বর্তমান বিল্ড দ্বারা অফার করা হলে সেটিংস থেকে পাওয়া যায়।</p>
+<hr />
+<h2 id="_37"><a id="help--about"></a> সাহায্য এবং সম্পর্কে</h2>
+<p><img alt="সহায়তা" src="../images/14-help.jpg" /></p>
+<p><img alt="প্রায়" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>সহায়তা</strong> — ডিভাইসে দ্রুত শুরু, সেটআপ টিউটোরিয়াল, এই ম্যানুয়াল, স্ব-হোস্ট সেটআপ সূচকের লিঙ্ক।</li>
+<li><strong>সম্পর্কে</strong> — সংস্করণ, লাইসেন্স, গিটহাব, এই ম্যানুয়াল (বান্ডেল অফলাইন + অনলাইন HTML প্রকাশিত হলে)।</li>
+</ul>
+<hr />
+<h2 id="_38"><a id="related-docs"></a> সম্পর্কিত ডক্স</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — ছোট দৈনন্দিন নির্দেশিকা</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — স্ব-হোস্ট করা ফটো/টেবুলার সেটআপ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — মার্জ, রিকভারি, ডুপ্লিকেট</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — অর্থনীতির মেট্রিক্সের বিশদ বিবরণ</li>
+</ul>
+</body>
+</html>

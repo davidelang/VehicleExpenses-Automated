@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>მანქანის ხარჯები ავტომატიზირებული — მომხმარებლის სახელმძღვანელო</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>მანქანის ხარჯები ავტომატიზირებული — მომხმარებლის სახელმძღვანელო</h1>
+<blockquote>
+<p><strong>წყაროს რედაქტირება (Markdown).</strong> ბრაუზერები და აპს-შიდა მკითხველი ხსნის <strong>გამოსახულ HTML</strong>:<br />
+- ვებ: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (რეგენერაცია <code>./scripts/render-user-manual.sh</code>-ით)<br />
+- აპლიკაცია: დახმარება / შესახებ → სრული სახელმძღვანელო (შეფუთული HTML + ეკრანის ანაბეჭდები)</p>
+<p>არ მიუთითოთ საბოლოო მომხმარებლები დაუმუშავებელ <code>.md</code> URL-ებზე — ბრაუზერები აჩვენებენ მხოლოდ მარტივ ტექსტს.</p>
+</blockquote>
+<p>კამერის პირველი თვალყურის დევნება საწვავის შევსებისა და მანქანის ხარჯებისთვის, არჩევითი მრავალმოწყობილობის სინქრონიზაციისა და სარეზერვო <strong>თქვენი</strong> ღრუბლოვანი ანგარიშების ქვეშ.</p>
+<p>ეს არის <strong>სრული სახელმძღვანელო ** (ეკრანის ანაბეჭდები + ყოველი ნაბიჯი). ტელეფონში </strong>მენიუ → დახმარება** არის უფრო მოკლე სახელმძღვანელო.</p>
+<p><strong>აქ არ არის დაფარული:</strong> ძველი სურათების იმპორტი, გასწორების ექსპერიმენტი და ტუმბოს ექსპერიმენტი (დეველოპერი / მოწინავე ხელსაწყოები).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>სარჩევი</h2>
+<ol>
+<li>[რა გჭირდებათ] (#what-you-need)</li>
+<li><a href="#icons-at-a-glance">ხატები ერთი შეხედვით</a></li>
+<li><a href="#open-the-menu">გახსენით მენიუ</a></li>
+<li>[პირველად დაყენება: მანქანების მართვა] (#first-time-setup-manage-vehicles)</li>
+<li>[სარეზერვო ასლები და მრავალმოწყობილობის სინქრონიზაცია] (#backups-and-multi-device-sync)</li>
+<li><a href="#fill-up-fuel">შევსება (საწვავი)</a></li>
+<li><a href="#start-trip">მოგზაურობის დაწყება</a></li>
+<li><a href="#expenses">ხარჯები</a></li>
+<li><a href="#reports">ანგარიშები</a></li>
+<li>[პარამეტრები (ადგილობრივი პრეფერენციები)] (#settings-local-preferences)</li>
+<li><a href="#syncing">სინქრონიზაცია</a></li>
+<li><a href="#help--about">დახმარება და შესახებ</a></li>
+<li><a href="#related-docs">დაკავშირებული დოკუმენტები</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>რაც გჭირდებათ</h2>
+<ul>
+<li>Android ტელეფონი ან ტაბლეტი.</li>
+<li>საუკეთესო OCR-ისთვის: თქვენი <strong>დაფის ოდომეტრი</strong> და <strong>ტუმბოს ჯამების მკაფიო ხედი</strong> (ან აკრიფეთ ნომრები ხელით).</li>
+<li>არასავალდებულო: ანგარიშები <strong>თქვენ აკონტროლებთ</strong> ელცხრილის მონაცემების და/ან ფოტოების სარეზერვო ასლის შესანახად (იხ. <a href="#backups-and-multi-device-sync">სარეზერვო ასლები და მრავალ მოწყობილობათა სინქრონიზაცია</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>ხატები ერთი შეხედვით</h2>
+<p>ისინი გამოჩნდება მთავარ ეკრანებზე. მათი ცოდნა ბევრ ნადირობას დაზოგავს.</p>
+<table>
+<thead>
+<tr>
+<th>სად</th>
+<th>ხატულა / კონტროლი</th>
+<th>რას აკეთებს</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ზედა ბარი</td>
+<td>**☰ მენიუ ** (ჰამბურგერი)</td>
+<td>ხსნის ნავიგაციის უჯრას</td>
+</tr>
+<tr>
+<td>ზედა ბარი</td>
+<td><strong>ⓘ</strong> (გვერდის დახმარება)</td>
+<td>მოკლე დახმარება <strong>მიმდინარე</strong> გვერდისთვის (მენიუსთან, როცა ხელმისაწვდომია)</td>
+</tr>
+<tr>
+<td>ზედა ბარი</td>
+<td><strong><code>?N</code></strong> (ყვითელი)</td>
+<td>იმპორტის განხილვის მომლოდინე კითხვები — იხსნება იმპორტის განხილვა</td>
+</tr>
+<tr>
+<td>ზედა ბარი</td>
+<td><strong>*!</strong> (წითელი)</td>
+<td>ელცხრილის ან ფოტოს დანიშნულების ადგილი ახლახან ვერ მოხერხდა — გახსენით <strong>სინქრონიზაცია</strong> გამოსასწორებლად</td>
+</tr>
+<tr>
+<td>ზედა ბარი</td>
+<td><strong>☰ + ←</strong></td>
+<td>ბავშვების მოხსენება და ხარჯების სიის ჩვენება <strong>მენიუ და უკან</strong> ერთად; მოხსენებების ცენტრი არის მხოლოდ მენიუ</td>
+</tr>
+<tr>
+<td>პარამეტრები / საწვავის რედაქტირება</td>
+<td><strong>←</strong></td>
+<td>უკან (პარამეტრების ცხრილი/ფოტო და საწვავის რედაქტირება დარჩება უკან ფოკუსირებული)</td>
+</tr>
+<tr>
+<td>შევსება</td>
+<td><strong>თეთრი წრე</strong> (ჩამკეტი)</td>
+<td>გადაიღეთ ოდომეტრი ან ტუმბოს ჩვენება OCR-ისთვის</td>
+</tr>
+<tr>
+<td>შევსება</td>
+<td>**დისკი / შენახვა **</td>
+<td>შეინახეთ შევსება (საჭიროა მანქანა და მინიმუმ ერთი odo / მოცულობა / ღირებულება)</td>
+</tr>
+<tr>
+<td>შევსება</td>
+<td><strong>↕ ისრები</strong> (რეჟის გადამრთველი)</td>
+<td>გადართეთ <strong>ოდომეტრის რეჟიმი ** vs </strong>ტუმბოს (ღირებულება/მოცულობის) რეჟიმი **. მწვანე საზღვარი ხაზს უსვამს აქტიურ ველის ჯგუფს</td>
+</tr>
+<tr>
+<td>შევსება</td>
+<td><strong>↔ ისრები</strong> (ღირებულებასა და მოცულობას შორის)</td>
+<td>შეცვალეთ ღირებულება და მოცულობა, თუ OCR მოათავსეთ არასწორ ველებში</td>
+</tr>
+<tr>
+<td>შევსება</td>
+<td>** მასშტაბირება 1x / …**</td>
+<td>კამერის მასშტაბირების კოეფიციენტები, როდესაც ობიექტივი მხარს უჭერს მათ</td>
+</tr>
+<tr>
+<td>შევსება (დაჭერის შემდეგ)</td>
+<td><strong>განახლება</strong> მთავარ ღილაკზე</td>
+<td>გააუქმეთ გადახედვა და დაუბრუნდით პირდაპირ კამერას</td>
+</tr>
+<tr>
+<td>შევსება (დამუშავებისას)</td>
+<td><strong>X</strong> მთავარ ღილაკზე</td>
+<td>მიმდინარე გადაღების გაუქმება/OCR</td>
+</tr>
+<tr>
+<td>ხარჯი</td>
+<td><strong>შენახვა</strong></td>
+<td>დაზოგე ხარჯი</td>
+</tr>
+<tr>
+<td>ხარჯი</td>
+<td><strong>ჩამკეტის წრე</strong></td>
+<td>გადაიღეთ ქვითრის ფოტო</td>
+</tr>
+<tr>
+<td>ხარჯი</td>
+<td><strong>გალერეა</strong></td>
+<td>აირჩიე ქვითრის სურათი ბიბლიოთეკიდან</td>
+</tr>
+<tr>
+<td>ხარჯი</td>
+<td>** ხელახლა აღება **</td>
+<td>წაშალეთ მიმდინარე ქვითრის ფოტო და გადაიღეთ ხელახლა</td>
+</tr>
+<tr>
+<td>ხარჯი / მანქანების მართვა</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>გაადიდეთ ფოტო გადახედვისას</td>
+</tr>
+<tr>
+<td>ღირშესანიშნაობების დიალოგი</td>
+<td>** რედაქტირება OCR **</td>
+<td>შეასწორეთ ან დაამატეთ საეტაპო ტექსტი, რომელიც ძრავებმა გამოტოვეს</td>
+</tr>
+<tr>
+<td>ცხრილი / ფოტო ფორმები</td>
+<td><strong>🔍 ძიება</strong></td>
+<td>დაათვალიერეთ Google Drive ფურცლის ან საქაღალდის (შესვლის შემდეგ)</td>
+</tr>
+</tbody>
+</table>
+<p>ვალუტის სიმბოლოები ღირებულების ველებზე და <strong>G/L</strong> მოცულობის ველებზე შეიძლება შეხება: გახსენით პატარა მენიუ, რომ შეცვალოთ ვალუტა ან გალონები ლიტრებთან ამ ჩანაწერისთვის.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>გახსენით მენიუ</h2>
+<ol>
+<li>შეეხეთ <strong>☰</strong> ზედა მარცხენა მხარეს.</li>
+<li>აირჩიეთ გვერდი.</li>
+</ol>
+<p><img alt="ნავიგაციის უჯრა" src="../images/01-drawer.jpg" /></p>
+<p><strong>მთავარი უჯრა:</strong> შევსება · მოგზაურობის დაწყება · მანქანების მართვა · ახალი ხარჯები · <strong>ანგარიშები</strong> · პარამეტრები · სინქრონიზაცია · დახმარება · შესახებ.</p>
+<p><strong>ექსპერიმენტის უჯრა</strong> (პარამეტრები → ექსპერიმენტის ეკრანების ჩვენება): გასწორების ექსპერიმენტი · ტუმბოს ექსპერიმენტი · ** ძველი სურათების იმპორტი**.</p>
+<p><strong>ანგარიშების ცენტრის მეშვეობით (არა მთავარი უჯრა):</strong> ხარჯების სია · შეავსეთ ისტორია.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>პირველად დაყენება: მანქანების მართვა</h2>
+<p>OCR და <strong>მანქანის ავტომატური შესატყვისი</strong> საუკეთესოდ მუშაობს მას შემდეგ, რაც თითოეულ მანქანას დაარეგისტრირებთ <strong>საცნობარო დაფის ფოტოთი</strong>, გაუშვით <strong>Discovery</strong>, დააყენეთ ოდომეტრის ამოღება პადლის თესლიდან და შეინახავთ ღირშესანიშნაობებს ამ ტირესთვის.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>გახსენით სატრანსპორტო საშუალებების მართვა</h3>
+<p>მენიუ → <strong>სატრანსპორტო საშუალებების მართვა</strong>. აირჩიეთ მანქანა (ან ** ახალი ავტომობილის დამატება **).</p>
+<p><img alt="სატრანსპორტო საშუალებების მართვა საცნობარო ტირე, ნათესები და აღმოჩენები" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>დაამატეთ ან შეცვალეთ მანქანა</h3>
+<ol>
+<li>გახსენით <strong>Vehicle</strong> ჩამოსაშლელი მენიუ → აირჩიეთ მანქანა ან <strong>ახალი ავტომობილის დამატება</strong>.</li>
+<li>გადაიღეთ ან აირჩიეთ მკაფიო <strong>საცნობარო ტირე ფოტო</strong> (ინსტრუმენტების სრული ჯგუფი, კარგად განათებული, ტელეფონი დაახლოებით კვადრატში). გამოიყენეთ <strong>ფოტოს გადაღება</strong> ან <strong>გალერეა</strong>.</li>
+<li>შეეხეთ <strong>Run Discovery</strong> — პანელის ამოცნობა ათავსებს ყვითელ <strong>თესლებს</strong> ფოტოზე (ღირშესანიშნაობებში გამოიყენება იგივე <code>"ML Kit"</code> JSON, როგორც ადრე).</li>
+<li>შეეხეთ <strong>აირჩიეთ Odo</strong>, შეეხეთ თესლს ციფრებზე, შეცვალეთ სახელურები, შემდეგ <strong>შენახვა</strong>.</li>
+<li><strong>Edit Odo</strong> არეგულირებს ყუთს, რომელიც უკვე არსებობს. <strong>Clear Odo</strong> შლის მას და ღილაკი წაიკითხავს <strong>Select Odo</strong>.</li>
+<li>მიმოხილვა <strong>აჩვენე ღირსშესანიშნაობები</strong>. გამოიყენეთ <strong>Edit OCR</strong> ​​არასწორი წაკითხვის გამოსასწორებლად ან <strong>დაამატეთ</strong> ტექსტი, რომელიც გამოტოვებულია.</li>
+<li>შეავსეთ <strong>მანქანის სახელი</strong> (აუცილებელია), პლუს მარკა/მოდელი/წელი/ფირფიტი, როგორც გსურთ.</li>
+<li>შეეხეთ <strong>მანქანის შექმნა</strong> ან <strong>ცვლილებების შენახვას</strong> (საჭიროა სახელი + საცნობარო ფოტო ახალი მანქანისთვის).</li>
+</ol>
+<p><img alt="მანქანის ახალი ფორმის ველების დამატება" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>აღნიშნული ნიშნები: დააფიქსირეთ რა გამოტოვა Discovery</h3>
+<p><strong>მინიშნებების ჩვენების</strong> შემდეგ გადაახვიეთ სიაში და შეასწორეთ მნიშვნელობები. ძრავებს ზოგჯერ გამოტოვებთ მცირე ციფრები (მაგალითად, საათი <strong>60</strong> კლასტერის ქვედა მარჯვენა მხარეს). გამოიყენეთ <strong>Edit OCR</strong> ​​მათი დასამატებლად ან გამოსასწორებლად, რათა ავტომობილის იდენტურობა საიმედო დარჩეს.</p>
+<p><img alt="Landmarks დიალოგი — გადახედეთ და შეცვალეთ OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a> აკრეფა სრულყოფილი ფოტოს გარეშე</h3>
+<p>თქვენ კვლავ შეგიძლიათ გამოიყენოთ აპი მანქანის არჩევით და ** აკრიფეთ** ოდომეტრი, მოცულობა და ღირებულება Fill-ზე — OCR არჩევითია ყველა ველისთვის. გალერეის იმპორტი მუშაობს საცნობარო ტირე ფოტოზე, როცა გირჩევნიათ არ გადაიღოთ აპში.</p>
+<p><strong>მინიშნება:</strong> ცხრილების სინქრონიზაციის შემდეგ, მანქანების განმარტებები (კულტურები, ღირშესანიშნაობები) ცხოვრობს ადგილობრივ მონაცემთა ბაზაში — თქვენ არ გჭირდებათ ხელახლა გახსნა Manage Vehicles for Fill-ისთვის მათი გამოსაყენებლად.</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>სარეზერვო ასლები და მრავალმოწყობილობის სინქრონიზაცია</h2>
+<p>აპი შექმნილია ისე, <strong>რამდენიმე ტელეფონს ან ტაბლეტს შეეძლოს ერთი და იგივე ფლოტის მონაცემების გაზიარება</strong> და ასე რომ თქვენ შეგიძლიათ შეინახოთ <strong>თქვენი მონაცემებისა და ფოტოების ასლი მოწყობილობიდან</strong>. ეს კეთდება მიმართულებებით <strong>თქვენ</strong> კონფიგურაციაში <strong>თქვენი</strong> ანგარიშების ან <strong>თქვენი</strong> თვითმმართველობის სერვერების ქვეშ — და არა კომპანიის მიერ გაშვებული „სატრანსპორტო ხარჯების ღრუბელი“, რომლის ნახვაც სხვა ადამიანებს შეუძლიათ.</p>
+<h3 id="_11"><a id="what-runs-where"></a>რა სად გადის</h3>
+<table>
+<thead>
+<tr>
+<th>კეთილი</th>
+<th>რას ინახავს</th>
+<th>ტიპიური გამოყენება</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>**ელცხრილი / ცხრილის სინქრონიზაცია **</td>
+<td>მანქანები, საწვავის შევსება, ხარჯები (სტრიქონები და ჩანართები)</td>
+<td>მრავალი მოწყობილობის შერწყმა + სტრუქტურირებული სარეზერვო ასლი</td>
+</tr>
+<tr>
+<td><strong>ფოტოს სარეზერვო ასლი</strong></td>
+<td>ორობითი სურათები (ტირე / ტუმბო / ქვითარი / საცნობარო ფოტოები)</td>
+<td>ფოტოების სარეზერვო ასლი + დაკარგული ფაილების აღდგენა</td>
+</tr>
+</tbody>
+</table>
+<p>შეგიძლიათ დააკონფიგურიროთ <strong>მრავალჯერადი მიმართულება</strong> თითოეული სახის (რბილი ქუდი თითო ტიპის). მექანიკური <strong>სინქრონიზაცია ახლა</strong> და <strong>ფონში</strong> მუშები აწარმოებენ ჩართულებს.</p>
+<h3 id="_12"><a id="offline-first"></a>პირველ რიგში ხაზგარეშე</h3>
+<ul>
+<li><strong>არ არის საჭირო ქსელი</strong> შევსების, ხარჯის ან ქვითრის დასამატებლად. ყველაფერი შენახულია ** ჯერ ადგილობრივად **.</li>
+<li>როდესაც ქსელი ხელმისაწვდომია, სინქრონიზაცია და ფოტოების სარეზერვო ასლი გადის <strong>ფონური ამოცანების სახით</strong> (თქვენ მიერ დაყენებული გრაფიკით და როდესაც დააჭირეთ <strong>სინქრონიზაციას ახლა</strong>). წარუმატებლობები გამოჩნდება წითელი ტექსტის სახით პარამეტრების სტრიქონებში და <strong>!</strong> აპის სათაურის ზოლში.</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>მხოლოდ თქვენი ანგარიშები</h3>
+<p>შესვლა და ჟეტონები დარჩება მოწყობილობაზე თქვენს მიერ არჩეული პროვაიდერებისთვის (Google, Microsoft, S3 კლავიშები, თვითმმართველობის URL-ები და ა.შ.). მიმართულებები ექვემდებარება მომხმარებლის <strong>სრულ კონტროლს</strong> — თქვენი Google ანგარიში, თქვენი OneDrive, თქვენი MinIO bucket, თქვენი EtherCalc ჰოსტი და ა.შ.</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>მხარდაჭერილი მიზნები — მონაცემები (ელცხრილი / ცხრილი)</h3>
+<p>კონფიგურირებულია <strong>მენიუში → სინქრონიზაცია → ცხრილების სინქრონიზაცია</strong> (ასევე ხელმისაწვდომია პარამეტრების შემაჯამებელი რიგებიდან). პირველი კლასის ამომრჩევლის ვარიანტები:</p>
+<table>
+<thead>
+<tr>
+<th>სამიზნე</th>
+<th>შენიშვნები</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>საერთო ნაგულისხმევი; ჩანართები მანქანებისთვის, ხარჯებისთვის და თითო ავტომობილის საწვავისთვის</td>
+</tr>
+<tr>
+<td>** Excel **</td>
+<td>Microsoft-ის სამუშაო წიგნი Graph / OneDrive-ის სტილის სავალდებულო</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>თვითმმართველობის მასპინძლობს ერთობლივი ცხრილების ოთახები</td>
+</tr>
+<tr>
+<td><strong>სხვა →</strong> განხორციელებული backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>გადადებული / ჯერ არ არის უთავო (ჩამოთვლილია სხვა, მაგრამ სრულად არ არის დანერგილი): OnlyOffice, Collabora. ასევე იხილეთ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>CSV <strong>ექსპორტი/იმპორტი</strong> (იგივე ჩანართის განლაგების ZIP) ხელმისაწვდომია პარამეტრებიდან, როგორც პორტატული სარეზერვო საშუალება, პირდაპირი სინქრონიზაციისგან დამოუკიდებლად.</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>მხარდაჭერილი სამიზნეები — ფოტოები (სურათის სარეზერვო ასლი)</h3>
+<p>კონფიგურირებულია **მენიუში → სინქრონიზაცია → ფოტოების სარეზერვო ასლი ** (ასევე პარამეტრების შემაჯამებელი რიგებიდან):</p>
+<table>
+<thead>
+<tr>
+<th>სამიზნე</th>
+<th>შენიშვნები</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>თქვენ მიერ არჩეული საქაღალდე (დაათვალიერეთ ან ჩასვით URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-ის ანგარიში + ბილიკის პრეფიქსი</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO და სხვა S3-თან თავსებადი საბოლოო წერტილები</td>
+</tr>
+<tr>
+<td>**სხვა **</td>
+<td>rclone მხარდაჭერილი საცავი (მაგ. WebDAV, SFTP და სხვა კურირებული დისტანციური პულტები, რომლებიც ხელმისაწვდომია აპს-შიდა ამომრჩეველში)</td>
+</tr>
+</tbody>
+</table>
+<p>დააყენეთ ჩეტფურცლები თვითმმართველობის ფოტოებისა და ცხრილის სამიზნეებისთვის: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>მრავალმოწყობილობის ქცევა (მოკლე)</h3>
+<ul>
+<li>სტრიქონები ერწყმის <strong>Sync ID</strong> <strong>ბოლო ჩაწერის-გამარჯვებებს</strong> <strong>განახლებული</strong> დროის შტამპებზე.</li>
+<li>წაშლილები რბილია; სხვა მოწყობილობაზე უფრო ახალ რედაქტირებას შეუძლია მწკრივის აღდგენა.</li>
+<li>ორ მოწყობილობაზე <strong>იგივე შევსების ორჯერ</strong> შეყვანისას იქმნება <strong>ორი სტრიქონი</strong> — წაშალეთ ზედმეტი, როცა შეამჩნევთ.</li>
+<li>მეტი დეტალი: <a href="#sync-behavior-notes">სინქრონიზაციის ქცევის შენიშვნები</a> და <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>მაგალითი: დაამატეთ Google Sheets (მონაცემები)</h3>
+<ol>
+<li><strong>მენიუ → სინქრონიზაცია → ცხრილების სინქრონიზაცია</strong> (ან პარამეტრები → ცხრილების სინქრონიზაცია).</li>
+</ol>
+<p><img alt="ელცხრილის სინქრონიზაციის სია" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>შეეხეთ <strong>ელცხრილის დანიშნულების დამატება</strong>.</li>
+</ol>
+<p><img alt="პროვაიდერის ამომრჩევი" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>აირჩიეთ <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets ფორმა" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>შედით Google-ით</strong> ერთხელ — ეს შესვლა ასევე გაძლევთ დათვალიერების საშუალებას. საჩვენებელი სახელი → ჩასვით <strong>ფურცლის URL</strong> (ჯერ კიდევ ძალაშია) ან <strong>🔍</strong> დაათვალიერეთ. დათვალიერება იხსნება <strong>ყველა და გაზიარებული</strong>, ასე რომ თქვენ შეგიძლიათ აირჩიოთ არსებული ელცხრილი, რომელიც ფლობთ ან გაზიარებულია თქვენთან. შემდეგ დაგეგმეთ პარამეტრები → ჩართვა → შენახვა.</li>
+<li><strong>სინქრონიზაცია ახლა</strong> ერთხელ ჩანართების შესაქმნელად/განახლებისთვის: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>მაგალითი: დაამატეთ Google Drive (ფოტოები)</h3>
+<ol>
+<li>**მენიუ → სინქრონიზაცია → ფოტოების სარეზერვო ასლი ** (ან პარამეტრები → ფოტოს სარეზერვო ასლი).</li>
+</ol>
+<p><img alt="ფოტოების სარეზერვო სია" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>შეეხეთ <strong>ფოტოს დანიშნულების დამატება</strong>.</li>
+</ol>
+<p><img alt="ფოტო პროვაიდერის ამომრჩევი" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>აირჩიეთ <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive ფორმა" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>შედით Google-ით (Drive)</strong> → არჩევითი საქაღალდის URL/დათვალიერება → ჩართვა → შენახვა → <strong>სინქრონიზაცია ახლა </strong>.</li>
+</ol>
+<p>სახელმძღვანელო <strong>სინქრონიზაცია ახლა</strong> ფოტოებისთვის სრული საშვია; ფონური სარეზერვო ასლი, როგორც წესი, ამუშავებს <strong>მხოლოდ მომლოდინე</strong> ატვირთვებს გრაფიკით.</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a> ქცევის შენიშვნების სინქრონიზაცია</h3>
+<ul>
+<li>აპლიკაციის განახლების შემდეგ შეგიძლიათ მოკლედ იხილოთ <strong>“ბაზის განახლება განახლების შემდეგ…”</strong> (ლოკალური სინქრონიზაციის id backfill).</li>
+<li>თუ სინქრონიზაცია შეფერხებულია, შემდეგი <strong>წარმატებული</strong> სინქრონიზაცია ხელახლა გაერთიანდება და ასწორებს დისტანციურ ჩანართებს.</li>
+<li>წარუმატებლობები: წითელი შეჯამება სინქრონიზაციის ბარათებზე + <strong>!</strong> აპლიკაციის ზოლში.</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>შევსება (საწვავი)</h2>
+<p>ეს არის <strong>მთავარი ეკრანი</strong> აპის გახსნისას.</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a>სატრანსპორტო საშუალებების შერჩევა (ჩვეულებრივ ავტომატური)</h3>
+<p>თქვენ <strong>არ</strong> გჭირდებათ მანქანის არჩევა ჯერ. როდესაც მანქანებს აქვთ <strong>ღირშესანიშნაობები</strong> დაყენებული სატრანსპორტო საშუალებების მართვაში, შევსება <strong>ავტომატურად ამოიცნობს რომელი სატრანსპორტო საშუალება</strong> ტირის სურათიდან მას შემდეგ, რაც ოდომეტრს გადაიღებთ. თქვენ მაინც შეგიძლიათ გახსნათ <strong>Vehicle</strong> ჩამოსაშლელი მენიუ, რათა გადაიტანოთ საჭიროების შემთხვევაში.</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a>დამიზნეთ ოდომეტრზე</h3>
+<p>დარჩით ოდომეტრის რეჟიმში და აკრიფეთ კლასტერი. ინსტრუქცია: <em>დამიზნეთ ოდომეტრზე. გადასაღებად შეეხეთ ჩამკეტს.</em></p>
+<p><img alt="შევსება — პირდაპირი კამერა ოდომეტრზე (მაგალითი ტირე გამოსახულება გადახედვისას)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>ოდომეტრის ჩამკეტის შემდეგ</h3>
+<p>OCR ავსებს <strong>Odo</strong>-ს და ცდილობს შეესაბამებოდეს ავტომობილს ორიენტირებიდან (საჭიროების შემთხვევაში გადახედეთ ორივეს). მთავარი ღილაკი ხდება <strong>ხელახლა სცადეთ</strong> ხელახლა გადაღებისთვის. ინსტრუქცია აჯამებს კითხვას.</p>
+<p><img alt="შევსება — ოდომეტრი OCR შედეგი" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>ტუმბოს რეჟიმი (ღირებულება და მოცულობა)</h3>
+<ol>
+<li>შეეხეთ <strong>↕</strong> ტუმბოს რეჟიმზე გადასართავად: <em>მიზნად ტუმბოს ჩვენება (ღირებულება/მოცულობა). შეეხეთ ჩამკეტს.</em></li>
+<li>ტუმბოს ჯამების აღება. ღირებულებისა და მოცულობის ველების შევსება; გამოიყენეთ <strong>↔</strong>, თუ ისინი შეცვლილია.</li>
+<li>საჭიროების შემთხვევაში შეეხეთ ვალუტას ან <strong>G/L</strong>, შემდეგ <strong>Save</strong> (დისკს). ცარიელი ველები ქმნის <strong>ნაწილობრივ შევსებას</strong> (ჯერ კიდევ ნებადართულია).</li>
+</ol>
+<p><img alt="შევსება — ტუმბოს გადახედვა / ჯამები (ტუმბოს სურათის მაგალითი გადახედვისას)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>თქვენ დარჩებით Fill-ზე შემდეგი გაჩერებისთვის (ველები იწმინდება შენახვის შემდეგ). სრულად მუშაობა <strong>ოფლაინ</strong>; სინქრონიზაცია მოგვიანებით გადის ფონზე კონფიგურაციისას.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>მექანიკური ჩანაწერი (კამერის გარეშე / ცუდი OCR)</h3>
+<ol>
+<li>შეეხეთ <strong>Odo</strong>, <strong>cost</strong>, ან <strong>volume</strong> და აკრიფეთ მნიშვნელობები (პორტრეტი იყენებს სისტემის კლავიატურას; ლანდშაფტი იყენებს ეკრანის კლავიატურას).</li>
+<li>აირჩიეთ ან დაადასტურეთ <strong>მანქანა</strong>, თუ ავტომატური ამოცნობა არ მუშაობდა.</li>
+<li>შეინახეთ როგორც ზემოთ.</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>რეჟიმები და საზღვრები</h3>
+<ul>
+<li><strong>მწვანე საზღვარი</strong> ავტომობილის გარშემო+ოდო → ოდომეტრის აღება/რედაქტირება.</li>
+<li><strong>მწვანე საზღვარი</strong> ღირებულება+მოცულობის ირგვლივ → ტუმბოს რეჟიმი.</li>
+<li><strong>შენახვა</strong> გათიშული რჩება მანამ, სანამ მანქანა არ აირჩევა და მინიმუმ ერთს ოდო/ფასი/მოცულობა ექნება მონაცემებს და OCR ჯერ კიდევ არ მუშაობს.</li>
+</ul>
+<p>წვერი ეკრანზე (ინსტრუქციის ხაზის ქვემოთ): <em>ჩამკეტი = გადაღება · დისკი = შენახვა · ↕ = odo/ტუმბო რეჟიმი · ↔ = შეცვალეთ ღირებულება/მოცულობა.</em></p>
+<hr />
+<h2 id="_24"><a id="expenses"></a>ხარჯები</h2>
+<h3 id="_25"><a id="new-expense"></a>ახალი ხარჯი</h3>
+<p>მენიუ → <strong>ახალი ხარჯი</strong>.</p>
+<p><img alt="ახალი ხარჯის ფორმა და კამერის მართვის საშუალებები (მაგალითად ტირე გამოსახულება კამერის ზოლში, როცა ცარიელია)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>შენახვა</strong> (დისკი), <strong>ჩამკეტი</strong> (მიღების ფოტო) ან <strong>გალერეა</strong> (სურათის არჩევა).</li>
+<li>შეავსეთ <strong>თარიღი</strong>, <strong>მანქანა</strong>, <strong>მიმწოდებელი</strong>, <strong>აღწერილობა</strong>, <strong>თანხა</strong> (ვალუტის სიმბოლოს დაჭერა), <strong>კატეგორია</strong>, სურვილისამებრ <strong>ოდომეტრი</strong>.</li>
+<li>მრავალგვერდიანი ქვითრები: გადაიღეთ დამატებითი გვერდები, თუ UI გთავაზობთ პეიჯინგის (გვერდი 0 არის ძირითადი ქვითარი).</li>
+<li><strong>შენახვა</strong> შესანახად (პირველი ადგილობრივი; ფოტოების სარეზერვო და ცხრილების სინქრონიზაცია ხდება ფონზე კონფიგურაციისას).</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a> ხარჯების სია</h3>
+<p>მენიუ → <strong>ანგარიშები</strong> → <strong>ხარჯების სია</strong> — დაათვალიერეთ წარსული არასაწვავის ხარჯები; გახსენით ელემენტი რედაქტირებისთვის.</p>
+<p><img alt="ხარჯების სია" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a>რედაქტირება ხარჯი</h3>
+<p>გახსენით რიგი სიიდან. სწორი გამყიდველი, თანხა, კატეგორია, მანქანა და აღწერა. თუ ქვითარი არის მხოლოდ ფოტოების სარეზერვო ასლში (არ იკითხება ლოკალური ფაილი), გამოიყენეთ <strong>გამოიყვანეთ სურათი არქივიდან</strong>, როდესაც ნაჩვენებია (მუშაობს კონფიგურირებულ ფოტო მიმართულებებზე).</p>
+<p><img alt="რედაქტირების ხარჯი" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a>მოგზაურობის დაწყება</h2>
+<p>მენიუ → <strong>მოგზაურობის დაწყება</strong> (უჯრის შევსების შემდეგ). გადაიღეთ ან შეიყვანეთ ოდომეტრი, აირჩიეთ მოგზაურობის ტიპი, შეინახეთ <strong>დისკის</strong> ხატულაზე. <strong>Stop</strong> არის პერსონალური მალსახმობი ახლა შენახულ GPS მდებარეობაზე. გამოიყენეთ <strong>ⓘ</strong> საკონტროლო შეხსენებებისთვის.</p>
+<p><img alt="მოგზაურობის დაწყება" src="../images/start-trip.jpg" /></p>
+<p>მგზავრობის დაწყება ინახება როგორც საწვავის რიგები <strong>Trip Type</strong> (არა ნორმალური შევსების). ისინი გამოჩნდება <strong>ანგარიშები → მოგზაურობის მილები</strong> და არა საწვავის ისტორიის ქვეშ.</p>
+<hr />
+<h2 id="_29"><a id="reports"></a>ანგარიშები</h2>
+<p>მენიუ → <strong>ანგარიშები</strong> ხსნის პროდუქტის ცენტრს (ყველა დროის შეჯამება + კატალოგის ბარათები). ეს არის ერთადერთი პროდუქტის ანგარიშების ზედაპირი - არ არის ცალკე "ანგარიშები და დიაგრამები" უჯრის ელემენტი.</p>
+<p><img alt="ანგარიშების ცენტრი" src="../images/06-reports.jpg" /></p>
+<p>გახსენით ბარათი მანქანის რეჟიმისთვის (<strong>ყველა / თითოეული / ცალკე </strong>), პერიოდების ფილტრები, დიაგრამები და გააზიარეთ (<strong>TEXT / CSV / PDF</strong>). ზედა ზოლი მოხსენების ბავშვებისთვის: <strong>☰ + ←</strong> (და <strong>ⓘ</strong> რეგისტრაციისას).</p>
+<h3 id="_30"><a id="time-based-reports"></a>დროზე დაფუძნებული ანგარიშები</h3>
+<p>ძირითადი ჩარტის ბარათი. არასავალდებულო მეტრიკა (mpg, მოცულობა/დისტანცია, როგორიცაა G/mi, ერთეულის ფასი, როგორიცაა $/G, ღირებულება/დისტანცია, თვიური $, მგზავრობის მილები, მგზავრობის % ტიპის მიხედვით) <strong>Smooth</strong> ურნებით და <strong>დამოუკიდებელი Y სასწორებით</strong> (ეკონომიკა მარცხნივ; ფული და მოგზაურობის ოჯახები მარჯვნივ).</p>
+<p><img alt="დროზე დაფუძნებული ანგარიშები" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="დროზე დაფუძნებული ანგარიშები — გადახვევული მეტრიკა" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>ეკონომიური მათემატიკის დეტალები: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>შევსების ისტორია საწვავის ისტორიის წინააღმდეგ</h3>
+<ul>
+<li><strong>ანგარიშები → შევსების ისტორია</strong> — ქრონოლოგიური შევსება მოხსენების ფილტრებისთვის (<strong>ივსება მხოლოდ</strong>; მოგზაურობა არ იწყება).</li>
+</ul>
+<p><img alt="ისტორიის ანგარიშის შევსება" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>საწვავის ისტორია</strong> (თუ ეს არის თქვენი კონსტრუქციის ნავიგაციაში) — თითო ავტომობილის შევსების ინვენტარი, ასევე ივსება მხოლოდ; შეეხეთ რიგს რედაქტირებისთვის.</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a>სამგზავრო მილი</h3>
+<p><strong>ანგარიშები → მოგზაურობის მილები</strong> — მილები ტიპის მიხედვით, სქემები და ქრონოლოგიური <strong>მოგზაურობის დასაწყისი/სეგმენტების სია</strong>. შეეხეთ რეალურ დაწყებას, რათა გახსნათ <strong>შევსების რედაქტირება</strong> ამ რიგისთვის.</p>
+<p><img alt="მოგზაურობის მილები" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>შევსების რედაქტირება</h3>
+<p>შევსების ისტორიიდან, საწვავის ისტორიიდან ან მოგზაურობის მილიდან, გახსენით შევსება. განლაგება: ავტომობილი და ოდომეტრი, <strong>ვალუტა ღირებულებამდე</strong>, მოცულობა, შენიშვნები. მოგზაურობის ტიპი გამოჩნდება მხოლოდ მაშინ, როდესაც რიგი არის მოგზაურობის დასაწყისი. მდებარეობას აქვს შეჯამება პლუს <strong>მდებარეობის დეტალები</strong>. გამოტოვებულია ლოკალური ფოტო ღრუბლის იდენტიფიკაციით: <strong>მიიღეთ სურათი არქივიდან</strong>.</p>
+<p><img alt="შევსების რედაქტირება — ამოიღეთ არქივიდან, როცა ადგილობრივი ფოტო აკლია" src="../images/fuel-edit.jpg" /></p>
+<p>სხვა კატალოგის ბარათები მოიცავს ხარჯებს კატეგორიის მიხედვით, ავტომობილის შეჯამება და ხარჯების სია.</p>
+<p>ფული იყენებს თითოეული რიგის ვალუტას, როდესაც მითითებულია. შერეული ვალუტის ჯამები აჩვენებს <strong>თითო ვალუტაში ქვეჯამებს</strong> (ჩუმი FX კონვერტაცია არ არის).</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a>სინქრონიზაცია</h2>
+<p>მენიუ → <strong>სინქრონიზაცია</strong> არის ელცხრილებისა და ფოტოების მიმართულებების კერა (არა მხოლოდ დაკრძალულია პარამეტრების ქვეშ).</p>
+<p><img alt="სინქრონიზაციის კერა" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>ბარათები <strong>ელცხრილების სინქრონიზაციისთვის</strong> და <strong>ფოტოს სარეზერვო</strong> მოკლე სტატუსით, <strong>სინქრონიზაცია</strong> ამ ტიპისთვის და <strong>›</strong> დანიშნულების სიაში.</li>
+<li>გახსენით დანიშნულება <strong>სატესტო კავშირისთვის</strong> და <strong>სინქრონიზაცია ახლა (ეს დანიშნულება)</strong> / ყველაფერი კონფიგურირებულია.</li>
+<li>წარუმატებლობა <strong>დეტალები</strong> და წითელი <strong>!</strong> სათაურის ზოლში ჩნდება აქ.</li>
+<li>Google Sheets-ისა და Drive-ის ნაბიჯ-ნაბიჯ დაყენება: <a href="#backups-and-multi-device-sync">სარეზერვო ასლები და მრავალი მოწყობილობის სინქრონიზაცია</a>.</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>პარამეტრები (ადგილობრივი პრეფერენციები)</h2>
+<p>მენიუ → <strong>პარამეტრები</strong>.</p>
+<p><img alt="პარამეტრები" src="../images/07-settings.jpg" /></p>
+<p><img alt="მეტი პარამეტრები (გადახვევა)" src="../images/07b-settings-more.jpg" /></p>
+<p>მიმართულებისთვის, უპირატესობა მიანიჭეთ <strong>მენიუ → სინქრონიზაცია</strong>. პარამეტრებმა შეიძლება კვლავ აჩვენოს შემაჯამებელი რიგები, რომლებიც ხსნიან იმავე სიებს.</p>
+<h3 id="_36"><a id="local-preferences-common"></a>ადგილობრივი პრეფერენციები (საერთო)</h3>
+<ul>
+<li><strong>საწვავის ქვითრის ფოტოების შენახვა</strong> / <strong>ადგილობრივად დანახარჯების ფოტოების შენახვა</strong> — შეინახეთ სურათები მოწყობილობაზე (შეიძლება მოითხოვოს ფოტოების ნებართვა).</li>
+<li><strong>ჩამკეტის ხმის დაკვრა</strong></li>
+<li><strong>ვალუტა</strong> / <strong>მოცულობის ერთეული</strong> — აპლიკაციის ნაგულისხმევი (სისტემა ან აშკარა). მოცულობის ერთეულის შეცვლა საწვავის არსებული მონაცემებით შეიძლება შემოგვთავაზოს კონვერტაციის დიალოგი.</li>
+<li>** მუქი რეჟიმი **</li>
+<li><strong>დაყენების რჩევები</strong> — ხელახლა გახსენით პირველი გაშვებული ავტომობილის / სინქრონიზაციის გაკვეთილები.</li>
+<li><strong>გამართვის შევსება</strong> / <strong>ექსპერიმენტის ეკრანების ჩვენება (dev)</strong> — გაფართოებული; დატოვე ყოველდღიური გამოყენებისთვის. ექსპერიმენტის ეკრანები აქ არ არის დოკუმენტირებული.</li>
+</ul>
+<p>CSV <strong>ექსპორტი/იმპორტი</strong> (სატრანსპორტო საშუალებების / ხარჯების / საწვავის ჩანართების ZIP) ხელმისაწვდომია პარამეტრებიდან, როდესაც გთავაზობთ მიმდინარე კონსტრუქციას.</p>
+<hr />
+<h2 id="_37"><a id="help--about"></a>დახმარება და შესახებ</h2>
+<p><img alt="დახმარება" src="../images/14-help.jpg" /></p>
+<p><img alt="დაახლოებით" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>დახმარება</strong> — მოწყობილობაზე სწრაფი გაშვება, დაყენების გაკვეთილები, ბმული ამ სახელმძღვანელოსთან, თვითმმართველობის დაყენების ინდექსი.</li>
+<li>** შესახებ** — ვერსია, ლიცენზიები, GitHub, ეს სახელმძღვანელო (შეფუთული ხაზგარეშე + ონლაინ HTML გამოქვეყნებისას).</li>
+</ul>
+<hr />
+<h2 id="_38"><a id="related-docs"></a>დაკავშირებული დოკუმენტები</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — მოკლე ყოველდღიური სახელმძღვანელო</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — თვითმასპინძელი ფოტო/ტაბულური დაყენება</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — შერწყმა, აღდგენა, დუბლიკატები</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ეკონომიური მეტრიკის დეტალები</li>
+</ul>
+</body>
+</html>

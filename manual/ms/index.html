@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Perbelanjaan Kenderaan Automatik — Manual Pengguna</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="perbelanjaan-kenderaan-automatik-manual-pengguna"><a id="vehicle-expenses-automated--user-manual"></a>Perbelanjaan Kenderaan Automatik — Manual Pengguna</h1>
+<blockquote>
+<p><strong>Edit sumber (Markdown).</strong> Penyemak imbas dan pembaca dalam apl membuka <strong>HTML yang diberikan</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (jana semula dengan <code>./scripts/render-user-manual.sh</code>)<br />
+- Apl: Bantuan / Perihal → manual penuh (HTML + tangkapan skrin disertakan)</p>
+<p>Jangan tunjuk pengguna akhir ke URL mentah <code>.md</code> — pelayar menunjukkan teks biasa sahaja.</p>
+</blockquote>
+<p>Penjejakan kamera pertama untuk mengisi bahan api dan perbelanjaan kenderaan, dengan penyegerakan dan sandaran berbilang peranti pilihan di bawah akaun awan <strong>anda</strong>.</p>
+<p>Ini ialah <strong>manual penuh</strong> (tangkapan skrin + setiap langkah). Pada telefon, <strong>Menu → Bantuan</strong> ialah panduan permulaan yang lebih pendek.</p>
+<p><strong>Tidak dilindungi di sini:</strong> Import Gambar Lama, Percubaan Penjajaran dan Percubaan Pam (pembangun / alatan lanjutan).</p>
+<hr />
+<h2 id="daftar-kandungan"><a id="table-of-contents"></a>Daftar kandungan</h2>
+<ol>
+<li><a href="#what-you-need">Apa yang anda perlukan</a></li>
+<li><a href="#icons-at-a-glance">Ikon sepintas lalu</a></li>
+<li><a href="#open-the-menu">Buka menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Persediaan kali pertama: Urus Kenderaan</a></li>
+<li><a href="#backups-and-multi-device-sync">Sandaran dan penyegerakan berbilang peranti</a></li>
+<li><a href="#fill-up-fuel">Isi (bahan api)</a></li>
+<li><a href="#start-trip">Mulakan perjalanan</a></li>
+<li><a href="#expenses">Perbelanjaan</a></li>
+<li><a href="#reports">Laporan</a></li>
+<li><a href="#settings-local-preferences">Tetapan (pilihan tempatan)</a></li>
+<li><a href="#syncing">Menyegerakkan</a></li>
+<li><a href="#help--about">Bantuan &amp; Perihal</a></li>
+<li><a href="#related-docs">Dokumen berkaitan</a></li>
+</ol>
+<hr />
+<h2 id="apa-yang-anda-perlukan"><a id="what-you-need"></a>Apa yang anda perlukan</h2>
+<ul>
+<li>Telefon atau tablet Android.</li>
+<li>Untuk OCR terbaik: pandangan yang jelas tentang <strong>odometer papan pemuka</strong> dan <strong>jumlah pam</strong> anda (atau taip nombor dengan tangan).</li>
+<li>Pilihan: akaun <strong>anda kawal</strong> untuk data hamparan dan/atau sandaran foto (lihat <a href="#backups-and-multi-device-sync">Sandaran dan penyegerakan berbilang peranti</a>).</li>
+</ul>
+<hr />
+<h2 id="ikon-sepintas-lalu"><a id="icons-at-a-glance"></a>Ikon sepintas lalu</h2>
+<p>Ini muncul pada skrin utama. Mengetahui mereka menjimatkan banyak perburuan.</p>
+<table>
+<thead>
+<tr>
+<th>Di mana</th>
+<th>Ikon / kawalan</th>
+<th>Apa yang dilakukannya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bar atas</td>
+<td><strong>☰ Menu</strong> (hamburger)</td>
+<td>Membuka laci navigasi</td>
+</tr>
+<tr>
+<td>Bar atas</td>
+<td><strong>ⓘ</strong> (bantuan halaman)</td>
+<td>Bantuan ringkas untuk halaman <strong>semasa</strong> (di sebelah menu apabila tersedia)</td>
+</tr>
+<tr>
+<td>Bar atas</td>
+<td><strong><code>?N</code></strong> (kuning)</td>
+<td>Soalan semakan import belum selesai — membuka Semakan import</td>
+</tr>
+<tr>
+<td>Bar atas</td>
+<td><strong>!</strong> (merah)</td>
+<td>Hamparan atau destinasi foto gagal baru-baru ini — buka <strong>Menyegerakkan</strong> untuk membetulkan</td>
+</tr>
+<tr>
+<td>Bar atas</td>
+<td><strong>☰ + ←</strong></td>
+<td>Laporkan kanak-kanak dan senarai Perbelanjaan menunjukkan <strong>menu dan belakang</strong> bersama; Hub laporan adalah menu sahaja</td>
+</tr>
+<tr>
+<td>Tetapan / edit bahan api</td>
+<td><strong>←</strong></td>
+<td>Kembali (tetapan hamparan/foto dan suntingan bahan api kekal fokus semula)</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Bulatan putih</strong> (pengatup)</td>
+<td>Tangkap odometer atau paparan pam untuk OCR</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Cakera / Simpan</strong></td>
+<td>Simpan isian (memerlukan kenderaan dan sekurang-kurangnya satu odo / volum / kos)</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>↕ anak panah</strong> (suis mod)</td>
+<td>Togol <strong>mod odometer</strong> lwn <strong>mod pam (kos/ volum)</strong>. Sempadan hijau menyerlahkan kumpulan medan aktif</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>↔ anak panah</strong> (antara kos &amp; volum)</td>
+<td>Tukar kos dan volum jika OCR meletakkannya dalam medan yang salah</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Zum 1x / …</strong></td>
+<td>Nisbah zum kamera apabila lensa menyokongnya</td>
+</tr>
+<tr>
+<td>Isi (selepas tangkapan)</td>
+<td><strong>Segar semula</strong> pada butang utama</td>
+<td>Buang pratonton dan kembali ke kamera langsung</td>
+</tr>
+<tr>
+<td>Isi (semasa memproses)</td>
+<td><strong>X</strong> pada butang utama</td>
+<td>Batalkan tangkapan sedang berjalan/OCR</td>
+</tr>
+<tr>
+<td>Perbelanjaan</td>
+<td><strong>Simpan</strong></td>
+<td>Jimat perbelanjaan</td>
+</tr>
+<tr>
+<td>Perbelanjaan</td>
+<td><strong>Bulatan pengatup</strong></td>
+<td>Ambil gambar resit</td>
+</tr>
+<tr>
+<td>Perbelanjaan</td>
+<td><strong>Galeri</strong></td>
+<td>Pilih imej resit daripada perpustakaan</td>
+</tr>
+<tr>
+<td>Perbelanjaan</td>
+<td><strong>Ambil semula</strong></td>
+<td>Kosongkan foto resit semasa dan tangkap semula</td>
+</tr>
+<tr>
+<td>Perbelanjaan / Urus Kenderaan</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Zum pratonton foto</td>
+</tr>
+<tr>
+<td>Dialog tanda tempat</td>
+<td><strong>Edit OCR</strong> ​​</td>
+<td>Betulkan atau tambah teks tanda tempat enjin terlepas</td>
+</tr>
+<tr>
+<td>Borang Hamparan / Foto</td>
+<td><strong>🔍 Cari</strong></td>
+<td>Semak imbas Google Drive untuk helaian atau folder (selepas log masuk)</td>
+</tr>
+</tbody>
+</table>
+<p>Simbol mata wang pada medan kos dan <strong>G/L</strong> pada medan volum boleh diketik: buka menu kecil untuk menukar mata wang atau gelen lwn liter untuk entri tersebut.</p>
+<hr />
+<h2 id="buka-menu"><a id="open-the-menu"></a>Buka menu</h2>
+<ol>
+<li>Ketik <strong>☰</strong> di bahagian atas sebelah kiri.</li>
+<li>Pilih halaman.</li>
+</ol>
+<p><img alt="Laci navigasi" src="../images/01-drawer.jpg" /></p>
+<p><strong>Laci utama:</strong> Isi · Mulakan perjalanan · Urus Kenderaan · Perbelanjaan baharu · <strong>Laporan</strong> · Tetapan · Penyegerakan · Bantuan · Perihal.</p>
+<p><strong>Laci percubaan</strong> (Tetapan → Tunjukkan skrin percubaan): Eksperimen Penjajaran · Eksperimen Pam · <strong>Import Gambar Lama</strong>.</p>
+<p><strong>Melalui hab Laporan (bukan laci utama):</strong> Senarai perbelanjaan · Isi sejarah.</p>
+<hr />
+<h2 id="persediaan-kali-pertama-urus-kenderaan"><a id="first-time-setup-manage-vehicles"></a>Persediaan kali pertama: Urus Kenderaan</h2>
+<p>OCR dan <strong>padanan kenderaan automatik</strong> berfungsi paling baik selepas anda mendaftarkan setiap kenderaan dengan <strong>foto papan pemuka rujukan</strong>, jalankan <strong>Discovery</strong>, tetapkan pangkas odometer daripada biji dayung dan simpan tanda tempat untuk sengkang itu.</p>
+<h3 id="buka-urus-kenderaan"><a id="open-manage-vehicles"></a>Buka Urus Kenderaan</h3>
+<p>Menu → <strong>Urus Kenderaan</strong>. Pilih kenderaan (atau <strong>Tambah Kenderaan Baharu</strong>).</p>
+<p><img alt="Urus Kenderaan dengan sengkang rujukan, tanaman dan penemuan" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="tambah-atau-edit-kenderaan"><a id="add-or-edit-a-vehicle"></a>Tambah atau edit kenderaan</h3>
+<ol>
+<li>Buka menu lungsur <strong>Kenderaan</strong> → pilih kenderaan atau <strong>Tambah Kenderaan Baru</strong>.</li>
+<li>Tangkap atau pilih <strong>foto sempang rujukan</strong> yang jelas (kelompok instrumen penuh, terang dengan baik, telefon dihidupkan secara kasar). Gunakan <strong>Ambil Foto</strong> atau <strong>Galeri</strong>.</li>
+<li>Ketik <strong>Run Discovery</strong> — pengesanan dayung meletakkan kuning <strong>benih</strong> pada foto (tanda tempat menggunakan <code>"ML Kit"</code> JSON yang sama seperti sebelumnya).</li>
+<li>Ketik <strong>Pilih Odo</strong>, ketik benih pada digit, laraskan pemegang, kemudian <strong>Simpan</strong>.</li>
+<li><strong>Edit Odo</strong> melaraskan kotak yang sudah ada. <strong>Kosongkan Odo</strong> mengalih keluarnya, dan butang kemudian membaca <strong>Pilih Odo</strong>.</li>
+<li>Semak dengan <strong>Tunjukkan Mercu Tanda</strong>. Gunakan <strong>Edit OCR</strong> ​​untuk membetulkan salah baca atau <strong>menambah</strong> teks yang terlepas.</li>
+<li>Isikan <strong>Nama Kenderaan</strong> (diperlukan), tambah make/model/tahun/plat yang anda suka.</li>
+<li>Ketik <strong>Buat Kenderaan</strong> atau <strong>Simpan Perubahan</strong> (memerlukan nama + foto rujukan untuk kenderaan baharu).</li>
+</ol>
+<p><img alt="Tambah medan borang kenderaan baharu" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="tanda-tempat-betulkan-apa-yang-discovery-terlepas"><a id="landmarks-fix-what-discovery-missed"></a>Tanda tempat: betulkan apa yang Discovery terlepas</h3>
+<p>Selepas <strong>Tunjukkan Mercu Tanda</strong>, tatal senarai dan nilai yang betul. Enjin kadangkala terlepas angka kecil (contohnya jam <strong>60</strong> di sebelah kanan bawah gugusan). Gunakan <strong>Edit OCR</strong> ​​untuk menambah atau membetulkannya supaya identiti kenderaan kekal andal.</p>
+<p><img alt="Dialog tanda tempat — semak dan edit OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="menaip-tanpa-foto-yang-sempurna"><a id="typing-without-a-perfect-photo"></a>Menaip tanpa foto yang sempurna</h3>
+<p>Anda masih boleh menggunakan apl dengan memilih kenderaan dan <strong>menaip</strong> odometer, volum dan kos pada Isi — OCR adalah pilihan untuk setiap medan. Import galeri berfungsi untuk foto sempang rujukan apabila anda memilih untuk tidak menangkap dalam apl.</p>
+<p><strong>Petua:</strong> Selepas penyegerakan hamparan, takrif kenderaan (tanaman, tanda tempat) hidup dalam pangkalan data setempat — anda tidak perlu membuka semula Urus Kenderaan untuk Isi untuk menggunakannya.</p>
+<hr />
+<h2 id="sandaran-dan-penyegerakan-berbilang-peranti"><a id="backups-and-multi-device-sync"></a>Sandaran dan penyegerakan berbilang peranti</h2>
+<p>Apl ini dibina supaya <strong>beberapa telefon atau tablet boleh berkongsi data kumpulan yang sama</strong> dan supaya anda boleh menyimpan <strong>salinan data dan foto anda daripada peranti</strong>. Itu dilakukan dengan destinasi <strong>anda</strong> mengkonfigurasi di bawah akaun <strong>anda</strong> atau <strong>anda</strong> yang dihoskan sendiri — bukan "awan Perbelanjaan Kenderaan" kendalian syarikat yang boleh dilihat oleh orang lain.</p>
+<h3 id="apa-yang-berjalan-di-mana"><a id="what-runs-where"></a>Apa yang berjalan di mana</h3>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Apa yang disimpannya</th>
+<th>Penggunaan biasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Penyegerakan hamparan / jadual</strong></td>
+<td>Kenderaan, isi minyak, perbelanjaan (baris dan tab)</td>
+<td>Gabungan berbilang peranti + sandaran berstruktur</td>
+</tr>
+<tr>
+<td><strong>Sandaran foto</strong></td>
+<td>Imej binari (foto sempang/pam/resit/rujukan)</td>
+<td>Sandaran foto + pulihkan fail yang hilang</td>
+</tr>
+</tbody>
+</table>
+<p>Anda boleh mengkonfigurasi <strong>berbilang destinasi</strong> bagi setiap jenis (soft cap setiap jenis). Manual <strong>Segerakkan sekarang</strong> dan <strong>latar belakang</strong> pekerja menjalankan yang didayakan.</p>
+<h3 id="di-luar-talian-dahulu"><a id="offline-first"></a>Di luar talian dahulu</h3>
+<ul>
+<li><strong>Tiada rangkaian diperlukan</strong> untuk menambah isian, perbelanjaan atau resit. Semuanya disimpan <strong>secara tempatan dahulu</strong>.</li>
+<li>Apabila rangkaian tersedia, penyegerakan dan sandaran foto dijalankan sebagai <strong>tugas latar belakang</strong> (pada jadual yang anda tetapkan dan apabila anda mengetik <strong>Segerakkan sekarang</strong>). Kegagalan ditunjukkan sebagai teks merah di bawah baris Tetapan dan <strong>!</strong> dalam bar tajuk apl.</li>
+</ul>
+<h3 id="akaun-anda-sahaja"><a id="your-accounts-only"></a>Akaun anda sahaja</h3>
+<p>Log masuk dan token kekal pada peranti untuk pembekal yang anda pilih (kunci Google, Microsoft, S3, URL yang dihoskan sendiri dan sebagainya). Destinasi berada di bawah <strong>kawalan penuh pengguna</strong> — akaun Google anda, OneDrive anda, baldi MiniIO anda, hos EtherCalc anda, dsb. Tiada apa-apa yang dikongsi dengan pengguna Perbelanjaan Kenderaan lain melalui bahagian belakang yang dikongsi.</p>
+<h3 id="sasaran-yang-disokong-data-hamparan-jadual"><a id="supported-targets--data-spreadsheet--tabular"></a>Sasaran yang disokong — data (hamparan / jadual)</h3>
+<p>Dikonfigurasikan di bawah <strong>Menu → Menyegerak → Penyegerakan hamparan</strong> (juga boleh dicapai daripada baris ringkasan Tetapan). Pilihan pemilih kelas pertama:</p>
+<table>
+<thead>
+<tr>
+<th>Sasaran</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Helaian Google</strong></td>
+<td>lalai biasa; tab untuk Kenderaan, Perbelanjaan dan bahan api setiap kenderaan</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Buku kerja Microsoft melalui pengikatan gaya Graf / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Bilik hamparan kerjasama yang dihoskan sendiri</td>
+</tr>
+<tr>
+<td><strong>Lain-lain →</strong> hujung belakang yang dilaksanakan</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ditunda / belum tanpa kepala lagi (disenaraikan di bawah Lain-lain tetapi tidak dilaksanakan sepenuhnya): OnlyOffice, Collabora. Lihat juga <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks hos kendiri</a>.</p>
+<p>CSV <strong>eksport/import</strong> (ZIP reka letak tab yang sama) tersedia daripada Tetapan sebagai sandaran mudah alih, bebas daripada penyegerakan langsung.</p>
+<h3 id="sasaran-yang-disokong-foto-sandaran-imej"><a id="supported-targets--photos-image-backup"></a>Sasaran yang disokong — foto (sandaran imej)</h3>
+<p>Dikonfigurasikan di bawah <strong>Menu → Menyegerak → Sandaran foto</strong> (juga daripada baris ringkasan Tetapan):</p>
+<table>
+<thead>
+<tr>
+<th>Sasaran</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Folder yang anda pilih (semak imbas atau tampal URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Akaun Microsoft + awalan laluan</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MiniIO dan titik akhir serasi S3 yang lain</td>
+</tr>
+<tr>
+<td><strong>Lain-lain</strong></td>
+<td>storan bersandarkan rclone (cth. WebDAV, SFTP dan alat kawalan jauh terpilih lain yang tersedia dalam pemilih dalam apl)</td>
+</tr>
+</tbody>
+</table>
+<p>Sediakan helaian tipu untuk foto yang dihoskan sendiri dan sasaran jadual: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks hos kendiri</a>.</p>
+<h3 id="gelagat-berbilang-peranti-pendek"><a id="multi-device-behavior-short"></a>Gelagat berbilang peranti (pendek)</h3>
+<ul>
+<li>Baris bergabung dengan <strong>ID Penyegerakan</strong> dengan <strong>menang-tulis-terakhir</strong> pada cap masa <strong>Dikemas kini</strong>.</li>
+<li>Pemadaman adalah lembut; pengeditan yang lebih baharu pada peranti lain boleh memulihkan baris.</li>
+<li>Memasukkan <strong>isi yang sama dua kali</strong> pada dua peranti menghasilkan <strong>dua baris</strong> — padamkan tambahan apabila anda perasan.</li>
+<li>Butiran lanjut: <a href="#sync-behavior-notes">Segerakkan nota tingkah laku</a> dan <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="contoh-tambahkan-helaian-google-data"><a id="example-add-google-sheets-data"></a>Contoh: tambahkan Helaian Google (data)</h3>
+<ol>
+<li><strong>Menu → Penyegerakan → Penyegerakan hamparan</strong> (atau Tetapan → Penyegerakan hamparan).</li>
+</ol>
+<p><img alt="Senarai penyegerakan hamparan" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Ketik <strong>Tambah destinasi hamparan</strong>.</li>
+</ol>
+<p><img alt="Pemilih pembekal" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pilih <strong>Helaian Google</strong>.</li>
+</ol>
+<p><img alt="borang Helaian Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Log masuk dengan Google</strong> sekali — log masuk itu juga membolehkan anda menyemak imbas. Nama paparan → tampal <strong>URL Helaian</strong> (masih sah) atau <strong>🔍</strong> semak imbas. Semak imbas dibuka pada <strong>Semua &amp; dikongsi</strong> supaya anda boleh memilih hamparan sedia ada yang anda miliki atau yang dikongsi dengan anda. Kemudian jadualkan pilihan → dayakan → simpan.</li>
+<li><strong>Segerakkan sekarang</strong> sekali untuk membuat/kemas kini tab: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="contoh-tambah-google-drive-foto"><a id="example-add-google-drive-photos"></a>Contoh: tambah Google Drive (foto)</h3>
+<ol>
+<li><strong>Menu → Menyegerak → Sandaran foto</strong> (atau Tetapan → Sandaran foto).</li>
+</ol>
+<p><img alt="Senarai sandaran foto" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Ketik <strong>Tambah destinasi foto</strong>.</li>
+</ol>
+<p><img alt="Pemilih penyedia foto" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pilih <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Borang Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Log masuk dengan Google (Drive)</strong> → URL folder pilihan/semak imbas → dayakan → simpan → <strong>Segerakkan sekarang</strong>.</li>
+</ol>
+<p>Manual <strong>Segerakkan sekarang</strong> untuk foto adalah lulus penuh; sandaran latar belakang biasanya memproses muat naik <strong>tertunda sahaja</strong> mengikut jadual.</p>
+<h3 id="segerakkan-nota-tingkah-laku"><a id="sync-behavior-notes"></a>Segerakkan nota tingkah laku</h3>
+<ul>
+<li>Selepas naik taraf apl anda boleh melihat sebentar <strong>“Mengemas kini pangkalan data selepas naik taraf…”</strong> (isi semula id penyegerakan tempatan).</li>
+<li>Jika penyegerakan terganggu, penyegerakan <strong>berjaya</strong> seterusnya bergabung semula dan membaiki tab jauh.</li>
+<li>Kegagalan: ringkasan merah pada kad Sync + <strong>!</strong> dalam bar apl.</li>
+</ul>
+<hr />
+<h2 id="isi-bahan-api"><a id="fill-up-fuel"></a>Isi (bahan api)</h2>
+<p>Ini ialah <strong>skrin utama</strong> apabila anda membuka apl.</p>
+<h3 id="pemilihan-kenderaan-biasanya-automatik"><a id="vehicle-selection-usually-automatic"></a>Pemilihan kenderaan (biasanya automatik)</h3>
+<p>Anda <strong>tidak</strong> perlu memilih kenderaan dahulu. Apabila kenderaan mempunyai <strong>tanda tempat</strong> yang disediakan dalam Urus Kenderaan, Isikan <strong>auto-kesan kenderaan mana</strong> daripada imej sempang selepas anda menangkap odometer. Anda masih boleh membuka menu lungsur <strong>Kenderaan</strong> untuk mengatasi jika perlu.</p>
+<h3 id="tuju-pada-odometer"><a id="aim-at-the-odometer"></a>Tuju pada odometer</h3>
+<p>Kekal dalam mod odometer dan bingkai gugusan. Arahan: <em>Tuju pada odometer. Ketik pengatup untuk menangkap.</em></p>
+<p><img alt="Isi — kamera langsung pada odometer (contoh imej sempang dalam pratonton)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="selepas-pengatup-odometer"><a id="after-the-odometer-shutter"></a>Selepas pengatup odometer</h3>
+<p>OCR mengisi <strong>Odo</strong> dan cuba memadankan kenderaan dari tanda tempat (semak kedua-duanya jika perlu). Butang utama menjadi <strong>Cuba Semula</strong> untuk menangkap semula. Arahan meringkaskan bacaan.</p>
+<p><img alt="Isi — keputusan OCR odometer" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="mod-pam-kos-dan-volum"><a id="pump-mode-cost-and-volume"></a>Mod pam (kos dan volum)</h3>
+<ol>
+<li>Ketik <strong>↕</strong> untuk bertukar kepada mod pam: <em>Tuju pada paparan pam (kos/ volum). Ketik pengatup.</em></li>
+<li>Tangkap jumlah pam. Isi medan kos dan volum; gunakan <strong>↔</strong> jika ia ditukar.</li>
+<li>Ketik mata wang atau <strong>G/L</strong> jika perlu, kemudian <strong>Simpan</strong> (cakera). Medan kosong membuat <strong>isi separa</strong> (masih dibenarkan).</li>
+</ol>
+<p><img alt="Isi — pratonton pam / jumlah (contoh imej pam dalam pratonton)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Anda kekal di Isi untuk perhentian seterusnya (medan kosong selepas simpan). Bekerja sepenuhnya <strong>luar talian</strong>; penyegerakan berjalan kemudian di latar belakang apabila dikonfigurasikan.</p>
+<h3 id="entri-manual-tiada-kamera-ocr-teruk"><a id="manual-entry-no-camera--bad-ocr"></a>Entri manual (tiada kamera / OCR teruk)</h3>
+<ol>
+<li>Ketik <strong>Odo</strong>, <strong>kos</strong>, atau <strong>volume</strong> dan taip nilai (potret menggunakan papan kekunci sistem; landskap menggunakan pad kekunci pada skrin).</li>
+<li>Pilih atau sahkan <strong>Kenderaan</strong> jika pengesanan automatik tidak berjalan.</li>
+<li>Simpan seperti di atas.</li>
+</ol>
+<h3 id="mod-dan-sempadan"><a id="modes-and-borders"></a>Mod dan sempadan</h3>
+<ul>
+<li><strong>Sempadan hijau</strong> di sekeliling kenderaan+odo → menangkap/mengedit odometer.</li>
+<li><strong>Sempadan hijau</strong> sekitar kos+isipadu → mod pam.</li>
+<li><strong>Save</strong> kekal dilumpuhkan sehingga kenderaan dipilih dan sekurang-kurangnya satu daripada odo/kos/volume mempunyai data dan OCR tidak masih berjalan.</li>
+</ul>
+<p>Petua pada skrin (di bawah baris arahan): <em>Pengatup = tangkap · Cakera = simpan · ↕ = mod odo/pam · ↔ = kos tukar/volum.</em></p>
+<hr />
+<h2 id="perbelanjaan"><a id="expenses"></a>Perbelanjaan</h2>
+<h3 id="perbelanjaan-baharu"><a id="new-expense"></a>Perbelanjaan baharu</h3>
+<p>Menu → <strong>Perbelanjaan baharu</strong>.</p>
+<p><img alt="Borang perbelanjaan baharu dan kawalan kamera (contoh imej sempang dalam jalur kamera apabila kosong)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Simpan</strong> (cakera), <strong>pengatup</strong> (foto resit), atau <strong>galeri</strong> (pilih imej).</li>
+<li>Isikan <strong>Tarikh</strong>, <strong>Kenderaan</strong>, <strong>Penjual</strong>, <strong>Penerangan</strong>, <strong>Jumlah</strong> (simbol mata wang boleh diketuk), <strong>Kategori</strong>, pilihan <strong>Odometer</strong>.</li>
+<li>Resit berbilang halaman: tangkap halaman tambahan jika UI menawarkan halaman (halaman 0 ialah resit utama).</li>
+<li><strong>Simpan</strong> untuk disimpan (tempatan dahulu; sandaran foto dan penyegerakan hamparan berlaku di latar belakang apabila dikonfigurasikan).</li>
+</ol>
+<h3 id="senarai-perbelanjaan"><a id="expense-list"></a>Senarai perbelanjaan</h3>
+<p>Menu → <strong>Laporan</strong> → <strong>Senarai perbelanjaan</strong> — semak imbas perbelanjaan bukan bahan api yang lalu; buka item untuk diedit.</p>
+<p><img alt="Senarai perbelanjaan" src="../images/05-expense-list.jpg" /></p>
+<h3 id="sunting-perbelanjaan"><a id="edit-expense"></a>Sunting perbelanjaan</h3>
+<p>Buka baris daripada senarai. Vendor, amaun, kategori, kenderaan dan perihalan yang betul. Jika resit hanya dalam sandaran foto (tiada fail tempatan yang boleh dibaca), gunakan <strong>Ambil imej daripada arkib</strong> apabila ditunjukkan (berfungsi merentas destinasi foto yang dikonfigurasikan).</p>
+<p><img alt="Sunting perbelanjaan" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="mulakan-perjalanan"><a id="start-trip"></a>Mulakan perjalanan</h2>
+<p>Menu → <strong>Mulakan perjalanan</strong> (selepas Isi dalam laci). Tangkap atau masukkan odometer, pilih jenis perjalanan, simpan dengan ikon <strong>cakera</strong>. <strong>Berhenti</strong> ialah jalan pintas untuk Peribadi sekarang di lokasi GPS yang dipegang. Gunakan <strong>ⓘ</strong> untuk peringatan kawalan.</p>
+<p><img alt="Mulakan perjalanan" src="../images/start-trip.jpg" /></p>
+<p>Permulaan perjalanan disimpan sebagai baris bahan api dengan <strong>Jenis Perjalanan</strong> (bukan isian biasa). Ia muncul di bawah <strong>Laporan → Batu perjalanan</strong>, bukan di bawah Sejarah Bahan Api.</p>
+<hr />
+<h2 id="laporan"><a id="reports"></a>Laporan</h2>
+<p>Menu → <strong>Laporan</strong> membuka hab produk (ringkasan sepanjang masa + kad katalog). Ini adalah satu-satunya permukaan laporan produk — tiada item laci "Laporan &amp; Carta" yang berasingan.</p>
+<p><img alt="Hab laporan" src="../images/06-reports.jpg" /></p>
+<p>Buka kad untuk mod kenderaan (<strong>Semua / Setiap / Tunggal</strong>), penapis tempoh, carta dan kongsi (<strong>TEKS / CSV / PDF</strong>). Bar teratas pada laporan kanak-kanak: <strong>☰ + ←</strong> (dan <strong>ⓘ</strong> apabila didaftarkan).</p>
+<h3 id="laporan-berasaskan-masa"><a id="time-based-reports"></a>Laporan berasaskan masa</h3>
+<p>Kad carta utama. Metrik pilihan (mpg, volum/jarak seperti G/bt, harga unit seperti $/G, kos/jarak, $ bulanan, batu perjalanan, % perjalanan mengikut jenis) dengan tong <strong>Smooth</strong> dan <strong>skala Y bebas</strong> (kiri ekonomi; keluarga wang dan perjalanan di sebelah kanan).</p>
+<p><img alt="Laporan berasaskan masa" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Laporan berasaskan masa — metrik tatal" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Butiran matematik ekonomi: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="isi-sejarah-lwn-sejarah-bahan-api"><a id="fill-history-vs-fuel-history"></a>Isi sejarah lwn Sejarah Bahan Api</h3>
+<ul>
+<li><strong>Laporan → Sejarah isian</strong> — pengisian kronologi untuk penapis laporan (<strong>isi sahaja</strong>; tiada perjalanan dimulakan).</li>
+</ul>
+<p><img alt="Isi laporan sejarah" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Sejarah Bahan Api</strong> (jika ada dalam navigasi binaan anda) — inventori isian setiap kenderaan, juga diisi sahaja; ketik satu baris untuk mengedit.</li>
+</ul>
+<h3 id="perjalanan-batu"><a id="trip-miles"></a>Perjalanan batu</h3>
+<p><strong>Laporan → Batu perjalanan</strong> — batu mengikut jenis, carta dan kronologi <strong>senarai permulaan perjalanan / segmen</strong>. Ketik permulaan sebenar untuk membuka <strong>Edit isi</strong> bagi baris itu.</p>
+<p><img alt="Perjalanan batu" src="../images/trip-miles.jpg" /></p>
+<h3 id="edit-isian"><a id="edit-fill"></a>Edit isian</h3>
+<p>Daripada sejarah Isian, Sejarah Bahan Api atau Batu Perjalanan, buka isian. Susun atur: kenderaan dan odometer, <strong>mata wang sebelum kos</strong>, volum, nota. Jenis perjalanan muncul hanya apabila baris adalah permulaan perjalanan. Lokasi mempunyai ringkasan ditambah <strong>Butiran lokasi</strong>. Tiada foto tempatan dengan identiti awan: <strong>Ambil imej daripada arkib</strong>.</p>
+<p><img alt="Edit isian — Ambil daripada arkib apabila foto tempatan tiada" src="../images/fuel-edit.jpg" /></p>
+<p>Kad katalog lain termasuk perbelanjaan mengikut kategori, ringkasan kenderaan dan senarai perbelanjaan.</p>
+<p>Wang menggunakan mata wang setiap baris apabila ditetapkan. Jumlah mata wang campuran menunjukkan <strong>jumlah kecil setiap mata wang</strong> (tiada penukaran FX senyap).</p>
+<hr />
+<h2 id="menyegerakkan"><a id="syncing"></a>Menyegerakkan</h2>
+<p>Menu → <strong>Menyegerakkan</strong> ialah hab untuk hamparan dan destinasi foto (bukan sahaja terkubur di bawah Tetapan).</p>
+<p><img alt="Hab penyegerakan" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kad untuk <strong>Penyegerakan hamparan</strong> dan <strong>Sandaran foto</strong> dengan status pendek, <strong>Penyegerakan</strong> untuk jenis itu dan <strong>›</strong> ke dalam senarai destinasi.</li>
+<li>Buka destinasi untuk <strong>Uji sambungan</strong> dan <strong>Segerakkan sekarang (destinasi ini)</strong> / semua dikonfigurasikan.</li>
+<li>Kegagalan <strong>Butiran</strong> dan <strong>!</strong> merah dalam bar hakmilik tiba di sini.</li>
+<li>Persediaan Helaian Google dan Drive langkah demi langkah: <a href="#backups-and-multi-device-sync">Sandaran dan penyegerakan berbilang peranti</a>.</li>
+</ul>
+<hr />
+<h2 id="tetapan-pilihan-tempatan"><a id="settings-local-preferences"></a>Tetapan (pilihan tempatan)</h2>
+<p>Menu → <strong>Tetapan</strong>.</p>
+<p><img alt="Tetapan" src="../images/07-settings.jpg" /></p>
+<p><img alt="Lagi tetapan (menatal)" src="../images/07b-settings-more.jpg" /></p>
+<p>Untuk destinasi, pilih <strong>Menu → Menyegerak</strong>. Tetapan mungkin masih menunjukkan baris ringkasan yang membuka senarai yang sama.</p>
+<h3 id="pilihan-tempatan-biasa"><a id="local-preferences-common"></a>Pilihan tempatan (biasa)</h3>
+<ul>
+<li><strong>Simpan Foto Resit Bahan Api</strong> / <strong>Simpan Foto Perbelanjaan Setempat</strong> — simpan imej pada peranti (boleh meminta kebenaran Foto).</li>
+<li><strong>Mainkan Bunyi Pengatup</strong></li>
+<li><strong>Mata Wang</strong> / <strong>Unit volum</strong> — lalai apl (sistem atau eksplisit). Menukar unit volum dengan data bahan api sedia ada mungkin menawarkan dialog penukaran.</li>
+<li><strong>Mod gelap</strong></li>
+<li><strong>Petua persediaan</strong> — buka semula tutorial kenderaan / penyegerakan pertama.</li>
+<li><strong>Isi Nyahpepijat</strong> / <strong>Tunjukkan skrin percubaan (dev)</strong> — lanjutan; biarkan untuk kegunaan harian. Skrin percubaan tidak didokumenkan di sini.</li>
+</ul>
+<p>CSV <strong>eksport/import</strong> (ZIP tab Kenderaan / Perbelanjaan / Bahan api) tersedia daripada Tetapan apabila ditawarkan oleh binaan semasa.</p>
+<hr />
+<h2 id="bantuan-perihal"><a id="help--about"></a>Bantuan &amp; Perihal</h2>
+<p><img alt="Bantuan" src="../images/14-help.jpg" /></p>
+<p><img alt="Mengenai" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Bantuan</strong> — permulaan pantas pada peranti, tutorial persediaan, pautan ke manual ini, indeks persediaan hos kendiri.</li>
+<li><strong>Mengenai</strong> — versi, lesen, GitHub, manual ini (digabungkan di luar talian + HTML dalam talian apabila diterbitkan).</li>
+</ul>
+<hr />
+<h2 id="dokumen-berkaitan"><a id="related-docs"></a>Dokumen berkaitan</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — panduan ringkas setiap hari</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">hos kendiri/INDEX.md</a> — persediaan foto/jadual hos sendiri</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — cantum, pemulihan, pendua</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — butiran metrik ekonomi</li>
+</ul>
+</body>
+</html>

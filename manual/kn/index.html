@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ವಾಹನ ವೆಚ್ಚಗಳು ಸ್ವಯಂಚಾಲಿತ — ಬಳಕೆದಾರರ ಕೈಪಿಡಿ</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>ವಾಹನ ವೆಚ್ಚಗಳು ಸ್ವಯಂಚಾಲಿತ — ಬಳಕೆದಾರರ ಕೈಪಿಡಿ</h1>
+<blockquote>
+<p><strong>ಮೂಲವನ್ನು ಸಂಪಾದಿಸಿ (ಮಾರ್ಕ್‌ಡೌನ್).</strong> ಬ್ರೌಸರ್‌ಗಳು ಮತ್ತು ಇನ್-ಆಪ್ ರೀಡರ್ <strong>ರೆಂಡರ್ ಮಾಡಿದ HTML</strong> ಅನ್ನು ತೆರೆಯುತ್ತದೆ:<br />
+- ವೆಬ್: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> ನೊಂದಿಗೆ ಮರುಸೃಷ್ಟಿ)<br />
+- ಅಪ್ಲಿಕೇಶನ್: ಸಹಾಯ / ಬಗ್ಗೆ → ಪೂರ್ಣ ಕೈಪಿಡಿ (ಬಂಡಲ್ ಮಾಡಿದ HTML + ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು)</p>
+<p>ಕಚ್ಚಾ <code>.md</code> URL ಗಳಲ್ಲಿ ಅಂತಿಮ ಬಳಕೆದಾರರನ್ನು ಸೂಚಿಸಬೇಡಿ - ಬ್ರೌಸರ್‌ಗಳು ಸರಳ ಪಠ್ಯವನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ.</p>
+</blockquote>
+<p><strong>ನಿಮ್ಮ</strong> ಕ್ಲೌಡ್ ಖಾತೆಗಳ ಅಡಿಯಲ್ಲಿ ಐಚ್ಛಿಕ ಬಹು-ಸಾಧನ ಸಿಂಕ್ ಮತ್ತು ಬ್ಯಾಕಪ್‌ನೊಂದಿಗೆ ಇಂಧನ ತುಂಬುವಿಕೆಗಳು ಮತ್ತು ವಾಹನ ವೆಚ್ಚಗಳಿಗಾಗಿ ಕ್ಯಾಮೆರಾ-ಮೊದಲ ಟ್ರ್ಯಾಕಿಂಗ್.</p>
+<p>ಇದು <strong>ಪೂರ್ಣ ಕೈಪಿಡಿ</strong> (ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು + ಪ್ರತಿ ಹಂತ). ಫೋನ್‌ನಲ್ಲಿ, <strong>ಮೆನು → ಸಹಾಯ</strong> ಚಿಕ್ಕದಾದ ಪ್ರಾರಂಭಿಕ ಮಾರ್ಗದರ್ಶಿಯಾಗಿದೆ.</p>
+<p><strong>ಇಲ್ಲಿ ಒಳಗೊಂಡಿಲ್ಲ:</strong> ಹಳೆಯ ಚಿತ್ರಗಳು, ಜೋಡಣೆ ಪ್ರಯೋಗ ಮತ್ತು ಪಂಪ್ ಪ್ರಯೋಗ (ಡೆವಲಪರ್ / ಸುಧಾರಿತ ಉಪಕರಣಗಳು) ಆಮದು ಮಾಡಿ.</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a> ವಿಷಯಗಳ ಪಟ್ಟಿ</h2>
+<ol>
+<li><a href="#what-you-need">ನಿಮಗೆ ಬೇಕಾಗಿರುವುದು</a></li>
+<li><a href="#icons-at-a-glance">ಒಂದು ನೋಟದಲ್ಲಿ ಐಕಾನ್‌ಗಳು</a></li>
+<li><a href="#open-the-menu">ಮೆನು ತೆರೆಯಿರಿ</a></li>
+<li><a href="#first-time-setup-manage-vehicles">ಮೊದಲ ಬಾರಿಯ ಸೆಟಪ್: ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ</a></li>
+<li><a href="#backups-and-multi-device-sync">ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಬಹು-ಸಾಧನ ಸಿಂಕ್</a></li>
+<li><a href="#fill-up-fuel">ಭರ್ತಿ (ಇಂಧನ)</a></li>
+<li><a href="#start-trip">ಟ್ರಿಪ್ ಪ್ರಾರಂಭಿಸಿ</a></li>
+<li><a href="#expenses">ವೆಚ್ಚಗಳು</a></li>
+<li><a href="#reports">ವರದಿಗಳು</a></li>
+<li><a href="#settings-local-preferences">ಸೆಟ್ಟಿಂಗ್‌ಗಳು (ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು)</a></li>
+<li><a href="#syncing">ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ</a></li>
+<li><a href="#help--about">ಸಹಾಯ ಮತ್ತು ಕುರಿತು</a></li>
+<li><a href="#related-docs">ಸಂಬಂಧಿತ ದಾಖಲೆಗಳು</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>ನಿಮಗೆ ಬೇಕಾಗಿರುವುದು</h2>
+<ul>
+<li>Android ಫೋನ್ ಅಥವಾ ಟ್ಯಾಬ್ಲೆಟ್.</li>
+<li>ಉತ್ತಮ OCR ಗಾಗಿ: ನಿಮ್ಮ <strong>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಓಡೋಮೀಟರ್</strong> ಮತ್ತು <strong>ಪಂಪ್ ಮೊತ್ತಗಳ ಸ್ಪಷ್ಟ ನೋಟ</strong> (ಅಥವಾ ಕೈಯಿಂದ ಸಂಖ್ಯೆಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ).</li>
+<li>ಐಚ್ಛಿಕ: ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಡೇಟಾ ಮತ್ತು/ಅಥವಾ ಫೋಟೋ ಬ್ಯಾಕಪ್‌ಗಾಗಿ ಖಾತೆಗಳು <strong>ನೀವು ನಿಯಂತ್ರಿಸುತ್ತೀರಿ</strong> (ನೋಡಿ <a href="#backups-and-multi-device-sync">ಬ್ಯಾಕ್‌ಅಪ್‌ಗಳು ಮತ್ತು ಬಹು-ಸಾಧನ ಸಿಂಕ್</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>ಒಂದು ನೋಟದಲ್ಲಿ ಐಕಾನ್‌ಗಳು</h2>
+<p>ಇವುಗಳು ಮುಖ್ಯ ಪರದೆಗಳಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಅವುಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳುವುದು ಬಹಳಷ್ಟು ಬೇಟೆಯನ್ನು ಉಳಿಸುತ್ತದೆ.</p>
+<table>
+<thead>
+<tr>
+<th>ಎಲ್ಲಿ</th>
+<th>ಐಕಾನ್ / ನಿಯಂತ್ರಣ</th>
+<th>ಅದು ಏನು ಮಾಡುತ್ತದೆ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ಟಾಪ್ ಬಾರ್</td>
+<td><strong>☰ ಮೆನು</strong> (ಹ್ಯಾಂಬರ್ಗರ್)</td>
+<td>ನ್ಯಾವಿಗೇಷನ್ ಡ್ರಾಯರ್ ತೆರೆಯುತ್ತದೆ</td>
+</tr>
+<tr>
+<td>ಟಾಪ್ ಬಾರ್</td>
+<td><strong>ⓘ</strong> (ಪುಟ ಸಹಾಯ)</td>
+<td><strong>ಪ್ರಸ್ತುತ</strong> ಪುಟಕ್ಕಾಗಿ ಕಿರು ಸಹಾಯ (ಲಭ್ಯವಿದ್ದಾಗ ಮೆನುವಿನ ಪಕ್ಕದಲ್ಲಿ)</td>
+</tr>
+<tr>
+<td>ಟಾಪ್ ಬಾರ್</td>
+<td><strong><code>?N</code></strong> (ಹಳದಿ)</td>
+<td>ಬಾಕಿ ಉಳಿದಿರುವ ಆಮದು ವಿಮರ್ಶೆ ಪ್ರಶ್ನೆಗಳು — ಆಮದು ವಿಮರ್ಶೆಯನ್ನು ತೆರೆಯುತ್ತದೆ</td>
+</tr>
+<tr>
+<td>ಟಾಪ್ ಬಾರ್</td>
+<td><strong>!</strong> (ಕೆಂಪು)</td>
+<td>ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಅಥವಾ ಫೋಟೋ ಗಮ್ಯಸ್ಥಾನವು ಇತ್ತೀಚೆಗೆ ವಿಫಲವಾಗಿದೆ - ಸರಿಪಡಿಸಲು <strong>ಸಿಂಕ್ ಮಾಡುವಿಕೆ</strong> ತೆರೆಯಿರಿ</td>
+</tr>
+<tr>
+<td>ಟಾಪ್ ಬಾರ್</td>
+<td><strong>☰ + ←</strong></td>
+<td>ಮಕ್ಕಳ ವರದಿ ಮತ್ತು ವೆಚ್ಚಗಳ ಪಟ್ಟಿಯನ್ನು <strong>ಮೆನು ಮತ್ತು ಹಿಂದೆ</strong> ಒಟ್ಟಿಗೆ ತೋರಿಸುತ್ತದೆ; ವರದಿಗಳ ಕೇಂದ್ರವು ಮೆನು ಮಾತ್ರ</td>
+</tr>
+<tr>
+<td>ಸೆಟ್ಟಿಂಗ್‌ಗಳು / ಇಂಧನ ಸಂಪಾದನೆ</td>
+<td><strong>←</strong></td>
+<td>ಹಿಂದೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಸ್ಪ್ರೆಡ್‌ಶೀಟ್/ಫೋಟೋ ಮತ್ತು ಇಂಧನ ಸಂಪಾದನೆಯು ಬ್ಯಾಕ್-ಫೋಕಸ್ ಆಗಿರಿ)</td>
+</tr>
+<tr>
+<td>ತುಂಬು</td>
+<td><strong>ಬಿಳಿ ವೃತ್ತ</strong> (ಶಟರ್)</td>
+<td>OCR ಗಾಗಿ ದೂರಮಾಪಕ ಅಥವಾ ಪಂಪ್ ಪ್ರದರ್ಶನವನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ</td>
+</tr>
+<tr>
+<td>ತುಂಬು</td>
+<td><strong>ಡಿಸ್ಕ್ / ಸೇವ್</strong></td>
+<td>ತುಂಬುವಿಕೆಯನ್ನು ಉಳಿಸಿ (ವಾಹನದ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಕನಿಷ್ಠ ಒಂದು ಓಡೋ / ಪರಿಮಾಣ / ವೆಚ್ಚ)</td>
+</tr>
+<tr>
+<td>ತುಂಬು</td>
+<td><strong>↕ ಬಾಣಗಳು</strong> (ಮೋಡ್ ಸ್ವಿಚ್)</td>
+<td>ಟಾಗಲ್ ** ದೂರಮಾಪಕ ಮೋಡ್<strong> ವಿರುದ್ಧ </strong>ಪಂಪ್ (ವೆಚ್ಚ/ಪರಿಮಾಣ) ಮೋಡ್**. ಹಸಿರು ಅಂಚು ಸಕ್ರಿಯ ಕ್ಷೇತ್ರ ಗುಂಪನ್ನು ಹೈಲೈಟ್ ಮಾಡುತ್ತದೆ</td>
+</tr>
+<tr>
+<td>ತುಂಬು</td>
+<td><strong>↔ ಬಾಣಗಳು</strong> (ವೆಚ್ಚ ಮತ್ತು ಪರಿಮಾಣದ ನಡುವೆ)</td>
+<td>OCR ಅನ್ನು ತಪ್ಪು ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಇರಿಸಿದರೆ ವೆಚ್ಚ ಮತ್ತು ಪರಿಮಾಣವನ್ನು ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ</td>
+</tr>
+<tr>
+<td>ತುಂಬು</td>
+<td><strong>ಝೂಮ್ 1x / …</strong></td>
+<td>ಲೆನ್ಸ್ ಬೆಂಬಲಿಸಿದಾಗ ಕ್ಯಾಮರಾ ಜೂಮ್ ಅನುಪಾತಗಳು</td>
+</tr>
+<tr>
+<td>ಭರ್ತಿ (ಕ್ಯಾಪ್ಚರ್ ನಂತರ)</td>
+<td>ಮುಖ್ಯ ಬಟನ್‌ನಲ್ಲಿ <strong>ರಿಫ್ರೆಶ್</strong></td>
+<td>ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ತ್ಯಜಿಸಿ ಮತ್ತು ಲೈವ್ ಕ್ಯಾಮರಾಗೆ ಹಿಂತಿರುಗಿ</td>
+</tr>
+<tr>
+<td>ಭರ್ತಿ ಮಾಡಿ (ಪ್ರಕ್ರಿಯೆ ಮಾಡುವಾಗ)</td>
+<td>ಮುಖ್ಯ ಗುಂಡಿಯಲ್ಲಿ <strong>X</strong></td>
+<td>ಪ್ರಗತಿಯಲ್ಲಿರುವ ಕ್ಯಾಪ್ಚರ್/OCR ರದ್ದು</td>
+</tr>
+<tr>
+<td>ಖರ್ಚು</td>
+<td><strong>ಉಳಿಸು</strong></td>
+<td>ಖರ್ಚು ಉಳಿಸಿ</td>
+</tr>
+<tr>
+<td>ಖರ್ಚು</td>
+<td><strong>ಶಟರ್ ಸರ್ಕಲ್</strong></td>
+<td>ರಸೀದಿ ಫೋಟೋ ತೆಗೆಯಿರಿ</td>
+</tr>
+<tr>
+<td>ಖರ್ಚು</td>
+<td><strong>ಗ್ಯಾಲರಿ</strong></td>
+<td>ಲೈಬ್ರರಿಯಿಂದ ರಶೀದಿ ಚಿತ್ರವನ್ನು ಆರಿಸಿ</td>
+</tr>
+<tr>
+<td>ಖರ್ಚು</td>
+<td><strong>ರೀಟೇಕ್</strong></td>
+<td>ಕರೆಂಟ್ ರಸೀದಿ ಫೋಟೋ ತೆರವುಗೊಳಿಸಿ ಮತ್ತೆ ಶೂಟ್ ಮಾಡಿ</td>
+</tr>
+<tr>
+<td>ವೆಚ್ಚ / ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ</td>
+<td><strong>+ / -</strong> FAB ಗಳು</td>
+<td>ಫೋಟೋ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಜೂಮ್ ಮಾಡಿ</td>
+</tr>
+<tr>
+<td>ಹೆಗ್ಗುರುತುಗಳ ಸಂವಾದ</td>
+<td><strong>ಓಸಿಆರ್ ಸಂಪಾದಿಸಿ</strong></td>
+<td>ಇಂಜಿನ್‌ಗಳು ತಪ್ಪಿಸಿಕೊಂಡ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಪಠ್ಯವನ್ನು ಸರಿಪಡಿಸಿ ಅಥವಾ ಸೇರಿಸಿ</td>
+</tr>
+<tr>
+<td>ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ / ಫೋಟೋ ಫಾರ್ಮ್‌ಗಳು</td>
+<td><strong>🔍 ಹುಡುಕಾಟ</strong></td>
+<td>ಶೀಟ್ ಅಥವಾ ಫೋಲ್ಡರ್‌ಗಾಗಿ Google ಡ್ರೈವ್ ಅನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ (ಸೈನ್-ಇನ್ ಮಾಡಿದ ನಂತರ)</td>
+</tr>
+</tbody>
+</table>
+<p>ಖರ್ಚು ಕ್ಷೇತ್ರಗಳ ಮೇಲೆ ಕರೆನ್ಸಿ ಸಂಕೇತಗಳು ಮತ್ತು ವಾಲ್ಯೂಮ್ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ <strong>G/L</strong> ಟ್ಯಾಪ್ ಮಾಡಬಹುದಾಗಿದೆ: ಆ ಎಂಟ್ರಿಗಾಗಿ ಕರೆನ್ಸಿ ಅಥವಾ ಗ್ಯಾಲನ್‌ಗಳು ಮತ್ತು ಲೀಟರ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು ಒಂದು ಸಣ್ಣ ಮೆನು ತೆರೆಯುತ್ತದೆ.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>ಮೆನು ತೆರೆಯಿರಿ</h2>
+<ol>
+<li>ಮೇಲಿನ ಎಡಭಾಗದಲ್ಲಿ <strong>☰</strong> ಟ್ಯಾಪ್ ಮಾಡಿ.</li>
+<li>ಪುಟವನ್ನು ಆರಿಸಿ.</li>
+</ol>
+<p><img alt="ನ್ಯಾವಿಗೇಷನ್ ಡ್ರಾಯರ್" src="../images/01-drawer.jpg" /></p>
+<p><strong>ಮುಖ್ಯ ಡ್ರಾಯರ್:</strong> ಭರ್ತಿ · ಪ್ರಯಾಣವನ್ನು ಪ್ರಾರಂಭಿಸಿ · ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ · ಹೊಸ ವೆಚ್ಚ · <strong>ವರದಿಗಳು</strong> · ಸೆಟ್ಟಿಂಗ್‌ಗಳು · ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ · ಸಹಾಯ · ಕುರಿತು.</p>
+<p><strong>ಪ್ರಯೋಗ ಡ್ರಾಯರ್</strong> (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪ್ರಯೋಗ ಪರದೆಗಳನ್ನು ತೋರಿಸಿ): ಜೋಡಣೆ ಪ್ರಯೋಗ · ಪಂಪ್ ಪ್ರಯೋಗ · <strong>ಹಳೆಯ ಚಿತ್ರಗಳನ್ನು ಆಮದು ಮಾಡಿ</strong>.</p>
+<p><strong>ವರದಿಗಳ ಹಬ್ ಮೂಲಕ (ಮುಖ್ಯ ಡ್ರಾಯರ್ ಅಲ್ಲ):</strong> ವೆಚ್ಚಗಳ ಪಟ್ಟಿ · ಇತಿಹಾಸವನ್ನು ಭರ್ತಿ ಮಾಡಿ.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>ಮೊದಲ ಬಾರಿಯ ಸೆಟಪ್: ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ</h2>
+<p>OCR ಮತ್ತು <strong>ಸ್ವಯಂಚಾಲಿತ ವಾಹನ ಹೊಂದಾಣಿಕೆ</strong> ನೀವು ಪ್ರತಿ ವಾಹನವನ್ನು <strong>ಉಲ್ಲೇಖ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಫೋಟೋ</strong> ಜೊತೆಗೆ ನೋಂದಾಯಿಸಿದ ನಂತರ, <strong>ಡಿಸ್ಕವರಿ</strong> ರನ್ ಮಾಡಿ, ಪ್ಯಾಡಲ್ ಸೀಡ್‌ನಿಂದ ಓಡೋಮೀಟರ್ ಕ್ರಾಪ್ ಅನ್ನು ಹೊಂದಿಸಿ ಮತ್ತು ಆ ಡ್ಯಾಶ್‌ಗಾಗಿ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಉಳಿಸಿದ ನಂತರ ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>ಓಪನ್ ಮ್ಯಾನೇಜ್ ವೆಹಿಕಲ್ಸ್</h3>
+<p>ಮೆನು → <strong>ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ</strong>. ವಾಹನವನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಅಥವಾ <strong>ಹೊಸ ವಾಹನವನ್ನು ಸೇರಿಸಿ</strong>).</p>
+<p><img alt="ಉಲ್ಲೇಖ ಡ್ಯಾಶ್, ಬೆಳೆಗಳು ಮತ್ತು ಅನ್ವೇಷಣೆಯೊಂದಿಗೆ ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a> ವಾಹನವನ್ನು ಸೇರಿಸಿ ಅಥವಾ ಸಂಪಾದಿಸಿ</h3>
+<ol>
+<li><strong>ವಾಹನ</strong> ಡ್ರಾಪ್‌ಡೌನ್ ತೆರೆಯಿರಿ → ವಾಹನವನ್ನು ಆರಿಸಿ ಅಥವಾ <strong>ಹೊಸ ವಾಹನವನ್ನು ಸೇರಿಸಿ</strong>.</li>
+<li>ಸ್ಪಷ್ಟವಾದ <strong>ಉಲ್ಲೇಖದ ಡ್ಯಾಶ್ ಫೋಟೋ</strong> ಅನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ ಅಥವಾ ಆರಿಸಿಕೊಳ್ಳಿ <strong>ಫೋಟೋ ತೆಗೆಯಿರಿ</strong> ಅಥವಾ <strong>ಗ್ಯಾಲರಿ</strong> ಬಳಸಿ.</li>
+<li>** ರನ್ ಡಿಸ್ಕವರಿ<strong> ಟ್ಯಾಪ್ ಮಾಡಿ — ಪ್ಯಾಡಲ್ ಪತ್ತೆ ಹಚ್ಚುವಿಕೆ ಫೋಟೋದಲ್ಲಿ ಹಳದಿ </strong>ಬೀಜಗಳನ್ನು** ಇರಿಸುತ್ತದೆ (ಹೆಗ್ಗುರುತುಗಳು ಮೊದಲಿನಂತೆಯೇ <code>"ML Kit"</code> JSON ಅನ್ನು ಬಳಸುತ್ತವೆ).</li>
+<li><strong>ಆಯ್ಕೆ ಓಡೋ</strong> ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಂಕಿಗಳ ಮೇಲೆ ಬೀಜವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಹ್ಯಾಂಡಲ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ, ನಂತರ <strong>ಉಳಿಸಿ</strong>.</li>
+<li><strong>ಎಡಿಟ್ ಓಡೋ</strong> ಈಗಾಗಲೇ ಇರುವ ಬಾಕ್ಸ್ ಅನ್ನು ಸರಿಹೊಂದಿಸುತ್ತದೆ. ** ತೆರವುಗೊಳಿಸಿ ಓಡೋ<strong> ಅದನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ, ಮತ್ತು ಬಟನ್ ನಂತರ </strong>ಓಡೊ ಆಯ್ಕೆಮಾಡಿ** ಎಂದು ಓದುತ್ತದೆ.</li>
+<li><strong>ಹೆಗ್ಗುರುತುಗಳನ್ನು ತೋರಿಸು</strong> ಜೊತೆಗೆ ಪರಿಶೀಲಿಸಿ. ತಪ್ಪಾಗಿ ಓದುವುದನ್ನು ಸರಿಪಡಿಸಲು <strong>ಓಸಿಆರ್ ಸಂಪಾದಿಸಿ</strong> ಬಳಸಿ ಅಥವಾ ತಪ್ಪಿಸಿಕೊಂಡ ಪಠ್ಯವನ್ನು ** ಸೇರಿಸಿ** ಬಳಸಿ.</li>
+<li><strong>ವಾಹನದ ಹೆಸರು</strong> (ಅಗತ್ಯವಿದೆ), ಜೊತೆಗೆ ನೀವು ಬಯಸಿದಂತೆ ಮಾಡಿ/ಮಾದರಿ/ವರ್ಷ/ಪ್ಲೇಟ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ.</li>
+<li><strong>ವಾಹನವನ್ನು ರಚಿಸಿ</strong> ಅಥವಾ <strong>ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ</strong> ಟ್ಯಾಪ್ ಮಾಡಿ (ಹೊಸ ವಾಹನಕ್ಕೆ ಹೆಸರು + ಉಲ್ಲೇಖದ ಫೋಟೋ ಅಗತ್ಯವಿದೆ).</li>
+</ol>
+<p><img alt="ಹೊಸ ವಾಹನ ಫಾರ್ಮ್ ಕ್ಷೇತ್ರಗಳನ್ನು ಸೇರಿಸಿ" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="_9"><a id="landmarks-fix-what-discovery-missed"></a>ಹೆಗ್ಗುರುತುಗಳು: ಡಿಸ್ಕವರಿ ತಪ್ಪಿಸಿಕೊಂಡದ್ದನ್ನು ಸರಿಪಡಿಸಿ</h3>
+<p><strong>ಹೆಗ್ಗುರುತುಗಳನ್ನು ತೋರಿಸಿ</strong> ನಂತರ, ಪಟ್ಟಿಯನ್ನು ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಮತ್ತು ಮೌಲ್ಯಗಳನ್ನು ಸರಿಪಡಿಸಿ. ಎಂಜಿನ್‌ಗಳು ಕೆಲವೊಮ್ಮೆ ಸಣ್ಣ ಅಂಕೆಗಳನ್ನು ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ (ಉದಾಹರಣೆಗೆ ಕ್ಲಸ್ಟರ್‌ನ ಕೆಳಗಿನ ಬಲಭಾಗದಲ್ಲಿ ಗಡಿಯಾರ <strong>60</strong>). ಅವುಗಳನ್ನು ಸೇರಿಸಲು ಅಥವಾ ಸರಿಪಡಿಸಲು <strong>ಎಡಿಟ್ OCR</strong> ​​ಅನ್ನು ಬಳಸಿ ಇದರಿಂದ ವಾಹನದ ಗುರುತು ವಿಶ್ವಾಸಾರ್ಹವಾಗಿರುತ್ತದೆ.</p>
+<p><img alt="ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್‌ಗಳ ಸಂವಾದ - OCR ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸಂಪಾದಿಸಿ" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="typing-without-a-perfect-photo"><a id="typing-without-a-perfect-photo"></a>Typing without a perfect photo</h3>
+<p>ನೀವು ಇನ್ನೂ ವಾಹನವನ್ನು ಆಯ್ಕೆ ಮಾಡುವ ಮೂಲಕ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಬಳಸಬಹುದು ಮತ್ತು <strong>ಟೈಪಿಂಗ್</strong> ಓಡೋಮೀಟರ್, ವಾಲ್ಯೂಮ್ ಮತ್ತು ಫಿಲ್‌ನಲ್ಲಿ ವೆಚ್ಚ - OCR ಪ್ರತಿ ಕ್ಷೇತ್ರಕ್ಕೂ ಐಚ್ಛಿಕವಾಗಿರುತ್ತದೆ. ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಶೂಟ್ ಮಾಡದಿರಲು ನೀವು ಬಯಸಿದಾಗ ರೆಫರೆನ್ಸ್ ಡ್ಯಾಶ್ ಫೋಟೋಗಾಗಿ ಗ್ಯಾಲರಿ ಆಮದು ಕೆಲಸ ಮಾಡುತ್ತದೆ.</p>
+<p><strong>ಸಲಹೆ:</strong> ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್ ನಂತರ, ವಾಹನದ ವ್ಯಾಖ್ಯಾನಗಳು (ಬೆಳೆಗಳು, ಹೆಗ್ಗುರುತುಗಳು) ಸ್ಥಳೀಯ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಲೈವ್ ಆಗುತ್ತವೆ - ಅವುಗಳನ್ನು ಬಳಸಲು ನೀವು ತುಂಬಲು ವಾಹನಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಮರು-ತೆರೆಯುವ ಅಗತ್ಯವಿಲ್ಲ.</p>
+<hr />
+<h2 id="backups-"><a id="backups-and-multi-device-sync"></a>Backups ಮತ್ತು ಬಹು-ಸಾಧನ ಸಿಂಕ್</h2>
+<p>ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನಿರ್ಮಿಸಲಾಗಿದೆ ಆದ್ದರಿಂದ <strong>ಹಲವಾರು ಫೋನ್‌ಗಳು ಅಥವಾ ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳು ಒಂದೇ ಫ್ಲೀಟ್ ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಬಹುದು</strong>, ಆದ್ದರಿಂದ ನೀವು ** ನಿಮ್ಮ ಡೇಟಾ ಮತ್ತು ಫೋಟೋಗಳ ನಕಲನ್ನು ಸಾಧನದಿಂದ ಹೊರಗಿಡಬಹುದು<strong>. ಇದನ್ನು </strong>ನೀವು<strong> </strong>ನಿಮ್ಮ<strong> ಖಾತೆಗಳು ಅಥವಾ </strong>ನಿಮ್ಮ** ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಮಾಡಿದ ಸರ್ವರ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಗಮ್ಯಸ್ಥಾನಗಳೊಂದಿಗೆ ಮಾಡಲಾಗುತ್ತದೆ - ಇತರ ಜನರು ನೋಡಬಹುದಾದ ಕಂಪನಿ-ಚಾಲಿತ "ವಾಹನ ವೆಚ್ಚಗಳ ಕ್ಲೌಡ್" ಅಲ್ಲ.</p>
+<h3 id="_10"><a id="what-runs-where"></a>ಯಾವುದು ಎಲ್ಲಿ ಓಡುತ್ತದೆ</h3>
+<table>
+<thead>
+<tr>
+<th>ರೀತಿಯ</th>
+<th>ಇದು ಏನು ಸಂಗ್ರಹಿಸುತ್ತದೆ</th>
+<th>ವಿಶಿಷ್ಟ ಬಳಕೆ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ / ಕೋಷ್ಟಕ ಸಿಂಕ್</strong></td>
+<td>ವಾಹನಗಳು, ಇಂಧನ ತುಂಬುವಿಕೆಗಳು, ವೆಚ್ಚಗಳು (ಸಾಲುಗಳು ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳು)</td>
+<td>ಬಹು-ಸಾಧನ ವಿಲೀನ + ರಚನಾತ್ಮಕ ಬ್ಯಾಕಪ್</td>
+</tr>
+<tr>
+<td><strong>ಫೋಟೋ ಬ್ಯಾಕಪ್</strong></td>
+<td>ಬೈನರಿ ಚಿತ್ರಗಳು (ಡ್ಯಾಶ್/ಪಂಪ್/ರಶೀದಿ/ಉಲ್ಲೇಖ ಫೋಟೋಗಳು)</td>
+<td>ಫೋಟೋ ಬ್ಯಾಕಪ್ + ಕಾಣೆಯಾದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</td>
+</tr>
+</tbody>
+</table>
+<p>ನೀವು ಪ್ರತಿ ಪ್ರಕಾರದ <strong>ಬಹು ಗಮ್ಯಸ್ಥಾನಗಳನ್ನು</strong> ಕಾನ್ಫಿಗರ್ ಮಾಡಬಹುದು (ಪ್ರತಿ ಪ್ರಕಾರಕ್ಕೆ ಸಾಫ್ಟ್ ಕ್ಯಾಪ್). ಹಸ್ತಚಾಲಿತ <strong>ಈಗ ಸಿಂಕ್ ಮಾಡಿ</strong> ಮತ್ತು <strong>ಹಿನ್ನೆಲೆ</strong> ಕೆಲಸಗಾರರು ಸಕ್ರಿಯಗೊಳಿಸಿದವುಗಳನ್ನು ರನ್ ಮಾಡುತ್ತಾರೆ.</p>
+<h3 id="offline"><a id="offline-first"></a>Offline ಮೊದಲು</h3>
+<ul>
+<li><strong>ಯಾವುದೇ ನೆಟ್‌ವರ್ಕ್ ಅಗತ್ಯವಿಲ್ಲ</strong> ಭರ್ತಿ, ವೆಚ್ಚ ಅಥವಾ ರಸೀದಿಯನ್ನು ಸೇರಿಸಲು. ಎಲ್ಲವನ್ನೂ ಉಳಿಸಲಾಗಿದೆ <strong>ಸ್ಥಳೀಯವಾಗಿ ಮೊದಲು</strong>.</li>
+<li>ನೆಟ್‌ವರ್ಕ್ ಲಭ್ಯವಿದ್ದಾಗ, ಸಿಂಕ್ ಮತ್ತು ಫೋಟೋ ಬ್ಯಾಕಪ್ <strong>ಹಿನ್ನೆಲೆ ಕಾರ್ಯಗಳು</strong> (ನೀವು ಹೊಂದಿಸಿರುವ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ ಮತ್ತು ನೀವು <strong>ಸಿಂಕ್ ಈಗ</strong> ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ). ವೈಫಲ್ಯಗಳು ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಸಾಲುಗಳ ಅಡಿಯಲ್ಲಿ ಕೆಂಪು ಪಠ್ಯ ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಶೀರ್ಷಿಕೆ ಪಟ್ಟಿಯಲ್ಲಿ <strong>!</strong> ಎಂದು ತೋರಿಸುತ್ತವೆ.</li>
+</ul>
+<h3 id="_11"><a id="your-accounts-only"></a>ನಿಮ್ಮ ಖಾತೆಗಳು ಮಾತ್ರ</h3>
+<p>ಸೈನ್-ಇನ್ ಮತ್ತು ಟೋಕನ್‌ಗಳು ನೀವು ಆಯ್ಕೆ ಮಾಡುವ ಪೂರೈಕೆದಾರರಿಗೆ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ (Google, Microsoft, S3 ಕೀಗಳು, ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಮಾಡಿದ URL ಗಳು, ಇತ್ಯಾದಿ). ಗಮ್ಯಸ್ಥಾನಗಳು ಬಳಕೆದಾರರ ಸಂಪೂರ್ಣ ನಿಯಂತ್ರಣದಲ್ಲಿದೆ** — ನಿಮ್ಮ Google ಖಾತೆ, ನಿಮ್ಮ OneDrive, ನಿಮ್ಮ MinIO ಬಕೆಟ್, ನಿಮ್ಮ EtherCalc ಹೋಸ್ಟ್, ಇತ್ಯಾದಿ. ಹಂಚಿಕೊಂಡ ಬ್ಯಾಕೆಂಡ್ ಮೂಲಕ ಇತರ ವಾಹನ ವೆಚ್ಚಗಳ ಬಳಕೆದಾರರೊಂದಿಗೆ ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.</p>
+<h3 id="_12"><a id="supported-targets--data-spreadsheet--tabular"></a>ಬೆಂಬಲಿತ ಗುರಿಗಳು — ಡೇಟಾ (ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ / ಕೋಷ್ಟಕ)</h3>
+<p><strong>ಮೆನು → ಸಿಂಕ್ ಮಾಡುವಿಕೆ → ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್</strong> ಅಡಿಯಲ್ಲಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಸಾರಾಂಶ ಸಾಲುಗಳಿಂದಲೂ ಸಹ ತಲುಪಬಹುದು). ಪ್ರಥಮ ದರ್ಜೆ ಪಿಕ್ಕರ್ ಆಯ್ಕೆಗಳು:</p>
+<table>
+<thead>
+<tr>
+<th>ಗುರಿ</th>
+<th>ಟಿಪ್ಪಣಿಗಳು</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ಗೂಗಲ್ ಶೀಟ್‌ಗಳು</strong></td>
+<td>ಸಾಮಾನ್ಯ ಡೀಫಾಲ್ಟ್; ವಾಹನಗಳು, ವೆಚ್ಚಗಳು ಮತ್ತು ಪ್ರತಿ ವಾಹನ ಇಂಧನಕ್ಕಾಗಿ ಟ್ಯಾಬ್‌ಗಳು</td>
+</tr>
+<tr>
+<td><strong>ಎಕ್ಸೆಲ್</strong></td>
+<td>ಗ್ರಾಫ್ / ಒನ್‌ಡ್ರೈವ್-ಶೈಲಿಯ ಬೈಂಡಿಂಗ್ ಮೂಲಕ ಮೈಕ್ರೋಸಾಫ್ಟ್ ವರ್ಕ್‌ಬುಕ್</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>ಸ್ವಯಂ ಹೋಸ್ಟ್ ಮಾಡಿದ ಸಹಯೋಗದ ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಕೊಠಡಿಗಳು</td>
+</tr>
+<tr>
+<td><strong>ಇತರ →</strong> ಕಾರ್ಯಗತಗೊಳಿಸಿದ ಬ್ಯಾಕೆಂಡ್‌ಗಳು</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ಮುಂದೂಡಲಾಗಿದೆ / ಇನ್ನೂ ತಲೆರಹಿತವಾಗಿಲ್ಲ (ಇತರ ಅಡಿಯಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ ಆದರೆ ಸಂಪೂರ್ಣವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗಿಲ್ಲ): ಕೇವಲ ಕಚೇರಿ, ಸಹಯೋಗ. ಇದನ್ನೂ ನೋಡಿ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್</a>.</p>
+<p>CSV <strong>ರಫ್ತು/ಆಮದು</strong> (ಅದೇ ಟ್ಯಾಬ್ ಲೇಔಟ್‌ನ ZIP) ಲೈವ್ ಸಿಂಕ್‌ನಿಂದ ಸ್ವತಂತ್ರವಾಗಿ ಪೋರ್ಟಬಲ್ ಬ್ಯಾಕಪ್‌ನಂತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಲಭ್ಯವಿದೆ.</p>
+<h3 id="_13"><a id="supported-targets--photos-image-backup"></a>ಬೆಂಬಲಿತ ಗುರಿಗಳು — ಫೋಟೋಗಳು (ಇಮೇಜ್ ಬ್ಯಾಕಪ್)</h3>
+<p><strong>ಮೆನು → ಸಿಂಕ್ ಮಾಡುವಿಕೆ → ಫೋಟೋ ಬ್ಯಾಕಪ್</strong> ಅಡಿಯಲ್ಲಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಸಾರಾಂಶ ಸಾಲುಗಳಿಂದ ಕೂಡ):</p>
+<table>
+<thead>
+<tr>
+<th>ಗುರಿ</th>
+<th>ಟಿಪ್ಪಣಿಗಳು</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google ಡ್ರೈವ್</strong></td>
+<td>ನೀವು ಆಯ್ಕೆ ಮಾಡುವ ಫೋಲ್ಡರ್ (ಬ್ರೌಸ್ ಅಥವಾ ಪೇಸ್ಟ್ URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft ಖಾತೆ + ಮಾರ್ಗ ಪೂರ್ವಪ್ರತ್ಯಯ</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, ಮತ್ತು ಇತರ S3-ಹೊಂದಾಣಿಕೆಯ ಅಂತಿಮ ಬಿಂದುಗಳು</td>
+</tr>
+<tr>
+<td><strong>ಇತರ</strong></td>
+<td>rclone-ಬೆಂಬಲಿತ ಸಂಗ್ರಹಣೆ (ಉದಾ. WebDAV, SFTP, ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿನ ಪಿಕರ್‌ನಲ್ಲಿ ಲಭ್ಯವಿರುವ ಇತರ ಕ್ಯುರೇಟೆಡ್ ರಿಮೋಟ್‌ಗಳು)</td>
+</tr>
+</tbody>
+</table>
+<p>ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ ಮತ್ತು ಕೋಷ್ಟಕ ಗುರಿಗಳಿಗಾಗಿ ಚೀಟ್‌ಶೀಟ್‌ಗಳನ್ನು ಸೆಟಪ್ ಮಾಡಿ: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್</a>.</p>
+<h3 id="-"><a id="multi-device-behavior-short"></a>ಮಲ್ಟಿ-ಡಿವೈಸ್ ನಡವಳಿಕೆ (ಸಣ್ಣ)</h3>
+<ul>
+<li><strong>ಸಿಂಕ್ ಐಡಿ</strong> ಮೂಲಕ <strong>ಕೊನೆಯ-ಬರೆ-ಗೆಲುವು</strong> <strong>ನವೀಕರಿಸಿದ</strong> ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್‌ಗಳಲ್ಲಿ ಸಾಲುಗಳು ವಿಲೀನಗೊಳ್ಳುತ್ತವೆ.</li>
+<li>ಅಳಿಸುವಿಕೆಗಳು ಮೃದುವಾಗಿರುತ್ತವೆ; ಮತ್ತೊಂದು ಸಾಧನದಲ್ಲಿ ಹೊಸ ಸಂಪಾದನೆಯು ಸಾಲನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.</li>
+<li>ಎರಡು ಸಾಧನಗಳಲ್ಲಿ <strong>ಅದೇ ಫಿಲ್ ಅನ್ನು ಎರಡು ಬಾರಿ</strong> ನಮೂದಿಸುವುದು <strong>ಎರಡು ಸಾಲುಗಳನ್ನು ರಚಿಸುತ್ತದೆ</strong> — ನೀವು ಗಮನಿಸಿದಾಗ ಹೆಚ್ಚುವರಿ ಅಳಿಸಿ.</li>
+<li>ಹೆಚ್ಚಿನ ವಿವರ: <a href="#sync-behavior-notes">ಸಿಂಕ್ ನಡವಳಿಕೆ ಟಿಪ್ಪಣಿಗಳು</a> ಮತ್ತು <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>ಉದಾಹರಣೆ: Google ಶೀಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ (ಡೇಟಾ)</h3>
+<ol>
+<li><strong>ಮೆನು → ಸಿಂಕ್ ಮಾಡುವಿಕೆ → ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್</strong> (ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್).</li>
+</ol>
+<p><img alt="ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್ ಪಟ್ಟಿ" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಗಮ್ಯಸ್ಥಾನವನ್ನು ಸೇರಿಸಿ</strong> ಟ್ಯಾಪ್ ಮಾಡಿ.</li>
+</ol>
+<p><img alt="ಪ್ರೊವೈಡರ್ ಪಿಕರ್" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google ಶೀಟ್‌ಗಳನ್ನು</strong> ಆಯ್ಕೆಮಾಡಿ.</li>
+</ol>
+<p><img alt="Google ಶೀಟ್‌ಗಳ ಫಾರ್ಮ್" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ</strong> ಒಮ್ಮೆ — ಆ ಸೈನ್-ಇನ್ ನಿಮಗೆ ಬ್ರೌಸ್ ಮಾಡಲು ಸಹ ಅನುಮತಿಸುತ್ತದೆ. ಪ್ರದರ್ಶನ ಹೆಸರು → <strong>ಶೀಟ್ URL</strong> (ಇನ್ನೂ ಮಾನ್ಯ) ಅಂಟಿಸಿ ಅಥವಾ <strong>🔍</strong> ಬ್ರೌಸ್ ಮಾಡಿ. <strong>ಎಲ್ಲಾ ಮತ್ತು ಹಂಚಿಕೊಂಡಿರುವ</strong> ನಲ್ಲಿ ಬ್ರೌಸ್ ತೆರೆಯುತ್ತದೆ ಆದ್ದರಿಂದ ನೀವು ಹೊಂದಿರುವ ಅಥವಾ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡಿರುವ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಅನ್ನು ನೀವು ಆಯ್ಕೆ ಮಾಡಬಹುದು. ನಂತರ ಆಯ್ಕೆಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ → ಸಕ್ರಿಯಗೊಳಿಸಿ → ಉಳಿಸಿ.</li>
+<li>ಟ್ಯಾಬ್‌ಗಳನ್ನು ರಚಿಸಲು/ಅಪ್‌ಡೇಟ್ ಮಾಡಲು <strong>ಈಗ ಸಿಂಕ್ ಮಾಡಿ</strong> ಒಮ್ಮೆ: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google_1"><a id="example-add-google-drive-photos"></a>ಉದಾಹರಣೆ: Google ಡ್ರೈವ್ ಸೇರಿಸಿ (ಫೋಟೋಗಳು)</h3>
+<ol>
+<li><strong>ಮೆನು → ಸಿಂಕ್ ಮಾಡುವಿಕೆ → ಫೋಟೋ ಬ್ಯಾಕಪ್</strong> (ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಫೋಟೋ ಬ್ಯಾಕಪ್).</li>
+</ol>
+<p><img alt="ಫೋಟೋ ಬ್ಯಾಕಪ್ ಪಟ್ಟಿ" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>ಫೋಟೋ ಗಮ್ಯಸ್ಥಾನವನ್ನು ಸೇರಿಸಿ</strong> ಟ್ಯಾಪ್ ಮಾಡಿ.</li>
+</ol>
+<p><img alt="ಫೋಟೋ ಪೂರೈಕೆದಾರ ಪಿಕರ್" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google ಡ್ರೈವ್</strong> ಆಯ್ಕೆಮಾಡಿ.</li>
+</ol>
+<p><img alt="Google ಡ್ರೈವ್ ಫಾರ್ಮ್" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (ಡ್ರೈವ್) ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ</strong> → ಐಚ್ಛಿಕ ಫೋಲ್ಡರ್ URL/ಬ್ರೌಸ್ → ಸಕ್ರಿಯಗೊಳಿಸಿ → ಉಳಿಸಿ → <strong>ಈಗ ಸಿಂಕ್ ಮಾಡಿ</strong>.</li>
+</ol>
+<p>ಫೋಟೋಗಳಿಗಾಗಿ <strong>ಈಗ ಸಿಂಕ್ ಮ್ಯಾನುಯಲ್</strong> ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆ; ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಬ್ಯಾಕಪ್ ಸಾಮಾನ್ಯವಾಗಿ ಸಮಯಾನುಸಾರ <strong>ಮಾತ್ರ ಮೌಲ್ಯಕ್ಕಿಂತಲೂ</strong> ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ಪ್ರಕ್ರಿಯಿಸುತ್ತದೆ.</p>
+<h3 id="_14"><a id="sync-behavior-notes"></a> ನಡವಳಿಕೆ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ</h3>
+<ul>
+<li>ಅಪ್ಲಿಕೇಶನ್ ಅಪ್‌ಗ್ರೇಡ್ ನಂತರ ನೀವು ಸಂಕ್ಷಿಪ್ತವಾಗಿ <strong>“ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿದ ನಂತರ ಡೇಟಾಬೇಸ್ ಅನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…”</strong> (ಸ್ಥಳೀಯ ಸಿಂಕ್-ಐಡಿ ಬ್ಯಾಕ್‌ಫಿಲ್) ಅನ್ನು ನೋಡಬಹುದು.</li>
+<li>ಸಿಂಕ್‌ಗೆ ಅಡ್ಡಿಯುಂಟಾದರೆ, ಮುಂದಿನ <strong>ಯಶಸ್ವಿ</strong> ಸಿಂಕ್ ರಿಮೋಟ್ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಮರು ವಿಲೀನಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ರಿಪೇರಿ ಮಾಡುತ್ತದೆ.</li>
+<li>ವೈಫಲ್ಯಗಳು: ಅಪ್ಲಿಕೇಶನ್ ಬಾರ್‌ನಲ್ಲಿ ಸಿಂಕ್ ಮಾಡುವ ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಕೆಂಪು ಸಾರಾಂಶ + <strong>!</strong>.</li>
+</ul>
+<hr />
+<h2 id="fill"><a id="fill-up-fuel"></a>Fill (ಇಂಧನ)</h2>
+<p>ನೀವು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ತೆರೆದಾಗ ಇದು <strong>ಹೋಮ್ ಸ್ಕ್ರೀನ್</strong> ಆಗಿದೆ.</p>
+<h3 id="_15"><a id="vehicle-selection-usually-automatic"></a>ವಾಹನ ಆಯ್ಕೆ (ಸಾಮಾನ್ಯವಾಗಿ ಸ್ವಯಂಚಾಲಿತ)</h3>
+<p>ನೀವು <strong>ಅಲ್ಲ</strong> ಮೊದಲು ವಾಹನವನ್ನು ಆರಿಸಬೇಕಾಗುತ್ತದೆ. ವಾಹನಗಳು ನಿರ್ವಹಣಾ ವಾಹನಗಳಲ್ಲಿ <strong>ಹೆಗ್ಗುರುತುಗಳನ್ನು</strong> ಹೊಂದಿಸಿದಾಗ, ನೀವು ದೂರಮಾಪಕವನ್ನು ಸೆರೆಹಿಡಿದ ನಂತರ ಡ್ಯಾಶ್ ಚಿತ್ರದಿಂದ <strong>ಯಾವ ವಾಹನವನ್ನು</strong> ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ. ಅಗತ್ಯವಿದ್ದರೆ ಅತಿಕ್ರಮಿಸಲು ನೀವು ಇನ್ನೂ <strong>ವಾಹನ</strong> ಡ್ರಾಪ್‌ಡೌನ್ ಅನ್ನು ತೆರೆಯಬಹುದು.</p>
+<h3 id="_16"><a id="aim-at-the-odometer"></a> ದೂರಮಾಪಕವನ್ನು ಗುರಿಮಾಡಿ</h3>
+<p>ಓಡೋಮೀಟರ್ ಮೋಡ್‌ನಲ್ಲಿ ಇರಿ ಮತ್ತು ಕ್ಲಸ್ಟರ್ ಅನ್ನು ಫ್ರೇಮ್ ಮಾಡಿ. ಸೂಚನೆ: * ದೂರಮಾಪಕವನ್ನು ಗುರಿಯಾಗಿಸಿ. ಸೆರೆಹಿಡಿಯಲು ಶಟರ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.*</p>
+<p><img alt="ಭರ್ತಿ — ಓಡೋಮೀಟರ್‌ನಲ್ಲಿ ಲೈವ್ ಕ್ಯಾಮೆರಾ (ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಉದಾಹರಣೆ ಡ್ಯಾಶ್ ಚಿತ್ರ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_17"><a id="after-the-odometer-shutter"></a> ಓಡೋಮೀಟರ್ ಶಟರ್ ನಂತರ</h3>
+<p>OCR <strong>Odo</strong> ಅನ್ನು ತುಂಬುತ್ತದೆ ಮತ್ತು ಹೆಗ್ಗುರುತುಗಳಿಂದ ವಾಹನವನ್ನು ಹೊಂದಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತದೆ (ಅಗತ್ಯವಿದ್ದಲ್ಲಿ ಎರಡನ್ನೂ ಪರಿಶೀಲಿಸಿ). ಮರು-ಶೂಟ್ ಮಾಡಲು ಮುಖ್ಯ ಬಟನ್ <strong>ಮರುಪ್ರಯತ್ನಿಸಿ</strong> ಆಗುತ್ತದೆ. ಸೂಚನೆಯು ಓದುವಿಕೆಯನ್ನು ಸಾರಾಂಶಗೊಳಿಸುತ್ತದೆ.</p>
+<p><img alt="ಭರ್ತಿ — ಓಡೋಮೀಟರ್ OCR ಫಲಿತಾಂಶ" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_18"><a id="pump-mode-cost-and-volume"></a>ಪಂಪ್ ಮೋಡ್ (ವೆಚ್ಚ ಮತ್ತು ಪರಿಮಾಣ)</h3>
+<ol>
+<li>ಪಂಪ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಲು <strong>↕</strong> ಟ್ಯಾಪ್ ಮಾಡಿ: <em>ಪಂಪ್ ಡಿಸ್‌ಪ್ಲೇ (ವೆಚ್ಚ/ವಾಲ್ಯೂಮ್) ನಲ್ಲಿ ಗುರಿ ಮಾಡಿ. ಟ್ಯಾಪ್ ಶಟರ್.</em></li>
+<li>ಪಂಪ್ ಮೊತ್ತವನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ. ವೆಚ್ಚ ಮತ್ತು ಪರಿಮಾಣ ಕ್ಷೇತ್ರಗಳು ಭರ್ತಿ; ಅವುಗಳನ್ನು ಬದಲಾಯಿಸಿದರೆ <strong>↔</strong> ಬಳಸಿ.</li>
+<li>ಕರೆನ್ಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ <strong>G/L</strong> ಅಗತ್ಯವಿದ್ದರೆ, ನಂತರ <strong>ಉಳಿಸಿ</strong> (ಡಿಸ್ಕ್). ಖಾಲಿ ಜಾಗಗಳು <strong>ಭಾಗಶಃ ಭರ್ತಿ</strong> (ಇನ್ನೂ ಅನುಮತಿಸಲಾಗಿದೆ).</li>
+</ol>
+<p><img alt="ಭರ್ತಿ — ಪಂಪ್ ಪೂರ್ವವೀಕ್ಷಣೆ / ಮೊತ್ತಗಳು (ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಉದಾಹರಣೆ ಪಂಪ್ ಚಿತ್ರ)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>ನೀವು ಮುಂದಿನ ಸ್ಟಾಪ್‌ಗಾಗಿ ಫಿಲ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತೀರಿ (ಉಳಿಸಿದ ನಂತರ ಕ್ಷೇತ್ರಗಳು ತೆರವುಗೊಳಿಸುತ್ತವೆ). ಸಂಪೂರ್ಣವಾಗಿ ಕೆಲಸ <strong>ಆಫ್‌ಲೈನ್</strong>; ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ ಸಿಂಕ್ ನಂತರ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ರನ್ ಆಗುತ್ತದೆ.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>ಹಸ್ತಚಾಲಿತ ನಮೂದು (ಯಾವುದೇ ಕ್ಯಾಮರಾ / ಕೆಟ್ಟ OCR ಇಲ್ಲ)</h3>
+<ol>
+<li><strong>ಓಡೋ</strong>, <strong>ವೆಚ್ಚ</strong>, ಅಥವಾ <strong>ವಾಲ್ಯೂಮ್</strong> ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಮೌಲ್ಯಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ (ಪೋಟ್ರೇಟ್ ಸಿಸ್ಟಮ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಬಳಸುತ್ತದೆ; ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್ ಆನ್-ಸ್ಕ್ರೀನ್ ಕೀಪ್ಯಾಡ್ ಅನ್ನು ಬಳಸುತ್ತದೆ).</li>
+<li>ಸ್ವಯಂ ಪತ್ತೆ ಚಾಲನೆ ಮಾಡದಿದ್ದರೆ <strong>ವಾಹನ</strong> ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ದೃಢೀಕರಿಸಿ.</li>
+<li>ಮೇಲಿನಂತೆ ಉಳಿಸಿ.</li>
+</ol>
+<h3 id="_19"><a id="modes-and-borders"></a>ಮೋಡ್‌ಗಳು ಮತ್ತು ಗಡಿಗಳು</h3>
+<ul>
+<li><strong>ಗ್ರೀನ್ ಬಾರ್ಡರ್</strong> ವಾಹನ+ಓಡೋ → ಕ್ಯಾಪ್ಚರ್/ಎಡಿಟಿಂಗ್ ಓಡೋಮೀಟರ್ ಸುತ್ತಲೂ.</li>
+<li><strong>ಹಸಿರು ಅಂಚು</strong> ವೆಚ್ಚ+ವಾಲ್ಯೂಮ್ → ಪಂಪ್ ಮೋಡ್ ಸುತ್ತಲೂ.</li>
+<li>ವಾಹನವನ್ನು ಆಯ್ಕೆಮಾಡುವವರೆಗೆ <strong>ಉಳಿಸು</strong> ನಿಷ್ಕ್ರಿಯವಾಗಿರುತ್ತದೆ ಮತ್ತು ಕನಿಷ್ಠ ಒಂದು ಓಡೋ/ವೆಚ್ಚ/ವಾಲ್ಯೂಮ್‌ನಲ್ಲಿ ಡೇಟಾ ಇರುತ್ತದೆ ಮತ್ತು OCR ಇನ್ನೂ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ.</li>
+</ul>
+<p>ಆನ್-ಸ್ಕ್ರೀನ್ ತುದಿ (ಸೂಚನೆ ಸಾಲಿನ ಕೆಳಗೆ): <em>ಶಟರ್ = ಕ್ಯಾಪ್ಚರ್ · ಡಿಸ್ಕ್ = ಸೇವ್ · ↕ = ಓಡೋ/ಪಂಪ್ ಮೋಡ್ · ↔ = ಸ್ವಾಪ್ ವೆಚ್ಚ/ಸಂಪುಟ.</em></p>
+<hr />
+<h2 id="_20"><a id="expenses"></a>ವೆಚ್ಚಗಳು</h2>
+<h3 id="_21"><a id="new-expense"></a>ಹೊಸ ವೆಚ್ಚ</h3>
+<p>ಮೆನು → <strong>ಹೊಸ ವೆಚ್ಚ</strong>.</p>
+<p><img alt="ಹೊಸ ವೆಚ್ಚದ ರೂಪ ಮತ್ತು ಕ್ಯಾಮರಾ ನಿಯಂತ್ರಣಗಳು (ಖಾಲಿಯಾಗಿರುವಾಗ ಕ್ಯಾಮರಾ ಬ್ಯಾಂಡ್‌ನಲ್ಲಿ ಡ್ಯಾಶ್ ಚಿತ್ರ ಉದಾಹರಣೆ)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>ಉಳಿಸು</strong> (ಡಿಸ್ಕ್), ** ಶಟರ್<strong> (ರಶೀದಿ ಫೋಟೋ), ಅಥವಾ </strong>ಗ್ಯಾಲರಿ** (ಚಿತ್ರವನ್ನು ಆರಿಸಿ).</li>
+<li><strong>ದಿನಾಂಕ</strong>, <strong>ವಾಹನ</strong>, <strong>ಮಾರಾಟಗಾರ</strong>, <strong>ವಿವರಣೆ</strong>, <strong>ಮೊತ್ತ</strong> (ಕರೆನ್ಸಿ ಚಿಹ್ನೆ ಟ್ಯಾಪ್ ಮಾಡಬಹುದಾದ), <strong>ವರ್ಗ</strong>, ಐಚ್ಛಿಕ <strong>ಓಡೋಮೀಟರ್</strong> ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ.</li>
+<li>ಬಹು-ಪುಟ ರಶೀದಿಗಳು: UI ಪೇಜಿಂಗ್ ಅನ್ನು ನೀಡಿದರೆ ಹೆಚ್ಚುವರಿ ಪುಟಗಳನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ (ಪುಟ 0 ಪ್ರಾಥಮಿಕ ರಶೀದಿಯಾಗಿದೆ).</li>
+<li><strong>ಉಳಿಸಿ</strong> ಸಂಗ್ರಹಿಸಲು (ಸ್ಥಳೀಯ ಮೊದಲು; ಫೋಟೋ ಬ್ಯಾಕಪ್ ಮತ್ತು ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದಾಗ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಂಭವಿಸುತ್ತದೆ).</li>
+</ol>
+<h3 id="_22"><a id="expense-list"></a>ವೆಚ್ಚದ ಪಟ್ಟಿ</h3>
+<p>ಮೆನು → <strong>ವರದಿಗಳು</strong> → <strong>ವೆಚ್ಚಗಳ ಪಟ್ಟಿ</strong> — ಹಿಂದಿನ ಇಂಧನವಲ್ಲದ ವೆಚ್ಚಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ; ಸಂಪಾದಿಸಲು ಐಟಂ ತೆರೆಯಿರಿ.</p>
+<p><img alt="ವೆಚ್ಚದ ಪಟ್ಟಿ" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_23"><a id="edit-expense"></a>ವೆಚ್ಚವನ್ನು ಸಂಪಾದಿಸಿ</h3>
+<p>ಪಟ್ಟಿಯಿಂದ ಸಾಲನ್ನು ತೆರೆಯಿರಿ. ಸರಿಯಾದ ಮಾರಾಟಗಾರ, ಮೊತ್ತ, ವರ್ಗ, ವಾಹನ ಮತ್ತು ವಿವರಣೆ. ರಶೀದಿಯು ಫೋಟೋ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿದ್ದರೆ (ಓದಲು ಸಾಧ್ಯವಾಗದ ಸ್ಥಳೀಯ ಫೈಲ್ ಇಲ್ಲ), ತೋರಿಸಿದಾಗ <strong>ಆರ್ಕೈವ್‌ನಿಂದ ಚಿತ್ರವನ್ನು ಪಡೆದುಕೊಳ್ಳಿ</strong> ಬಳಸಿ (ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಫೋಟೋ ಗಮ್ಯಸ್ಥಾನಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ).</p>
+<p><img alt="ವೆಚ್ಚ ಸಂಪಾದಿಸಿ" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_24"><a id="start-trip"></a>ಟ್ರಿಪ್ ಪ್ರಾರಂಭಿಸಿ</h2>
+<p>ಮೆನು → <strong>ಟ್ರಿಪ್ ಪ್ರಾರಂಭಿಸಿ</strong> (ಡ್ರಾಯರ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿದ ನಂತರ). ದೂರಮಾಪಕವನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ ಅಥವಾ ನಮೂದಿಸಿ, ಟ್ರಿಪ್ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ, <strong>ಡಿಸ್ಕ್</strong> ಐಕಾನ್‌ನೊಂದಿಗೆ ಉಳಿಸಿ. <strong>ನಿಲ್ಲಿಸು</strong> ಈಗ ಹಿಡಿದಿರುವ GPS ಸ್ಥಳದಲ್ಲಿ ವೈಯಕ್ತಿಕಕ್ಕೆ ಶಾರ್ಟ್‌ಕಟ್ ಆಗಿದೆ. ನಿಯಂತ್ರಣ ಜ್ಞಾಪನೆಗಳಿಗಾಗಿ <strong>ⓘ</strong> ಬಳಸಿ.</p>
+<p><img alt="ಪ್ರವಾಸ ಪ್ರಾರಂಭಿಸಿ" src="../images/start-trip.jpg" /></p>
+<p>ಟ್ರಿಪ್ ಸ್ಟಾರ್ಟ್‌ಗಳನ್ನು ಇಂಧನ ಸಾಲುಗಳಾಗಿ <strong>ಟ್ರಿಪ್ ಪ್ರಕಾರ</strong> (ಸಾಮಾನ್ಯ ಫಿಲ್‌ಗಳಲ್ಲ) ನೊಂದಿಗೆ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ. ಅವು <strong>ವರದಿಗಳು → ಟ್ರಿಪ್ ಮೈಲ್</strong> ಅಡಿಯಲ್ಲಿ ಕಂಡುಬರುತ್ತವೆ, ಇಂಧನ ಇತಿಹಾಸದ ಅಡಿಯಲ್ಲಿ ಅಲ್ಲ.</p>
+<hr />
+<h2 id="_25"><a id="reports"></a>ವರದಿಗಳು</h2>
+<p>ಮೆನು → <strong>ವರದಿಗಳು</strong> ಉತ್ಪನ್ನ ಕೇಂದ್ರವನ್ನು ತೆರೆಯುತ್ತದೆ (ಸಾರ್ವಕಾಲಿಕ ಸಾರಾಂಶ + ಕ್ಯಾಟಲಾಗ್ ಕಾರ್ಡ್‌ಗಳು). ಇದು ಏಕೈಕ ಉತ್ಪನ್ನ ವರದಿಗಳ ಮೇಲ್ಮೈಯಾಗಿದೆ - ಯಾವುದೇ ಪ್ರತ್ಯೇಕ "ವರದಿಗಳು ಮತ್ತು ಚಾರ್ಟ್‌ಗಳು" ಡ್ರಾಯರ್ ಐಟಂ ಇಲ್ಲ.</p>
+<p><img alt="ವರದಿಗಳ ಕೇಂದ್ರ" src="../images/06-reports.jpg" /></p>
+<p>ವಾಹನ ಮೋಡ್‌ಗಾಗಿ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ (<strong>ಎಲ್ಲಾ / ಪ್ರತಿಯೊಂದೂ / ಸಿಂಗಲ್</strong>), ಅವಧಿ ಫಿಲ್ಟರ್‌ಗಳು, ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಹಂಚಿಕೆ (<strong>TEXT / CSV / PDF</strong>). ವರದಿ ಮಕ್ಕಳ ಮೇಲಿನ ಟಾಪ್ ಬಾರ್: <strong>☰ + ←</strong> (ಮತ್ತು <strong>ⓘ</strong> ನೋಂದಾಯಿಸಿದಾಗ).</p>
+<h3 id="_26"><a id="time-based-reports"></a>ಸಮಯ ಆಧಾರಿತ ವರದಿಗಳು</h3>
+<p>ಮುಖ್ಯ ಚಾರ್ಟ್ ಕಾರ್ಡ್. ಐಚ್ಛಿಕ ಮೆಟ್ರಿಕ್ಸ್ (mpg, G/mi ನಂತಹ ವಾಲ್ಯೂಮ್/ದೂರ, $/G ಯಂತಹ ಯೂನಿಟ್ ಬೆಲೆ, ವೆಚ್ಚ/ದೂರ, ಮಾಸಿಕ $, ಟ್ರಿಪ್ ಮೈಲುಗಳು, ಟ್ರಿಪ್ % ಪ್ರಕಾರ) <strong>ಸ್ಮೂತ್</strong> ಬಿನ್‌ಗಳು ಮತ್ತು <strong>ಸ್ವತಂತ್ರ Y ಮಾಪಕಗಳು</strong> (ಆರ್ಥಿಕ ಎಡ; ಬಲಭಾಗದಲ್ಲಿ ಹಣ ಮತ್ತು ಟ್ರಿಪ್ ಕುಟುಂಬಗಳು).</p>
+<p><img alt="ಸಮಯ ಆಧಾರಿತ ವರದಿಗಳು" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="ಸಮಯ ಆಧಾರಿತ ವರದಿಗಳು — ಸ್ಕ್ರಾಲ್ ಮಾಡಿದ ಮೆಟ್ರಿಕ್‌ಗಳು" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>ಆರ್ಥಿಕ ಗಣಿತದ ವಿವರಗಳು: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fill-history-vs"><a id="fill-history-vs-fuel-history"></a>Fill history vs ಇಂಧನ ಇತಿಹಾಸ</h3>
+<ul>
+<li><strong>ವರದಿಗಳು → ಇತಿಹಾಸವನ್ನು ಭರ್ತಿ ಮಾಡಿ</strong> — ವರದಿ ಫಿಲ್ಟರ್‌ಗಳಿಗಾಗಿ ಕಾಲಾನುಕ್ರಮದ ಭರ್ತಿಗಳು (<strong> ತುಂಬುತ್ತದೆ ಮಾತ್ರ</strong>; ಯಾವುದೇ ಟ್ರಿಪ್ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ).</li>
+</ul>
+<p><img alt="ಇತಿಹಾಸ ವರದಿಯನ್ನು ಭರ್ತಿ ಮಾಡಿ" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>ಇಂಧನ ಇತಿಹಾಸ</strong> (ನಿಮ್ಮ ಬಿಲ್ಡ್‌ನ ನ್ಯಾವಿಗೇಷನ್‌ನಲ್ಲಿ ಇದ್ದರೆ) — ಪ್ರತಿ-ವಾಹನ ಭರ್ತಿ ದಾಸ್ತಾನು ಕೂಡ ತುಂಬುತ್ತದೆ; ಸಂಪಾದಿಸಲು ಸಾಲನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</li>
+</ul>
+<h3 id="_27"><a id="trip-miles"></a>ಟ್ರಿಪ್ ಮೈಲುಗಳು</h3>
+<p><strong>ವರದಿಗಳು → ಟ್ರಿಪ್ ಮೈಲುಗಳು</strong> — ಮೈಲಿ ಪ್ರಕಾರ, ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಕಾಲಾನುಕ್ರಮದ <strong>ಟ್ರಿಪ್ ಪ್ರಾರಂಭ / ವಿಭಾಗದ ಪಟ್ಟಿ</strong>. ಆ ಸಾಲಿಗಾಗಿ ** ತುಂಬುವಿಕೆಯನ್ನು ಸಂಪಾದಿಸಿ** ತೆರೆಯಲು ನಿಜವಾದ ಪ್ರಾರಂಭವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</p>
+<p><img alt="ಟ್ರಿಪ್ ಮೈಲುಗಳು" src="../images/trip-miles.jpg" /></p>
+<h3 id="_28"><a id="edit-fill"></a> ತುಂಬುವಿಕೆಯನ್ನು ಸಂಪಾದಿಸಿ</h3>
+<p>ಫಿಲ್ ಇತಿಹಾಸ, ಇಂಧನ ಇತಿಹಾಸ, ಅಥವಾ ಟ್ರಿಪ್ ಮೈಲುಗಳಿಂದ, ಫಿಲ್ ಅನ್ನು ತೆರೆಯಿರಿ. ಲೇಔಟ್: ವಾಹನ ಮತ್ತು ದೂರಮಾಪಕ, <strong>ವೆಚ್ಚದ ಮೊದಲು ಕರೆನ್ಸಿ</strong>, ಪರಿಮಾಣ, ಟಿಪ್ಪಣಿಗಳು. ಸಾಲು ಟ್ರಿಪ್ ಪ್ರಾರಂಭವಾದಾಗ ಮಾತ್ರ ಟ್ರಿಪ್ ಪ್ರಕಾರವು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಸ್ಥಳವು ಸಾರಾಂಶದ ಜೊತೆಗೆ <strong>ಸ್ಥಳದ ವಿವರಗಳನ್ನು</strong> ಹೊಂದಿದೆ. ಕ್ಲೌಡ್ ಗುರುತಿನೊಂದಿಗೆ ಸ್ಥಳೀಯ ಫೋಟೋ ಕಾಣೆಯಾಗಿದೆ: <strong>ಆರ್ಕೈವ್‌ನಿಂದ ಚಿತ್ರವನ್ನು ಪಡೆದುಕೊಳ್ಳಿ</strong>.</p>
+<p><img alt="ಭರ್ತಿಯನ್ನು ಸಂಪಾದಿಸಿ — ಸ್ಥಳೀಯ ಫೋಟೋ ಕಾಣೆಯಾದಾಗ ಆರ್ಕೈವ್‌ನಿಂದ ಪಡೆದುಕೊಳ್ಳಿ" src="../images/fuel-edit.jpg" /></p>
+<p>ಇತರೆ ಕ್ಯಾಟಲಾಗ್ ಕಾರ್ಡ್‌ಗಳು ವರ್ಗದ ಮೂಲಕ ವೆಚ್ಚಗಳು, ವಾಹನ ಸಾರಾಂಶ ಮತ್ತು ವೆಚ್ಚಗಳ ಪಟ್ಟಿಯನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ.</p>
+<p>ಹಣ ಹೊಂದಿಸಿದಾಗ ಪ್ರತಿ ಸಾಲಿನ ಕರೆನ್ಸಿಯನ್ನು ಬಳಸುತ್ತದೆ. ಮಿಶ್ರ-ಕರೆನ್ಸಿ ಮೊತ್ತವು <strong>ಪ್ರತಿ-ಕರೆನ್ಸಿಯ ಉಪಮೊತ್ತಗಳನ್ನು ತೋರಿಸುತ್ತದೆ</strong> (ಯಾವುದೇ ಮೂಕ FX ಪರಿವರ್ತನೆ ಇಲ್ಲ).</p>
+<hr />
+<h2 id="syncing"><a id="syncing"></a>Syncing</h2>
+<p>ಮೆನು → <strong>ಸಿಂಕ್ ಮಾಡುವಿಕೆ</strong> ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಮತ್ತು ಫೋಟೋ ಗಮ್ಯಸ್ಥಾನಗಳಿಗೆ ಕೇಂದ್ರವಾಗಿದೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಮಾತ್ರ ಸಮಾಧಿ ಮಾಡಲಾಗಿಲ್ಲ).</p>
+<p><img alt="ಸಿಂಕ್ ಮಾಡುವ ಹಬ್" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>ಚಿಕ್ಕ ಸ್ಥಿತಿಯೊಂದಿಗೆ <strong>ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಸಿಂಕ್</strong> ಮತ್ತು <strong>ಫೋಟೋ ಬ್ಯಾಕಪ್</strong> ಗಾಗಿ ಕಾರ್ಡ್‌ಗಳು, ಆ ಪ್ರಕಾರಕ್ಕಾಗಿ <strong>ಸಿಂಕ್</strong> ಮತ್ತು <strong>›</strong> ಗಮ್ಯಸ್ಥಾನ ಪಟ್ಟಿಗೆ.</li>
+<li><strong>ಪರೀಕ್ಷಾ ಸಂಪರ್ಕ</strong> ಗಾಗಿ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು <strong>ಈಗಲೇ ಸಿಂಕ್ ಮಾಡಿ (ಈ ಗಮ್ಯಸ್ಥಾನ)</strong> / ಎಲ್ಲವನ್ನೂ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ.</li>
+<li>ವೈಫಲ್ಯ <strong>ವಿವರಗಳು</strong> ಮತ್ತು ಇಲ್ಲಿ ಶೀರ್ಷಿಕೆ ಪಟ್ಟಿಯ ಭೂಮಿಯಲ್ಲಿ ಕೆಂಪು <strong>!</strong>.</li>
+<li>ಹಂತ-ಹಂತದ Google ಶೀಟ್‌ಗಳು ಮತ್ತು ಡ್ರೈವ್ ಸೆಟಪ್: <a href="#backups-and-multi-device-sync">ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಬಹು-ಸಾಧನ ಸಿಂಕ್</a>.</li>
+</ul>
+<hr />
+<h2 id="_29"><a id="settings-local-preferences"></a>ಸೆಟ್ಟಿಂಗ್‌ಗಳು (ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು)</h2>
+<p>ಮೆನು → <strong>ಸೆಟ್ಟಿಂಗ್‌ಗಳು</strong>.</p>
+<p><img alt="ಸೆಟ್ಟಿಂಗ್‌ಗಳು" src="../images/07-settings.jpg" /></p>
+<p><img alt="ಇನ್ನಷ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳು (ಸ್ಕ್ರೋಲ್ ಮಾಡಲಾಗಿದೆ)" src="../images/07b-settings-more.jpg" /></p>
+<p>ಗಮ್ಯಸ್ಥಾನಗಳಿಗಾಗಿ, <strong>ಮೆನು → ಸಿಂಕ್ ಮಾಡುವಿಕೆ</strong> ಆದ್ಯತೆ ನೀಡಿ. ಅದೇ ಪಟ್ಟಿಗಳನ್ನು ತೆರೆಯುವ ಸಾರಾಂಶ ಸಾಲುಗಳನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಇನ್ನೂ ತೋರಿಸಬಹುದು.</p>
+<h3 id="_30"><a id="local-preferences-common"></a>ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು (ಸಾಮಾನ್ಯ)</h3>
+<ul>
+<li><strong>ಇಂಧನ ರಸೀದಿ ಫೋಟೋಗಳನ್ನು ಉಳಿಸಿ</strong> / <strong>ವೆಚ್ಚದ ಫೋಟೋಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಿ</strong> — ಸಾಧನದಲ್ಲಿ ಚಿತ್ರಗಳನ್ನು ಇರಿಸಿ (ಫೋಟೋಗಳ ಅನುಮತಿಯನ್ನು ಕೋರಬಹುದು).</li>
+<li><strong>ಶಟರ್ ಸೌಂಡ್ ಪ್ಲೇ ಮಾಡಿ</strong></li>
+<li><strong>ಕರೆನ್ಸಿ</strong> / <strong>ವಾಲ್ಯೂಮ್ ಯೂನಿಟ್</strong> — ಅಪ್ಲಿಕೇಶನ್ ಡೀಫಾಲ್ಟ್‌ಗಳು (ಸಿಸ್ಟಮ್ ಅಥವಾ ಸ್ಪಷ್ಟ). ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಇಂಧನ ಡೇಟಾದೊಂದಿಗೆ ವಾಲ್ಯೂಮ್ ಯುನಿಟ್ ಅನ್ನು ಬದಲಾಯಿಸುವುದು ಪರಿವರ್ತಿತ ಸಂವಾದವನ್ನು ನೀಡಬಹುದು.</li>
+<li><strong>ಡಾರ್ಕ್ ಮೋಡ್</strong></li>
+<li><strong>ಸೆಟಪ್ ಟಿಪ್ಸ್</strong> — ಮೊದಲ ಚಾಲನೆಯಲ್ಲಿರುವ ವಾಹನ / ಸಿಂಕ್ ಟ್ಯುಟೋರಿಯಲ್‌ಗಳನ್ನು ಮರು-ತೆರೆಯಿರಿ.</li>
+<li><strong>ಡೀಬಗ್ ಫಿಲ್</strong> / <strong>ಪ್ರಯೋಗ ಪರದೆಗಳನ್ನು ತೋರಿಸು (dev)</strong> — ಮುಂದುವರಿದ; ದೈನಂದಿನ ಬಳಕೆಗಾಗಿ ಬಿಡಿ. ಪ್ರಯೋಗ ಪರದೆಗಳನ್ನು ಇಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿಲ್ಲ.</li>
+</ul>
+<p>CSV <strong>ರಫ್ತು/ಆಮದು</strong> (ವಾಹನಗಳು / ವೆಚ್ಚಗಳು / ಇಂಧನ ಟ್ಯಾಬ್‌ಗಳ ZIP) ಪ್ರಸ್ತುತ ನಿರ್ಮಾಣದಿಂದ ನೀಡಿದಾಗ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಲಭ್ಯವಿದೆ.</p>
+<hr />
+<h2 id="_31"><a id="help--about"></a>ಸಹಾಯ ಮತ್ತು ಕುರಿತು</h2>
+<p><img alt="ಸಹಾಯ" src="../images/14-help.jpg" /></p>
+<p><img alt="ಬಗ್ಗೆ" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>ಸಹಾಯ</strong> — ಸಾಧನದಲ್ಲಿ ತ್ವರಿತ ಪ್ರಾರಂಭ, ಸೆಟಪ್ ಟ್ಯುಟೋರಿಯಲ್, ಈ ಕೈಪಿಡಿಗೆ ಲಿಂಕ್, ಸ್ವಯಂ ಹೋಸ್ಟ್ ಸೆಟಪ್ ಇಂಡೆಕ್ಸ್.</li>
+<li><strong>About</strong> — ಆವೃತ್ತಿ, ಪರವಾನಗಿಗಳು, GitHub, ಈ ಕೈಪಿಡಿ (ಬಂಡಲ್ ಆಫ್‌ಲೈನ್ + ಆನ್‌ಲೈನ್ HTML ಪ್ರಕಟಿಸಿದಾಗ).</li>
+</ul>
+<hr />
+<h2 id="_32"><a id="related-docs"></a>ಸಂಬಂಧಿತ ಡಾಕ್ಸ್</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — ಚಿಕ್ಕ ದೈನಂದಿನ ಮಾರ್ಗದರ್ಶಿ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — ಸ್ವಯಂ ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ/ಟ್ಯಾಬ್ಯುಲರ್ ಸೆಟಪ್</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ವಿಲೀನ, ಚೇತರಿಕೆ, ನಕಲು</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ಆರ್ಥಿಕ ಮೆಟ್ರಿಕ್ಸ್ ವಿವರ</li>
+</ul>
+</body>
+</html>

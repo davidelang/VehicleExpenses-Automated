@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Despeses del vehicle automatitzades — Manual d&#x27;usuari</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="despeses-del-vehicle-automatitzades-manual-dusuari"><a id="vehicle-expenses-automated--user-manual"></a>Despeses del vehicle automatitzades — Manual d'usuari</h1>
+<blockquote>
+<p><strong>Edita la font (Markdown).</strong> Els navegadors i el lector de l'aplicació obren l'<strong>HTML renderitzat</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regenera amb <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplicació: Ajuda / Quant a → manual complet (HTML inclòs + captures de pantalla)</p>
+<p>No apunteu els usuaris finals a URL <code>.md</code> en brut: els navegadors només mostren text sense format.</p>
+</blockquote>
+<p>Seguiment de la càmera primer per omplir combustible i despeses del vehicle, amb sincronització i còpia de seguretat de diversos dispositius opcionals als <strong>els vostres</strong> comptes al núvol.</p>
+<p>Aquest és el <strong>manual complet</strong> (captures de pantalla + cada pas). Al telèfon, <strong>Menú → Ajuda</strong> és una guia inicial més curta.</p>
+<p><strong>No s'inclou aquí:</strong> Importa imatges antigues, experiment d'alineació i experiment de bomba (eines per a desenvolupadors/avançades).</p>
+<hr />
+<h2 id="taula-de-continguts"><a id="table-of-contents"></a>Taula de continguts</h2>
+<ol>
+<li><a href="#what-you-need">El que necessites</a></li>
+<li><a href="#icons-at-a-glance">Icones d'un cop d'ull</a></li>
+<li><a href="#open-the-menu">Obre el menú</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Configuració per primera vegada: Gestiona els vehicles</a></li>
+<li><a href="#backups-and-multi-device-sync">Còpies de seguretat i sincronització de diversos dispositius</a></li>
+<li><a href="#fill-up-fuel">Omplir (combustible)</a></li>
+<li><a href="#start-trip">Comença el viatge</a></li>
+<li><a href="#expenses">Despeses</a></li>
+<li><a href="#reports">Informes</a></li>
+<li><a href="#settings-local-preferences">Configuració (preferències locals)</a></li>
+<li><a href="#syncing">Sincronitzant</a></li>
+<li><a href="#help--about">Ajuda i informació</a></li>
+<li><a href="#related-docs">Documents relacionats</a></li>
+</ol>
+<hr />
+<h2 id="el-que-necessites"><a id="what-you-need"></a>El que necessites</h2>
+<ul>
+<li>Telèfon o tauleta Android.</li>
+<li>Per obtenir el millor OCR: una visió clara del <strong>odòmetre del tauler</strong> i dels <strong>totals de la bomba</strong> (o escriviu els números a mà).</li>
+<li>Opcional: comptes <strong>que controleu</strong> per a dades del full de càlcul i/o còpies de seguretat de fotos (vegeu <a href="#backups-and-multi-device-sync">Còpia de seguretat i sincronització de diversos dispositius</a>).</li>
+</ul>
+<hr />
+<h2 id="icones-dun-cop-dull"><a id="icons-at-a-glance"></a>Icones d'un cop d'ull</h2>
+<p>Apareixen a les pantalles principals. Conèixer-los estalvia molta caça.</p>
+<table>
+<thead>
+<tr>
+<th>On</th>
+<th>Icona / control</th>
+<th>Què fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barra superior</td>
+<td><strong>☰ Menú</strong> (hamburguesa)</td>
+<td>Obre el calaix de navegació</td>
+</tr>
+<tr>
+<td>Barra superior</td>
+<td><strong>ⓘ</strong> (ajuda de la pàgina)</td>
+<td>Ajuda breu per a la pàgina <strong>actual</strong> (al costat del menú quan estigui disponible)</td>
+</tr>
+<tr>
+<td>Barra superior</td>
+<td><strong><code>?N</code></strong> (groc)</td>
+<td>Preguntes pendents de revisió d'importació: obre Revisió d'importació</td>
+</tr>
+<tr>
+<td>Barra superior</td>
+<td><strong>!</strong> (vermell)</td>
+<td>Fa poc s'ha produït un error en un full de càlcul o una destinació de fotos: obriu <strong>Sincronització</strong> per solucionar-ho</td>
+</tr>
+<tr>
+<td>Barra superior</td>
+<td><strong>☰ + ←</strong></td>
+<td>Informe dels nens i la llista de despeses mostra <strong>menú i torna</strong> junts; El centre d'informes només és el menú</td>
+</tr>
+<tr>
+<td>Configuració / edició de combustible</td>
+<td><strong>←</strong></td>
+<td>Enrere (la configuració del full de càlcul/foto i l'edició de combustible es mantenen enrere)</td>
+</tr>
+<tr>
+<td>Omplir</td>
+<td><strong>Cercle blanc</strong> (obturador)</td>
+<td>Captura l'odòmetre o la pantalla de la bomba per a OCR</td>
+</tr>
+<tr>
+<td>Omplir</td>
+<td><strong>Disc / Desa</strong></td>
+<td>Guardar el farciment (necessita un vehicle i almenys un d'odo/volum/cost)</td>
+</tr>
+<tr>
+<td>Omplir</td>
+<td><strong>↕ fletxes</strong> (interruptor de mode)</td>
+<td>Commuta entre <strong>mode odòmetre</strong> i <strong>mode bomba (cost/volum)</strong>. La vora verda destaca el grup de camps actiu</td>
+</tr>
+<tr>
+<td>Omplir</td>
+<td><strong>↔ fletxes</strong> (entre cost i volum)</td>
+<td>Canvia el cost i el volum si l'OCR els posa als camps equivocats</td>
+</tr>
+<tr>
+<td>Omplir</td>
+<td><strong>Amplia 1x / …</strong></td>
+<td>Relacions de zoom de la càmera quan la lent les admet</td>
+</tr>
+<tr>
+<td>Omplir (després de la captura)</td>
+<td><strong>Actualitzar</strong> al botó principal</td>
+<td>Descarta la vista prèvia i torna a la càmera en directe</td>
+</tr>
+<tr>
+<td>Omplir (mentre es processa)</td>
+<td><strong>X</strong> al botó principal</td>
+<td>Cancel·la la captura/OCR en curs</td>
+</tr>
+<tr>
+<td>Despesa</td>
+<td><strong>Desa</strong></td>
+<td>Estalvieu la despesa</td>
+</tr>
+<tr>
+<td>Despesa</td>
+<td><strong>Cercle de l'obturador</strong></td>
+<td>Fes una foto del rebut</td>
+</tr>
+<tr>
+<td>Despesa</td>
+<td><strong>Galeria</strong></td>
+<td>Trieu una imatge de rebut de la biblioteca</td>
+</tr>
+<tr>
+<td>Despesa</td>
+<td><strong>Reprendre</strong></td>
+<td>Esborra la foto del rebut actual i torna a disparar</td>
+</tr>
+<tr>
+<td>Despesa / Gestió de Vehicles</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Amplia la vista prèvia de la foto</td>
+</tr>
+<tr>
+<td>Diàleg de punts de referència</td>
+<td><strong>Edita OCR</strong> ​​</td>
+<td>Corregiu o afegiu el text de referència que els motors s'han perdut</td>
+</tr>
+<tr>
+<td>Full de càlcul / Formularis fotogràfics</td>
+<td><strong>🔍 Cerca</strong></td>
+<td>Navegueu per Google Drive per trobar un full o una carpeta (després d'iniciar la sessió)</td>
+</tr>
+</tbody>
+</table>
+<p>Els símbols de moneda als camps de cost i <strong>G/L</strong> als camps de volum es poden tocar: obriu un petit menú per canviar la moneda o els galons i els litres per a aquesta entrada.</p>
+<hr />
+<h2 id="obre-el-menu"><a id="open-the-menu"></a>Obre el menú</h2>
+<ol>
+<li>Toqueu <strong>☰</strong> a la part superior esquerra.</li>
+<li>Trieu una pàgina.</li>
+</ol>
+<p><img alt="Calaix de navegació" src="../images/01-drawer.jpg" /></p>
+<p><strong>Caixó principal:</strong> Omplir · Iniciar viatge · Gestionar vehicles · Despesa nova · <strong>Informes</strong> · Configuració · Sincronització · Ajuda · Quant a.</p>
+<p><strong>Caixó d'experiments</strong> (Configuració → Mostra les pantalles d'experiment): Experiment d'alineació · Experiment de bomba · <strong>Importa imatges antigues</strong>.</p>
+<p><strong>A través del centre d'informes (no al calaix principal):</strong> Llista de despeses · Omplir l'historial.</p>
+<hr />
+<h2 id="configuracio-per-primera-vegada-gestiona-els-vehicles"><a id="first-time-setup-manage-vehicles"></a>Configuració per primera vegada: gestiona els vehicles</h2>
+<p>L'OCR i la <strong>concordança automàtica de vehicles</strong> funcionen millor després de registrar cada vehicle amb una <strong>foto del tauler de comandament</strong>, executar <strong>Discovery</strong>, establir el tall de l'odòmetre a partir d'una llavor de paleta i desar punts de referència per a aquest guió.</p>
+<h3 id="obre-gestiona-vehicles"><a id="open-manage-vehicles"></a>Obre Gestiona vehicles</h3>
+<p>Menú → <strong>Gestiona vehicles</strong>. Trieu un vehicle (o <strong>Afegeix un vehicle nou</strong>).</p>
+<p><img alt="Gestiona els vehicles amb guió de referència, cultius i descobriment" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="afegeix-o-edita-un-vehicle"><a id="add-or-edit-a-vehicle"></a>Afegeix o edita un vehicle</h3>
+<ol>
+<li>Obriu el menú desplegable <strong>Vehicle</strong> → trieu un vehicle o <strong>Afegeix un vehicle nou</strong>.</li>
+<li>Captura o tria una <strong>foto de referència del guió</strong> clara (tauler d'instruments complet, ben il·luminat, telèfon aproximadament encès). Utilitzeu <strong>Fes foto</strong> o <strong>Galeria</strong>.</li>
+<li>Toqueu <strong>Executar descobriment</strong>: la detecció de pales col·loca <strong>llavors</strong> grogues a la foto (els punts de referència utilitzen el mateix <code>"ML Kit"</code> JSON que abans).</li>
+<li>Toqueu <strong>Seleccioneu Odo</strong>, toqueu la llavor dels dígits, ajusteu les nanses i després <strong>Desa</strong>.</li>
+<li><strong>Edita Odo</strong> ajusta un quadre que ja hi és. <strong>Esborra Odo</strong> l'elimina i el botó diu <strong>Selecciona Odo</strong>.</li>
+<li>Revisa amb <strong>Mostra punts de referència</strong>. Utilitzeu <strong>Edita OCR</strong> ​​per corregir errors de lectura o <strong>afegir</strong> text que s'ha perdut.</li>
+<li>Ompliu <strong>Nom del vehicle</strong> (obligatori), més marca/model/any/placa com vulgueu.</li>
+<li>Toqueu <strong>Crea un vehicle</strong> o <strong>Desa els canvis</strong> (requereix nom + foto de referència per a un vehicle nou).</li>
+</ol>
+<p><img alt="Afegeix nous camps de formulari de vehicle" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="fonts-solucioneu-el-que-discovery-ha-perdut"><a id="landmarks-fix-what-discovery-missed"></a>Fonts: solucioneu el que Discovery ha perdut</h3>
+<p>Després de <strong>Mostrar punts de referència</strong>, desplaceu-vos per la llista i corregiu els valors. De vegades, els motors perden dígits petits (per exemple, un rellotge <strong>60</strong> a la part inferior dreta del clúster). Utilitzeu <strong>Edita OCR</strong> ​​per afegir-los o solucionar-los perquè la identitat del vehicle sigui fiable.</p>
+<p><img alt="Diàleg de punts de referència — revisa i edita OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="escrivint-sense-una-foto-perfecta"><a id="typing-without-a-perfect-photo"></a>Escrivint sense una foto perfecta</h3>
+<p>Encara podeu utilitzar l'aplicació seleccionant un vehicle i <strong>escrivint</strong> odòmetre, volum i cost a Omplir: l'OCR és opcional per a cada camp. La importació de la galeria funciona per a la foto del guió de referència quan preferiu no disparar des de l'aplicació.</p>
+<p><strong>Consell:</strong> després de la sincronització del full de càlcul, les definicions de vehicles (cultius, punts de referència) es troben a la base de dades local; no cal que torneu a obrir Gestiona els vehicles per omplir-les per utilitzar-les.</p>
+<hr />
+<h2 id="copies-de-seguretat-i-sincronitzacio-de-diversos-dispositius"><a id="backups-and-multi-device-sync"></a>Còpies de seguretat i sincronització de diversos dispositius</h2>
+<p>L'aplicació està dissenyada de manera que <strong>diversos telèfons o tauletes puguin compartir les mateixes dades de la flota</strong>, i així podeu mantenir una <strong>còpia de les vostres dades i fotos fora del dispositiu</strong>. Això es fa amb les destinacions que <strong>que</strong> configureu a <strong>els vostres</strong> comptes o <strong>els vostres</strong> servidors autoallotjats, no un "núvol de despeses de vehicles" dirigit per l'empresa que altres persones puguin veure.</p>
+<h3 id="que-corre-per-on"><a id="what-runs-where"></a>Què corre per on</h3>
+<table>
+<thead>
+<tr>
+<th>amable</th>
+<th>Què emmagatzema</th>
+<th>Ús típic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full de càlcul/sincronització tabular</strong></td>
+<td>Vehicles, farciments de combustible, despeses (files i pestanyes)</td>
+<td>Combinació de diversos dispositius + còpia de seguretat estructurada</td>
+</tr>
+<tr>
+<td><strong>Còpia de seguretat de fotos</strong></td>
+<td>Imatges binàries (guionet/bomba/rebut/fotos de referència)</td>
+<td>Còpia de seguretat de fotos + restauració dels fitxers que falten</td>
+</tr>
+</tbody>
+</table>
+<p>Podeu configurar <strong>múltiples destinacions</strong> de cada tipus (tapa suau per tipus). Els treballadors manuals <strong>Sincronitza ara</strong> i <strong>de fons</strong> executen els activats.</p>
+<h3 id="primer-fora-de-linia"><a id="offline-first"></a>Primer fora de línia</h3>
+<ul>
+<li><strong>No es requereix cap xarxa</strong> per afegir un farciment, una despesa o un rebut. Tot es desa <strong>primer localment</strong>.<br />
+: quan la xarxa estigui disponible, la sincronització i la còpia de seguretat de les fotos s'executen com a <strong>tasques en segon pla</strong> (en una programació que hàgiu establert i quan toqueu <strong>Sincronitza ara</strong>). Els errors es mostren com a text vermell a les files de configuració i un <strong>!</strong> a la barra de títol de l'aplicació.</li>
+</ul>
+<h3 id="nomes-els-vostres-comptes"><a id="your-accounts-only"></a>Només els vostres comptes</h3>
+<p>L'inici de sessió i els testimonis romanen al dispositiu per als proveïdors que trieu (claus de Google, Microsoft, S3, URL autoallotjades, etc.). Les destinacions estan sota el <strong>control total de l'usuari</strong>: el vostre compte de Google, el vostre OneDrive, el vostre cub de MiniIO, el vostre amfitrió EtherCalc, etc. No es comparteix res amb altres usuaris de Vehicle Expenses mitjançant un backend compartit.</p>
+<h3 id="objectius-admesos-dades-full-de-calcultabular"><a id="supported-targets--data-spreadsheet--tabular"></a>Objectius admesos — dades (full de càlcul/tabular)</h3>
+<p>Configurat a <strong>Menú → Sincronització → Sincronització del full de càlcul</strong> (també es pot accedir des de les files de resum de la configuració). Opcions de selecció de primera classe:</p>
+<table>
+<thead>
+<tr>
+<th>Objectiu</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fulls de càlcul de Google</strong></td>
+<td>Per defecte comú; pestanyes per a vehicles, despeses i combustible per vehicle</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Llibre de treball de Microsoft mitjançant l'enllaç d'estil Graph / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Sales de fulls de càlcul col·laboratius autoallotjades</td>
+</tr>
+<tr>
+<td><strong>Altres →</strong> backends implementats</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ajornat / encara no sense cap (amb la llista d'Altres però no s'ha implementat completament): OnlyOffice, Collabora. Vegeu també <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">índex d'autoamfitrió</a>.</p>
+<p>CSV <strong>exportació/importació</strong> (ZIP del mateix disseny de pestanyes) està disponible a Configuració com a còpia de seguretat portàtil, independentment de la sincronització en directe.</p>
+<h3 id="objectius-admesos-fotos-copia-de-seguretat-de-la-imatge"><a id="supported-targets--photos-image-backup"></a>Objectius admesos: fotos (còpia de seguretat de la imatge)</h3>
+<p>Configurat a <strong>Menú → Sincronització → Còpia de seguretat de fotos</strong> (també des de les files de resum de la configuració):</p>
+<table>
+<thead>
+<tr>
+<th>Objectiu</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Carpeta que trieu (buscar o enganxar l'URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Compte de Microsoft + prefix de camí</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO i altres terminals compatibles amb S3</td>
+</tr>
+<tr>
+<td><strong>Altres</strong></td>
+<td>Emmagatzematge amb còpia de seguretat de rclone (p. ex., WebDAV, SFTP i altres comandaments a distància seleccionats disponibles al selector de l'aplicació)</td>
+</tr>
+</tbody>
+</table>
+<p>Configura fulls de trucs per a objectius tabulars i fotos autoallotjats: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">índex d'autoallotjament</a>.</p>
+<h3 id="comportament-de-diversos-dispositius-curt"><a id="multi-device-behavior-short"></a>Comportament de diversos dispositius (curt)</h3>
+<p>: les files es combinen per <strong>ID de sincronització</strong> amb <strong>últimes victòries d'escriptura</strong> a les marques de temps <strong>Actualitzades</strong>.<br />
+- Les supressions són suaus; una edició més recent en un altre dispositiu pot restaurar una fila.<br />
+: introduir el <strong>mateix farciment dues vegades</strong> en dos dispositius crea <strong>dues files</strong>; suprimiu l'extra quan ho noteu.<br />
+- Més detalls: <a href="#sync-behavior-notes">Notes de comportament de sincronització</a> i <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="exemple-afegir-fulls-de-calcul-de-google-dades"><a id="example-add-google-sheets-data"></a>Exemple: afegir Fulls de càlcul de Google (dades)</h3>
+<ol>
+<li><strong>Menú → Sincronització → Sincronització del full de càlcul</strong> (o Configuració → Sincronització del full de càlcul).</li>
+</ol>
+<p><img alt="Llista de sincronització de fulls de càlcul" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Toqueu <strong>Afegeix una destinació al full de càlcul</strong>.</li>
+</ol>
+<p><img alt="Selector de proveïdors" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Trieu <strong>Fulls de càlcul de Google</strong>.</li>
+</ol>
+<p><img alt="Formulari de Fulls de Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Inicieu la sessió amb Google</strong> una vegada: aquest inici de sessió també us permet navegar. Nom de visualització → enganxeu un <strong>URL del full</strong> (encara vàlid) o <strong>🔍</strong> navega. La navegació s'obre a <strong>Tot i compartit</strong> perquè pugueu triar un full de càlcul existent que teniu o que es comparteixi amb vosaltres. A continuació, programa les opcions → activa → desa.</li>
+<li><strong>Sincronitza ara</strong> una vegada per crear/actualitzar pestanyes: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="exemple-afegir-google-drive-fotos"><a id="example-add-google-drive-photos"></a>Exemple: afegir Google Drive (fotos)</h3>
+<ol>
+<li><strong>Menú → Sincronització → Còpia de seguretat de fotos</strong> (o Configuració → Còpia de seguretat de fotos).</li>
+</ol>
+<p><img alt="Llista de còpia de seguretat de fotos" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Toqueu <strong>Afegeix una destinació de foto</strong>.</li>
+</ol>
+<p><img alt="Selector de proveïdor de fotos" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Trieu <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Formulari de Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Inicieu la sessió amb Google (Drive)</strong> → URL de carpeta opcional/explora → activa → desa → <strong>Sincronitza ara</strong>.</li>
+</ol>
+<p>Manual <strong>Sincronitzar ara</strong> per a fotos és una passada completa; La còpia de seguretat en segon pla normalment processa càrregues <strong>només pendents</strong> segons una programació.</p>
+<h3 id="sincronitza-les-notes-de-comportament"><a id="sync-behavior-notes"></a>Sincronitza les notes de comportament</h3>
+<ul>
+<li>Després de l'actualització de l'aplicació, podeu veure breument <strong>"Actualització de la base de dades després de l'actualització..."</strong> (emplenament d'identificador de sincronització local).</li>
+<li>Si una sincronització s'interromp, la següent sincronització <strong>èxit</strong> es torna a combinar i repara les pestanyes remotes.</li>
+<li>Errors: resum vermell a les targetes de sincronització + <strong>!</strong> a la barra de l'aplicació.</li>
+</ul>
+<hr />
+<h2 id="omplir-combustible"><a id="fill-up-fuel"></a>Omplir (combustible)</h2>
+<p>Aquesta és la <strong>pantalla d'inici</strong> quan obriu l'aplicació.</p>
+<h3 id="seleccio-de-vehicles-normalment-automatica"><a id="vehicle-selection-usually-automatic"></a>Selecció de vehicles (normalment automàtica)</h3>
+<p><strong>No</strong> cal que trieu el vehicle primer. Quan els vehicles tinguin <strong>punts de referència</strong> configurats a Gestiona vehicles, emplena <strong>detecta automàticament quin vehicle</strong> des de la imatge del guió després de capturar el comptaquilòmetres. Encara podeu obrir el menú desplegable <strong>Vehicle</strong> per anul·lar-lo si cal.</p>
+<h3 id="apunta-al-comptaquilometres"><a id="aim-at-the-odometer"></a>Apunta al comptaquilòmetres</h3>
+<p>Mantingueu-vos en mode odòmetre i emmarqueu el clúster. Instrucció: <em>Apunteu al comptaquilòmetres. Toca l'obturador per capturar.</em></p>
+<p><img alt="Omplir — càmera en directe al comptaquilòmetres (exemple d'imatge del guió a la vista prèvia)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="despres-de-lobturador-del-comptaquilometres"><a id="after-the-odometer-shutter"></a>Després de l'obturador del comptaquilòmetres</h3>
+<p>OCR omple <strong>Odo</strong> i intenta fer coincidir el vehicle a partir de punts de referència (reviseu tots dos si cal). El botó principal es converteix en <strong>Reintentar</strong> per tornar a disparar. La instrucció resumeix la lectura.</p>
+<p><img alt="Omplir — resultat OCR del comptaquilòmetres" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="mode-de-bomba-cost-i-volum"><a id="pump-mode-cost-and-volume"></a>Mode de bomba (cost i volum)</h3>
+<ol>
+<li>Toqueu <strong>↕</strong> per canviar al mode de bomba: <em>Apunteu a la pantalla de la bomba (cost/volum). Toca l'obturador.</em></li>
+<li>Captureu els totals de la bomba. Els camps de cost i volum omplen; utilitzeu <strong>↔</strong> si s'intercanvien.</li>
+<li>Toqueu moneda o <strong>G/L</strong> si cal i després <strong>Desa</strong> (disc). Els camps buits fan un <strong>emplenament parcial</strong> (encara es permet).</li>
+</ol>
+<p><img alt="Emplenar — vista prèvia de la bomba / totals (exemple d'imatge de la bomba a la vista prèvia)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Et quedes a Emplenar per a la següent parada (camps esborrats després de desar). Treballar completament <strong>fora de línia</strong>; la sincronització s'executa més tard en segon pla quan es configura.</p>
+<h3 id="entrada-manual-sense-cameraocr-dolent"><a id="manual-entry-no-camera--bad-ocr"></a>Entrada manual (sense càmera/OCR dolent)</h3>
+<ol>
+<li>Toqueu <strong>Odo</strong>, <strong>cost</strong> o <strong>volum</strong> i escriviu els valors (el vertical utilitza el teclat del sistema; l'horizontal utilitza un teclat en pantalla).</li>
+<li>Trieu o confirmeu el <strong>Vehicle</strong> si la detecció automàtica no s'ha executat.</li>
+<li>Desa com a dalt.</li>
+</ol>
+<h3 id="modes-i-vores"><a id="modes-and-borders"></a>Modes i vores</h3>
+<ul>
+<li><strong>Bord verd</strong> al voltant del vehicle+odo → captura/edició del comptaquilòmetres.</li>
+<li><strong>Bord verd</strong> al voltant de cost+volum → mode bomba.</li>
+<li><strong>Desa</strong> roman desactivat fins que es selecciona un vehicle i almenys un d'odo/cost/volum té dades i l'OCR encara no s'està executant.</li>
+</ul>
+<p>Consell a la pantalla (a sota de la línia d'instruccions): <em>Obturador = captura · Disc = desar · ↕ = mode odo/bomba · ↔ = cost/volum d'intercanvi.</em></p>
+<hr />
+<h2 id="despeses"><a id="expenses"></a>Despeses</h2>
+<h3 id="nova-despesa"><a id="new-expense"></a>Nova despesa</h3>
+<p>Menú → <strong>Nova despesa</strong>.</p>
+<p><img alt="Formulari de despeses i controls de càmera nous (exemple d'imatge de guió a la banda de la càmera quan està buida)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Desa</strong> (disc), <strong>obturador</strong> (foto del rebut) o <strong>galeria</strong> (tria la imatge).</li>
+<li>Ompliu <strong>Data</strong>, <strong>Vehicle</strong>, <strong>Proveïdor</strong>, <strong>Descripció</strong>, <strong>Import</strong> (símbol de moneda activable), <strong>Categoria</strong>, <strong>Odòmetre</strong> opcional.</li>
+<li>Rebuts de diverses pàgines: captureu pàgines addicionals si la IU ofereix paginació (la pàgina 0 és el rebut principal).</li>
+<li><strong>Desa</strong> per emmagatzemar (local primer; la còpia de seguretat de fotos i la sincronització del full de càlcul es produeixen en segon pla quan es configuren).</li>
+</ol>
+<h3 id="llista-de-despeses"><a id="expense-list"></a>Llista de despeses</h3>
+<p>Menú → <strong>Informes</strong> → <strong>Llista de despeses</strong>: explora les despeses anteriors que no són de combustible; obre un element per editar.</p>
+<p><img alt="Llista de despeses" src="../images/05-expense-list.jpg" /></p>
+<h3 id="edita-la-despesa"><a id="edit-expense"></a>Edita la despesa</h3>
+<p>Obre una fila de la llista. Correcte el proveïdor, la quantitat, la categoria, el vehicle i la descripció. Si el rebut només es troba a la còpia de seguretat de la foto (no hi ha fitxer local llegible), utilitzeu <strong>Obtén la imatge de l'arxiu</strong> quan es mostri (funciona amb les destinacions de fotos configurades).</p>
+<p><img alt="Edita despesa" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="comenca-el-viatge"><a id="start-trip"></a>Comença el viatge</h2>
+<p>Menú → <strong>Comença el viatge</strong> (després d'omplir el calaix). Captura o introdueix el comptequilòmetres, tria el tipus de viatge i desa amb la icona de <strong>disc</strong>. <strong>Stop</strong> és una drecera per a Personal ara a la ubicació GPS mantinguda. Utilitzeu <strong>ⓘ</strong> per als recordatoris de control.</p>
+<p><img alt="Comença el viatge" src="../images/start-trip.jpg" /></p>
+<p>Els inicis de viatge s'emmagatzemen com a files de combustible amb un <strong>Tipus de viatge</strong> (no d'ompliment normal). Apareixen a <strong>Informes → Milles de viatge</strong>, no a Historial de combustible.</p>
+<hr />
+<h2 id="informes"><a id="reports"></a>Informes</h2>
+<p>Menú → <strong>Informes</strong> obre el centre de productes (resum de tots els temps + targetes de catàleg). Aquesta és l'única superfície d'informes de producte: no hi ha cap element separat del calaix "Informes i gràfics".</p>
+<p><img alt="Centre d'informes" src="../images/06-reports.jpg" /></p>
+<p>Obre una targeta per al mode vehicle (<strong>Tot/Cada/Individual</strong>), filtres de períodes, gràfics i compartir (<strong>TEXT/CSV/PDF</strong>). Barra superior dels nens denunciats: <strong>☰ + ←</strong> (i <strong>ⓘ</strong> quan estigui registrat).</p>
+<h3 id="informes-basats-en-el-temps"><a id="time-based-reports"></a>Informes basats en el temps</h3>
+<p>La carta principal del gràfic. Mètriques opcionals (mpg, volum/distància com ara G/mi, preu unitari com ara $/G, cost/distància, $ mensuals, milles de viatge, % de viatge per tipus) amb contenidors <strong>Smooth</strong> i <strong>escales Y independents</strong> (economia a l'esquerra; diners i famílies de viatges a la dreta).</p>
+<p><img alt="Informes basats en el temps" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Informes basats en el temps — mètriques desplaçades" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detalls de matemàtiques d'economia: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="historial-dompliment-vs-historial-de-combustible"><a id="fill-history-vs-fuel-history"></a>Historial d'ompliment vs historial de combustible</h3>
+<ul>
+<li><strong>Informes → Historial d'emplenament</strong>: emplenaments cronològics per als filtres d'informes (<strong>només omplert</strong>; no s'inicia cap viatge).</li>
+</ul>
+<p><img alt="Emplenar l'informe de l'historial" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Historial de combustible</strong> (si està present a la navegació de la vostra construcció): inventari d'ompliment per vehicle, també s'omple només; toqueu una fila per editar.</li>
+</ul>
+<h3 id="viatge-milles"><a id="trip-miles"></a>Viatge milles</h3>
+<p><strong>Informes → Milles de viatge</strong> — milles per tipus, gràfics i una <strong>llista d'inici/segments</strong> cronològica. Toqueu un inici real per obrir <strong>Edita l'emplenament</strong> per a aquesta fila.</p>
+<p><img alt="Viatge milles" src="../images/trip-miles.jpg" /></p>
+<h3 id="edita-el-farciment"><a id="edit-fill"></a>Edita el farciment</h3>
+<p>Des de l'historial d'ompliment, l'historial de combustible o les milles de viatge, obriu un ompliment. Distribució: vehicle i comptaquilòmetres, <strong>moneda abans del cost</strong>, volum, notes. El tipus de viatge només apareix quan la fila és un inici de viatge. La ubicació té un resum més <strong>Detalls de la ubicació</strong>. Falta una foto local amb la identitat del núvol: <strong>Obtén la imatge de l'arxiu</strong>.</p>
+<p><img alt="Edita l'emplenament — Obtén de l'arxiu quan falta una foto local" src="../images/fuel-edit.jpg" /></p>
+<p>Altres targetes de catàleg inclouen despeses per categoria, resum del vehicle i llista de despeses.</p>
+<p>Els diners utilitzen la moneda de cada fila quan s'estableix. Els totals de monedes mixtes mostren <strong>subtotals per moneda</strong> (sense conversió silenciosa de divises).</p>
+<hr />
+<h2 id="sincronitzacio"><a id="syncing"></a>Sincronització</h2>
+<p>Menú → <strong>Sincronització</strong> és el centre per a les destinacions de fulls de càlcul i fotos (no només enterrat a Configuració).</p>
+<p><img alt="Centre de sincronització" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Targetes per a <strong>Sincronització del full de càlcul</strong> i <strong>Còpia de seguretat de fotos</strong> amb estat breu, <strong>Sincronització</strong> per a aquest tipus i <strong>›</strong> a la llista de destinació.</li>
+<li>Obriu una destinació per a <strong>Connexió de prova</strong> i <strong>Sincronitzar ara (aquesta destinació)</strong> / tot configurat.</li>
+<li>Falla <strong>Detalls</strong> i el vermell <strong>!</strong> a la barra de títol aterren aquí.</li>
+<li>Configuració pas a pas de Google Sheets i Drive: <a href="#backups-and-multi-device-sync">Còpies de seguretat i sincronització de diversos dispositius</a>.</li>
+</ul>
+<hr />
+<h2 id="configuracio-preferencies-locals"><a id="settings-local-preferences"></a>Configuració (preferències locals)</h2>
+<p>Menú → <strong>Configuració</strong>.</p>
+<p><img alt="Configuració" src="../images/07-settings.jpg" /></p>
+<p><img alt="Més configuracions (desplaçades)" src="../images/07b-settings-more.jpg" /></p>
+<p>Per a destinacions, preferiu <strong>Menú → Sincronització</strong>. La configuració encara pot mostrar files de resum que obrin les mateixes llistes.</p>
+<h3 id="preferencies-locals-comu"><a id="local-preferences-common"></a>Preferències locals (comú)</h3>
+<ul>
+<li><strong>Desa les fotos del rebut de combustible</strong> / <strong>Desa les fotos de despeses localment</strong>: manté les imatges al dispositiu (pot demanar permís per a Fotos).</li>
+<li><strong>Reprodueix el so de l'obturador</strong></li>
+<li><strong>Moneda</strong> / <strong>Unitat de volum</strong>: valors per defecte de l'aplicació (sistema o explícit). Canviar la unitat de volum amb les dades de combustible existents pot oferir un diàleg de conversió.</li>
+<li><strong>Mode fosc</strong></li>
+<li><strong>Consells de configuració</strong>: torneu a obrir els tutorials de sincronització i vehicles de primera execució.</li>
+<li><strong>Emplenat de depuració</strong> / <strong>Mostra les pantalles d'experiment (dev)</strong> — avançat; deixar fora per a l'ús diari. Les pantalles d'experiments no estan documentades aquí.</li>
+</ul>
+<p>CSV <strong>exportació/importació</strong> (CIP de les pestanyes de vehicles/despeses/combustible) està disponible a Configuració quan ho ofereix la versió actual.</p>
+<hr />
+<h2 id="ajuda-i-informacio"><a id="help--about"></a>Ajuda i informació</h2>
+<p><img alt="Ajuda" src="../images/14-help.jpg" /></p>
+<p><img alt="Quant a" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Ajuda</strong>: inici ràpid al dispositiu, tutorials de configuració, enllaç a aquest manual, índex de configuració d'auto-amfitrió.</li>
+<li><strong>Quant a</strong> — versió, llicències, GitHub, aquest manual (agrupat fora de línia + HTML en línia quan es publica).</li>
+</ul>
+<hr />
+<h2 id="documents-relacionats"><a id="related-docs"></a>Documents relacionats</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — guia diària curta</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — configuració de foto/tabular autoallotjada</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — combinació, recuperació, duplicats</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detall de mètriques d'economia</li>
+</ul>
+</body>
+</html>

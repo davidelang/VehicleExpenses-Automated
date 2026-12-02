@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>차량 경비 자동화 — 사용자 매뉴얼</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>차량 경비 자동화 — 사용자 매뉴얼</h1>
+<blockquote>
+<p><strong>원본 편집(마크다운).</strong> 브라우저와 앱 내 리더는 <strong>렌더링된 HTML</strong>을 엽니다:<br />
+- 웹: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code>로 재생성)<br />
+- 앱: 도움말 / 정보 → 전체 매뉴얼 (번들된 HTML + 스크린샷)</p>
+<p>최종 사용자를 원시 <code>.md</code> URL로 안내하지 마세요 — 브라우저는 텍스트만 표시합니다.</p>
+</blockquote>
+<p>연료 주입 및 차량 비용을 위한 카메라 우선 트래킹, 선택적으로 여러 기기 동기화 및 <strong>사용자</strong> 클라우드 계정 아래 백업 제공.</p>
+<p>이것은 <strong>전체 매뉴얼</strong>입니다 (스크린샷 + 모든 단계 포함). 휴대폰에서는 <strong>메뉴 → 도움말</strong>이 더 짧은 시작 가이드입니다.</p>
+<p><strong>여기서 다루지 않음:</strong> 이전 사진 가져오기, 정렬 실험, 펌프 실험 (개발자 / 고급 도구).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>목차</h2>
+<ol>
+<li><a href="#what-you-need">당신이 필요한 것</a></li>
+<li><a href="#icons-at-a-glance">한눈에 보는 아이콘</a></li>
+<li><a href="#open-the-menu">메뉴 열기</a></li>
+<li><a href="#first-time-setup-manage-vehicles">최초 설정: 차량 관리</a></li>
+<li><a href="#backups-and-multi-device-sync">백업 및 다중 기기 동기화</a></li>
+<li><a href="#fill-up-fuel">연료 채우기</a></li>
+<li><a href="#start-trip">여행 시작</a></li>
+<li><a href="#expenses">비용</a></li>
+<li><a href="#reports">보고서</a></li>
+<li><a href="#settings-local-preferences">설정 (로컬 환경 설정)</a></li>
+<li><a href="#syncing">동기화</a></li>
+<li><a href="#help--about">도움말 및 정보</a></li>
+<li><a href="#related-docs">관련 문서</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>당신에게 필요한 것</h2>
+<ul>
+<li>안드로이드 전화기 또는 태블릿.</li>
+<li>최고의 OCR을 위해: <strong>계기판 주행 거리계</strong>와 <strong>펌프 총계</strong>를 명확하게 보여 주세요 (또는 숫자를 수동으로 입력하세요).</li>
+<li>선택 사항: 스프레드시트 데이터 및/또는 사진 백업용으로 <strong>사용자가 관리하는</strong> 계정(참조: <a href="#backups-and-multi-device-sync">백업 및 다중 기기 동기화</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>한눈에 보는 아이콘</h2>
+<p>이것들은 메인 화면에 나타납니다. 이것들을 알면 많은 수색을 절약할 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>아이콘 / 컨트롤</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상단 바</td>
+<td><strong>☰ 메뉴</strong> (햄버거)</td>
+<td>내비게이션 서랍을 엽니다</td>
+</tr>
+<tr>
+<td>상단 바</td>
+<td><strong>ⓘ</strong> (페이지 도움말)</td>
+<td><strong>현재</strong> 페이지에 대한 간단한 도움말 (사용 가능할 경우 메뉴 옆)</td>
+</tr>
+<tr>
+<td>상단 바</td>
+<td><strong><code>?N</code></strong> (노란색)</td>
+<td>가져오기 검토 대기 질문 — 가져오기 검토 열기</td>
+</tr>
+<tr>
+<td>상단 바</td>
+<td><strong>!</strong> (빨강)</td>
+<td>스프레드시트나 사진 목적지가 최근에 실패했습니다 — <strong>동기화</strong>를 열어 수정하세요</td>
+</tr>
+<tr>
+<td>상단 바</td>
+<td><strong>☰ + ←</strong></td>
+<td>자녀 및 지출 목록 보고 시 <strong>메뉴와 뒤로 가기</strong>가 함께 표시됨; 보고서 허브는 메뉴만 표시됨</td>
+</tr>
+<tr>
+<td>설정 / 연료 편집</td>
+<td><strong>←</strong></td>
+<td>뒤로 (설정 스프레드시트/사진과 연료 편집은 뒤로 초점 유지)</td>
+</tr>
+<tr>
+<td>채우기</td>
+<td><strong>하얀 원</strong> (셔터)</td>
+<td>OCR용으로 주행거리계 또는 펌프 디스플레이 캡처</td>
+</tr>
+<tr>
+<td>주유</td>
+<td><strong>디스크 / 저장</strong></td>
+<td>주유를 저장합니다 (차량과 주행거리/용량/비용 중 적어도 하나 필요)</td>
+</tr>
+<tr>
+<td>채우기</td>
+<td><strong>↕ 화살표</strong> (모드 전환)</td>
+<td><strong>주행거리계 모드</strong>와 <strong>펌프(비용/용량) 모드</strong> 전환. 녹색 테두리가 활성 필드 그룹을 강조 표시</td>
+</tr>
+<tr>
+<td>채우기</td>
+<td><strong>↔ 화살표</strong> (비용과 수량 사이)</td>
+<td>OCR이 잘못된 필드에 비용과 수량을 넣었으면 서로 교환</td>
+</tr>
+<tr>
+<td>채우기</td>
+<td><strong>줌 1배 / …</strong></td>
+<td>렌즈가 지원할 때 카메라 줌 비율</td>
+</tr>
+<tr>
+<td>캡처 후 채우기</td>
+<td>메인 버튼에서 <strong>새로고침</strong></td>
+<td>미리보기 폐기 후 라이브 카메라로 돌아가기</td>
+</tr>
+<tr>
+<td>채우기(처리 중)</td>
+<td>메인 버튼에서 <strong>X</strong></td>
+<td>진행 중인 캡처/OCR 취소</td>
+</tr>
+<tr>
+<td>비용</td>
+<td><strong>저장</strong></td>
+<td>비용 저장</td>
+</tr>
+<tr>
+<td>비용</td>
+<td><strong>셔터 서클</strong></td>
+<td>영수증 사진 찍기</td>
+</tr>
+<tr>
+<td>비용</td>
+<td><strong>갤러리</strong></td>
+<td>라이브러리에서 영수증 이미지를 선택하세요</td>
+</tr>
+<tr>
+<td>비용</td>
+<td><strong>재촬영</strong></td>
+<td>현재 영수증 사진을 지우고 다시 촬영</td>
+</tr>
+<tr>
+<td>비용 / 차량 관리</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>사진 미리보기 확대</td>
+</tr>
+<tr>
+<td>랜드마크 대화</td>
+<td><strong>OCR 편집</strong></td>
+<td>엔진이 놓친 랜드마크 텍스트를 수정하거나 추가</td>
+</tr>
+<tr>
+<td>스프레드시트 / 사진 양식</td>
+<td><strong>🔍 검색</strong></td>
+<td>시트나 폴더를 위해 Google 드라이브를 탐색하기 (로그인 후)</td>
+</tr>
+</tbody>
+</table>
+<p>비용 필드의 통화 기호와 볼륨 필드의 <strong>G/L</strong>은 탭할 수 있습니다: 해당 항목의 통화 또는 갤런과 리터를 변경할 수 있는 작은 메뉴가 열립니다.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>메뉴를 열기</h2>
+<ol>
+<li>왼쪽 상단의 <strong>☰</strong>을 탭하세요.</li>
+<li>페이지를 선택하세요.</li>
+</ol>
+<p><img alt="탐색 서랍" src="../images/01-drawer.jpg" /></p>
+<p><strong>메인 서랍:</strong> 채우기 · 여행 시작 · 차량 관리 · 새 비용 · <strong>보고서</strong> · 설정 · 동기화 · 도움말 · 정보.</p>
+<p><strong>실험 서랍</strong> (설정 → 실험 화면 표시): 정렬 실험 · 펌프 실험 · <strong>예전 사진 가져오기</strong>.</p>
+<p><strong>리포트 허브를 통해 (메인 드로어 아님):</strong> 비용 목록 · 작성 내역.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>첫 설정: 차량 관리</h2>
+<p>OCR 및 <strong>자동 차량 매칭</strong>은 각 차량을 <strong>참조 대시보드 사진</strong>으로 등록하고, <strong>디스커버리(Discovery)</strong>를 실행하며, 패들 시드(paddle seed)에서 주행거리계 범위를 설정하고 해당 대시보드의 랜드마크를 저장한 후에 가장 잘 작동합니다.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>차량 관리 열기</h3>
+<p>메뉴 → <strong>차량 관리</strong>. 차량을 선택하거나 (<strong>새 차량 추가</strong>)를 선택하세요.</p>
+<p><img alt="참조 대시, 작물 및 발견으로 차량 관리" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="add-or-edit-a-vehicle"><a id="add-or-edit-a-vehicle"></a>Add or edit a vehicle</h3>
+<ol>
+<li><strong>차량</strong> 드롭다운을 열고 → 차량을 선택하거나 <strong>새 차량 추가</strong>를 클릭합니다.</li>
+<li>명확한 <strong>참조 대시 사진</strong>(계기판 전체, 잘 조명된, 전화기를 대략 정면으로) 찍거나 선택하세요. <strong>사진 찍기</strong> 또는 <strong>갤러리</strong>를 사용하세요.</li>
+<li><strong>Run Discovery</strong>를 탭하세요 — 패들 감지가 사진 위에 노란 <strong>씨앗(seeds)</strong>을 배치합니다 (랜드마크는 이전과 동일한 <code>"ML Kit"</code> JSON을 사용합니다).</li>
+<li><strong>Odo 선택</strong>을 탭하고, 숫자 위의 시드를 탭한 후, 손잡이를 조정한 다음 <strong>저장</strong>을 탭합니다.</li>
+<li><strong>Odo 편집</strong>은 이미 있는 상자를 조정합니다. <strong>Odo 지우기</strong>는 상자를 제거하며, 그러면 버튼에는 <strong>Odo 선택</strong>이라고 표시됩니다.</li>
+<li><strong>랜드마크 표시</strong>로 검토하세요. 잘못 읽은 부분을 수정하거나 누락된 텍스트를 <strong>편집 OCR</strong>로 <strong>추가</strong>하세요.</li>
+<li><strong>차량 이름</strong>(필수)을 작성하고, 원하는 대로 제조사/모델/연식/번호판도 작성하세요.</li>
+<li><strong>차량 생성(Create Vehicle)</strong> 또는 <strong>변경 사항 저장(Save Changes)</strong>를 누르세요 (새 차량의 경우 이름과 참조 사진 필요).</li>
+</ol>
+<p><img alt="새 차량 양식 필드 추가" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="_8"><a id="landmarks-fix-what-discovery-missed"></a>랜드마크: 디스커버리가 놓친 것을 고치다</h3>
+<p><strong>랜드마크 표시</strong> 후, 목록을 스크롤하며 값을 수정하세요. 엔진은 가끔 작은 숫자를 놓치기도 합니다(예: 클러스터 오른쪽 하단의 시계 <strong>60</strong>). <strong>OCR 편집</strong>을 사용하여 이를 추가하거나 수정하여 차량 신원이 신뢰성을 유지하도록 하세요.</p>
+<p><img alt="랜드마크 대화 — OCR 검토 및 편집" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="typing-without-a-perfect-photo"><a id="typing-without-a-perfect-photo"></a>Typing without a perfect photo</h3>
+<p>차량을 선택하고 주행거리계, 용량, 비용을 Fill에 <strong>입력</strong>하면 여전히 앱을 사용할 수 있습니다 — 모든 필드에서 OCR은 선택 사항입니다. 인앱으로 촬영하고 싶지 않을 때는 참조 대시보드 사진을 위해 갤러리 가져오기가 작동합니다.</p>
+<p><strong>팁:</strong> 스프레드시트 동기화 후, 차량 정의(작물, 랜드마크)는 로컬 데이터베이스에 저장됩니다 — Fill에서 사용하려고 Manage Vehicles를 다시 열 필요가 없습니다.</p>
+<hr />
+<h2 id="_9"><a id="backups-and-multi-device-sync"></a>백업 및 다중 장치 동기화</h2>
+<p>이 앱은 <strong>여러 휴대폰이나 태블릿이 동일한 차량 데이터를 공유할 수 있도록</strong> 제작되었으며, <strong>데이터와 사진의 사본을 기기 외부에 보관할 수 있습니다</strong>. 이는 <strong>귀하</strong>의 계정이나 <strong>귀하</strong>가 직접 호스팅하는 서버에서 설정한 목적지에서 이루어지며, 다른 사람이 볼 수 있는 회사 운영의 “차량 비용 클라우드”가 아닙니다.</p>
+<h3 id="what-runs-where"><a id="what-runs-where"></a>What runs where</h3>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>저장하는 것</th>
+<th>일반적인 용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>스프레드시트 / 표 형식 동기화</strong></td>
+<td>차량, 연료 충전, 비용(행과 탭)</td>
+<td>다중 장치 병합 + 구조화된 백업</td>
+</tr>
+<tr>
+<td><strong>사진 백업</strong></td>
+<td>바이너리 이미지(대시/펌프/영수증/참고 사진)</td>
+<td>사진 백업 + 누락된 파일 복원</td>
+</tr>
+</tbody>
+</table>
+<p>각 종류별로 <strong>여러 목적지</strong>를 구성할 수 있습니다 (유형별 소프트 캡). 수동 <strong>지금 동기화</strong> 및 <strong>백그라운드</strong> 작업자가 활성화된 것들을 실행합니다.</p>
+<h3 id="_10"><a id="offline-first"></a>오프라인 우선</h3>
+<ul>
+<li>연료 주입, 지출, 영수증을 추가하는 데 네트워크가 필요하지 않습니다. 모든 것은 먼저 <strong>로컬에 저장</strong>됩니다.</li>
+<li>네트워크를 사용할 수 있을 때, 동기화 및 사진 백업은 <strong>백그라운드 작업</strong>으로 실행됩니다 (설정한 일정에 따라 또는 <strong>지금 동기화</strong>를 탭할 때). 실패하면 설정 항목 아래에 빨간색 텍스트로 표시되고 앱 제목 표시줄에 <strong>!</strong>가 나타납니다.</li>
+</ul>
+<h3 id="_11"><a id="your-accounts-only"></a>귀하의 계정만</h3>
+<p>로그인 및 토큰은 사용자가 선택한 공급자(Google, Microsoft, S3 키, 자체 호스팅 URL 등)에 대해 기기에 그대로 남습니다. 목적지는 <strong>사용자가 완전히 제어</strong>합니다 — 당신의 Google 계정, OneDrive, MinIO 버킷, EtherCalc 호스트 등. 다른 Vehicle Expenses 사용자와 공유 백엔드를 통해 아무것도 공유되지 않습니다.</p>
+<h3 id="_12"><a id="supported-targets--data-spreadsheet--tabular"></a>지원되는 대상 — 데이터 (스프레드시트 / 표 형식)</h3>
+<p><strong>메뉴 → 동기화 → 스프레드시트 동기화</strong>에서 구성됨 (설정 요약 행에서도 접근 가능). 일류 선택기 옵션:</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>참고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>구글 시트</strong></td>
+<td>일반 기본값; 차량, 비용, 차량별 연료 탭</td>
+</tr>
+<tr>
+<td><strong>엑셀</strong></td>
+<td>Graph / OneDrive 스타일 바인딩을 통한 Microsoft 워크북</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>자체 호스팅 협업 스프레드시트 방</td>
+</tr>
+<tr>
+<td><strong>기타 →</strong> 구현된 백엔드</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>연기됨 / 아직 비헤드리스 아님 (기타에 나열되어 있지만 완전히 구현되지 않음): OnlyOffice, Collabora. 또한 <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">셀프 호스트 인덱스</a>도 참조하세요.</p>
+<p>CSV <strong>내보내기/가져오기</strong>(같은 탭 레이아웃의 ZIP)는 실시간 동기화와 독립적으로 휴대용 백업으로 설정에서 사용할 수 있습니다.</p>
+<h3 id="_13"><a id="supported-targets--photos-image-backup"></a>지원되는 대상 — 사진(이미지 백업)</h3>
+<p><strong>메뉴 → 동기화 → 사진 백업</strong>에서 구성됨 (설정 요약 행에서도 가능):</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>참고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>구글 드라이브</strong></td>
+<td>선택한 폴더 (탐색하거나 URL 붙여넣기)</td>
+</tr>
+<tr>
+<td><strong>원드라이브</strong></td>
+<td>마이크로소프트 계정 + 경로 접두사</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO 및 기타 S3 호환 엔드포인트</td>
+</tr>
+<tr>
+<td><strong>기타</strong></td>
+<td>rclone 기반 스토리지 (예: WebDAV, SFTP 및 앱 내 선택기에서 사용할 수 있는 기타 선별된 원격 저장소)</td>
+</tr>
+</tbody>
+</table>
+<p>자체 호스트 사진 및 테이블 대상용 설정 치트시트: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">자체 호스트 인덱스</a>.</p>
+<h3 id="_14"><a id="multi-device-behavior-short"></a>다중 장치 동작 (짧게)</h3>
+<ul>
+<li>행은 <strong>Sync ID</strong>로 병합되며, <strong>Updated</strong> 타임스탬프 기준으로 <strong>마지막 기록이 우선</strong>합니다.</li>
+<li>삭제는 소프트 삭제입니다; 다른 장치에서의 최신 편집이 행을 복원할 수 있습니다.</li>
+<li>두 장치에서 <strong>같은 항목을 두 번 입력</strong>하면 <strong>두 개의 행</strong>이 생성됩니다 — 발견하면 여분을 삭제하세요.</li>
+<li>자세한 내용: <a href="#sync-behavior-notes">동기화 동작 참고</a> 및 <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>예: Google Sheets (데이터) 추가</h3>
+<ol>
+<li><strong>메뉴 → 동기화 → 스프레드시트 동기화</strong> (또는 설정 → 스프레드시트 동기화).</li>
+</ol>
+<p><img alt="스프레드시트 동기화 목록" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>스프레드시트 대상 추가</strong>를 탭하세요.</li>
+</ol>
+<p><img alt="제공자 선택기" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>구글 시트</strong>를 선택합니다.</li>
+</ol>
+<p><img alt="Google 스프레드시트 폼" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google로 로그인</strong> 한 번 — 그 로그인으로도 탐색할 수 있습니다. 표시 이름 → <strong>시트 URL</strong> 붙여넣기(여전히 유효) 또는 <strong>🔍</strong> 탐색. 탐색은 <strong>전체 및 공유</strong>에서 열리므로 본인이 소유하거나 공유된 기존 스프레드시트를 선택할 수 있습니다. 그런 다음 일정 옵션 → 활성화 → 저장.</li>
+<li>탭을 생성/업데이트하려면 한 번 <strong>지금 동기화</strong>: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="_15"><a id="example-add-google-drive-photos"></a>예: 구글 드라이브(사진) 추가</h3>
+<ol>
+<li><strong>메뉴 → 동기화 → 사진 백업</strong> (또는 설정 → 사진 백업).</li>
+</ol>
+<p><img alt="사진 백업 목록" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>사진 목적지 추가</strong>를 탭하세요.</li>
+</ol>
+<p><img alt="사진 제공자 선택기" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>구글 드라이브</strong>를 선택하세요.</li>
+</ol>
+<p><img alt="구글 드라이브 양식" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google(Drive)로 로그인</strong> → 선택적 폴더 URL/찾아보기 → 활성화 → 저장 → <strong>지금 동기화</strong>.</li>
+</ol>
+<p>수동 <strong>지금 동기화</strong>는 사진에 대해 전체 실행이며; 백그라운드 백업은 일반적으로 <strong>대기 중인 항목만</strong> 업로드를 일정에 따라 처리합니다.</p>
+<h3 id="_16"><a id="sync-behavior-notes"></a>동기화 동작 노트</h3>
+<ul>
+<li>앱 업그레이드 후 잠시 동안 <strong>“업그레이드 후 데이터베이스 업데이트 중…”</strong>(로컬 동기화 ID 백필)를 볼 수 있습니다.</li>
+<li>동기화가 중단되면, 다음 <strong>성공적인</strong> 동기화가 원격 탭을 다시 병합하고 복구합니다.</li>
+<li>실패: 카드 동기화에 대한 빨간 요약 + 앱 바에 <strong>!</strong>.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>채우기 (연료)</h2>
+<p>앱을 열면 나타나는 <strong>홈 화면</strong>입니다.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>차량 선택 (보통 자동)</h3>
+<p>먼저 차량을 선택할 <strong>필요가 없습니다</strong>. 차량에 <strong>랜드마크</strong>가 관리에서 설정되어 있는 경우, 주행계 사진을 찍은 후 Fill이 대시 이미지에서 <strong>어떤 차량인지 자동으로 감지</strong>합니다. 필요하다면 여전히 <strong>차량</strong> 드롭다운을 열어 수동으로 변경할 수 있습니다.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>주행계에 조준하세요</h3>
+<p>속도계 모드에서 유지하고 클러스터를 프레이밍하세요. 지시: <em>속도계를 조준하세요. 셔터를 눌러 촬영하세요.</em></p>
+<p><img alt="필 — 주행 거리계 실시간 카메라 (미리보기의 대시보드 이미지 예시)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>주행거리계 셔터 후</h3>
+<p>OCR은 <strong>Odo</strong>를 채우고 랜드마크에서 차량을 일치시키려고 시도합니다(필요하면 둘 다 검토). 주요 버튼은 다시 촬영할 수 있도록 <strong>재시도</strong>로 바뀝니다. 지침은 판독 내용을 요약합니다.</p>
+<p><img alt="채우기 — 속도계 OCR 결과" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>펌프 모드 (비용 및 용량)</h3>
+<ol>
+<li><strong>↕</strong>를 눌러 펌프 모드로 전환: <em>펌프 디스플레이(비용/용량)를 겨냥하세요. 셔터를 누르세요.</em></li>
+<li>펌프 합계를 기록합니다. 비용 및 용량 필드를 채우고, 서로 바뀌어 있으면 <strong>↔</strong>를 사용합니다.</li>
+<li>필요하면 통화나 <strong>G/L</strong>을 누른 다음, <strong>저장</strong>(디스크)합니다. 빈 필드는 <strong>부분 입력</strong>을 만듭니다(여전히 허용됨).</li>
+</ol>
+<p><img alt="채우기 — 펌프 미리보기 / 합계 (미리보기의 예시 펌프 이미지)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>다음 정류장까지 Fill에 머무르세요 (저장 후 필드가 비워집니다). 완전히 <strong>오프라인</strong>으로 작업하세요; 설정 시 나중에 백그라운드에서 동기화가 실행됩니다.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>수동 입력 (카메라 없음 / OCR 불량)</h3>
+<ol>
+<li><strong>Odo</strong>, <strong>비용</strong>, 또는 <strong>용량</strong>을 탭하고 값을 입력하세요(세로 모드에서는 시스템 키보드 사용; 가로 모드에서는 화면 키패드 사용).</li>
+<li>자동 감지가 실행되지 않은 경우 <strong>차량</strong>을 선택하거나 확인하세요.</li>
+<li>위와 같이 저장합니다.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>모드와 경계</h3>
+<ul>
+<li>차량+주행거리계 주변의 <strong>녹색 테두리</strong> → 주행거리계 캡처/편집.</li>
+<li>비용+부피 주변 <strong>녹색 테두리</strong> → 펌프 모드.</li>
+<li><strong>저장</strong>은 차량이 선택되고 주행거리/비용/연료량 중 최소 하나에 데이터가 있으며 OCR이 아직 실행 중이지 않을 때까지 비활성 상태로 유지됩니다.</li>
+</ul>
+<p>화면 팁 (설명 줄 아래): <em>셔터 = 캡처 · 디스크 = 저장 · ↕ = 오도/펌프 모드 · ↔ = 비용/볼륨 교환.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>지출</h2>
+<h3 id="_24"><a id="new-expense"></a>새 지출</h3>
+<p>메뉴 → <strong>새 지출</strong>.</p>
+<p><img alt="새로운 비용 양식 및 카메라 컨트롤(카메라 밴드가 비었을 때 대시 이미지 예시)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>저장</strong>(디스크), <strong>셔터</strong>(영수증 사진), 또는 <strong>갤러리</strong>(이미지 선택).</li>
+<li><strong>날짜</strong>, <strong>차량</strong>, <strong>업체</strong>, <strong>설명</strong>, <strong>금액</strong>(통화 기호 탭 가능), <strong>카테고리</strong>, 선택 사항 <strong>주행거리계</strong>를 작성하세요.</li>
+<li>다중 페이지 영수증: UI가 페이징을 제공하는 경우 추가 페이지를 캡처합니다(페이지 0이 기본 영수증입니다).</li>
+<li><strong>저장</strong>하기 (먼저 로컬에; 설정된 경우 백그라운드에서 사진 백업과 스프레드시트 동기화가 진행됨).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>비용 목록</h3>
+<p>메뉴 → <strong>보고서</strong> → <strong>지출 목록</strong> — 과거 비연료 지출을 찾아보세요; 항목을 열어 편집할 수 있습니다.</p>
+<p><img alt="지출 목록" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>비용 편집</h3>
+<p>목록에서 행을 엽니다. 올바른 공급업체, 금액, 카테고리, 차량 및 설명을 수정합니다. 영수증이 사진 백업에만 있는 경우(읽을 수 있는 로컬 파일이 없는 경우), 표시될 때 <strong>보관소에서 이미지 가져오기</strong>를 사용합니다(구성된 사진 저장소 전반에서 작동).</p>
+<p><img alt="비용 편집" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>여행 시작</h2>
+<p>메뉴 → <strong>여행 시작</strong> (서랍을 작성한 후). 속도계 값을 캡처하거나 입력하고, 여행 유형을 선택한 후, <strong>디스크</strong> 아이콘으로 저장합니다. <strong>중지</strong>는 현재 잡힌 GPS 위치에서 개인용 바로가기입니다. 제어 알림은 <strong>ⓘ</strong>를 사용하세요.</p>
+<p><img alt="여행 시작" src="../images/start-trip.jpg" /></p>
+<p>여행 시작은 <strong>여행 유형</strong>(일반 주유 아님)과 함께 연료 행으로 저장됩니다. 이는 <strong>보고서 → 여행 거리</strong>에서 나타나며, 연료 기록에는 나타나지 않습니다.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>보고서</h2>
+<p>메뉴 → <strong>보고서</strong>를 클릭하면 제품 허브(전체 요약 + 카탈로그 카드)가 열립니다. 이것이 유일한 제품 보고서 화면이며, 별도의 “보고서 및 차트” 드로어 항목은 없습니다.</p>
+<p><img alt="보고서 허브" src="../images/06-reports.jpg" /></p>
+<p>차량 모드(<strong>전체 / 각각 / 단일</strong>)용 카드를 열고, 기간 필터, 차트 및 공유(<strong>텍스트 / CSV / PDF</strong>)를 사용하세요. 보고서 하위 항목 상단 바: <strong>☰ + ←</strong> (등록 시 <strong>ⓘ</strong> 포함).</p>
+<h3 id="_29"><a id="time-based-reports"></a>시간 기반 보고서</h3>
+<p>주요 차트 카드. 선택적 지표(mpg, 볼륨/거리 예: G/mi, 단가 예: $/G, 비용/거리, 월별 $, 여행 마일, 유형별 여행 %)를 <strong>스무스</strong> 구간과 <strong>독립 Y 축</strong>(경제성은 왼쪽; 금액 및 여행 관련 항목은 오른쪽)으로 표시</p>
+<p><img alt="시간 기반 보고서" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="시간 기반 보고서 — 스크롤된 메트릭" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>경제 수학 세부 사항: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="vs"><a id="fill-history-vs-fuel-history"></a>주입 기록 vs 연료 기록</h3>
+<ul>
+<li><strong>보고서 → 충전 내역</strong> — 보고서 필터에 대한 연대순 충전 내역 (<strong>충전만 해당</strong>; 운행 시작은 제외).</li>
+</ul>
+<p><img alt="히스토리 보고서 작성" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>연료 기록</strong> (빌드 내 내비게이션에 있는 경우) — 차량별 주유 내역, 주유만 포함; 행을 탭하여 편집.</li>
+</ul>
+<h3 id="_30"><a id="trip-miles"></a>주행 거리(마일)</h3>
+<p><strong>보고서 → 주행 거리</strong> — 유형별 마일, 차트, 그리고 연대순 <strong>주행 시작 / 구간 목록</strong>. 실제 시작 항목을 눌러 그 행의 <strong>주유 편집</strong>을 엽니다.</p>
+<p><img alt="여행 마일" src="../images/trip-miles.jpg" /></p>
+<h3 id="_31"><a id="edit-fill"></a>편집 채우기</h3>
+<p>주유 기록, 연료 기록 또는 주행 거리에서 주유 항목을 엽니다. 레이아웃: 차량 및 주행 거리계, <strong>비용 앞에 통화</strong>, 양, 메모. 주행 유형은 행이 주행 시작일 때만 나타납니다. 위치에는 요약과 함께 <strong>위치 세부 정보</strong>가 있습니다. 클라우드 식별이 있는 현지 사진이 없으면: <strong>보관소에서 이미지 가져오기</strong>.</p>
+<p><img alt="편집 채우기 — 로컬 사진이 없을 때 아카이브에서 가져오기" src="../images/fuel-edit.jpg" /></p>
+<p>다른 카탈로그 카드에는 카테고리별 비용, 차량 요약, 비용 목록이 포함됩니다.</p>
+<p>돈은 설정될 때 각 행의 통화를 사용합니다. 혼합 통화 합계는 <strong>통화별 소계</strong>를 보여줍니다(숨겨진 FX 변환 없음).</p>
+<hr />
+<h2 id="_32"><a id="syncing"></a>동기화 중</h2>
+<p>메뉴 → <strong>동기화</strong>는 스프레드시트와 사진 목적지의 중심 허브입니다(설정에만 숨겨져 있지 않습니다).</p>
+<p><img alt="허브 동기화" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>짧은 상태와 해당 종류의 <strong>동기화</strong>, 대상 목록으로의 <strong>›</strong>가 포함된 <strong>스프레드시트 동기화</strong> 및 <strong>사진 백업</strong>용 카드.</li>
+<li><strong>테스트 연결</strong> 및 <strong>지금 동기화(이 대상)</strong> / 모든 구성된 항목에 대한 대상 열기.</li>
+<li>실패 <strong>세부 사항</strong>과 제목 표시줄의 빨간 <strong>!</strong>가 여기에 나타납니다.</li>
+<li>단계별 Google 스프레드시트 및 드라이브 설정: <a href="#backups-and-multi-device-sync">백업 및 다중 기기 동기화</a>.</li>
+</ul>
+<hr />
+<h2 id="_33"><a id="settings-local-preferences"></a>설정 (로컬 환경 설정)</h2>
+<p>메뉴 → <strong>설정</strong>.</p>
+<p><img alt="설정" src="../images/07-settings.jpg" /></p>
+<p><img alt="더 많은 설정 (스크롤됨)" src="../images/07b-settings-more.jpg" /></p>
+<p>목적지의 경우, <strong>메뉴 → 동기화</strong>를 선호하세요. 설정에서는 여전히 동일한 목록을 여는 요약 행이 표시될 수 있습니다.</p>
+<h3 id="_34"><a id="local-preferences-common"></a> 지역 선호도 (일반)</h3>
+<ul>
+<li><strong>연료 영수증 사진 저장</strong> / <strong>경비 사진을 기기에 저장</strong> — 이미지를 기기에 보관 (사진 권한을 요청할 수 있음).</li>
+<li><strong>셔터 소리 재생</strong></li>
+<li><strong>통화</strong> / <strong>용량 단위</strong> — 앱 기본값 (시스템 또는 명시적). 기존 연료 데이터로 용량 단위를 변경하면 변환 대화 상자가 나타날 수 있습니다.</li>
+<li><strong>다크 모드</strong></li>
+<li><strong>설정 팁</strong> — 첫 실행 차량을 다시 열기 / 튜토리얼 동기화.</li>
+<li><strong>디버그 채우기</strong> / <strong>실험 화면 표시 (개발용)</strong> — 고급 기능; 일상적인 사용에서는 끄는 것이 좋습니다. 실험 화면은 여기에서 문서화되지 않았습니다.</li>
+</ul>
+<p>CSV <strong>내보내기/가져오기</strong>(차량/비용/연료 탭의 ZIP)는 현재 빌드에서 제공되는 경우 설정에서 사용할 수 있습니다.</p>
+<hr />
+<h2 id="_35"><a id="help--about"></a>도움말 및 정보</h2>
+<p><img alt="도움" src="../images/14-help.jpg" /></p>
+<p><img alt="정보" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>도움말</strong> — 기기 내 빠른 시작, 설정 튜토리얼, 이 매뉴얼 링크, 자체 호스트 설정 인덱스.</li>
+<li><strong>정보</strong> — 버전, 라이선스, GitHub, 이 매뉴얼 (게시 시 번들된 오프라인 + 온라인 HTML).</li>
+</ul>
+<hr />
+<h2 id="_36"><a id="related-docs"></a>관련 문서</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — 짧은 일상 가이드</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — 자체 호스팅 사진/표 형식 설정</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — 병합, 복구, 중복</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — 경제 지표 세부 사항</li>
+</ul>
+</body>
+</html>

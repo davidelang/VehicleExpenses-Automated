@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>የተሽከርካሪ ወጪዎች በራስ ሰር — የተጠቃሚ መመሪያ</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>የተሽከርካሪ ወጪዎች በራስ ሰር — የተጠቃሚ መመሪያ</h1>
+<blockquote>
+<p><strong>ምንጭ አርትዕ (Markdown)።</strong> አሳሾች እና የውስጠ-መተግበሪያ አንባቢ <strong>የተተረጎመው HTML</strong> ይከፍታሉ፡<br />
+- ድር <a href="../index.html"><code>docs/user-manual/index.html</code></a> (በ<code>./scripts/render-user-manual.sh</code> እንደገና ማደስ)<br />
+- መተግበሪያ: እገዛ / ስለ → ሙሉ መመሪያ (የተጠቀለለ HTML + ቅጽበታዊ ገጽ እይታዎች)</p>
+<p>የመጨረሻ ተጠቃሚዎችን በጥሬ <code>.md</code> URL አትጠቁሙ — አሳሾች ግልጽ ጽሁፍ ብቻ ያሳያሉ።</p>
+</blockquote>
+<p>ለነዳጅ ሙሌቶች እና የተሽከርካሪ ወጪዎች ካሜራ-የመጀመሪያ መከታተያ፣ በአማራጭ ባለብዙ መሳሪያ ማመሳሰል እና ምትኬ በ <strong>የእርስዎ</strong> የደመና መለያዎች።</p>
+<p>ይህ <strong>ሙሉ መመሪያው</strong> ነው (የማያ ገጽ እይታ + እያንዳንዱ እርምጃ)። በስልክ ላይ <strong>ሜኑ → እገዛ</strong> አጠር ያለ የጅምር መመሪያ ነው።</p>
+<p><strong>እዚህ ያልተሸፈነ፡</strong> የቆዩ ምስሎችን፣ የአሰላለፍ ሙከራ እና የፓምፕ ሙከራ (ገንቢ/ላቁ መሣሪያዎች) ያስመጡ።</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>የይዘት ሠንጠረዥ</h2>
+<ol>
+<li><a href="#what-you-need">የሚፈልጉትን</a></li>
+<li><a href="#icons-at-a-glance">በጨረፍታ የሚታዩ ምልክቶች</a></li>
+<li><a href="#open-the-menu">ሜኑ ክፈት</a></li>
+<li><a href="#first-time-setup-manage-vehicles">የመጀመሪያ ጊዜ ማዋቀር፡ ተሽከርካሪዎችን ማስተዳደር</a></li>
+<li><a href="#backups-and-multi-device-sync">ምትኬ እና ባለብዙ መሣሪያ ማመሳሰል</a></li>
+<li><a href="#fill-up-fuel">መሙላት (ነዳጅ)</a></li>
+<li><a href="#start-trip">የመጀመሪያ ጉዞ</a></li>
+<li><a href="#expenses">ወጪዎች</a></li>
+<li><a href="#reports">ሪፖርቶች</a></li>
+<li><a href="#settings-local-preferences">ቅንጅቶች (አካባቢያዊ ምርጫዎች)</a></li>
+<li><a href="#syncing">ማመሳሰል</a></li>
+<li><a href="#help--about">እርዳታ እና ስለ</a></li>
+<li><a href="#related-docs">ተዛማጅ ሰነዶች</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>የምትፈልጉት።</h2>
+<ul>
+<li>አንድሮይድ ስልክ ወይም ታብሌት።</li>
+<li>ለተሻለ OCR፡ የ ** ዳሽቦርድ odometer<strong> እና </strong>የፓምፕ ድምር** ግልጽ እይታ (ወይም ቁጥሮቹን በእጅ ይተይቡ)።</li>
+<li>አማራጭ፡ መለያዎች ** እርስዎ የሚቆጣጠሩት** ለተመን ሉህ ውሂብ እና/ወይም የፎቶ ምትኬ (<a href="#backups-and-multi-device-sync">ምትኬ እና ባለብዙ መሣሪያ ማመሳሰልን</a> ይመልከቱ)።</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>አዶዎች በጨረፍታ</h2>
+<p>እነዚህ በዋናው ስክሪኖች ላይ ይታያሉ። እነሱን ማወቅ ብዙ አደን ያድናል።</p>
+<p>| የት | አዶ / መቆጣጠሪያ | ምን ያደርጋል |<br />
+|----------------------------------|-------------|<br />
+| ከፍተኛ አሞሌ | <strong>☰ ሜኑ</strong> (ሀምበርገር) | የአሰሳ መሳቢያውን ይከፍታል |<br />
+| ከፍተኛ አሞሌ | <strong>ⓘ</strong> (ገጽ እገዛ) | አጭር እገዛ ለ ** ወቅታዊ ** ገጽ (በሚገኝ ከምናሌ ቀጥሎ) |<br />
+| ከፍተኛ አሞሌ | <strong><code>?N</code></strong> (ቢጫ) | የማስመጣት ግምገማ ጥያቄዎችን በመጠባበቅ ላይ - የማስመጣት ግምገማን ይከፍታል |<br />
+| ከፍተኛ አሞሌ | <strong>!</strong> (ቀይ) | የተመን ሉህ ወይም የፎቶ መድረሻ በቅርብ ጊዜ አልተሳካም - ለማስተካከል <strong>ማመሳሰል</strong> ይክፈቱ |<br />
+| ከፍተኛ አሞሌ | <strong>☰ + ←</strong> | ልጆችን እና ወጪዎችን ዝርዝር ሪፖርት ያድርጉ ** ምናሌ እና ተመልሰው ** አንድ ላይ; ሪፖርቶች ማዕከል ምናሌ ብቻ ነው |<br />
+| ቅንጅቶች / የነዳጅ ማስተካከያ | <strong>←</strong> | ተመለስ (ቅንብሮች የተመን ሉህ/ፎቶ እና የነዳጅ አርትዖት ወደ ኋላ ያተኮረ ይቆያሉ) |<br />
+| ሙላ | ** ነጭ ክብ<strong> (ሹተር) | የኦዶሜትር ወይም የፓምፕ ማሳያ ለ OCR |<br />
+| ሙላ | ** ዲስክ / አስቀምጥ *** | ሙላውን ያስቀምጡ (ተሽከርካሪ ያስፈልገዋል እና ቢያንስ አንድ ኦዶ / መጠን / ወጪ) |<br />
+| ሙላ | ** ↕ ቀስቶች</strong> (ሞድ መቀየሪያ) | <strong>odometer mode</strong> vs ** ፓምፕ (ዋጋ/ብዛት) ሁነታን ቀይር<strong>። አረንጓዴ ድንበር የነቃውን የመስክ ቡድን ያደምቃል |<br />
+| ሙላ | </strong>↔ ቀስቶች<strong> (በዋጋ እና በድምጽ መካከል) | OCR በተሳሳተ መስኮች ካስቀመጣቸው ወጪ እና መጠን ይቀይሩ |<br />
+| ሙላ | ** 1x አጉላ / …</strong> | መነፅሩ ሲደግፋቸው የካሜራ ማጉላት ሬሾዎች |<br />
+| ሙላ (ከተያዘ በኋላ) | ** አድስ *** በዋናው ቁልፍ | ቅድመ እይታን አስወግድ እና ወደ ቀጥታ ካሜራ ተመለስ |<br />
+| ሙላ (በሂደት ላይ እያለ) | <strong>X</strong> በዋናው ቁልፍ | በሂደት ላይ ያለ ቀረጻ/OCR ሰርዝ |<br />
+| ወጪ | ** አስቀምጥ *** | ወጪውን ይቆጥቡ |<br />
+| ወጪ | ** የመዝጊያ ክበብ<strong> | ደረሰኝ ፎቶ አንሳ |<br />
+| ወጪ | </strong>ጋለሪ<strong> | የደረሰኝ ምስል ከቤተ-መጽሐፍት ይምረጡ |<br />
+| ወጪ | </strong>ዳግም ውሰድ<strong> | የአሁኑን ደረሰኝ ፎቶ አጽዳ እና እንደገና ያንሱ |<br />
+| ወጪ / ተሽከርካሪዎችን ማስተዳደር | </strong>+ / -<strong> FABs | የፎቶ ቅድመ እይታን አሳንስ |<br />
+| የመሬት ምልክቶች መገናኛ | ** OCR ያርትዑ *** | ያመለጡትን ሞተሮች አስተካክል ወይም ጉልህ የሆነ ጽሑፍ አክል |<br />
+| የተመን ሉህ / የፎቶ ቅጾች | </strong>🔍 ፍለጋ** | ለአንድ ሉህ ወይም አቃፊ (ከገባ በኋላ) Google Driveን ያስሱ |</p>
+<p>በዋጋ ሜዳዎች ላይ የምንዛሪ ምልክቶች እና <strong>ገ/ል</strong> በድምጽ መስኮች ላይ መታ ማድረግ ይቻላል፡ ለዚያ ግቤት ምንዛሪ ለመቀየር ትንሽ ሜኑ ይክፈቱ ወይም ጋሎን ከሊትር ጋር።</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>ሜኑ ይክፈቱ</h2>
+<ol>
+<li>ከላይ በግራ በኩል <strong>☰</strong> ንካ።</li>
+<li>ገጽ ይምረጡ።</li>
+</ol>
+<p><img alt="የአሰሳ መሳቢያ" src="../images/01-drawer.jpg" /></p>
+<p><strong>ዋናው መሳቢያ፡</strong> ሙላ · ጅምር ጉዞ · ተሽከርካሪዎችን ማስተዳደር · አዲስ ወጪ · <strong>ሪፖርቶች</strong> · መቼቶች · ማመሳሰል · እገዛ · ስለ.</p>
+<p><strong>የሙከራ መሳቢያ</strong> (ቅንብሮች → የሙከራ ማሳያዎችን አሳይ)፡ የአሰላለፍ ሙከራ · የፓምፕ ሙከራ · <strong>የቆዩ ምስሎችን አስመጣ</strong>።</p>
+<p><strong>በሪፖርቶች መገናኛ በኩል (ዋናው መሳቢያ አይደለም):</strong> የወጪ ዝርዝር · ታሪክን ሙላ።</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>የመጀመሪያ ጊዜ ማዋቀር፡ ተሽከርካሪዎችን አስተዳድር</h2>
+<p>OCR እና <strong>አውቶማቲክ ተሽከርካሪ ማዛመድ</strong> እያንዳንዱን ተሽከርካሪ በ <strong>ማጣቀሻ ዳሽቦርድ ፎቶ</strong> ካስመዘገብክ በኋላ <strong>ግኝት</strong> ን ካደረግክ በኋላ የኦዶሜትር መከርከሚያ ከፓድል ዘር ላይ ካዘጋጀህ እና ለዛ ሰረዝ ምልክቶችን ካስቀመጥክ በኋላ በተሻለ ሁኔታ ይሰራሉ።</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>ተሽከርካሪዎችን አስተዳድር ይክፈቱ</h3>
+<p>ሜኑ → <strong>ተሽከርካሪዎችን አስተዳድር</strong>። ተሽከርካሪ ይምረጡ (ወይም ** አዲስ ተሽከርካሪ አክል**).</p>
+<p><img alt="ተሽከርካሪዎችን በማጣቀሻ ሰረዝ፣ ሰብሎች እና ግኝቶች ያስተዳድሩ" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>ተሽከርካሪ ይጨምሩ ወይም ያርትዑ</h3>
+<ol>
+<li><strong>ተሽከርካሪ</strong> ተቆልቋይ → ተሽከርካሪ ይምረጡ ወይም <strong>አዲስ ተሽከርካሪ ጨምር</strong> ይክፈቱ።</li>
+<li>ግልጽ <strong>የማጣቀሻ ሰረዝ ፎቶ</strong> አንሳ ወይም ምረጥ (ሙሉ የመሳሪያ ክላስተር፣ በደንብ የበራ፣ ስልክ በግምት አራት ማዕዘን ላይ የበራ)። ** ፎቶ አንሳ ** ወይም ** ጋለሪ ** ይጠቀሙ።</li>
+<li><strong>ግኝትን አሂድ</strong> ንካ - መቅዘፊያ ማወቂያ በፎቶው ላይ ቢጫ <strong>ዘሮችን</strong> ያስቀምጣቸዋል (የድንቅ ምልክቶች እንደቀድሞው <code>"ML Kit"</code> JSON ይጠቀማሉ)።</li>
+<li><strong>ኦዶን ምረጥ</strong> ንካ፣ በዲጂቶች ላይ ያለውን ዘሩን ነካካ፣ እጀታዎቹን አስተካክል፣ ከዚያም ** Save**።</li>
+<li>** ኤዲት ኦዶ<strong> እዚያ ያለውን ሳጥን ያስተካክላል። </strong>ኦዶ አጽዳ<strong> ያስወግደዋል፣ እና ቁልፉ ከዚያ ያነባል </strong>ኦዶ ይምረጡ**።</li>
+<li>ከ<strong>የመሬት ምልክቶችን አሳይ</strong> ጋር። የተሳሳቱ ንባቦችን ለማስተካከል ወይም <strong>አክል</strong> ያመለጠውን ጽሑፍ ለማስተካከል ** OCR ን ይጠቀሙ።</li>
+<li>ሙላ <strong>የተሸከርካሪ ስም</strong> (የሚያስፈልግ)፣ እንዲሁም እንደፈለጋችሁት ይስሩ/ሞዴል/ዓመት/ሳህንን ያድርጉ።</li>
+<li>መታ ያድርጉ <strong>ተሽከርካሪ ፍጠር</strong> ወይም <strong>ለውጦችን አስቀምጥ</strong> (ለአዲስ ተሽከርካሪ ስም + የማጣቀሻ ፎቶ ያስፈልገዋል)።</li>
+</ol>
+<p><img alt="አዲስ የተሽከርካሪ ቅጽ መስኮች" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="_9"><a id="landmarks-fix-what-discovery-missed"></a>የመሬት ምልክቶች፡ ግኝት ያመለጠውን አስተካክል</h3>
+<p>ከ<strong>የመሬት ምልክቶችን አሳይ</strong>፣ ዝርዝሩን ያሸብልሉ እና እሴቶቹን ያርሙ። ሞተሮች አንዳንድ ጊዜ ትናንሽ አሃዞች (ለምሳሌ በክላስተር ግርጌ በስተቀኝ ላይ ያለ ሰዓት <strong>60</strong>) ያመልጣሉ። የተሽከርካሪ ማንነት አስተማማኝ ሆኖ እንዲቆይ እነሱን ለመጨመር ወይም ለማስተካከል ** OCR ን ይጠቀሙ።</p>
+<p><img alt="የመሬት ምልክቶች ንግግር — OCRን ይገምግሙ እና ያርትዑ" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_10"><a id="typing-without-a-perfect-photo"></a>ያለ ፍፁም ፎቶ መፃፍ</h3>
+<p>አሁንም ተሽከርካሪን በመምረጥ እና <strong>በመተየብ</strong> ኦዶሜትር፣ የድምጽ መጠን እና በመሙላት ላይ ያለውን ወጪ በመምረጥ መተግበሪያውን መጠቀም ይችላሉ - OCR ለእያንዳንዱ መስክ አማራጭ ነው። የውስጠ-መተግበሪያን አለመምታት ሲመርጡ የጋለሪ ማስመጣት ለማጣቀሻ ሰረዝ ፎቶ ይሰራል።</p>
+<p>** ጠቃሚ ምክር፡** የተመን ሉህ ከተመሳሰለ በኋላ የተሽከርካሪዎች ፍቺዎች (ሰብሎች፣ የመሬት ምልክቶች) በአካባቢያዊ የውሂብ ጎታ ውስጥ ይኖራሉ - እነሱን ለመጠቀም ተሽከርካሪዎችን ለመሙላት ማስተዳደርን እንደገና መክፈት አያስፈልግዎትም።</p>
+<hr />
+<h2 id="_11"><a id="backups-and-multi-device-sync"></a>ምትኬ እና ባለብዙ መሳሪያ ማመሳሰል</h2>
+<p>አፑ የተገነባው <strong>በርካታ ስልኮች ወይም ታብሌቶች ተመሳሳይ ፍሊት ዳታ እንዲካፈሉ</strong> እና <strong>የእርስዎን ዳታ እና ፎቶ ኮፒ ከመሳሪያው ላይ ማስቀመጥ እንዲችሉ</strong> ነው። ያ የሚደረገው በመዳረሻዎች <strong>እርስዎ</strong> በ <strong>የእርስዎ</strong> መለያዎች ወይም <strong>የእርስዎን</strong> በራስ የሚስተናገዱ አገልጋዮችን ያዋቅሩ - ሌሎች ሰዎች ሊያዩት በሚችሉት በድርጅት የሚመራ “የተሽከርካሪ ወጪ ደመና” አይደለም።</p>
+<h3 id="_12"><a id="what-runs-where"></a>የምን ይሮጣል</h3>
+<p>| አይነት | ምን ያከማቻል | የተለመደ አጠቃቀም |<br />
+|----------------------------------|------------|<br />
+| ** የተመን ሉህ / ሠንጠረዥ ማመሳሰል<strong> | ተሽከርካሪዎች፣ ነዳጅ መሙላት፣ ወጪዎች (ረድፎች እና ትሮች) | ባለብዙ መሣሪያ ውህደት + የተዋቀረ ምትኬ |<br />
+| ** የፎቶ ምትኬ</strong> | ሁለትዮሽ ምስሎች (ሰረዝ/ፓምፕ/ደረሰኝ/ማጣቀሻ ፎቶዎች) | የፎቶ ምትኬ + የጎደሉ ፋይሎችን እነበረበት መልስ |</p>
+<p>ማዋቀር ትችላለህ <strong>በርካታ መድረሻዎች</strong> የእያንዳንዱን አይነት (ለስላሳ ካፕ በዓይነት)። በእጅ <strong>አሁን አስምር</strong> እና <strong>ዳራ</strong> ሠራተኞች የነቁትን ያካሂዳሉ።</p>
+<h3 id="_13"><a id="offline-first"></a>ከመስመር ውጭ መጀመሪያ</h3>
+<ul>
+<li>** መሙላት፣ ወጪ ወይም ደረሰኝ ለመጨመር ምንም ኔትወርክ አያስፈልግም<strong>። ሁሉም ነገር ተቀምጧል </strong>በአካባቢው መጀመሪያ**።</li>
+<li>አውታረ መረቡ ሲገኝ አመሳስል እና የፎቶ ምትኬን እንደ ** የጀርባ ተግባራት<strong> ያሂዱ ( ባዘጋጁት መርሐግብር እና </strong>አሁን አስምር<strong> ን ሲያደርጉ አለመሳካቶች በቅንብሮች ረድፎች ስር እንደ ቀይ ጽሑፍ እና በመተግበሪያው የርዕስ አሞሌ ውስጥ ያለ </strong>*!</li>
+</ul>
+<h3 id="_14"><a id="your-accounts-only"></a>የእርስዎ መለያዎች ብቻ</h3>
+<p>መግቢያ እና ቶከኖች ለመረጡት አቅራቢዎች (Google፣ Microsoft፣ S3 ቁልፎች፣ በራስ የሚስተናገዱ ዩአርኤሎች እና የመሳሰሉት) በመሳሪያው ላይ ይቆያሉ። መድረሻዎች <strong>በተጠቃሚው ሙሉ ቁጥጥር ስር ናቸው</strong> — የእርስዎ Google መለያ፣ የእርስዎ OneDrive፣ የእርስዎ ሚኒዮ ባልዲ፣ የእርስዎ EtherCalc አስተናጋጅ፣ ወዘተ. ምንም ነገር ከሌሎች የተሽከርካሪ ወጪዎች ተጠቃሚዎች ጋር በጋራ ጀርባ በኩል አይጋራም።</p>
+<h3 id="_15"><a id="supported-targets--data-spreadsheet--tabular"></a>የሚደገፉ ኢላማዎች — ውሂብ (የተመን ሉህ / ሰንጠረዥ)</h3>
+<p>የተዋቀረው በ ** ሜኑ → ማመሳሰል → የተመን ሉህ ማመሳሰል** (ከቅንብሮች ማጠቃለያ ረድፎችም ማግኘት ይቻላል)። አንደኛ ደረጃ መራጭ አማራጮች፡-</p>
+<table>
+<thead>
+<tr>
+<th>ዒላማ</th>
+<th>ማስታወሻ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>** ጎግል ሉሆች**</td>
+<td>የጋራ ነባሪ; ትሮች ለተሽከርካሪዎች፣ ወጪዎች እና ለተሽከርካሪ ነዳጅ</td>
+</tr>
+<tr>
+<td>** Excel**</td>
+<td>የማይክሮሶፍት የስራ ደብተር በግራፍ / OneDrive-style ማሰሪያ በኩል</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>በራስ የሚስተናገዱ የትብብር የተመን ሉህ ክፍሎች</td>
+</tr>
+<tr>
+<td><strong>ሌላ →</strong> የተተገበሩ የኋላ ሽፋኖች</td>
+<td>** ቤዝሮው<strong>፣ ** ኖኮዲቢ</strong>፣ ** አየር ማናፈሻ<strong>፣ </strong>የኪስ ቤዝ<strong>፣ </strong>Supabase<strong>፣ </strong>Firebase<strong>፣ ** Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>የዘገየ/እስካሁን ጭንቅላት የሌለው (ሌላ በሚለው ስር ተዘርዝሯል ግን ሙሉ በሙሉ አልተተገበረም)፡ OnlyOffice፣ Collabora። እንዲሁም [የራስ አስተናጋጅ መረጃ ጠቋሚ] (reference/self-host/INDEX.md) ይመልከቱ።</p>
+<p>CSV <strong>ወደ ውጪ መላክ/ማስመጣት</strong> (የተመሳሳይ ትር አቀማመጥ ዚፕ) ከቅንብሮች እንደ ተንቀሳቃሽ ምትኬ፣ ከቀጥታ ማመሳሰል ነጻ ሆኖ ይገኛል።</p>
+<h3 id="_16"><a id="supported-targets--photos-image-backup"></a>የሚደገፉ ኢላማዎች — ፎቶዎች (የምስል ምትኬ)</h3>
+<p>በ ** ሜኑ → ማመሳሰል → የፎቶ ምትኬ** ስር ተዋቅሯል (እንዲሁም ከቅንብሮች ማጠቃለያ ረድፎች)።</p>
+<table>
+<thead>
+<tr>
+<th>ዒላማ</th>
+<th>ማስታወሻ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>** ጎግል ድራይቭ**</td>
+<td>የመረጡት አቃፊ (ዩአርኤልን ያስሱ ወይም ይለጥፉ)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>የማይክሮሶፍት መለያ + መንገድ ቅድመ ቅጥያ</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS፣ Wasabi፣ Cloudflare R2፣ MiniIO እና ሌሎች ከS3 ጋር ተኳሃኝ የሆኑ የመጨረሻ ነጥቦች</td>
+</tr>
+<tr>
+<td><strong>ሌላ</strong></td>
+<td>በrclone የተደገፈ ማከማቻ (ለምሳሌ WebDAV፣ SFTP እና ሌሎች በውስጠ-መተግበሪያ መራጭ ውስጥ የሚገኙ የተስተካከሉ የርቀት መቆጣጠሪያዎች)</td>
+</tr>
+</tbody>
+</table>
+<p>በራስ ለሚስተናገዱ ፎቶ እና ታብሌር ኢላማዎች ማጭበርበሪያ ሉሆችን ያዋቅሩ፡ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">የራስ አስተናጋጅ መረጃ ጠቋሚ</a>።</p>
+<h3 id="_17"><a id="multi-device-behavior-short"></a>የባለብዙ መሳሪያ ባህሪ (አጭር)</h3>
+<ul>
+<li>ረድፎች በ ** ማመሳሰል መታወቂያ ** የተዋሃዱ በ<strong>የመጨረሻ-መፃፍ-አሸናፊዎች</strong> በ <strong>የተዘመነው</strong> የጊዜ ማህተም።</li>
+<li>ስረዛዎች ለስላሳ ናቸው; በሌላ መሣሪያ ላይ አዲስ አርትዖት አንድ ረድፍ ወደነበረበት መመለስ ይችላል።</li>
+<li>በሁለት መሳሪያዎች ላይ <strong>ተመሳሳይ ሙላ</strong> ማስገባት <strong>ሁለት ረድፎችን ይፈጥራል</strong> — ሲመለከቱ ተጨማሪውን ይሰርዙ።</li>
+<li>ተጨማሪ ዝርዝር፡ <a href="#sync-behavior-notes">የባህሪ ማስታወሻዎችን ያመሳስሉ</a> እና <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>።</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>ለምሳሌ፡ Google Sheets (ዳታ) አክል</h3>
+<ol>
+<li><strong>ሜኑ → ማመሳሰል → የተመን ሉህ ማመሳሰል</strong> (ወይም መቼቶች → የተመን ሉህ ማመሳሰል)።</li>
+</ol>
+<p><img alt="የተመን ሉህ ማመሳሰል ዝርዝር" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>የተመን ሉህ መድረሻን ጨምር</strong> ንካ።</li>
+</ol>
+<p><img alt="አቅራቢ መራጭ" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Sheets</strong> ምረጥ።</li>
+</ol>
+<p><img alt="Google ሉሆች ቅጽ" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>በጉግል ይግቡ</strong> አንዴ - መግባቱ እንዲሁ እንዲያስሱ ያስችልዎታል። የማሳያ ስም → <strong>ሉህ URL</strong> ለጥፍ (አሁንም የሚሰራ) ወይም <strong>🔍</strong> አሰሳ። አስስ በ <strong>ሁሉም እና የተጋራ</strong> ላይ ይከፈታል ስለዚህ ያለህ ወይም ከአንተ ጋር የተጋራውን ነባር የተመን ሉህ ለመምረጥ። ከዚያ አማራጮችን መርሐግብር → አንቃ → ማስቀመጥ።</li>
+<li><strong>አሁን አስምር</strong> አንድ ጊዜ ትሮችን ለመፍጠር/ለማዘመን፡- <code>Vehicles</code>፣ <code>Expenses</code>፣ <code>Fuel - {vehicle name}</code>።</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>ለምሳሌ፡ Google Drive (ፎቶዎችን) አክል</h3>
+<ol>
+<li>** ሜኑ → ማመሳሰል → የፎቶ ምትኬ** (ወይም መቼቶች → የፎቶ ምትኬ)።</li>
+</ol>
+<p><img alt="የፎቶ ምትኬ ዝርዝር" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>መታ ያድርጉ <strong>የፎቶ መድረሻ አክል</strong>።</li>
+</ol>
+<p><img alt="ፎቶ አቅራቢው" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Drive</strong> ይምረጡ።</li>
+</ol>
+<p><img alt="Google Drive ቅጽ" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>በጉግል ይግቡ (Drive)</strong> → አማራጭ ማህደር URL/browse → አንቃ → ማስቀመጥ → <strong>አሁን አስምር</strong>።</li>
+</ol>
+<p>ማኑዋል <strong>አሁን አስምር</strong> ለፎቶዎች ሙሉ ማለፊያ ነው፤ የጀርባ ምትኬ በተለምዶ ** በመጠባበቅ ላይ-ብቻ *** ሰቀላዎችን በጊዜ መርሐግብር ያካሂዳል።</p>
+<h3 id="_18"><a id="sync-behavior-notes"></a>የአስምር ባህሪ ማስታወሻዎች</h3>
+<ul>
+<li>መተግበሪያን ካሻሻሉ በኋላ <strong>"ዳታቤዝ ከተሻሻለ በኋላ በማዘመን ላይ..."</strong> (አካባቢያዊ ማመሳሰል-መታወቂያ backfill) በአጭሩ ማየት ይችላሉ።</li>
+<li>ማመሳሰል ከተቋረጠ የሚቀጥለው <strong>የተሳካ</strong> ማመሳሰል እንደገና ይዋሃዳል እና የርቀት ትሮችን ይጠግናል።</li>
+<li>አለመሳካቶች፡ በማመሳሰል ካርዶች ላይ ቀይ ማጠቃለያ + <strong>!</strong> በመተግበሪያ አሞሌ ውስጥ።</li>
+</ul>
+<hr />
+<h2 id="_19"><a id="fill-up-fuel"></a>ሙላ(ነዳጅ)</h2>
+<p>መተግበሪያውን ሲከፍቱ ይህ <strong>ሆም ስክሪን</strong> ነው።</p>
+<h3 id="_20"><a id="vehicle-selection-usually-automatic"></a>የተሽከርካሪ ምርጫ (ብዙውን ጊዜ አውቶማቲክ)</h3>
+<p>** መጀመሪያ ተሽከርካሪውን መምረጥ አያስፈልግም። ተሽከርካሪዎች <strong>የመሬት ምልክቶች</strong> ተሽከርካሪዎችን በማስተዳደር ላይ ሲዘጋጁ፣ ኦዶሜትሩን ከያዙ በኋላ ** የትኛውን ተሽከርካሪ በራስ-ሰር ከዳሽ ምስሉ ይወቁ። ካስፈለገ ለመሻር አሁንም <strong>ተሽከርካሪ</strong> ተቆልቋዩን መክፈት ይችላሉ።</p>
+<h3 id="odometer"><a id="aim-at-the-odometer"></a>በ odometer ላይ አነጣጥረው</h3>
+<p>በ odometer ሁነታ ላይ ይቆዩ እና ክላስተርን ይቅረጹ። መመሪያ: * በ odometer ላይ ያነጣጠሩ. ለማንሳት መዝጊያን መታ ያድርጉ።*</p>
+<p><img alt="ሙላ — በ odometer ላይ የቀጥታ ካሜራ" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="odometer-shutter"><a id="after-the-odometer-shutter"></a>ከ odometer shutter በኋላ</h3>
+<p>OCR <strong>ኦዶ</strong> ይሞላል እና ተሽከርካሪውን ከመሬት ምልክቶች ጋር ለማዛመድ ይሞክራል (ከተፈለገ ሁለቱንም ይገምግሙ)። እንደገና ለመንሳት ዋናው ቁልፍ <strong>ዳግም ሞክር</strong> ይሆናል። መመሪያ ንባቡን ያጠቃልላል።</p>
+<p><img alt="ሙላ — odometer OCR ውጤት" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>የፓምፕ ሁነታ (ዋጋ እና መጠን)</h3>
+<ol>
+<li>ወደ ፓምፕ ሁነታ ለመቀየር <strong>↕</strong> ይንኩ፡- *በፓምፕ ማሳያ (ዋጋ/ጥራዝ) ላይ ያነጣጠሩ። መዝጊያን መታ ያድርጉ።</li>
+<li>የፓምፑን ጠቅላላ መጠን ይያዙ. የዋጋ እና የድምፅ መስኮች ይሞላሉ; ከተቀያየሩ <strong>↔</strong> ይጠቀሙ።</li>
+<li>ምንዛሬን ወይም <strong>G/L</strong> ካስፈለገ ከዚያ <strong>Save</strong> (ዲስክ) ንካ። ባዶ መስኮች ** ከፊል ሙላ *** (አሁንም የተፈቀደ) ያደርጋሉ።</li>
+</ol>
+<p><img alt="ሙላ — የፓምፕ ቅድመ እይታ / ድምር (የፓምፕ ምስል በቅድመ እይታ)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>ለሚቀጥለው ፌርማታ ሙላ ላይ ይቆያሉ (ከማዳን በኋላ መስኮቹ ይጸዳሉ)። ሙሉ በሙሉ መሥራት ** ከመስመር ውጭ ***; ማመሳሰል ሲዋቀር ከበስተጀርባ ይሰራል።</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>በእጅ ግቤት (ካሜራ የለም/መጥፎ OCR)</h3>
+<ol>
+<li><strong>ኦዶ</strong>፣ <strong>ወጪ</strong> ወይም <strong>ጥራዝ</strong> ንካ እና እሴቶችን ይተይቡ (የቁም ሥዕሉ የሲስተሙን ቁልፍ ሰሌዳ ይጠቀማል፣ መልክዓ ምድሩ የማያ ገጽ ላይ ቁልፍ ሰሌዳ ይጠቀማል)።</li>
+<li>አውቶማቲክ ማወቂያ ካልሄደ <strong>ተሽከርካሪ</strong> ይምረጡ ወይም ያረጋግጡ።</li>
+<li>ከላይ እንደተጠቀሰው ያስቀምጡ።</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>ሞደስ እና ድንበሮች</h3>
+<ul>
+<li>** አረንጓዴ ድንበር** በተሽከርካሪ+odo → ኦዶሜትር መቅዳት/ማስተካከል።</li>
+<li>** አረንጓዴ ድንበር** በወጪ+ መጠን → በፓምፕ ሁነታ ዙሪያ።</li>
+<li><strong>Save</strong> ተሽከርካሪ እስኪመረጥ ድረስ እና ቢያንስ አንድ የኦዶ/ወጪ/ጥራዝ መረጃ እስኪኖረው ድረስ አካል ጉዳተኛ ሆኖ ይቆያል፣ እና OCR አሁንም እየሰራ አይደለም።</li>
+</ul>
+<p>በስክሪኑ ላይ ጠቃሚ ምክር (ከመመሪያው መስመር በታች)፡ <em>ሹተር = ቀረጻ · ዲስክ = ማስቀመጥ · ↕ = የኦዶ/የፓምፕ ሁነታ · ↔ = ወጪ/ጥራዝ መለዋወጥ።</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a> ወጪዎች</h2>
+<h3 id="_24"><a id="new-expense"></a>አዲስ ወጪ</h3>
+<p>ሜኑ → <strong>አዲስ ወጪ</strong>።</p>
+<p><img alt="አዲስ የወጪ ቅጽ እና የካሜራ መቆጣጠሪያዎች" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>አስቀምጥ</strong> (ዲስክ)፣ <strong>shutter</strong> (የደረሰኝ ፎቶ) ወይም <strong>ጋለሪ</strong> (ምስል ያንሱ)።</li>
+<li>ሙላ <strong>ቀን</strong><strong><em>ተሽከርካሪ</em></strong><strong>አቅራቢ</strong><strong><em>መግለጫ</em></strong><em>መጠን</em><em>(የምንዛሪ ምልክት ሊነካ የሚችል)፣ </em><em>ምድብ</em><em>፣ አማራጭ </em><em>ኦዶሜትር</em>*።</li>
+<li>ባለ ብዙ ገፅ ደረሰኞች፡ ዩአይዩ ፔጂንግ የሚያቀርብ ከሆነ ተጨማሪ ገጾችን ይያዙ (ገጽ 0 ዋናው ደረሰኝ ነው)።</li>
+<li>ለማከማቸት ** አስቀምጥ ** (በአካባቢው መጀመሪያ፤ የፎቶ ምትኬ እና የተመን ሉህ ማመሳሰል ሲዋቀር ከበስተጀርባ ይከሰታል)።</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>የወጪ ዝርዝር</h3>
+<p>ሜኑ → <strong>ሪፖርቶች</strong> → <strong>የወጪዎች ዝርዝር</strong> — ነዳጅ ያልሆኑ ወጪዎችን ማሰስ፤ ለማርትዕ ንጥል ይክፈቱ።</p>
+<p><img alt="የወጪ ዝርዝር" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>ወጭን ያርትዑ</h3>
+<p>ከዝርዝሩ አንድ ረድፍ ክፈት። ትክክለኛ አቅራቢ፣ መጠን፣ ምድብ፣ ተሽከርካሪ እና መግለጫ። ደረሰኙ በፎቶ ምትኬ ላይ ብቻ ከሆነ (ሊነበብ የሚችል የአካባቢ ፋይል የለም)፣ ሲታዩ ** ምስል ከማህደር አምጡ** ይጠቀሙ (በተዋቀሩ የፎቶ መዳረሻዎች ላይ ይሰራል)።</p>
+<p><img alt="ወጭን አርትዕ" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>ጉዞ ጀምር</h2>
+<p>ሜኑ → <strong>ጉዞ ጀምር</strong> (መሳቢያውን ከሞላ በኋላ)። odometer ያንሱ ወይም ያስገቡ፣ የጉዞ አይነት ይምረጡ፣ በ ** ዲስክ<strong> አዶ ያስቀምጡ። </strong>ማቆም<strong> በተያዘው የጂፒኤስ ቦታ አሁን ለግል አቋራጭ መንገድ ነው። ለቁጥጥር አስታዋሾች </strong>ⓘ** ይጠቀሙ።</p>
+<p><img alt="መጀመሪያ ጉዞ" src="../images/start-trip.jpg" /></p>
+<p>የጉዞ ጅማሬዎች እንደ ነዳጅ ረድፎች የሚቀመጡት <strong>የጉዞ አይነት</strong> (የተለመደ ሙሌት አይደለም)። በነዳጅ ታሪክ ስር ሳይሆን ** ሪፖርቶች → የጉዞ ማይል** ስር ይታያሉ።</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>ሪፖርቶች</h2>
+<p>ሜኑ → <strong>ሪፖርቶች</strong> የምርት ማዕከሉን ይከፍታል (ሁልጊዜ ማጠቃለያ + ካታሎግ ካርዶች)። ይህ ብቸኛው የምርት ሪፖርቶች ገጽ ነው - የተለየ “ሪፖርቶች እና ገበታዎች” መሳቢያ ንጥል የለም።</p>
+<p><img alt="የሪፖርቶች ማዕከል" src="../images/06-reports.jpg" /></p>
+<p>ለተሽከርካሪ ሁነታ ካርድ ይክፈቱ (<strong>ሁሉም/እያንዳንዱ/ ነጠላ</strong>)፣ የጊዜ ማጣሪያዎች፣ ገበታዎች እና ያጋሩ (<strong> ጽሑፍ / CSV / PDF</strong>). በልጆች ሪፖርት ላይ ከፍተኛ ባር፡ <strong>☰ + ←</strong> (እና <strong>ⓘ</strong> ሲመዘገቡ)።</p>
+<h3 id="_29"><a id="time-based-reports"></a>ጊዜን መሰረት ያደረጉ ዘገባዎች</h3>
+<p>ዋናው የገበታ ካርድ። አማራጭ መለኪያዎች (ኤምፒጂ፣ የድምጽ መጠን/ርቀት እንደ G/mi፣ የአሃድ ዋጋ እንደ $/G፣ ወጪ/ርቀት፣ ወርሃዊ $፣ ጉዞ ማይሎች፣ ጉዞ % በአይነት) በ ** ለስላሳ<strong> ቢን እና ** ገለልተኛ የ Y ሚዛን</strong> (ኢኮኖሚ ግራ፣ ገንዘብ እና የጉዞ ቤተሰቦች በቀኝ)።</p>
+<p><img alt="ጊዜ ላይ የተመሰረቱ ዘገባዎች" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="በጊዜ ላይ የተመሰረቱ ሪፖርቶች — ጥቅልል መለኪያዎች" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>የኢኮኖሚ ሂሳብ ዝርዝሮች፡ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>።</p>
+<h3 id="vs-fuel-history"><a id="fill-history-vs-fuel-history"></a>ታሪክ ሙላ vs Fuel History</h3>
+<ul>
+<li>** ሪፖርቶች → ታሪክ ሙላ<strong> — ለሪፖርቱ ማጣሪያዎች የጊዜ ቅደም ተከተል ሙላዎች (</strong>ሙላዎች ብቻ**፤ ጉዞ አይጀምርም)።</li>
+</ul>
+<p><img alt="የታሪክ ዘገባን ሙላ" src="../images/fill-history.jpg" /></p>
+<ul>
+<li>** የነዳጅ ታሪክ** (በግንባታ አሰሳዎ ውስጥ ካለ) - በተሽከርካሪ መሙላት ክምችት፣ እንዲሁም ይሞላል ብቻ; ለማርትዕ አንድ ረድፍ ይንኩ።</li>
+</ul>
+<h3 id="_30"><a id="trip-miles"></a>ጉዞ ማይል</h3>
+<p><strong>ሪፖርቶች → የጉዞ ማይል</strong> — ማይል በአይነት፣ በሰንጠረዦች እና በጊዜ ቅደም ተከተል ** የጉዞ መጀመሪያ/የክፍል ዝርዝር<strong>። ለዛ ረድፍ </strong>አርትዕ ሙላ** ለመክፈት እውነተኛ ጅምርን መታ ያድርጉ።</p>
+<p><img alt="ጉዞ ማይል" src="../images/trip-miles.jpg" /></p>
+<h3 id="_31"><a id="edit-fill"></a>ሙላ ያርትዑ</h3>
+<p>ከፋይል ታሪክ፣ የነዳጅ ታሪክ ወይም የጉዞ ማይል፣ ሙላ ይክፈቱ። አቀማመጥ፡ ተሽከርካሪ እና ኦዶሜትር፣ <strong>ከዋጋ በፊት ምንዛሬ</strong>፣ ድምጽ፣ ማስታወሻዎች። የጉዞ አይነት የሚታየው ረድፉ የጉዞ ጅምር ሲሆን ብቻ ነው። አካባቢ ማጠቃለያ እና <strong>የአካባቢ ዝርዝሮች</strong> አለው። የአካባቢ ፎቶ ከደመና ማንነት ጋር ይጎድላል፡ <strong>ከማህደር ምስል ያውጡ</strong>።</p>
+<p><img alt=" ሙላ አርትዕ — የአካባቢ ፎቶ ሲጠፋ ከማህደር ያውጡ" src="../images/fuel-edit.jpg" /></p>
+<p>ሌሎች የካታሎግ ካርዶች ወጪዎች በምድብ፣ የተሽከርካሪ ማጠቃለያ እና የወጪ ዝርዝር ያካትታሉ።</p>
+<p>ገንዘብ ሲዋቀር የእያንዳንዱን ረድፍ ምንዛሬ ይጠቀማል። የተቀላቀለ-ምንዛሪ ድምር <strong>በአንድ-ምንዛሪ ንዑስ ድምርች</strong> (ጸጥ ያለ የFX ልወጣ የለም) ያሳያሉ።</p>
+<hr />
+<h2 id="_32"><a id="syncing"></a>ማመሳሰል</h2>
+<p>ሜኑ → <strong>ማመሳሰል</strong> የተመን ሉህ እና የፎቶ መዳረሻዎች ማዕከል ነው (በሴቲንግ ስር ብቻ የተቀበረ አይደለም)።</p>
+<p><img alt="የማመሳሰል ማዕከል" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>ካርዶች ለ ** የተመን ሉህ ማመሳሰል<strong> እና </strong>የፎቶ ምትኬ<strong> አጭር ሁኔታ ያለው፣ ለዚያ ዓይነት ** ማመሳሰል</strong> እና <strong>›</strong> ወደ መድረሻ ዝርዝር ውስጥ።</li>
+<li>ለ <strong>የሙከራ ግንኙነት</strong> እና <strong>አስምር አሁን (ይህ መድረሻ)</strong>/ ሁሉም ተዋቅረዋል።</li>
+<li>ውድቀት <strong>ዝርዝሮች</strong> እና ቀዩ <strong>!</strong> በርዕስ ባር መሬት እዚህ።</li>
+<li>ደረጃ በደረጃ ጎግል ሉሆች እና አንጻፊ ማዋቀር፡ <a href="#backups-and-multi-device-sync">ምትኬ እና ባለብዙ መሣሪያ ማመሳሰል</a>።</li>
+</ul>
+<hr />
+<h2 id="_33"><a id="settings-local-preferences"></a>ቅንብሮች (አካባቢያዊ ምርጫዎች)</h2>
+<p>ሜኑ → ** መቼቶች**።</p>
+<p><img alt="ቅንጅቶች" src="../images/07-settings.jpg" /></p>
+<p><img alt="ተጨማሪ መቼቶች (የተሸበሸበ)" src="../images/07b-settings-more.jpg" /></p>
+<p>ለመዳረሻዎች <strong>ሜኑ → ማመሳሰል</strong> ይምረጡ። ቅንጅቶች አሁንም ተመሳሳይ ዝርዝሮችን የሚከፍቱ ማጠቃለያ ረድፎችን ሊያሳዩ ይችላሉ።</p>
+<h3 id="_34"><a id="local-preferences-common"></a>የአካባቢ ምርጫዎች (የጋራ)</h3>
+<ul>
+<li>** የነዳጅ ደረሰኝ ፎቶዎችን ይቆጥቡ ** / ** የወጪ ፎቶዎችን በአገር ውስጥ ያስቀምጡ** - ምስሎችን በመሣሪያው ላይ ያስቀምጡ (የፎቶዎችን ፈቃድ ሊጠይቅ ይችላል)።</li>
+<li>** የመዝጊያ ድምፅ አጫውት**</li>
+<li>** ምንዛሬ *** / ** የድምጽ ክፍል** - የመተግበሪያ ነባሪዎች (ስርዓት ወይም ግልጽ)። አሁን ካለው የነዳጅ መረጃ ጋር የድምፅ አሃድ መለወጥ የመቀየሪያ ንግግር ሊሰጥ ይችላል።</li>
+<li><strong>ጨለማ ሁነታ</strong></li>
+<li><strong>የማዋቀር ምክሮች</strong> — በመጀመሪያ የሚሄድ ተሽከርካሪ/የማመሳሰል አጋዥ ስልጠናዎችን እንደገና ክፈት።</li>
+<li>** ማረም ሙላ *** / ** የሙከራ ማሳያዎችን አሳይ (dev) *** - የላቀ; ለዕለታዊ አጠቃቀም መተው. የሙከራ ማያ ገጾች እዚህ አልተመዘገቡም።</li>
+</ul>
+<p>CSV <strong>ወደ ውጪ መላክ/ማስመጣት</strong> (የተሽከርካሪዎች ዚፕ / ወጪዎች / የነዳጅ ትሮች) አሁን ባለው ግንባታ ሲቀርብ ከቅንጅቶች ይገኛል።</p>
+<hr />
+<h2 id="_35"><a id="help--about"></a>እገዛ እና ስለ</h2>
+<p><img alt="እርዳታ" src="../images/14-help.jpg" /></p>
+<p><img alt="ስለ" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>እገዛ</strong> — በመሣሪያ ላይ ፈጣን ጅምር፣ የማዋቀር አጋዥ ስልጠናዎች፣ ወደዚህ ማኑዋል አገናኝ፣ የራስ-አስተናጋጅ ማዋቀር መረጃ ጠቋሚ።</li>
+<li><strong>ስለ</strong> — ሥሪት፣ ፍቃዶች፣ GitHub፣ ይህ ማኑዋል (ከመስመር ውጭ + የመስመር ላይ HTML ሲታተም የተጠቀለለ)።</li>
+</ul>
+<hr />
+<h2 id="_36"><a id="related-docs"></a> ተዛማጅ ሰነዶች</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> - አጭር የዕለት ተዕለት መመሪያ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ራስ-አስተናጋጅ/INDEX.md</a> - በራሱ የሚስተናግድ ፎቶ/ታቡላር ማዋቀር</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> - ውህደት፣ ማገገም፣ የተባዙ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> - የኢኮኖሚ መለኪያዎች ዝርዝር</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ค่าใช้จ่ายยานพาหนะอัตโนมัติ — คู่มือผู้ใช้</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>ค่าใช้จ่ายยานพาหนะอัตโนมัติ — คู่มือผู้ใช้</h1>
+<blockquote>
+<p><strong>แก้ไขแหล่งที่มา (มาร์กดาวน์)</strong> เบราว์เซอร์และโปรแกรมอ่านในแอปเปิด <strong>HTML ที่แสดงผล</strong>:<br />
+- เว็บ: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (สร้างใหม่ด้วย <code>./scripts/render-user-manual.sh</code>)<br />
+- แอป: ช่วยเหลือ / เกี่ยวกับ → คู่มือฉบับเต็ม (รวม HTML + ภาพหน้าจอ)</p>
+<p>อย่าชี้ผู้ใช้ปลายทางไปที่ URL <code>.md</code> แบบ Raw — เบราว์เซอร์จะแสดงเฉพาะข้อความธรรมดาเท่านั้น</p>
+</blockquote>
+<p>การติดตามการเติมน้ำมันเชื้อเพลิงและค่าใช้จ่ายยานพาหนะเป็นครั้งแรกด้วยกล้อง พร้อมตัวเลือกการซิงค์และสำรองข้อมูลหลายอุปกรณ์ภายใต้บัญชีคลาวด์ <strong>ของคุณ</strong></p>
+<p>นี่คือ <strong>คู่มือฉบับเต็ม</strong> (ภาพหน้าจอ + ทุกขั้นตอน) ทางโทรศัพท์ <strong>เมนู → ความช่วยเหลือ</strong> เป็นคู่มือการเริ่มต้นใช้งานที่สั้นกว่า</p>
+<p><strong>ไม่ครอบคลุมในที่นี้:</strong> นำเข้ารูปภาพเก่า การทดลองการจัดตำแหน่ง และการทดลองปั๊ม (นักพัฒนา / เครื่องมือขั้นสูง)</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>สารบัญ</h2>
+<ol>
+<li><a href="#what-you-need">สิ่งที่คุณต้องการ</a></li>
+<li><a href="#icons-at-a-glance">สรุปไอคอน</a></li>
+<li><a href="#open-the-menu">เปิดเมนู</a></li>
+<li><a href="#first-time-setup-manage-vehicles">การตั้งค่าครั้งแรก: จัดการยานพาหนะ</a></li>
+<li><a href="#backups-and-multi-device-sync">การสำรองข้อมูลและการซิงค์หลายอุปกรณ์</a></li>
+<li><a href="#fill-up-fuel">เติม (เชื้อเพลิง)</a></li>
+<li><a href="#start-trip">เริ่มการเดินทาง</a></li>
+<li><a href="#expenses">ค่าใช้จ่าย</a></li>
+<li><a href="#reports">รายงาน</a></li>
+<li><a href="#settings-local-preferences">การตั้งค่า (การตั้งค่าท้องถิ่น)</a></li>
+<li><a href="#syncing">กำลังซิงค์</a></li>
+<li><a href="#help--about">ช่วยเหลือและเกี่ยวกับ</a></li>
+<li><a href="#related-docs">เอกสารที่เกี่ยวข้อง</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>สิ่งที่คุณต้องการ</h2>
+<ul>
+<li>โทรศัพท์หรือแท็บเล็ต Android</li>
+<li>เพื่อ OCR ที่ดีที่สุด: มุมมองที่ชัดเจนของ <strong>มาตรวัดระยะทางบนแดชบอร์ด</strong> และ <strong>ผลรวมปั๊ม</strong> (หรือพิมพ์ตัวเลขด้วยมือ)</li>
+<li>ตัวเลือก: บัญชี <strong>คุณควบคุม</strong> สำหรับข้อมูลสเปรดชีตและ/หรือการสำรองข้อมูลรูปภาพ (ดู <a href="#backups-and-multi-device-sync">การสำรองข้อมูลและการซิงค์หลายอุปกรณ์</a>)</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a> สรุปไอคอน</h2>
+<p>สิ่งเหล่านี้จะปรากฏบนหน้าจอหลัก การรู้จักพวกมันช่วยประหยัดเวลาในการล่าสัตว์ได้มาก</p>
+<table>
+<thead>
+<tr>
+<th>ที่ไหน</th>
+<th>ไอคอน / การควบคุม</th>
+<th>มันทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>แถบด้านบน</td>
+<td><strong>☰ เมนู</strong> (แฮมเบอร์เกอร์)</td>
+<td>เปิดลิ้นชักการนำทาง</td>
+</tr>
+<tr>
+<td>แถบด้านบน</td>
+<td><strong>ⓘ</strong> (วิธีใช้เพจ)</td>
+<td>ความช่วยเหลือแบบสั้นสำหรับหน้า <strong>ปัจจุบัน</strong> (ถัดจากเมนูเมื่อมี)</td>
+</tr>
+<tr>
+<td>แถบด้านบน</td>
+<td><strong><code>?N</code></strong> (สีเหลือง)</td>
+<td>คำถามเกี่ยวกับการตรวจสอบการนำเข้าที่รอดำเนินการ — เปิดการตรวจสอบการนำเข้า</td>
+</tr>
+<tr>
+<td>แถบด้านบน</td>
+<td><strong>!</strong> (สีแดง)</td>
+<td>ปลายทางสเปรดชีตหรือรูปภาพล้มเหลวเมื่อเร็วๆ นี้ — เปิด <strong>การซิงค์</strong> เพื่อแก้ไข</td>
+</tr>
+<tr>
+<td>แถบด้านบน</td>
+<td><strong>☰ + ←</strong></td>
+<td>รายงานรายการเด็กและค่าใช้จ่ายแสดง <strong>เมนู และ ด้านหลัง</strong> พร้อมกัน ฮับรายงานเป็นเมนูเท่านั้น</td>
+</tr>
+<tr>
+<td>การตั้งค่า/แก้ไขน้ำมันเชื้อเพลิง</td>
+<td><strong>←</strong></td>
+<td>ย้อนกลับ (การตั้งค่าสเปรดชีต/ภาพถ่ายและการแก้ไขเชื้อเพลิงจะเน้นที่ด้านหลัง)</td>
+</tr>
+<tr>
+<td>เติม</td>
+<td><strong>วงกลมสีขาว</strong> (ชัตเตอร์)</td>
+<td>บันทึกมาตรวัดระยะทางหรือปั๊มแสดง OCR</td>
+</tr>
+<tr>
+<td>เติม</td>
+<td><strong>ดิสก์ / บันทึก</strong></td>
+<td>บันทึกการเติม (ต้องมีรถและอย่างน้อย 1 odo / ปริมาณ / ราคา)</td>
+</tr>
+<tr>
+<td>เติม</td>
+<td><strong>↕ ลูกศร</strong> (สวิตช์โหมด)</td>
+<td>สลับ <strong>โหมดมาตรวัดระยะทาง</strong> กับ <strong>โหมดปั๊ม (ต้นทุน/ปริมาตร)</strong> เส้นขอบสีเขียวเน้นกลุ่มฟิลด์ที่ใช้งานอยู่</td>
+</tr>
+<tr>
+<td>เติม</td>
+<td><strong>↔ ลูกศร</strong> (ระหว่างต้นทุนและปริมาณ)</td>
+<td>สลับต้นทุนและปริมาณหาก OCR ใส่ข้อมูลผิดช่อง</td>
+</tr>
+<tr>
+<td>เติม</td>
+<td><strong>ซูม 1 เท่า / …</strong></td>
+<td>อัตราส่วนการซูมของกล้องเมื่อเลนส์รองรับ</td>
+</tr>
+<tr>
+<td>เติม (หลังแคป)</td>
+<td><strong>รีเฟรช</strong> บนปุ่มหลัก</td>
+<td>ละทิ้งการแสดงตัวอย่างและกลับสู่กล้องถ่ายทอดสด</td>
+</tr>
+<tr>
+<td>เติม (ขณะประมวลผล)</td>
+<td><strong>X</strong> บนปุ่มหลัก</td>
+<td>ยกเลิกการจับภาพ/OCR</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย</td>
+<td><strong>บันทึก</strong></td>
+<td>ประหยัดค่าใช้จ่าย</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย</td>
+<td><strong>วงกลมชัตเตอร์</strong></td>
+<td>ถ่ายรูปใบเสร็จรับเงิน</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย</td>
+<td><strong>แกลเลอรี่</strong></td>
+<td>เลือกภาพใบเสร็จรับเงินจากห้องสมุด</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย</td>
+<td><strong>เอาคืน</strong></td>
+<td>เคลียร์ภาพใบเสร็จรับเงินปัจจุบันแล้วถ่ายใหม่</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย / จัดการยานพาหนะ</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>ซูมภาพตัวอย่าง</td>
+</tr>
+<tr>
+<td>กล่องโต้ตอบจุดสังเกต</td>
+<td><strong>แก้ไข OCR</strong> ​​</td>
+<td>แก้ไขหรือเพิ่มข้อความจุดสังเกตที่เครื่องยนต์พลาด</td>
+</tr>
+<tr>
+<td>สเปรดชีต / แบบฟอร์มภาพถ่าย</td>
+<td><strong>🔍 ค้นหา</strong></td>
+<td>เรียกดูแผ่นงานหรือโฟลเดอร์ใน Google Drive (หลังจากลงชื่อเข้าใช้)</td>
+</tr>
+</tbody>
+</table>
+<p>สามารถแตะสัญลักษณ์สกุลเงินในช่องต้นทุนและ <strong>G/L</strong> บนช่องปริมาณได้: เปิดเมนูเล็กๆ เพื่อเปลี่ยนสกุลเงินหรือแกลลอนเทียบกับลิตรสำหรับรายการนั้น</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>เปิดเมนู</h2>
+<ol>
+<li>แตะ <strong>☰</strong> ที่ด้านซ้ายบน</li>
+<li>เลือกหน้า.</li>
+</ol>
+<p><img alt="ลิ้นชักการนำทาง" src="../images/01-drawer.jpg" /></p>
+<p><strong>ลิ้นชักหลัก:</strong> เติม · เริ่มต้นการเดินทาง · จัดการยานพาหนะ · ค่าใช้จ่ายใหม่ · <strong>รายงาน</strong> · การตั้งค่า · การซิงค์ · ช่วยเหลือ · เกี่ยวกับ</p>
+<p><strong>ลิ้นชักการทดลอง</strong> (การตั้งค่า → แสดงหน้าจอการทดลอง): การทดลองการจัดแนว · การทดลองปั๊ม · <strong>นำเข้ารูปภาพเก่า</strong></p>
+<p><strong>ผ่านฮับรายงาน (ไม่ใช่ลิ้นชักหลัก):</strong> รายการค่าใช้จ่าย · กรอกประวัติ</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a> ติดตั้งครั้งแรก: จัดการยานพาหนะ</h2>
+<p>OCR และ <strong>การจับคู่รถอัตโนมัติ</strong> ทำงานได้ดีที่สุดหลังจากที่คุณลงทะเบียนรถแต่ละคันด้วย <strong>ภาพถ่ายแดชบอร์ดอ้างอิง</strong> วิ่ง <strong>การค้นพบ</strong> ตั้งค่าครอบตัดมาตรวัดระยะทางจากเมล็ดพาย และบันทึกจุดสังเกตสำหรับแผงหน้าปัดนั้น</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>เปิดจัดการยานพาหนะ</h3>
+<p>เมนู → <strong>จัดการยานพาหนะ</strong> เลือกยานพาหนะ (หรือ <strong>เพิ่มยานพาหนะใหม่</strong>)</p>
+<p><img alt="จัดการยานพาหนะด้วยเส้นประอ้างอิง พืชผล และการค้นพบ" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>เพิ่มหรือแก้ไขยานพาหนะ</h3>
+<ol>
+<li>เปิดเมนูแบบเลื่อนลง <strong>ยานพาหนะ</strong> → เลือกยานพาหนะ หรือ <strong>เพิ่มยานพาหนะใหม่</strong></li>
+<li>จับภาพหรือเลือก <strong>ภาพถ่ายแผงหน้าปัดอ้างอิง</strong> ที่ชัดเจน (แผงหน้าปัดเต็ม มีแสงสว่างเพียงพอ โทรศัพท์วางค่อนข้างตรง) ใช้ <strong>ถ่ายภาพ</strong> หรือ <strong>แกลเลอรี</strong></li>
+<li>แตะ <strong>เรียกใช้การค้นพบ</strong> — การตรวจจับไม้พายทำให้ <strong>เมล็ดพืช</strong> สีเหลืองบนรูปภาพ (จุดสังเกตใช้ <code>"ML Kit"</code> JSON เหมือนเดิม)</li>
+<li>แตะ <strong>เลือก Odo</strong> แตะเมล็ดบนตัวเลข ปรับแฮนเดิล จากนั้น <strong>บันทึก</strong></li>
+<li><strong>Edit Odo</strong> ปรับกล่องที่มีอยู่แล้ว <strong>Clear Odo</strong> จะลบออก จากนั้นปุ่มจะอ่านว่า <strong>เลือก Odo</strong></li>
+<li>รีวิวด้วย <strong>แสดงจุดสังเกต</strong> ใช้ <strong>แก้ไข OCR</strong> ​​เพื่อแก้ไขการอ่านผิดหรือ <strong>เพิ่ม</strong> ข้อความที่พลาด</li>
+<li>กรอก <strong>ชื่อยานพาหนะ</strong> (จำเป็น) พร้อมยี่ห้อ/รุ่น/ปี/ป้ายทะเบียน ตามที่คุณต้องการ</li>
+<li>แตะ <strong>สร้างยานพาหนะ</strong> หรือ <strong>บันทึกการเปลี่ยนแปลง</strong> (ต้องมีชื่อ + ภาพถ่ายอ้างอิงสำหรับยานพาหนะใหม่)</li>
+</ol>
+<p><img alt="เพิ่มช่องแบบฟอร์มยานพาหนะใหม่" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>จุดสังเกต: แก้ไขสิ่งที่ Discovery พลาดไป</h3>
+<p>หลังจาก <strong>แสดงจุดสังเกต</strong> ให้เลื่อนรายการและแก้ไขค่าให้ถูกต้อง บางครั้งเครื่องยนต์อาจพลาดตัวเลขเล็กๆ (เช่น นาฬิกา <strong>60</strong> ที่มุมขวาล่างของคลัสเตอร์) ใช้ <strong>แก้ไข OCR</strong> ​​เพื่อเพิ่มหรือแก้ไขเพื่อให้ข้อมูลประจำตัวของยานพาหนะมีความน่าเชื่อถือ</p>
+<p><img alt="กล่องโต้ตอบจุดสังเกต — ตรวจสอบและแก้ไข OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>พิมพ์โดยไม่มีภาพที่สมบูรณ์แบบ</h3>
+<p>คุณยังคงสามารถใช้แอปได้โดยเลือกยานพาหนะและ <strong>พิมพ์</strong> มาตรวัดระยะทาง ปริมาณ และค่าใช้จ่ายในการเติม — OCR เป็นตัวเลือกสำหรับทุกฟิลด์ การนำเข้าแกลเลอรีใช้ได้กับรูปภาพประอ้างอิงเมื่อคุณไม่ต้องการถ่ายภาพในแอป</p>
+<p><strong>เคล็ดลับ:</strong> หลังจากการซิงค์สเปรดชีต คำจำกัดความของยานพาหนะ (พืชผล จุดสังเกต) จะอยู่ในฐานข้อมูลท้องถิ่น คุณไม่จำเป็นต้องเปิด Manage Vehicles for Fill อีกครั้งเพื่อใช้งาน</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>สำรองข้อมูลและการซิงค์หลายอุปกรณ์</h2>
+<p>แอปนี้สร้างขึ้นเพื่อให้ <strong>โทรศัพท์หรือแท็บเล็ตหลายเครื่องสามารถแชร์ข้อมูลกลุ่มยานพาหนะเดียวกัน</strong> และเพื่อให้คุณสามารถเก็บ <strong>สำเนาข้อมูลและรูปภาพของคุณไว้นอกอุปกรณ์</strong> ซึ่งทำได้กับปลายทาง <strong>คุณ</strong> กำหนดค่าภายใต้บัญชี <strong>ของคุณ</strong> หรือ <strong>ของคุณ</strong> เซิร์ฟเวอร์ที่โฮสต์เอง — ไม่ใช่ “ระบบคลาวด์ค่าใช้จ่ายยานพาหนะ” ที่ดำเนินการโดยบริษัทที่บุคคลอื่นสามารถเห็นได้</p>
+<h3 id="_11"><a id="what-runs-where"></a>อะไรวิ่งไปไหน</h3>
+<table>
+<thead>
+<tr>
+<th>ชนิด</th>
+<th>มันเก็บอะไร</th>
+<th>การใช้งานทั่วไป</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>สเปรดชีต / การซิงค์แบบตาราง</strong></td>
+<td>ยานพาหนะ, การเติมน้ำมัน, ค่าใช้จ่าย (แถวและแท็บ)</td>
+<td>การรวมอุปกรณ์หลายเครื่อง + การสำรองข้อมูลแบบมีโครงสร้าง</td>
+</tr>
+<tr>
+<td><strong>สำรองรูปภาพ</strong></td>
+<td>รูปภาพไบนารี (เส้นประ/ปั๊ม/ใบเสร็จรับเงิน/ภาพถ่ายอ้างอิง)</td>
+<td>สำรองรูปภาพ + กู้คืนไฟล์ที่หายไป</td>
+</tr>
+</tbody>
+</table>
+<p>คุณสามารถกำหนดค่า <strong>หลายปลายทาง</strong> ของแต่ละประเภทได้ (soft cap ต่อประเภท) ผู้ปฏิบัติงาน <strong>ซิงค์ทันที</strong> และ <strong>พื้นหลัง</strong> ด้วยตนเองจะเรียกใช้งานที่เปิดใช้งาน</p>
+<h3 id="_12"><a id="offline-first"></a>ออฟไลน์ก่อน</h3>
+<ul>
+<li><strong>ไม่ต้องใช้เครือข่าย</strong> เพื่อเพิ่มการเติม ค่าใช้จ่าย หรือใบเสร็จรับเงิน ทุกอย่างจะถูกบันทึก <strong>ในเครื่องก่อน</strong></li>
+<li>เมื่อเครือข่ายพร้อมใช้งาน การซิงค์และการสำรองข้อมูลรูปภาพจะทำงานเป็น <strong>งานพื้นหลัง</strong> (ตามกำหนดเวลาที่คุณตั้งไว้ และเมื่อคุณแตะ <strong>ซิงค์ทันที</strong>) ความล้มเหลวแสดงเป็นข้อความสีแดงใต้แถวการตั้งค่าและ <strong>!</strong> ในแถบชื่อแอป</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a> บัญชีของคุณเท่านั้น</h3>
+<p>การลงชื่อเข้าใช้และโทเค็นจะยังคงอยู่ในอุปกรณ์สำหรับผู้ให้บริการที่คุณเลือก (Google, Microsoft, คีย์ S3, URL ที่โฮสต์ด้วยตนเอง และอื่นๆ) ปลายทางอยู่ภายใต้ <strong>การควบคุมโดยสมบูรณ์ของผู้ใช้</strong> — บัญชี Google ของคุณ, OneDrive ของคุณ, บัคเก็ต MiniIO ของคุณ, โฮสต์ EtherCalc ของคุณ ฯลฯ ไม่มีการแบ่งปันกับผู้ใช้ Vehicle Expenses รายอื่นผ่านแบ็กเอนด์ที่แชร์</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>เป้าหมายที่สนับสนุน — ข้อมูล (สเปรดชีต / ตาราง)</h3>
+<p>กำหนดค่าภายใต้ <strong>เมนู → การซิงค์ → การซิงค์สเปรดชีต</strong> (สามารถเข้าถึงได้จากแถวสรุปการตั้งค่า) ตัวเลือกตัวเลือกชั้นหนึ่ง:</p>
+<table>
+<thead>
+<tr>
+<th>เป้าหมาย</th>
+<th>หมายเหตุ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>กูเกิลชีต</strong></td>
+<td>ค่าเริ่มต้นทั่วไป แท็บสำหรับยานพาหนะ ค่าใช้จ่าย และน้ำมันเชื้อเพลิงต่อคัน</td>
+</tr>
+<tr>
+<td><strong>เอ็กเซล</strong></td>
+<td>สมุดงาน Microsoft ผ่านการผูกแบบกราฟ / OneDrive</td>
+</tr>
+<tr>
+<td><strong>อีเธอร์แคลมป์</strong></td>
+<td>ห้องสเปรดชีตการทำงานร่วมกันที่โฮสต์ด้วยตนเอง</td>
+</tr>
+<tr>
+<td><strong>อื่นๆ →</strong> แบ็กเอนด์ที่ใช้งาน</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>เลื่อนออกไป / ยังไม่ไม่มีหัว (แสดงอยู่ในรายการอื่น ๆ แต่ยังไม่ได้นำไปใช้อย่างสมบูรณ์): OnlyOffice, Collabora ดูเพิ่มเติมที่ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ดัชนีโฮสต์ตนเอง</a></p>
+<p>CSV <strong>ส่งออก/นำเข้า</strong> (ZIP ของรูปแบบแท็บเดียวกัน) พร้อมใช้งานจากการตั้งค่าเป็นข้อมูลสำรองแบบพกพา โดยไม่ขึ้นอยู่กับไลฟ์ซิงค์</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>เป้าหมายที่รองรับ — รูปภาพ (สำรองรูปภาพ)</h3>
+<p>กำหนดค่าภายใต้ <strong>เมนู → การซิงค์ → การสำรองข้อมูลรูปภาพ</strong> (รวมถึงจากแถวสรุปการตั้งค่าด้วย):</p>
+<table>
+<thead>
+<tr>
+<th>เป้าหมาย</th>
+<th>หมายเหตุ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>กูเกิ้ลไดรฟ์</strong></td>
+<td>โฟลเดอร์ที่คุณเลือก (เรียกดูหรือวาง URL)</td>
+</tr>
+<tr>
+<td><strong>วันไดรฟ์</strong></td>
+<td>บัญชี Microsoft + คำนำหน้าเส้นทาง</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MiniIO และตำแหน่งข้อมูลอื่นๆ ที่เข้ากันได้กับ S3</td>
+</tr>
+<tr>
+<td><strong>อื่นๆ</strong></td>
+<td>พื้นที่เก็บข้อมูลที่สนับสนุน rclone (เช่น WebDAV, SFTP และรีโมตที่ได้รับการดูแลจัดการอื่น ๆ ที่มีอยู่ในเครื่องมือเลือกในแอป)</td>
+</tr>
+</tbody>
+</table>
+<p>ตั้งค่าเอกสารสรุปสำหรับรูปภาพที่โฮสต์เองและเป้าหมายแบบตาราง: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ดัชนีโฮสต์ด้วยตนเอง</a></p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>พฤติกรรมหลายอุปกรณ์ (สั้น)</h3>
+<ul>
+<li>แถวผสานโดย <strong>Sync ID</strong> พร้อมด้วย <strong>last-write-wins</strong> บน <strong>Updated</strong> timestamps</li>
+<li>การลบแบบนุ่มนวล การแก้ไขที่ใหม่กว่าบนอุปกรณ์อื่นสามารถกู้คืนแถวได้</li>
+<li>การป้อน <strong>การเติมเดียวกันสองครั้ง</strong> บนอุปกรณ์สองเครื่องจะสร้าง <strong>สองแถว</strong> — ลบส่วนเกินออกเมื่อคุณสังเกตเห็น</li>
+<li>รายละเอียดเพิ่มเติม: <a href="#sync-behavior-notes">บันทึกพฤติกรรมการซิงค์</a> และ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a></li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>ตัวอย่าง: เพิ่ม Google ชีต (ข้อมูล)</h3>
+<ol>
+<li><strong>เมนู → การซิงค์ → การซิงค์สเปรดชีต</strong> (หรือ การตั้งค่า → การซิงค์สเปรดชีต)</li>
+</ol>
+<p><img alt="รายการซิงค์สเปรดชีต" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>แตะ <strong>เพิ่มปลายทางสเปรดชีต</strong></li>
+</ol>
+<p><img alt="ตัวเลือกผู้ให้บริการ" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>เลือก <strong>Google ชีต</strong></li>
+</ol>
+<p><img alt="แบบฟอร์ม Google ชีต" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>ลงชื่อเข้าใช้ด้วย Google</strong> เพียงครั้งเดียว — การลงชื่อเข้าใช้นั้นยังช่วยให้คุณท่องเว็บได้อีกด้วย ชื่อที่แสดง → วาง <strong>URL ของชีต</strong> (ยังใช้ได้) หรือเรียกดู <strong>🔍</strong> เรียกดูจะเปิดขึ้นใน <strong>ทั้งหมดและแชร์</strong> เพื่อให้คุณสามารถเลือกสเปรดชีตที่มีอยู่ที่คุณเป็นเจ้าของหรือที่แชร์กับคุณได้ จากนั้นตัวเลือกกำหนดเวลา → เปิดใช้งาน → บันทึก</li>
+<li><strong>ซิงค์ทันที</strong> หนึ่งครั้งเพื่อสร้าง/อัปเดตแท็บ: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code></li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>ตัวอย่าง: เพิ่ม Google Drive (รูปภาพ)</h3>
+<ol>
+<li><strong>เมนู → การซิงค์ → การสำรองข้อมูลรูปภาพ</strong> (หรือ การตั้งค่า → การสำรองข้อมูลรูปภาพ)</li>
+</ol>
+<p><img alt="รายการสำรองรูปภาพ" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>แตะ <strong>เพิ่มปลายทางรูปภาพ</strong></li>
+</ol>
+<p><img alt="เครื่องมือเลือกผู้ให้บริการรูปภาพ" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>เลือก <strong>Google ไดรฟ์</strong></li>
+</ol>
+<p><img alt="แบบฟอร์ม Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>ลงชื่อเข้าใช้ด้วย Google (ไดรฟ์)</strong> → URL โฟลเดอร์เสริม/เรียกดู → เปิดใช้งาน → บันทึก → <strong>ซิงค์ทันที</strong></li>
+</ol>
+<p>คู่มือ <strong>ซิงค์ทันที</strong> สำหรับรูปภาพถือเป็นการผ่านแบบเต็ม; โดยทั่วไปการสำรองข้อมูลในเบื้องหลังจะประมวลผลการอัปโหลด <strong>รอดำเนินการเท่านั้น</strong> ตามกำหนดเวลา</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a> บันทึกพฤติกรรมการซิงค์</h3>
+<ul>
+<li>หลังจากอัปเกรดแอป คุณอาจเห็นสั้นๆ <strong>“กำลังอัปเดตฐานข้อมูลหลังอัปเกรด…”</strong> (ทดแทนข้อมูล sync-id ในเครื่อง)</li>
+<li>หากการซิงค์ถูกขัดจังหวะ การซิงค์ที่สำเร็จครั้งถัดไปจะรวมและซ่อมแซมแท็บระยะไกลอีกครั้ง</li>
+<li>ความล้มเหลว: สรุปสีแดงเกี่ยวกับการซิงค์การ์ด + <strong>!</strong> ในแถบแอป</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>เติม (น้ำมันเชื้อเพลิง)</h2>
+<p>นี่คือ <strong>หน้าจอหลัก</strong> เมื่อคุณเปิดแอป</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a>การเลือกยานพาหนะ (โดยปกติจะเป็นแบบอัตโนมัติ)</h3>
+<p>คุณ <strong>ไม่</strong> ต้องเลือกรถก่อน เมื่อยานพาหนะมี <strong>จุดสังเกต</strong> ตั้งค่าไว้ในจัดการยานพาหนะ ให้เติม <strong>ตรวจจับอัตโนมัติว่ารถคันไหน</strong> จากภาพแผงหน้าปัดหลังจากที่คุณบันทึกมาตรวัดระยะทาง คุณยังคงเปิดเมนูแบบเลื่อนลง <strong>ยานพาหนะ</strong> เพื่อแทนที่ได้หากจำเป็น</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a>เล็งไปที่มาตรวัดระยะทาง</h3>
+<p>อยู่ในโหมดมาตรวัดระยะทางและจัดเฟรมคลัสเตอร์ คำแนะนำ: <em>เล็งไปที่มาตรวัดระยะทาง แตะชัตเตอร์เพื่อถ่ายภาพ</em></p>
+<p><img alt="เติม — กล้องถ่ายทอดสดบนมาตรวัดระยะทาง (ตัวอย่างภาพแผงหน้าปัดในหน้าตัวอย่าง)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>หลังชัตเตอร์วัดระยะทาง</h3>
+<p>OCR เติม <strong>Odo</strong> และพยายามจับคู่รถจากจุดสังเกต (ตรวจสอบทั้งสองอย่างหากจำเป็น) ปุ่มหลักจะกลายเป็น <strong>ลองอีกครั้ง</strong> เพื่อถ่ายภาพใหม่ คำสั่งสรุปการอ่าน</p>
+<p><img alt="กรอก — ผล OCR มาตรวัดระยะทาง" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>โหมดปั๊ม (ต้นทุนและปริมาณ)</h3>
+<ol>
+<li>แตะ <strong>↕</strong> เพื่อสลับไปที่โหมดปั๊ม: <em>เล็งไปที่การแสดงปั๊ม (ราคา/ปริมาณ) แตะชัตเตอร์</em></li>
+<li>จับยอดรวมปั๊ม กรอกฟิลด์ต้นทุนและปริมาณ ใช้ <strong>↔</strong> หากมีการสลับ</li>
+<li>แตะสกุลเงินหรือ <strong>G/L</strong> หากจำเป็น จากนั้น <strong>บันทึก</strong> (ดิสก์) ช่องที่ว่างให้ <strong>เติมบางส่วน</strong> (ยังอนุญาตอยู่)</li>
+</ol>
+<p><img alt="กรอก — ดูตัวอย่างปั๊ม / ผลรวม (ตัวอย่างภาพปั๊มในหน้าตัวอย่าง)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>คุณจะอยู่ในสถานะเติมเพื่อไปยังจุดถัดไป (ช่องจะถูกล้างหลังจากบันทึก) ทำงานอย่างเต็มที่ <strong>ออฟไลน์</strong>; การซิงค์จะทำงานในภายหลังในพื้นหลังเมื่อกำหนดค่า</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a> รายการด้วยตนเอง (ไม่มีกล้อง / OCR ไม่ดี)</h3>
+<ol>
+<li>แตะ <strong>Odo</strong>, <strong>ต้นทุน</strong> หรือ <strong>ระดับเสียง</strong> และค่าประเภท (แนวตั้งใช้แป้นพิมพ์ของระบบ แนวนอนใช้แป้นพิมพ์บนหน้าจอ)</li>
+<li>เลือกหรือยืนยัน <strong>ยานพาหนะ</strong> หากไม่ได้ทำงานการตรวจจับอัตโนมัติ</li>
+<li>บันทึกตามด้านบน.</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>โหมดและเส้นขอบ</h3>
+<ul>
+<li><strong>ขอบสีเขียว</strong> รอบรถ+โอโด → การจับภาพ/แก้ไขมาตรวัดระยะทาง</li>
+<li><strong>ขอบสีเขียว</strong> บริเวณราคา+ปริมาณ → โหมดปั๊ม</li>
+<li><strong>บันทึก</strong> จะยังคงปิดใช้งานอยู่จนกว่าจะเลือกรถและมีข้อมูล odo/ต้นทุน/ปริมาณอย่างน้อยหนึ่งรายการ และ OCR ยังคงทำงานอยู่</li>
+</ul>
+<p>เคล็ดลับบนหน้าจอ (ใต้บรรทัดคำสั่ง): <em>Shutter = capture · Disk = save · ↕ = odo/pump mode · ↔ = swap cost/volume.</em></p>
+<hr />
+<h2 id="_24"><a id="expenses"></a>ค่าใช้จ่าย</h2>
+<h3 id="_25"><a id="new-expense"></a>ค่าใช้จ่ายใหม่</h3>
+<p>เมนู → <strong>ค่าใช้จ่ายใหม่</strong></p>
+<p><img alt="แบบฟอร์มค่าใช้จ่ายใหม่และการควบคุมกล้อง (ตัวอย่างภาพเส้นประในแถบกล้องเมื่อว่างเปล่า)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>บันทึก</strong> (ดิสก์), <strong>ชัตเตอร์</strong> (ภาพใบเสร็จรับเงิน) หรือ <strong>แกลเลอรี</strong> (เลือกภาพ)</li>
+<li>กรอก <strong>วันที่</strong>, <strong>ยานพาหนะ</strong>, <strong>ผู้ขาย</strong>, <strong>คำอธิบาย</strong>, <strong>จำนวน</strong> (แตะสัญลักษณ์สกุลเงินได้), <strong>หมวดหมู่</strong>, ตัวเลือกเสริม <strong>มาตรวัดระยะทาง</strong></li>
+<li>ใบเสร็จหลายหน้า: บันทึกหน้าเพิ่มเติมหาก UI เสนอการแบ่งหน้า (หน้า 0 คือใบเสร็จรับเงินหลัก)</li>
+<li><strong>บันทึก</strong> เพื่อจัดเก็บ (ในเครื่องก่อน การสำรองข้อมูลรูปภาพและการซิงค์สเปรดชีตจะเกิดขึ้นในพื้นหลังเมื่อกำหนดค่า)</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a>รายการค่าใช้จ่าย</h3>
+<p>เมนู → <strong>รายงาน</strong> → <strong>รายการค่าใช้จ่าย</strong> — เรียกดูค่าใช้จ่ายที่ไม่ใช่เชื้อเพลิงในอดีต เปิดรายการเพื่อแก้ไข</p>
+<p><img alt="รายการค่าใช้จ่าย" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a>แก้ไขค่าใช้จ่าย</h3>
+<p>เปิดแถวจากรายการ ผู้ขาย จำนวน ประเภท ยานพาหนะ และคำอธิบายที่ถูกต้อง หากใบเสร็จอยู่ในการสำรองข้อมูลรูปภาพเท่านั้น (ไม่มีไฟล์ในเครื่องที่อ่านได้) ให้ใช้ <strong>ดึงรูปภาพจากไฟล์เก็บถาวร</strong> เมื่อแสดง (ใช้ได้กับปลายทางรูปภาพที่กำหนดค่าไว้)</p>
+<p><img alt="แก้ไขค่าใช้จ่าย" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a>เริ่มทริป</h2>
+<p>เมนู → <strong>เริ่มการเดินทาง</strong> (หลังจากกรอกลงในลิ้นชัก) จับภาพหรือป้อนมาตรวัดระยะทาง เลือกประเภทการเดินทาง บันทึกด้วยไอคอน <strong>ดิสก์</strong> <strong>หยุด</strong> เป็นทางลัดสำหรับ Personal ในขณะนี้ที่ตำแหน่ง GPS ที่จัดขึ้น ใช้ <strong>ⓘ</strong> เพื่อควบคุมการแจ้งเตือน</p>
+<p><img alt="เริ่มการเดินทาง" src="../images/start-trip.jpg" /></p>
+<p>การสตาร์ทจะถูกจัดเก็บเป็นแถวเชื้อเพลิงโดยมี <strong>ประเภททริป</strong> (ไม่ใช่การเติมปกติ) โดยจะปรากฏใต้ <strong>รายงาน → ไมล์การเดินทาง</strong> ไม่ใช่ใต้ประวัติเชื้อเพลิง</p>
+<hr />
+<h2 id="_29"><a id="reports"></a>รายงาน</h2>
+<p>เมนู → <strong>รายงาน</strong> เปิดศูนย์กลางผลิตภัณฑ์ (สรุปตลอดเวลา + การ์ดแค็ตตาล็อก) นี่เป็นเพียงพื้นผิวรายงานผลิตภัณฑ์เท่านั้น ไม่มีรายการลิ้นชัก "รายงานและแผนภูมิ" แยกต่างหาก</p>
+<p><img alt="ศูนย์กลางรายงาน" src="../images/06-reports.jpg" /></p>
+<p>เปิดการ์ดสำหรับโหมดยานพาหนะ (<strong>ทั้งหมด / แต่ละ / เดี่ยว</strong>) ตัวกรองช่วงเวลา แผนภูมิ และแชร์ (<strong>ข้อความ / CSV / PDF</strong>) แถบด้านบนของรายการรายงาน: <strong>☰ + ←</strong> (และ <strong>ⓘ</strong> เมื่อลงทะเบียน)</p>
+<h3 id="_30"><a id="time-based-reports"></a> รายงานตามเวลา</h3>
+<p>การ์ดกราฟหลัก ตัวชี้วัดที่เป็นตัวเลือก (mpg, ปริมาตร/ระยะทาง เช่น G/mi, ราคาต่อหน่วย เช่น $/G, ราคา/ระยะทาง, $ รายเดือน, ไมล์การเดินทาง, % การเดินทางตามประเภท) พร้อมช่อง <strong>เรียบ</strong> และ <strong>สเกล Y อิสระ</strong> (เหลือเศรษฐกิจ, กลุ่มเงินและครอบครัวทางด้านขวา)</p>
+<p><img alt="รายงานตามเวลา" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="รายงานตามเวลา — เมตริกแบบเลื่อน" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>รายละเอียดคณิตศาสตร์เศรษฐศาสตร์: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a></p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>เติมประวัติเทียบกับประวัติเชื้อเพลิง</h3>
+<ul>
+<li><strong>รายงาน → ประวัติการเติม</strong> — การเติมตามลำดับเวลาสำหรับตัวกรองรายงาน (<strong>การเติมเท่านั้น</strong>; ไม่มีการเริ่มต้นการเดินทาง)</li>
+</ul>
+<p><img alt="กรอกรายงานประวัติ" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>ประวัติเชื้อเพลิง</strong> (หากมีอยู่ในการนำทางของรุ่นของคุณ) — เติมสินค้าคงคลังต่อคัน และเติมเท่านั้น แตะแถวเพื่อแก้ไข</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a> ไมล์ทริป</h3>
+<p><strong>รายงาน → ไมล์การเดินทาง</strong> — ไมล์ตามประเภท แผนภูมิ และลำดับ <strong>การเริ่มต้นการเดินทาง/รายการส่วน</strong> แตะจุดเริ่มต้นจริงเพื่อเปิด <strong>แก้ไขการเติม</strong> สำหรับแถวนั้น</p>
+<p><img alt="ไมล์การเดินทาง" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>แก้ไขการเติม</h3>
+<p>จากประวัติการเติม ประวัติเชื้อเพลิง หรือไมล์การเดินทาง ให้เปิดการเติม เค้าโครง: ยานพาหนะและมาตรวัดระยะทาง, <strong>สกุลเงินก่อนต้นทุน</strong>, ปริมาณ, หมายเหตุ ประเภทการเดินทางจะปรากฏเฉพาะเมื่อแถวเป็นการเดินทางเริ่มต้นเท่านั้น ที่ตั้งมีสรุปบวก <strong>รายละเอียดสถานที่</strong> รูปภาพในเครื่องที่หายไปซึ่งมีข้อมูลระบุตัวตนบนคลาวด์: <strong>ดึงรูปภาพจากที่เก็บถาวร</strong></p>
+<p><img alt="แก้ไขการเติม — ดึงข้อมูลจากไฟล์เก็บถาวรเมื่อรูปภาพในเครื่องหายไป" src="../images/fuel-edit.jpg" /></p>
+<p>การ์ดแค็ตตาล็อกอื่นๆ ได้แก่ ค่าใช้จ่ายตามหมวดหมู่ สรุปยานพาหนะ และรายการค่าใช้จ่าย</p>
+<p>เงินจะใช้สกุลเงินของแต่ละแถวเมื่อตั้งค่า ผลรวมของสกุลเงินผสมจะแสดง <strong>ผลรวมย่อยต่อสกุลเงิน</strong> (ไม่มีการแปลง FX โดยไม่แจ้ง)</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a> กำลังซิงค์</h2>
+<p>เมนู → <strong>การซิงค์</strong> เป็นศูนย์กลางสำหรับสเปรดชีตและปลายทางรูปภาพ (ไม่เพียงแต่ฝังอยู่ใต้การตั้งค่าเท่านั้น)</p>
+<p><img alt="ฮับการซิงค์" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>การ์ดสำหรับ <strong>การซิงค์สเปรดชีต</strong> และ <strong>การสำรองข้อมูลรูปภาพ</strong> พร้อมสถานะแบบสั้น <strong>การซิงค์</strong> สำหรับประเภทนั้น และ <strong>›</strong> ลงในรายการปลายทาง</li>
+<li>เปิดปลายทางสำหรับ <strong>ทดสอบการเชื่อมต่อ</strong> และ <strong>ซิงค์ทันที (ปลายทางนี้)</strong> / กำหนดค่าทั้งหมด</li>
+<li>ความล้มเหลว <strong>รายละเอียด</strong> และสีแดง <strong>!</strong> ในแถบชื่อเรื่องปรากฏที่นี่</li>
+<li>การตั้งค่า Google ชีตและไดรฟ์แบบทีละขั้นตอน: <a href="#backups-and-multi-device-sync">การสำรองข้อมูลและการซิงค์หลายอุปกรณ์</a></li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>การตั้งค่า (การตั้งค่าท้องถิ่น)</h2>
+<p>เมนู → <strong>การตั้งค่า</strong></p>
+<p><img alt="การตั้งค่า" src="../images/07-settings.jpg" /></p>
+<p><img alt="การตั้งค่าเพิ่มเติม (เลื่อน)" src="../images/07b-settings-more.jpg" /></p>
+<p>สำหรับจุดหมายปลายทาง ให้เลือก <strong>เมนู → กำลังซิงค์</strong> การตั้งค่าอาจยังคงแสดงแถวสรุปที่เปิดรายการเดียวกัน</p>
+<h3 id="_36"><a id="local-preferences-common"></a> การตั้งค่าท้องถิ่น (ทั่วไป)</h3>
+<ul>
+<li><strong>บันทึกรูปภาพใบเสร็จรับเงินน้ำมันเชื้อเพลิง</strong> / <strong>บันทึกรูปภาพค่าใช้จ่ายในเครื่อง</strong> — เก็บรูปภาพไว้ในอุปกรณ์ (อาจขออนุญาตใช้รูปภาพ)</li>
+<li><strong>เล่นเสียงชัตเตอร์</strong></li>
+<li><strong>สกุลเงิน</strong> / <strong>หน่วยปริมาณ</strong> — ค่าเริ่มต้นของแอป (ระบบหรือชัดเจน) การเปลี่ยนหน่วยปริมาตรด้วยข้อมูลเชื้อเพลิงที่มีอยู่อาจมีกล่องโต้ตอบการแปลง</li>
+<li><strong>โหมดมืด</strong></li>
+<li><strong>เคล็ดลับการตั้งค่า</strong> — เปิดบทช่วยสอนเกี่ยวกับรถยนต์คันแรก / การซิงค์อีกครั้ง</li>
+<li><strong>เติมการแก้ไขข้อบกพร่อง</strong> / <strong>แสดงหน้าจอการทดสอบ (dev)</strong> — ขั้นสูง; ทิ้งไว้เพื่อใช้ในชีวิตประจำวัน หน้าจอการทดลองไม่ได้บันทึกไว้ที่นี่</li>
+</ul>
+<p>CSV <strong>ส่งออก/นำเข้า</strong> (รหัสไปรษณีย์ของยานพาหนะ / ค่าใช้จ่าย / แท็บเชื้อเพลิง) สามารถใช้งานได้จากการตั้งค่าเมื่อนำเสนอโดยรุ่นปัจจุบัน</p>
+<hr />
+<h2 id="help-about"><a id="help--about"></a>Help &amp; About</h2>
+<p><img alt="ช่วยเหลือ" src="../images/14-help.jpg" /></p>
+<p><img alt="About" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>ความช่วยเหลือ</strong> — การเริ่มต้นอย่างรวดเร็วบนอุปกรณ์ บทช่วยสอนการตั้งค่า ลิงก์ไปยังคู่มือนี้ ดัชนีการตั้งค่าโฮสต์ด้วยตนเอง</li>
+<li><strong>เกี่ยวกับ</strong> — เวอร์ชัน, ใบอนุญาต, GitHub, คู่มือนี้ (รวมออฟไลน์ + HTML ออนไลน์เมื่อเผยแพร่)</li>
+</ul>
+<hr />
+<h2 id="related-docs"><a id="related-docs"></a>Related docs</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — คำแนะนำสั้นๆ ในชีวิตประจำวัน</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — การตั้งค่ารูปภาพ/ตารางที่โฮสต์เอง</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ผสาน กู้คืน ทำซ้ำ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — รายละเอียดเมตริกเศรษฐกิจ</li>
+</ul>
+</body>
+</html>

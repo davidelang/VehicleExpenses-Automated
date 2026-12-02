@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>车辆费用自动化 — 用户手册</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>车辆费用自动化 — 用户手册</h1>
+<blockquote>
+<p><strong>编辑源代码 (Markdown)。</strong> 浏览器和应用内阅读器打开 <strong>渲染的 HTML</strong>：<br />
+- 网页：<a href="../index.html"><code>docs/user-manual/index.html</code></a>（用<code>./scripts/render-user-manual.sh</code>重新生成）<br />
+- 应用程序：帮助/关于 → 完整手册（捆绑 HTML + 屏幕截图）</p>
+<p>不要将最终用户指向原始 <code>.md</code> URL — 浏览器仅显示纯文本。</p>
+</blockquote>
+<p>摄像头优先跟踪燃油加注量和车辆费用，并可选择在<strong>您的</strong>云帐户下进行多设备同步和备份。</p>
+<p>这是<strong>完整手册</strong>（截图+每一步）。 在电话上，<strong>菜单→帮助</strong>是较短的入门指南。</p>
+<p><strong>此处未涵盖：</strong> 导入旧图片、对齐实验和泵实验（开发人员/高级工具）。</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>目录</h2>
+<ol>
+<li><a href="#what-you-need">你需要什么</a></li>
+<li><a href="#icons-at-a-glance">图标一览</a></li>
+<li><a href="#open-the-menu">打开菜单</a><br />
+4.【首次设置：管理车辆】(#first-time-setup-manage-vehicles)<br />
+5.【备份与多设备同步】(#backups-and-multi-device-sync)</li>
+<li><a href="#fill-up-fuel">加注（燃料）</a></li>
+<li><a href="#start-trip">开始行程</a></li>
+<li><a href="#expenses">费用</a></li>
+<li><a href="#reports">报告</a></li>
+<li><a href="#settings-local-preferences">设置（本地偏好）</a></li>
+<li><a href="#syncing">同步中</a></li>
+<li><a href="#help--about">帮助和关于</a></li>
+<li><a href="#related-docs">相关文档</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>你需要什么</h2>
+<ul>
+<li>Android 手机或平板电脑。</li>
+<li>为了获得最佳 OCR：您的<strong>仪表板里程表</strong>和<strong>泵总数</strong>的清晰视图（或手动输入数字）。</li>
+<li>可选：您控制的帐户**用于电子表格数据和/或照片备份（请参阅<a href="#backups-and-multi-device-sync">备份和多设备同步</a>）。</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>图标一览</h2>
+<p>这些出现在主屏幕上。 了解它们可以节省很多狩猎时间。</p>
+<table>
+<thead>
+<tr>
+<th>哪里</th>
+<th>图标/控制</th>
+<th>它有什么作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顶栏</td>
+<td><strong>☰ 菜单</strong>（汉堡）</td>
+<td>打开导航抽屉</td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td><strong>ⓘ</strong>（页面帮助）</td>
+<td><strong>当前</strong>页面的简短帮助（如果可用，则位于菜单旁边）</td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td><strong><code>?N</code></strong>（黄色）</td>
+<td>待处理的导入审核问题 — 打开导入审核</td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td><strong>！</strong>（红色）</td>
+<td>电子表格或照片目标最近失败 - 打开 <strong>同步</strong> 进行修复</td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td><strong>☰ + ←</strong></td>
+<td>报告儿童和费用清单一起显示<strong>菜单和背面</strong>； 报告中心仅是菜单</td>
+</tr>
+<tr>
+<td>设置/燃料编辑</td>
+<td><strong>←</strong></td>
+<td>返回（设置电子表格/照片和燃料编辑保持返回焦点）</td>
+</tr>
+<tr>
+<td>填写</td>
+<td><strong>白色圆圈</strong>（快门）</td>
+<td>捕获里程表或泵显示以进行 OCR</td>
+</tr>
+<tr>
+<td>填写</td>
+<td><strong>磁盘/保存</strong></td>
+<td>节省加油量（需要一辆车以及里程/体积/成本中至少一项）</td>
+</tr>
+<tr>
+<td>填写</td>
+<td><strong>↕ 箭头</strong>（模式切换）</td>
+<td>切换 <strong>里程表模式</strong> 与 <strong>泵（成本/体积）模式</strong>。 绿色边框突出显示活动字段组</td>
+</tr>
+<tr>
+<td>填写</td>
+<td><strong>↔ 箭头</strong>（成本与数量之间）</td>
+<td>如果 OCR 将成本和数量放入错误的字段，则交换成本和数量</td>
+</tr>
+<tr>
+<td>填写</td>
+<td><strong>变焦 1 倍 / …</strong></td>
+<td>镜头支持时的相机变焦比</td>
+</tr>
+<tr>
+<td>填充（捕获后）</td>
+<td><strong>在主按钮上刷新</strong></td>
+<td>放弃预览并返回实时摄像头</td>
+</tr>
+<tr>
+<td>填充（处理时）</td>
+<td>主按钮上的 <strong>X</strong></td>
+<td>取消正在进行的捕获/OCR</td>
+</tr>
+<tr>
+<td>费用</td>
+<td><strong>保存</strong></td>
+<td>节省开支</td>
+</tr>
+<tr>
+<td>费用</td>
+<td><strong>快门圈</strong></td>
+<td>拍摄收据照片</td>
+</tr>
+<tr>
+<td>费用</td>
+<td><strong>画廊</strong></td>
+<td>从库中选择一张收据图像</td>
+</tr>
+<tr>
+<td>费用</td>
+<td><strong>重考</strong></td>
+<td>清除当前收据照片并重新拍摄</td>
+</tr>
+<tr>
+<td>费用/管理车辆</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>缩放照片预览</td>
+</tr>
+<tr>
+<td>地标对话框</td>
+<td><strong>编辑 OCR</strong></td>
+<td>更正或添加引擎错过的标志性文本</td>
+</tr>
+<tr>
+<td>电子表格/照片表格</td>
+<td><strong>🔍 搜索</strong></td>
+<td>浏览 Google 云端硬盘查找工作表或文件夹（登录后）</td>
+</tr>
+</tbody>
+</table>
+<p>成本字段上的货币符号和体积字段上的 <strong>G/L</strong> 可点击：点击后会打开一个小菜单，可以更改该条目的货币或加仑与升的单位。</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>打开菜单</h2>
+<ol>
+<li>点击左上角的<strong>☰</strong>。</li>
+<li>选择一个页面。</li>
+</ol>
+<p><img alt="导航抽屉" src="../images/01-drawer.jpg" /></p>
+<p><strong>主抽屉：</strong> 填写·开始行程·管理车辆·新费用·<strong>报告</strong>·设置·同步·帮助·关于。</p>
+<p><strong>实验抽屉</strong>（设置→显示实验屏幕）：对齐实验·泵实验·<strong>导入旧图片</strong>。</p>
+<p><strong>通过报告中心（不是主抽屉）：</strong> 费用列表 · 填写历史记录。</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>首次设置：管理车辆</h2>
+<p>OCR 和 <strong>自动车辆匹配</strong> 在你为每辆车注册一张 <strong>参考仪表盘照片</strong>、运行 <strong>Discovery</strong>、从踏板种子设置里程表裁剪，并为该仪表盘保存标志性位置后效果最佳。</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>打开管理车辆</h3>
+<p>菜单 → <strong>管理车辆</strong>。 选择车辆（或<strong>添加新车辆</strong>）。</p>
+<p><img alt="通过参考破折号、作物和发现来管理车辆" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>添加或编辑车辆</h3>
+<ol>
+<li>打开<strong>车辆</strong>下拉菜单 → 选择车辆或<strong>添加新车辆</strong>。</li>
+<li>拍摄或挑选一张清晰的<strong>参考仪表板照片</strong>（完整的仪表组、光线充足、手机大致呈方形）。 使用<strong>拍照</strong>或<strong>图库</strong>。</li>
+<li>点击 <strong>运行发现</strong> — 桨式检测将黄色 <strong>种子</strong> 放置在照片上（地标使用与之前相同的 <code>"ML Kit"</code> JSON）。</li>
+<li>点击 <strong>选择 Odo</strong>，点击数字上的种子，调整手柄，然后 <strong>保存</strong>。</li>
+<li><strong>编辑 Odo</strong> 调整已有的框。 <strong>清除 Odo</strong> 将其删除，然后按钮显示 <strong>选择 Odo</strong>。</li>
+<li>使用<strong>显示地标</strong>进行审查。 使用<strong>编辑 OCR</strong> 修复误读或<strong>添加</strong>遗漏的文本。</li>
+<li>填写<strong>车辆名称</strong>（必填），再加上您喜欢的品牌/型号/年份/车牌。</li>
+<li>点击<strong>创建车辆</strong>或<strong>保存更改</strong>（新车辆需要名称+参考照片）。</li>
+</ol>
+<p><img alt="添加新车辆表单字段" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>地标：修复 Discovery 错过的内容</h3>
+<p><strong>显示地标</strong>之后，滚动列表并更正值。 引擎有时会错过小数字（例如集群右下角的时钟 <strong>60</strong>）。 使用<strong>编辑 OCR</strong> 添加或修复它们，以便车辆身份保持可靠。</p>
+<p><img alt="地标对话框 — 查看和编辑 OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>在没有完美照片的情况下打字</h3>
+<p>您仍然可以通过选择车辆并<strong>输入</strong>里程表、体积和填充成本来使用该应用程序 - OCR 对于每个字段都是可选的。 当您不想在应用程序内拍摄时，图库导入适用于参考破折号照片。</p>
+<p><strong>提示：</strong> 电子表格同步后，车辆定义（作物、地标）会保存在本地数据库中 — 您无需重新打开“管理车辆 for Fill”即可使用它们。</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>备份和多设备同步</h2>
+<p>该应用程序的构建使得<strong>多部手机或平板电脑可以共享相同的车队数据</strong>，因此您可以在设备上保留<strong>数据和照片的副本</strong>。 这是通过您在您的帐户或自托管服务器下配置的目的地来完成的，而不是其他人可以看到的公司运行的“车辆费用云”。</p>
+<h3 id="_11"><a id="what-runs-where"></a>什么在哪里运行</h3>
+<table>
+<thead>
+<tr>
+<th>亲切</th>
+<th>它存储什么</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>电子表格/表格同步</strong></td>
+<td>车辆、加油、费用（行和选项卡）</td>
+<td>多设备合并+结构化备份</td>
+</tr>
+<tr>
+<td><strong>照片备份</strong></td>
+<td>二进制图像（破折号/泵/收据/参考照片）</td>
+<td>照片备份+恢复丢失文件</td>
+</tr>
+</tbody>
+</table>
+<p>您可以配置每种类型的<strong>多个目的地</strong>（每种类型的软上限）。 手动<strong>立即同步</strong>和<strong>后台</strong>工作人员运行已启用的工作人员。</p>
+<h3 id="_12"><a id="offline-first"></a>先离线</h3>
+<ul>
+<li><strong>无需网络</strong>即可添加填写、费用或收据。 一切都首先保存在本地**。</li>
+<li>当网络可用时，同步和照片备份将作为 <strong>后台任务</strong> 运行（按照您设置的时间表，当您点击 <strong>立即同步</strong> 时）。 失败在“设置”行下显示为红色文本，并在应用程序标题栏中显示为 <strong>!</strong>。</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>仅限您的帐户</h3>
+<p>登录和令牌会保留在您选择的提供商（Google、Microsoft、S3 密钥、自托管 URL 等）的设备上。 目的地由<strong>用户完全控制</strong> - 您的 Google 帐户、您的 OneDrive、您的 MinIO 存储桶、您的 EtherCalc 主机等。不会通过共享后端与其他车辆费用用户共享任何内容。</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>支持的目标 — 数据（电子表格/表格）</h3>
+<p>在<strong>菜单→同步→电子表格同步</strong>下配置（也可以从设置摘要行访问）。 一流的选择器选项：</p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>笔记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>谷歌表格</strong></td>
+<td>常见默认值； 车辆、费用和每辆车燃料的标签</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>通过 Graph/OneDrive 式绑定的 Microsoft 工作簿</td>
+</tr>
+<tr>
+<td><strong>以太计算</strong></td>
+<td>自托管协作电子表格室</td>
+</tr>
+<tr>
+<td><strong>其他 →</strong> 实施的后端</td>
+<td><strong>Baserow</strong>、<strong>NocoDB</strong>、<strong>Airtable</strong>、<strong>PocketBase</strong>、<strong>Supabase</strong>、<strong>Firebase</strong>、<strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>已推迟/尚未无头（列在“其他”下但未完全实现）：OnlyOffice、Collabora。 另请参阅<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">自托管索引</a>。</p>
+<p>CSV <strong>导出/导入</strong>（相同选项卡布局的 ZIP）可从“设置”中作为便携式备份使用，独立于实时同步。</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>支持的目标 — 照片（图像备份）</h3>
+<p>在<strong>菜单→同步→照片备份</strong>下配置（也来自设置摘要行）：</p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>笔记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>谷歌云端硬盘</strong></td>
+<td>您选择的文件夹（浏览或粘贴 URL）</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft 帐户 + 路径前缀</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS、Wasabi、Cloudflare R2、MinIO 和其他 S3 兼容端点</td>
+</tr>
+<tr>
+<td><strong>其他</strong></td>
+<td>rclone 支持的存储（例如 WebDAV、SFTP 和应用内选择器中提供的其他精选遥控器）</td>
+</tr>
+</tbody>
+</table>
+<p>设置自托管照片和表格目标的备忘单：<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">自托管索引</a>。</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>多设备行为（短）</h3>
+<ul>
+<li>按 <strong>Sync ID</strong> 与 <strong>Updated</strong> 时间戳上的 <strong>last-write-wins</strong> 合并行。</li>
+<li>软删除； 在另一台设备上进行较新的编辑可以恢复一行。</li>
+<li>在两台设备上输入<strong>相同的填充两次</strong>会创建<strong>两行</strong> - 当您注意到时删除多余的内容。</li>
+<li>更多详细信息：<a href="#sync-behavior-notes">同步行为注释</a> 和 <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>。</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>示例：添加 Google 表格（数据）</h3>
+<ol>
+<li><strong>菜单→同步→电子表格同步</strong>（或设置→电子表格同步）。</li>
+</ol>
+<p><img alt="电子表格同步列表" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>点击 <strong>添加电子表格目标</strong>。</li>
+</ol>
+<p><img alt="提供商选择器" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>选择 <strong>Google 表格</strong>。</li>
+</ol>
+<p><img alt="Google 表格表格" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>使用 Google 登录</strong>一次 - 该登录还可以让您浏览。 显示名称 → 粘贴 <strong>工作表 URL</strong>（仍然有效）或 <strong>🔍</strong> 浏览。 浏览将在<strong>全部和共享</strong>上打开，以便您可以选择您拥有的或与您共享的现有电子表格。 然后安排选项→启用→保存。</li>
+<li><strong>立即同步</strong>一次以创建/更新选项卡：<code>Vehicles</code>、<code>Expenses</code>、<code>Fuel - {vehicle name}</code>。</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>示例：添加 Google Drive（照片）</h3>
+<ol>
+<li><strong>菜单→同步→照片备份</strong>（或设置→照片备份）。</li>
+</ol>
+<p><img alt="照片备份列表" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>点击<strong>添加照片目的地</strong>。</li>
+</ol>
+<p><img alt="照片提供者选择器" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>选择 <strong>Google 云端硬盘</strong>。</li>
+</ol>
+<p><img alt="Google 云端硬盘表单" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>使用 Google（云端硬盘）登录</strong> → 可选文件夹 URL/浏览 → 启用 → 保存 → <strong>立即同步</strong>。</li>
+</ol>
+<p>手动<strong>立即同步</strong>照片是完全通行证； 后台备份通常按计划处理<strong>仅待处理</strong>上传。</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a>同步行为注释</h3>
+<ul>
+<li>应用程序升级后，您可能会短暂看到 <strong>“升级后正在更新数据库...”</strong>（本地同步 ID 回填）。</li>
+<li>如果同步中断，下一个<strong>成功的</strong>同步将重新合并并修复远程选项卡。</li>
+<li>失败：同步卡上的红色摘要 + 应用栏中的 <strong>!</strong>。</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>填充（燃料）</h2>
+<p>这是您打开应用程序时的<strong>主屏幕</strong>。</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a>车辆选择（通常是自动的）</h3>
+<p>您<strong>不需要</strong>需要先选择车辆。 当车辆在管理车辆中设置了<strong>地标</strong>时，填充<strong>会在捕获里程表后从仪表板图像中自动检测哪辆车</strong>。 如果需要，您仍然可以打开 <strong>车辆</strong> 下拉列表进行覆盖。</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a>瞄准里程表</h3>
+<p>保持里程表模式并构建集群。 说明： <em>瞄准里程表。 点击快门进行拍摄。</em></p>
+<p><img alt="填充 — 里程表上的实时摄像头（预览中的破折号图像示例）" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>里程表快门后</h3>
+<p>OCR 填充 <strong>Odo</strong> 并尝试从地标匹配车辆（如果需要，请查看两者）。 主按钮变为<strong>重试</strong>以重新拍摄。 指导总结了阅读内容。</p>
+<p><img alt="填写——里程表OCR结果" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>泵模式（成本和体积）</h3>
+<ol>
+<li>点击 <strong>↕</strong> 切换到泵模式： <em>瞄准泵显示（成本/体积）。 点击快门。</em></li>
+<li>捕获泵总量。 成本和数量字段填写； 如果它们被交换，则使用 <strong>↔</strong>。</li>
+<li>如果需要，点击货币或<strong>总账</strong>，然后<strong>保存</strong>（磁盘）。 空字段会<strong>部分填充</strong>（仍然允许）。</li>
+</ol>
+<p><img alt="填充 — 泵预览/总计（预览中的泵图像示例）" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>您将停留在“填充”位置前往下一站（保存后字段会被清除）。 完全<strong>离线</strong>； 配置后，同步稍后在后台运行。</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>手动输入（无摄像头/OCR 不良）</h3>
+<ol>
+<li>点击 <strong>Odo</strong>、<strong>cost</strong> 或 <strong>volume</strong> 并键入值（纵向使用系统键盘；横向使用屏幕键盘）。</li>
+<li>如果自动检测未运行，请选择或确认<strong>车辆</strong>。</li>
+<li>保存如上。</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>模式和边框</h3>
+<ul>
+<li><strong>车辆+里程周围的绿色边框</strong>→捕获/编辑里程表。</li>
+<li><strong>绿色边框</strong>围绕成本+体积 → 泵模式。</li>
+<li><strong>保存</strong>保持禁用状态，直到选择车辆并且 odo/cost/volume 中至少一项有数据，并且 OCR 不再运行。</li>
+</ul>
+<p>屏幕提示（指令行下方）： <em>快门 = 捕获 · 磁盘 = 保存 · ↕ = odo/pump 模式 · ↔ = 交换成本/体积。</em></p>
+<hr />
+<h2 id="_24"><a id="expenses"></a>费用</h2>
+<h3 id="_25"><a id="new-expense"></a>新费用</h3>
+<p>菜单 → <strong>新费用</strong>。</p>
+<p><img alt="新的费用表格和相机控件（例如空时相机带中的破折号图像）" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>保存</strong>（磁盘）、<strong>快门</strong>（收据照片）或<strong>图库</strong>（选择图像）。</li>
+<li>填写<strong>日期</strong>、<strong>车辆</strong>、<strong>供应商</strong>、<strong>描述</strong>、<strong>金额</strong>（可点击货币符号）、<strong>类别</strong>、可选<strong>里程表</strong>。</li>
+<li>多页收据：如果 UI 提供分页功能，则捕获其他页面（第 0 页是主收据）。</li>
+<li><strong>保存</strong> 进行存储（本地优先；配置后，照片备份和电子表格同步在后台进行）。</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a>费用清单</h3>
+<p>菜单→<strong>报告</strong>→<strong>费用清单</strong>——浏览过去的非燃油费用； 打开要编辑的项目。</p>
+<p><img alt="费用清单" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a>编辑费用</h3>
+<p>从列表中打开一行。 正确的供应商、数量、类别、车辆和描述。 如果收据仅存在于照片备份中（没有可读的本地文件），请在显示时使用 <strong>从存档中获取图像</strong>（适用于配置的照片目标）。</p>
+<p><img alt="编辑费用" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a>开始旅程</h2>
+<p>菜单 → <strong>开始旅行</strong>（填满抽屉后）。 捕获或输入里程表，选择行程类型，使用 <strong>磁盘</strong> 图标保存。 <strong>停止</strong> 是“个人”现在处于保持的 GPS 位置的快捷方式。 使用 <strong>ⓘ</strong> 进行控制提醒。</p>
+<p><img alt="开始旅程" src="../images/start-trip.jpg" /></p>
+<p>行程开始存储为具有 <strong>行程类型</strong> 的燃油行（不是正常填充）。 它们出现在<strong>报告 → 行程里程</strong>下，而不是在燃油历史记录下。</p>
+<hr />
+<h2 id="_29"><a id="reports"></a>报告</h2>
+<p>菜单 → <strong>报告</strong> 打开产品中心（所有时间摘要 + 目录卡）。 这是唯一的产品报告界面——没有单独的“报告和图表”抽屉项目。</p>
+<p><img alt="报告中心" src="../images/06-reports.jpg" /></p>
+<p>打开车辆模式卡片（<strong>全部/每个/单个</strong>）、期间过滤器、图表和共享（<strong>TEXT / CSV / PDF</strong>）。 报告儿童的顶部栏：<strong>☰ + ←</strong>（注册时还有 <strong>ⓘ</strong>）。</p>
+<h3 id="_30"><a id="time-based-reports"></a>基于时间的报告</h3>
+<p>主图表卡。 可选指标（英里/加仑、体积/距离（如 G/mi）、单价（如 $/G）、成本/距离、每月 $、行程里程、按类型划分的行程百分比），带有<strong>平滑</strong>箱和<strong>独立 Y 刻度</strong>（左侧为经济；右侧为金钱和旅行系列）。</p>
+<p><img alt="基于时间的报告" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="基于时间的报告 — 滚动指标" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>经济数学详细信息：<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>。</p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>填充历史记录与燃油历史记录</h3>
+<ul>
+<li><strong>报告 → 填充历史记录</strong> — 按时间顺序填充报告过滤器（<strong>仅填充</strong>；不开始行程）。</li>
+</ul>
+<p><img alt="填写历史报告" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>燃料历史记录</strong>（如果存在于您的构建导航中）- 每辆车的填充库存，也仅填充； 点击一行进行编辑。</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a>行程里程</h3>
+<p><strong>报告 → 行程里程</strong> — 按类型、图表和按时间顺序排列的 <strong>行程开始/航段列表</strong>。 点击真正的开始以打开该行的<strong>编辑填充</strong>。</p>
+<p><img alt="行程里程" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>编辑填充</h3>
+<p>从填充历史记录、燃油历史记录或行程里程中，打开填充。 布局：车辆和里程表、<strong>货币先于成本</strong>、数量、注释。 仅当该行是行程开始时，行程类型才会出现。 位置有摘要以及<strong>位置详细信息</strong>。 缺少具有云身份的本地照片：<strong>从存档中获取图像</strong>。</p>
+<p><img alt="编辑填充 — 本地照片丢失时从存档中获取" src="../images/fuel-edit.jpg" /></p>
+<p>其他目录卡包括按类别列出的费用、车辆摘要和费用清单。</p>
+<p>Money 在设置时使用每行的货币。 混合货币总计显示<strong>每种货币小计</strong>（无静默外汇转换）。</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a>同步中</h2>
+<p>菜单 → <strong>同步</strong> 是电子表格和照片目的地的中心（不仅隐藏在“设置”下）。</p>
+<p><img alt="同步中心" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>用于<strong>电子表格同步</strong>和<strong>照片备份</strong>的卡片，具有短期状态，<strong>同步</strong>用于此类，以及<strong>›</strong>到目标列表。</li>
+<li>打开一个目标用于 <strong>测试连接</strong> 和 <strong>立即同步（此目标）</strong> / 全部配置。</li>
+<li>失败<strong>详细信息</strong>和标题栏中的红色<strong>！</strong>落在此处。</li>
+<li>分步 Google 表格和云端硬盘设置：<a href="#backups-and-multi-device-sync">备份和多设备同步</a>。</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>设置（本地首选项）</h2>
+<p>菜单 → <strong>设置</strong>。</p>
+<p><img alt="设置" src="../images/07-settings.jpg" /></p>
+<p><img alt="更多设置（滚动）" src="../images/07b-settings-more.jpg" /></p>
+<p>对于目的地，首选<strong>菜单 → 同步</strong>。 设置可能仍会显示打开相同列表的摘要行。</p>
+<h3 id="_36"><a id="local-preferences-common"></a>当地偏好（常见）</h3>
+<ul>
+<li><strong>保存燃油收据照片</strong> / <strong>本地保存费用照片</strong> — 将图像保留在设备上（可能需要照片许可）。</li>
+<li><strong>播放快门声音</strong></li>
+<li><strong>货币</strong> / <strong>体积单位</strong> — 应用程序默认值（系统或显式）。 使用现有燃料数据更改体积单位可能会提供转换对话框。</li>
+<li><strong>深色模式</strong></li>
+<li><strong>设置提示</strong> — 重新打开首次运行车辆/同步教程。</li>
+<li><strong>调试填充</strong> / <strong>显示实验屏幕（开发）</strong> — 高级； 留作日常使用。 此处未记录实验屏幕。</li>
+</ul>
+<p>CSV <strong>导出/导入</strong>（车辆/费用/燃料标签的 ZIP 文件）可以从设置中获取，前提是当前版本提供此功能。</p>
+<hr />
+<h2 id="_37"><a id="help--about"></a>帮助和关于</h2>
+<p><img alt="求助" src="../images/14-help.jpg" /></p>
+<p><img alt="关于" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>帮助</strong> — 设备上快速入门、设置教程、本手册链接、自托管设置索引。</li>
+<li><strong>关于</strong> — 版本、许可证、GitHub、本手册（发布时捆绑离线 + 在线 HTML）。</li>
+</ul>
+<hr />
+<h2 id="_38"><a id="related-docs"></a>相关文档</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — 简短的日常指南</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — 自托管照片/表格设置</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — 合并、恢复、重复</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — 经济指标详细信息</li>
+</ul>
+</body>
+</html>

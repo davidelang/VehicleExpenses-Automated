@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Тээврийн хэрэгслийн зардлыг автоматжуулсан — Хэрэглэгчийн гарын авлага</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>Тээврийн хэрэгслийн зардлыг автоматжуулсан — Хэрэглэгчийн гарын авлага</h1>
+<blockquote>
+<p><strong>Эх сурвалжийг засах (Markdown).</strong> Хөтчүүд болон програмын уншигч нь <strong>үзүүлсэн HTML</strong>-г нээнэ:<br />
+- Вэб: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code>-р дахин үүсгэх)<br />
+- Апп: Тусламж / Тухай → бүрэн гарын авлага (багцалсан HTML + дэлгэцийн агшин)</p>
+<p>Төгсгөлийн хэрэглэгчдийг түүхий <code>.md</code> URL руу бүү чиглүүлээрэй — хөтөч нь зөвхөн энгийн текстийг харуулдаг.</p>
+</blockquote>
+<p>Камераар эхлээд шатахуун дүүргэлт болон тээврийн хэрэгслийн зардлыг хянах боломжтой бөгөөд <strong>өөрийн</strong> үүлэн дансны доор олон төхөөрөмжөөр синк хийх, нөөцлөх боломжтой.</p>
+<p>Энэ бол <strong>бүрэн гарын авлага</strong> (дэлгэцийн зураг + алхам бүр). Утсан дээрх <strong>Цэс → Тусламж</strong> нь эхлэлийн товч заавар юм.</p>
+<p><strong>Энд тусгагдаагүй:</strong> Хуучин зураг, тэгшлэх туршилт, шахуургын туршилт (хөгжүүлэгч / дэвшилтэт хэрэгслүүд) импортлох.</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>Агуулгын хүснэгт</h2>
+<ol>
+<li><a href="#what-you-need">Танд хэрэгтэй зүйл</a></li>
+<li><a href="#icons-at-a-glance">Тэмдэгтүүдийг харвал</a></li>
+<li><a href="#open-the-menu">Цэсийг нээх</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Анхны тохиргоо: Тээврийн хэрэгслийг удирдах</a></li>
+<li><a href="#backups-and-multi-device-sync">Нөөцлөлт ба олон төхөөрөмжийн синк</a></li>
+<li><a href="#fill-up-fuel">Дүүргэх (түлш)</a></li>
+<li><a href="#start-trip">Аялал эхлэх</a></li>
+<li><a href="#expenses">Зардал</a></li>
+<li><a href="#reports">Тайлангууд</a></li>
+<li><a href="#settings-local-preferences">Тохиргоо (орон нутгийн тохиргоо)</a></li>
+<li><a href="#syncing">Синк хийх</a></li>
+<li><a href="#help--about">Тусламж ба тухай</a></li>
+<li><a href="#related-docs">Холбогдох баримтууд</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>Танд хэрэгтэй зүйл</h2>
+<ul>
+<li>Android утас эсвэл таблет.</li>
+<li>Хамгийн сайн OCR-ийн хувьд: <strong>хяналтын самбарын зай хэмжигч</strong> ба <strong>насосны нийлбэр</strong>-ийн тодорхой харагдах байдал (эсвэл тоонуудыг гараар бичнэ үү).</li>
+<li>Нэмэлт: Хүснэгтийн өгөгдөл болон/эсвэл зургийн нөөцлөлтөд зориулсан <strong>таны удирддаг</strong> бүртгэлүүд (<a href="#backups-and-multi-device-sync">Нөөцлөх ба олон төхөөрөмжтэй синк хийх</a> хэсгийг үзнэ үү).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>Дэлгэцүүдийг нэг харцаар харах</h2>
+<p>Эдгээр нь үндсэн дэлгэц дээр харагдана. Тэднийг мэдэх нь олон ан агнуурыг хэмнэдэг.</p>
+<table>
+<thead>
+<tr>
+<th>Хаана</th>
+<th>Дүрс / хяналт</th>
+<th>Энэ юу хийдэг вэ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Топ бар</td>
+<td><strong>☰ Цэс</strong> (гамбургер)</td>
+<td>Навигацийн шүүгээг нээнэ</td>
+</tr>
+<tr>
+<td>Топ бар</td>
+<td><strong>ⓘ</strong> (хуудасны тусламж)</td>
+<td><strong>одоогийн</strong> хуудасны товч тусламж (боломжтой бол цэсний хажууд)</td>
+</tr>
+<tr>
+<td>Топ бар</td>
+<td><strong><code>?N</code></strong> (шар)</td>
+<td>Импортын шалгалтын хүлээгдэж буй асуултууд — Импортын тойм</td>
+</tr>
+<tr>
+<td>Топ бар</td>
+<td><strong>!</strong> (улаан)</td>
+<td>Хүснэгт эсвэл зургийн очих газар саяхан амжилтгүй болсон — засахын тулд <strong>Синк хийх</strong>-г нээнэ үү</td>
+</tr>
+<tr>
+<td>Топ бар</td>
+<td><strong>☰ + ←</strong></td>
+<td>Хүүхдүүд болон Зардлын жагсаалтыг <strong>цэс болон арын</strong>-г хамтад нь тайлагнах; Тайлангийн төв нь зөвхөн цэс</td>
+</tr>
+<tr>
+<td>Тохиргоо / түлшний засвар</td>
+<td><strong>←</strong></td>
+<td>Буцах (тохиргооны хүснэгт/зураг болон түлшний засварын тохиргоо нь буцаж төвлөрдөг)</td>
+</tr>
+<tr>
+<td>Бөглөх</td>
+<td><strong>Цагаан тойрог</strong> (хаалт)</td>
+<td>OCR</td>
+</tr>
+<tr>
+<td>Бөглөх</td>
+<td><strong>Диск / Хадгалах</strong></td>
+<td>Дүүргэлтийг хадгалах (тээврийн хэрэгсэл, ядаж нэг odo / эзэлхүүн / зардал хэрэгтэй)</td>
+</tr>
+<tr>
+<td>Бөглөх</td>
+<td><strong>↕ сум</strong> (горим солих)</td>
+<td><strong>одометрийн горим</strong>-ын эсрэг <strong>шахуургын (зардал/эзэлхүүний) горим</strong>-ыг асаана уу. Ногоон хүрээ нь идэвхтэй талбайн бүлгийг онцолж байна</td>
+</tr>
+<tr>
+<td>Бөглөх</td>
+<td><strong>↔ сум</strong> (зардал ба эзлэхүүний хооронд)</td>
+<td>Хэрэв OCR буруу талбарт оруулсан бол үнэ болон эзлэхүүнийг солино уу</td>
+</tr>
+<tr>
+<td>Бөглөх</td>
+<td><strong>1x томруулах / …</strong></td>
+<td>Линз дэмжсэн үед камерын томруулалтын харьцаа</td>
+</tr>
+<tr>
+<td>Бөглөх (барьсны дараа)</td>
+<td><strong>Сэргээх</strong> үндсэн товчлуур дээр Урьдчилан үзэхийг болиод шууд камер руу буцна уу</td>
+<td></td>
+</tr>
+<tr>
+<td>Бөглөх (боловсруулах явцад)</td>
+<td><strong>X</strong> үндсэн товчлуур дээр</td>
+<td>Ажиллаж байгаа зураг авалтыг цуцлах/OCR</td>
+</tr>
+<tr>
+<td>Зардал</td>
+<td><strong>Хадгалах</strong></td>
+<td>Зардлаа хэмнээрэй</td>
+</tr>
+<tr>
+<td>Зардал</td>
+<td><strong>Хаалтын тойрог</strong></td>
+<td>Баримт бичгийн зураг авах</td>
+</tr>
+<tr>
+<td>Зардал</td>
+<td><strong>Галерей</strong></td>
+<td>Номын сангаас баримтын зураг сонгоно уу</td>
+</tr>
+<tr>
+<td>Зардал</td>
+<td><strong>Дахин авах</strong></td>
+<td>Одоогийн баримтын зургийг устгаад дахин зураг авна уу</td>
+</tr>
+<tr>
+<td>Зардал / Тээврийн хэрэгслийг удирдах</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Зургийг урьдчилан харахыг томруулна уу</td>
+</tr>
+<tr>
+<td>Газрын тэмдэглэгээний харилцах цонх</td>
+<td><strong>OCR засах</strong></td>
+<td>Хөдөлгүүрийн орхигдсон тэмдэглэгээг засах эсвэл нэмэх</td>
+</tr>
+<tr>
+<td>Хүснэгт / Фото маягтууд</td>
+<td><strong>🔍 Хайх</strong></td>
+<td>Google Драйваас хуудас эсвэл хавтас хайх (нэвтэрсэний дараа)</td>
+</tr>
+</tbody>
+</table>
+<p>Зардлын талбар дээрх мөнгөн тэмдэгт, эзлэхүүний талбар дээрх <strong>G/L</strong> тэмдэгтүүдийг товших боломжтой: валют эсвэл галлон болон литрийг солих жижиг цэсийг нээнэ үү.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>Цэсийг нээнэ үү</h2>
+<ol>
+<li>Зүүн дээд буланд байгаа <strong>☰</strong>-г товшино уу.</li>
+<li>Хуудас сонгоно уу.</li>
+</ol>
+<p><img alt="Навигацийн шургуулга" src="../images/01-drawer.jpg" /></p>
+<p><strong>Үндсэн шургуулга:</strong> Бөглөх · Аяллыг эхлүүлэх · Тээврийн хэрэгслийг удирдах · Шинэ зардал · <strong>Тайлан</strong> · Тохиргоо · Синк хийх · Тусламж · Тухай.</p>
+<p><strong>Туршилтын шургуулга</strong> (Тохиргоо → Туршилтын дэлгэцийг харуулах): Зэрэгцүүлэх туршилт · Насосны туршилт · <strong>Хуучин зургуудыг импортлох</strong>.</p>
+<p><strong>Тайлбарын төвөөр (үндсэн шүүгээ биш):</strong> Зардлын жагсаалт · Түүхийг бөглөнө үү.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>Анхны тохиргоо: Тээврийн хэрэгслийг удирдах</h2>
+<p>OCR болон <strong>автомат тээврийн хэрэгсэл тааруулах</strong> нь машин бүрийг <strong>лавлах самбарын зураг</strong>-аар бүртгүүлж, <strong>Discovery</strong>-г ажиллуулж, сэлүүрийн үрээр зам хэмжигчийг тохируулж, тухайн зураасанд тэмдэглэгээг хадгалсны дараа хамгийн сайн ажиллана.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>Тээврийн хэрэгслийг удирдахыг нээнэ үү</h3>
+<p>Цэс → <strong>Тээврийн хэрэгслийг удирдах</strong>. Тээврийн хэрэгсэл сонгох (эсвэл <strong>Шинэ тээврийн хэрэгсэл нэмэх</strong>).</p>
+<p><img alt="Тээврийн хэрэгслийг лавлагаа зураас, тариалалт, илрүүлэлт бүхий удирдах" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>Тээврийн хэрэгсэл нэмэх эсвэл засах</h3>
+<ol>
+<li><strong>Тээврийн хэрэгсэл</strong> унадаг цэсийг нээ → тээврийн хэрэгсэл сонгох эсвэл <strong>Шинэ тээврийн хэрэгсэл нэмэх</strong>.</li>
+<li>Тодорхой <strong>лавлагаа зураастай зураг</strong> авах буюу сонгох (бүрэн багажны багц, гэрэлтүүлэг сайтай, утас ойролцоогоор дөрвөлжин хэлбэртэй). <strong>Зураг авах</strong> эсвэл <strong>Галерей</strong>-г ашиглана уу.</li>
+<li><strong>Run Discovery</strong>-г товшино уу — сэлүүрт илрүүлэлт нь зураг дээр шар өнгөтэй <strong>үр</strong> байрлуулна (газрын тэмдэгтүүд өмнөхтэй адил <code>"ML Kit"</code> JSON ашигладаг).</li>
+<li><strong>Select Odo</strong>-г товшоод, цифрүүд дээрх үрийг товшоод, бариулыг тохируулаад, дараа нь <strong>Хадгалах</strong>-г дарна уу.</li>
+<li><strong>Засварлах Odo</strong> нь аль хэдийн байгаа хайрцгийг тохируулна. <strong>Clear Odo</strong> үүнийг арилгах ба товчлуур дараа нь <strong>Select Odo</strong>-г уншина.</li>
+<li><strong>Газар тэмдэглэгээг харуулах</strong>-аар хянана. Буруу уншсан эсвэл орхигдсон текстийг <strong>нэмэх</strong> засахын тулд <strong>OCR засах</strong>-г ашиглана уу.</li>
+<li><strong>Тээврийн хэрэгслийн нэр</strong> (шаардлагатай), марк/загвар/жил/хавхаргыг хүссэнээрээ бөглөнө үү.</li>
+<li><strong>Тээврийн хэрэгсэл үүсгэх</strong> эсвэл <strong>Өөрчлөлтийг хадгалах</strong> гэснийг товшино уу (шинэ тээврийн хэрэгслийн нэр + лавлагааны зураг шаардлагатай).</li>
+</ol>
+<p><img alt="Тээврийн хэрэгслийн шинэ маягтын талбар нэмэх" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery-"><a id="landmarks-fix-what-discovery-missed"></a>Газрын тэмдэг: Discovery-н орхигдсон зүйлийг засах</h3>
+<p><strong>Газар тэмдэглэгээг харуулах</strong> гэсний дараа жагсаалтыг гүйлгээд утгыг засна уу. Хөдөлгүүрүүд заримдаа жижиг цифрүүдийг орхигдуулдаг (жишээ нь кластерын баруун доод талд байгаа <strong>60</strong> цаг). Тээврийн хэрэгслийн таних тэмдэг найдвартай байхын тулд тэдгээрийг нэмэх эсвэл засахын тулд <strong>OCR засах</strong>-г ашиглана уу.</p>
+<p><img alt="Газрын тэмдэгтүүдийн харилцах цонх — OCR-г хянан засварлах" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>Төгс зураггүйгээр бичиж байна</h3>
+<p>Та тээврийн хэрэгслээ сонгоод <strong>бичих</strong> хэмжигч, эзэлхүүн, зардлыг дүүргэх замаар програмыг ашиглах боломжтой. OCR нь талбар бүрт сонголттой. Галерейг импортлох нь апп доторх зураг авахгүй байхыг илүүд үзэх үед жишиг зураасан зурагт зориулагдсан болно.</p>
+<p><strong>Зөвлөгөө:</strong> Хүснэгтийг синк хийсний дараа тээврийн хэрэгслийн тодорхойлолт (таримал, тэмдэглэгээ) орон нутгийн мэдээллийн санд хадгалагдана. Та тэдгээрийг ашиглахын тулд Тээврийн хэрэгслийг дүүргэхийн тулд удирдах хэсгийг дахин нээх шаардлагагүй.</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>Нөөцлөлт болон олон төхөөрөмжийн синк</h2>
+<p>Аппликейшн нь <strong>хэд хэдэн утас эсвэл таблетууд ижил флотын өгөгдлийг хуваалцах боломжтой</strong> тул та <strong>өгөгдөл болон зургийнхаа хуулбарыг төхөөрөмжөөс хол байлгах боломжтой</strong> бүтээгдсэн. Энэ нь бусад хүмүүсийн харж чадах компанийн удирддаг "Тээврийн хэрэгслийн зардлын үүл" биш, <strong>өөрийн</strong> дансууд эсвэл <strong>таны</strong> өөрийн** серверүүдээр тохируулдаг чиглэлүүдээр хийгддэг.</p>
+<h3 id="_11"><a id="what-runs-where"></a>Юу хаашаа гүйдэг вэ</h3>
+<table>
+<thead>
+<tr>
+<th>Сайхан сэтгэл</th>
+<th>Юу хадгалдаг вэ</th>
+<th>Ердийн хэрэглээ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Хүснэгт / хүснэгтийн синк</strong></td>
+<td>Тээврийн хэрэгсэл, түлшний дүүргэлт, зардал (мөр, таб)</td>
+<td>Олон төхөөрөмжийг нэгтгэх + бүтэцлэгдсэн нөөц</td>
+</tr>
+<tr>
+<td><strong>Зургийн нөөц</strong></td>
+<td>Хоёртын зураг (зураас/насос/баримт/лавлагаа зураг)</td>
+<td>Зургийн нөөц + алга болсон файлуудыг сэргээх</td>
+</tr>
+</tbody>
+</table>
+<p>Та төрөл бүрийн <strong>олон очих газрыг</strong> тохируулах боломжтой (төрөл бүрийн зөөлөн таг). Гарын авлагын <strong>Одоо синк хийх</strong> болон <strong>арын</strong> ажилчид идэвхжүүлсэнүүдийг ажиллуулдаг.</p>
+<h3 id="_12"><a id="offline-first"></a>Эхлээд оффлайн</h3>
+<ul>
+<li><strong>Сүлжээ шаардлагагүй</strong> бөглөх, зардал, баримт нэмэх. Бүх зүйл <strong>эхлээд дотооддоо хадгалагдана</strong>.</li>
+<li>Сүлжээ боломжтой үед синк хийх болон зургийн нөөцлөлтийг <strong>арын даалгаврууд</strong> (таны тохируулсан хуваарийн дагуу, мөн <strong>Одоо синк хийх</strong> гэснийг товшсон үед) ажиллуулна. Алдаанууд нь Тохиргооны мөрийн доор улаан бичвэр, програмын гарчгийн мөрөнд <strong>!</strong> тэмдэгт хэлбэрээр харагдана.</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>Зөвхөн таны бүртгэлүүд</h3>
+<p>Нэвтрэх болон токенууд таны сонгосон үйлчилгээ үзүүлэгчдийн төхөөрөмж дээр үлдэнэ (Google, Microsoft, S3 түлхүүрүүд, өөрөө байршуулсан URL гэх мэт). Очих газрууд <strong>хэрэглэгчийн бүрэн хяналтанд</strong> — таны Google бүртгэл, таны OneDrive, таны MiniIO хувин, таны EtherCalc хост гэх мэт. Тээврийн хэрэгслийн зардлын бусад хэрэглэгчидтэй хуваалцсан backend-ээр юу ч хуваалцахгүй.</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>Дэмжигдсэн зорилтууд — өгөгдөл (хүснэгт / хүснэгт)</h3>
+<p><strong>Цэс → Синк хийх → Хүснэгтийг синк хийх</strong> хэсэгт тохируулсан (мөн Тохиргооны хураангуй мөрүүдээс авах боломжтой). Нэгдүгээр зэрэглэлийн сонгогчийн сонголтууд:</p>
+<table>
+<thead>
+<tr>
+<th>Зорилтот</th>
+<th>Тэмдэглэл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Нийтлэг өгөгдмөл; Тээврийн хэрэгсэл, зардал, тээврийн хэрэгсэлд ногдох түлшний таб</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-ын ажлын номыг Графикаар / OneDrive маягаар холбох</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Өөрөө зохион байгуулсан хамтын хүснэгтийн өрөөнүүд</td>
+</tr>
+<tr>
+<td><strong>Бусад →</strong> хэрэгжсэн backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Хойшлогдсон / хараахан толгойгүй (Бусад хэсэгт орсон боловч бүрэн хэрэгжээгүй): Зөвхөн Office, Collabora. Мөн <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>-г үзнэ үү.</p>
+<p>CSV <strong>экспорт/импорт</strong> (ижил цонхны байршлын ZIP) нь шууд синхрончлолоос үл хамааран зөөврийн нөөц хэлбэрээр Тохиргооноос боломжтой.</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>Дэмжигдсэн зорилтууд — зураг (зураг нөөцлөх)</h3>
+<p><strong>Цэс → Синк хийх → Зургийн нөөцлөлт</strong> хэсэгт тохируулсан (мөн Тохиргооны хураангуй мөрүүдээс):</p>
+<table>
+<thead>
+<tr>
+<th>Зорилтот</th>
+<th>Тэмдэглэл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Таны сонгосон хавтас (URL үзэх эсвэл буулгах)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft бүртгэл + замын угтвар</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MiniIO болон бусад S3-тэй нийцтэй төгсгөлийн цэгүүд</td>
+</tr>
+<tr>
+<td><strong>Бусад</strong></td>
+<td>rclone-ээр дэмжигдсэн хадгалах сан (жишээ нь: WebDAV, SFTP болон бусад сонгогдсон алсын удирдлага апп доторх сонгогч дээр байдаг)</td>
+</tr>
+</tbody>
+</table>
+<p>Өөрөө байршуулсан зураг болон хүснэгтийн зорилтот хүснэгтүүдийг тохируулах: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">өөрийгөө хостын индекс</a>.</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>Олон төхөөрөмжийн үйлдэл (богино)</h3>
+<ul>
+<li>Мөрүүдийг <strong>Шинэчилсэн</strong> цагийн тэмдэг дээр <strong>хамгийн сүүлд бичихэд хожсон</strong>-тай <strong>Sync ID</strong>-аар нэгтгэдэг.</li>
+<li>Устгах нь зөөлөн; өөр төхөөрөмж дээрх шинэ засвар нь мөрийг сэргээх боломжтой.</li>
+<li>Хоёр төхөөрөмж дээр <strong>ижил дүүргэлтийг хоёр удаа</strong> оруулснаар <strong>хоёр мөр</strong> үүсдэг — анзаарсан үедээ нэмэлтийг устгана уу.</li>
+<li>Илүү дэлгэрэнгүй: <a href="#sync-behavior-notes">Sync зан үйлийн тэмдэглэл</a> болон <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>Жишээ нь: Google Sheets (өгөгдөл) нэмэх</h3>
+<ol>
+<li><strong>Цэс → Синк хийх → Хүснэгтийг синк хийх</strong> (эсвэл Тохиргоо → Хүснэгтийг синк хийх).</li>
+</ol>
+<p><img alt="Хүснэгтийн синхрончлолын жагсаалт" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>Хүснэгтийн очих газар нэмэх</strong>-г товшино.</li>
+</ol>
+<p><img alt="Үйлчилгээ үзүүлэгч сонгогч" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Sheets</strong>-г сонгоно уу.</li>
+</ol>
+<p><img alt="Google Хүснэгтийн маягт" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google-д нэг удаа нэвтэрнэ үү</strong> — энэ нэвтрэлт нь танд мөн хайлт хийх боломжийг олгоно. Дэлгэцийн нэр → <strong>Хуудасны URL</strong> (хүчинтэй хэвээр) буулгах эсвэл <strong>🔍</strong> үзэх. Хайлт нь <strong>Бүгд &amp; хуваалцсан</strong> дээр нээгдэх тул та өөрийн эзэмшдэг эсвэл тантай хуваалцсан хүснэгтээ сонгох боломжтой. Дараа нь хуваарийн сонголт → идэвхжүүлэх → хадгалах.</li>
+<li><strong>Одоо синк хийнэ үү</strong>: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code> таб үүсгэх/шинэчлэх.</li>
+</ol>
+<h3 id="google"><a id="example-add-google-drive-photos"></a>Жишээ нь: Google Драйв нэмэх (зураг)</h3>
+<ol>
+<li><strong>Цэс → Синк хийх → Зургийн нөөцлөлт</strong> (эсвэл Тохиргоо → Зургийн нөөцлөлт).</li>
+</ol>
+<p><img alt="Зургийг нөөцлөх жагсаалт" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>Зураг авах газар нэмэх</strong>-г товшино.</li>
+</ol>
+<p><img alt="Зураг нийлүүлэгч сонгогч" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Drive</strong>-г сонгоно уу.</li>
+</ol>
+<p><img alt="Google Драйвын маягт" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (Драйв)-аар нэвтэрнэ үү</strong> → нэмэлт фолдер URL/үзэх → идэвхжүүлэх → хадгалах → <strong>Одоо синк хийх</strong>.</li>
+</ol>
+<p>Гарын авлага <strong>Одоо синк хийх</strong> зураг нь бүрэн нэвтрэх боломжтой; Арын нөөцлөлт нь ихэвчлэн <strong>зөвхөн хүлээгдэж буй</strong> байршуулалтыг хуваарийн дагуу боловсруулдаг.</p>
+<h3 id="sync"><a id="sync-behavior-notes"></a>Sync зан үйлийн тэмдэглэл</h3>
+<ul>
+<li>Аппликешныг шинэчилсний дараа та <strong>“Шинэчилсэний дараа мэдээллийн санг шинэчилж байна…”</strong> (орон нутгийн синхрончлолын дугаар дүүргэлт) хэсгийг богино хугацаанд харж болно.</li>
+<li>Хэрэв синк тасалдвал дараагийн <strong>амжилттай</strong> синк нь алсын цонхнуудыг дахин нэгтгэж, засна.</li>
+<li>Алдаа: аппын талбар дахь картуудыг синк хийх + <strong>!</strong> дээрх улаан хураангуй.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>Дүүргэх (түлш)</h2>
+<p>Энэ нь таныг програмыг нээх үед <strong>гол дэлгэц</strong> юм.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>Тээврийн хэрэгслийн сонголт (ихэвчлэн автомат)</h3>
+<p>Та эхлээд машинаа сонгох шаардлагагүй. Тээврийн хэрэгсэл удирдах хэсэгт тээврийн хэрэгсэлд <strong>тэмдэглэгээ</strong>-г тохируулсан бол замын хэмжигчийг авсны дараа зураасны зургаас <strong>автоматаар ямар тээврийн хэрэгсэл болохыг</strong> бөглөнө үү. Та шаардлагатай бол хүчингүй болгохын тулд <strong>Тээврийн хэрэгсэл</strong> унадаг цэсийг нээж болно.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>Одометр рүү чиглээрэй</h3>
+<p>Хэд хэмжигч горимд үлдэж, кластерыг хүрээлээрэй. Заавар: <em>Одометр рүү чиглүүл. Зураг авахын тулд хаалтыг товшино уу.</em></p>
+<p><img alt="Дүүргэх — одометр дээрх шууд камер (урьдчилан үзэхэд зураасан зургийн жишээ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>Одометрийн хаалтын дараа</h3>
+<p>OCR нь <strong>Odo</strong>-г дүүргэж, тээврийн хэрэгслийг тэмдэглэгээнээс тааруулахыг оролддог (шаардлагатай бол хоёуланг нь шалгана уу). Гол товчлуур нь дахин зураг авахын тулд <strong>Дахин оролдох</strong> болно. Заавар нь уншлагыг нэгтгэн харуулав.</p>
+<p><img alt="Дүүргэх — odometer OCR үр дүн" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>Насосны горим (зардал ба хэмжээ)</h3>
+<ol>
+<li>Насосны горимд шилжихийн тулд <strong>↕</strong>-г товшино уу: <em>Насосны дэлгэц (зардал/эзэлхүүн) рүү чиглүүлнэ. Хөшигийг товш.</em></li>
+<li>Шахуургын нийт дүнг авна. Зардал ба эзлэхүүний талбаруудыг бөглөх; солигдсон бол <strong>↔</strong> ашиглана уу.</li>
+<li>Шаардлагатай бол валют эсвэл <strong>G/L</strong>, дараа нь <strong>Хадгалах</strong> (диск) дээр товшино уу. Хоосон талбарууд нь <strong>хэсэгчилсэн бөглөх</strong> (зөвшөөрөгдсөн хэвээр) хийнэ.</li>
+</ol>
+<p><img alt="Дүүргэх — насосны урьдчилан харах / нийт дүн (урьдчилан үзэхэд насосны зургийн жишээ)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Та дараагийн зогсоолыг дүүргэх дээр үлдэнэ (хадгасны дараа талбарууд арилна). Бүрэн <strong>офлайн</strong> ажиллах; синхрончлол нь дараа нь тохируулагдсан үед далд ажиллана.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Гараар оруулах (камергүй / муу OCR)</h3>
+<ol>
+<li><strong>Odo</strong>, <strong>зардал</strong> эсвэл <strong>эзлэхүүн</strong> дээр товшоод утгыг бичнэ үү (хөрөг зураг нь системийн гарыг ашигладаг; ландшафт нь дэлгэцийн товчлуурыг ашигладаг).</li>
+<li>Хэрэв автомат илрүүлэлт ажиллаагүй бол <strong>Тээврийн хэрэгсэл</strong>-ийг сонгох буюу баталгаажуулна уу.</li>
+<li>Дээрх байдлаар хадгална.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>Мод ба хүрээ</h3>
+<ul>
+<li>Тээврийн хэрэгслийн эргэн тойронд <strong>Ногоон хүрээ</strong>+одо → одометрийг авах/засах.</li>
+<li>Зардал+эзэлхүүний → шахуургын горимын эргэн тойронд <strong>Ногоон хүрээ</strong>.</li>
+<li><strong>Хадгалах</strong> нь тээврийн хэрэгсэл сонгогдох хүртэл идэвхгүй хэвээр байх ба odo/зардал/эзлэхүүний ядаж нэг нь өгөгдөлтэй байх ба OCR ажиллахгүй байна.</li>
+</ul>
+<p>Дэлгэц дээрх зөвлөмж (зааврын шугамын доор): <em>Хаалт = авах · Диск = хадгалах · ↕ = odo/шахах горим · ↔ = солих зардал/эзлэхүүн.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>Зардал</h2>
+<h3 id="_24"><a id="new-expense"></a>Шинэ зардал</h3>
+<p>Цэс → <strong>Шинэ зардал</strong>.</p>
+<p><img alt="Шинэ зардлын маягт ба камерын удирдлага (хоосон үед камерын зурвасын зураасны жишээ)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Хадгалах</strong> (диск), <strong>хашиг</strong> (баримтын зураг) эсвэл <strong>галлерей</strong> (зураг сонгох).</li>
+<li><strong>Огноо</strong>, <strong>Тээврийн хэрэгсэл</strong>, <strong>Үнэлгээчин</strong>, <strong>Тодорхойлолт</strong>, <strong>Хэмжээ</strong> (валютын тэмдэгтийг дарах боломжтой), <strong>Ангилал</strong>, нэмэлт <strong>Одометр</strong>-г бөглөнө үү.</li>
+<li>Олон хуудастай баримтууд: UI нь пейжинг санал болгож байгаа бол нэмэлт хуудас авах боломжтой (хуудас 0 нь үндсэн баримт).</li>
+<li>Хадгалахын тулд <strong>Хадгалах</strong> (эхлээд дотоодод; зургийн нөөцлөлт болон хүснэгтийн синк нь тохируулагдсан үед ард хийгддэг).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>Зардлын жагсаалт</h3>
+<p>Цэс → <strong>Тайлан</strong> → <strong>Зардлын жагсаалт</strong> — өмнөх түлшний бус зардлыг үзэх; засварлах зүйл нээх.</p>
+<p><img alt="Зардлын жагсаалт" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>Зардлыг засах</h3>
+<p>Жагсаалтаас мөр нээнэ үү. Зөв худалдагч, хэмжээ, ангилал, тээврийн хэрэгсэл, тайлбар. Баримт нь зөвхөн зургийн нөөцлөлтөнд байгаа бол (унших боломжтой дотоод файл байхгүй) харуулах үед <strong>Архиваас зураг татах</strong>-г ашиглана уу (тохируулсан зургийн газар дээр ажиллана).</p>
+<p><img alt="Зардал засах" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>Аялал эхлэх</h2>
+<p>Цэс → <strong>Аялал эхлүүлэх</strong> (Шүүгээ бөглөсний дараа). Барьж авах эсвэл зай хэмжигчийг оруулах, аяллын төрлийг сонгох, <strong>диск</strong> дүрсээр хадгал. <strong>Stop</strong> нь GPS-ийн байршилд байгаа Хувийн товчлол юм. Хяналтын сануулагчид <strong>ⓘ</strong> ашиглана уу.</p>
+<p><img alt="Аялал эхлэх" src="../images/start-trip.jpg" /></p>
+<p>Аяллын эхлэлийг <strong>Аялалын төрөл</strong> (хэвийн дүүргэлт биш) бүхий түлшний эгнээ болгон хадгалдаг. Тэдгээр нь Шатахууны Түүхийн доор биш, <strong>Тайлан → Аяллын миль</strong> хэсэгт харагдана.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>Тайлангууд</h2>
+<p>Цэс → <strong>Тайлан</strong> нь бүтээгдэхүүний төвийг нээнэ (бүх цаг үеийн хураангуй + каталогийн картууд). Энэ бол бүтээгдэхүүний тайлангийн цорын ганц гадаргуу бөгөөд "Тайлан ба диаграм" шүүгээнд тусдаа зүйл байхгүй.</p>
+<p><img alt="Тайлангийн төв" src="../images/06-reports.jpg" /></p>
+<p>Тээврийн хэрэгслийн горим (<strong>Бүгд / Тус бүр / Ганц</strong>), үе шүүлтүүр, график, хуваалцах (<strong>TEXT / CSV / PDF</strong>) картыг нээнэ үү. Мэдээллийн хүүхдүүдийн дээд тал: <strong>☰ + ←</strong> (мөн бүртгүүлсэн үед <strong>ⓘ</strong>).</p>
+<h3 id="_29"><a id="time-based-reports"></a>Цаг дээр суурилсан тайлан</h3>
+<p>Үндсэн график карт. <strong>Гөлгөр</strong> хогийн сав, <strong>бие даасан Y хэмжүүр</strong> (зүүн талд эдийн засаг; мөнгө болон аяллын гэр бүлүүд) бүхий нэмэлт хэмжигдэхүүнүүд (м/г, G/ми зэрэг хэмжээ/зай, $/G зэрэг нэгж үнэ, зардал/зай, сарын $, аяллын миль, аяллын % төрлөөр).</p>
+<p><img alt="Цаг дээр суурилсан тайлангууд" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Цаг дээр суурилсан тайлангууд — гүйлгэсэн хэмжигдэхүүнүүд" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Эдийн засгийн математикийн дэлгэрэнгүй мэдээлэл: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="_30"><a id="fill-history-vs-fuel-history"></a>Дүүргэлтийн түүх болон түлшний түүх</h3>
+<ul>
+<li><strong>Тайлан → Түүхийг бөглөх</strong> — тайлангийн шүүлтүүрийн он цагийн дарааллаар бөглөх (<strong>зөвхөн бөглөх</strong>; аялал эхлэхгүй).</li>
+</ul>
+<p><img alt="Түүхийн тайланг бөглөх" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Шатахууны түүх</strong> (хэрэв таны бүтээцийн навигацид байгаа бол) — нэг тээврийн хэрэгсэлд дүүргэх бараа материал, мөн зөвхөн дүүргэлт; засахын тулд мөрийг товшино уу.</li>
+</ul>
+<h3 id="_31"><a id="trip-miles"></a>Аялалын миль</h3>
+<p><strong>Тайлан → Аялалын миль</strong> — миль төрөл, график, он цагийн дарааллаар <strong>аяллын эхлэл / сегментийн жагсаалт</strong>. Тухайн мөрийн <strong>Засах дүүргэлт</strong>-г нээхийн тулд жинхэнэ эхлэл дээр товшино уу.</p>
+<p><img alt="Аялалын миль" src="../images/trip-miles.jpg" /></p>
+<h3 id="_32"><a id="edit-fill"></a>Засах бөглөх</h3>
+<p>Дүүргэлтийн түүх, Шатахууны түүх, Аяллын миль хэсгээс дүүргэлтийг нээнэ үү. Байрлал: тээврийн хэрэгсэл болон зай хэмжигч, <strong>зардлын өмнөх мөнгөн тэмдэгт</strong>, хэмжээ, тэмдэглэл. Аяллын төрөл нь мөр нь аялал эхлэх үед л гарч ирнэ. Байршил нь хураангуй <strong>Байршлын дэлгэрэнгүй</strong>-тэй. Үүл таних орон нутгийн зураг дутуу байна: <strong>Архиваас зураг татах</strong>.</p>
+<p><img alt="Засах бөглөх — Орон нутгийн зураг байхгүй үед архиваас татах" src="../images/fuel-edit.jpg" /></p>
+<p>Каталогийн бусад картуудад зардал, тээврийн хэрэгслийн хураангуй, зардлын жагсаалт зэрэг орно.</p>
+<p>Мөнгө тохируулахдаа мөр бүрийн валютыг ашигладаг. Холимог валютын нийт дүн нь <strong>валютын дэд нийлбэрийг</strong> харуулдаг (дуугүй валютын хөрвүүлэлт байхгүй).</p>
+<hr />
+<h2 id="_33"><a id="syncing"></a>Синк хийж байна</h2>
+<p>Цэс → <strong>Синк хийх</strong> нь хүснэгт болон зураг авах төв (зөвхөн Тохиргоо дотор оршдоггүй) юм.</p>
+<p><img alt="Синк хийх төв" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Богино статустай <strong>Хүснэгтийн синк</strong> болон <strong>Зураг нөөцлөх</strong>, ийм төрлийн <strong>Синк</strong> болон очих газрын жагсаалтад <strong>›</strong>-д зориулсан картууд.</li>
+<li><strong>Туршилтын холболт</strong> болон <strong>Одоо синк хийх (энэ газар)</strong> очих газрыг нээж / бүгдийг нь тохируулсан.</li>
+<li>Бүтэлгүйтэл <strong>Дэлгэрэнгүй мэдээлэл</strong> болон гарчгийн талбар дахь улаан <strong>!</strong> энд бууна.</li>
+<li>Google Хүснэгт болон Драйвыг алхам алхмаар тохируулах: <a href="#backups-and-multi-device-sync">Нөөцлөлт болон олон төхөөрөмжтэй синк</a>.</li>
+</ul>
+<hr />
+<h2 id="_34"><a id="settings-local-preferences"></a>Тохиргоо (орон нутгийн сонголт)</h2>
+<p>Цэс → <strong>Тохиргоо</strong>.</p>
+<p><img alt="Тохиргоо" src="../images/07-settings.jpg" /></p>
+<p><img alt="Нэмэлт тохиргоо (гүйлгэсэн)" src="../images/07b-settings-more.jpg" /></p>
+<p>Очих газруудын хувьд <strong>Цэс → Синк хийх</strong>-г сонго. Тохиргоонууд нь ижил жагсаалтыг нээдэг хураангуй мөрүүдийг харуулсан хэвээр байж болно.</p>
+<h3 id="_35"><a id="local-preferences-common"></a>Орон нутгийн сонголтууд (нийтлэг)</h3>
+<ul>
+<li><strong>Шатахууны баримтын зургийг хадгалах</strong> / <strong>Зардлын зургийг орон нутагт хадгалах</strong> — зургийг төхөөрөмж дээр хадгалах (Зургийн зөвшөөрөл хүсч болно).</li>
+<li>** Хөшигний дууг тоглуулах**</li>
+<li><strong>Валют</strong> / <strong>Эзлэхүүний нэгж</strong> — програмын өгөгдмөл (систем эсвэл тодорхой). Эзлэхүүнийг одоо байгаа түлшний өгөгдөлтэй өөрчлөх нь хөрвүүлэх харилцах цонхыг санал болгож магадгүй юм.</li>
+<li><strong>Харанхуй горим</strong></li>
+<li><strong>Тохируулах зөвлөмж</strong> — анх удаа ажиллуулж байгаа тээврийн хэрэгсэл / синк хийх зааварчилгааг дахин нээнэ үү.</li>
+<li><strong>Дбаг бөглөх</strong> / <strong>Туршилтын дэлгэцийг харуулах (хөгжүүлэгч)</strong> — дэвшилтэт; өдөр тутмын хэрэглээнд зориулж орхи. Туршилтын дэлгэцийг энд баримтжуулаагүй болно.</li>
+</ul>
+<p>CSV <strong>экспорт/импорт</strong> (Тээврийн хэрэгсэл / Зардал / Шатахууны цонхны ZIP) нь одоогийн бүтээцээс санал болгосон тохиолдолд Тохиргооноос боломжтой.</p>
+<hr />
+<h2 id="_36"><a id="help--about"></a>Тусламж ба тухай</h2>
+<p><img alt="Тусламж" src="../images/14-help.jpg" /></p>
+<p><img alt="Тухай" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Тусламж</strong> — төхөөрөмж дээрх хурдан эхлүүлэх, тохируулах заавар, энэ гарын авлагын холбоос, өөрөө хостын тохиргооны индекс.</li>
+<li><strong>Тухай</strong> — хувилбар, лиценз, GitHub, энэ гарын авлага (хэвлэгдсэн үед офлайн + онлайн HTML багц).</li>
+</ul>
+<hr />
+<h2 id="_37"><a id="related-docs"></a>Холбогдох баримтууд</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — өдөр тутмын богино гарын авлага</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — өөрөө байршуулсан зураг/хүснэгтийн тохиргоо</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — нэгтгэх, сэргээх, хуулбарлах</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — эдийн засгийн хэмжүүрийн дэлгэрэнгүй</li>
+</ul>
+</body>
+</html>

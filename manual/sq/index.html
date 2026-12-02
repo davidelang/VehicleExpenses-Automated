@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Shpenzimet e automjeteve të automatizuara — Manuali i përdoruesit</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="shpenzimet-e-automjeteve-te-automatizuara-manuali-i-perdoruesit"><a id="vehicle-expenses-automated--user-manual"></a>Shpenzimet e automjeteve të automatizuara — Manuali i përdoruesit</h1>
+<blockquote>
+<p><strong>Redakto burimin (Markdown).</strong> Shfletuesit dhe lexuesi brenda aplikacionit hapin <strong>HTML-në e dhënë</strong>:<br />
+- Ueb: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (rigjeneroje me <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplikacioni: Ndihmë / Rreth → manual i plotë (HTML i bashkuar + pamjet e ekranit)</p>
+<p>Mos i drejto përdoruesit fundor drejt URL-ve të papërpunuara <code>.md</code> — shfletuesit shfaqin vetëm tekst të thjeshtë.</p>
+</blockquote>
+<p>Gjurmimi i parë i kamerës për mbushjet e karburantit dhe shpenzimet e automjetit, me sinkronizimin dhe rezervimin opsional të shumë pajisjeve nën <strong>llogaritë tuaja</strong> në renë kompjuterike.</p>
+<p>Ky është <strong>manuali i plotë</strong> (pamjet e ekranit + çdo hap). Në telefon, <strong>Menyja → Ndihma</strong> është një udhëzues më i shkurtër për fillimin.</p>
+<p><strong>Nuk mbulohet këtu:</strong> Importoni fotografi të vjetra, eksperimentin e shtrirjes dhe eksperimentin e pompës (zhvilluesi / vegla të avancuara).</p>
+<hr />
+<h2 id="tabela-e-permbajtjes"><a id="table-of-contents"></a>Tabela e përmbajtjes</h2>
+<ol>
+<li>[Ajo që ju nevojitet] (#what-you-need)</li>
+<li><a href="#icons-at-a-glance">Ikonat me një shikim</a></li>
+<li><a href="#open-the-menu">Hap menunë</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Konfigurimi për herë të parë: Menaxho automjetet</a></li>
+<li><a href="#backups-and-multi-device-sync">Rezervimet dhe sinkronizimi me shumë pajisje</a></li>
+<li><a href="#fill-up-fuel">Mbush (karburant)</a></li>
+<li>[Fillimi i udhëtimit] (#start-trip)</li>
+<li><a href="#expenses">Shpenzimet</a></li>
+<li><a href="#reports">Raporte</a></li>
+<li>[Cilësimet (preferencat lokale)] (#settings-local-preferences)</li>
+<li><a href="#syncing">Sinkronizimi</a></li>
+<li><a href="#help--about">Ndihmë &amp; Rreth</a></li>
+<li><a href="#related-docs">Dokumente të ngjashme</a></li>
+</ol>
+<hr />
+<h2 id="ajo-qe-ju-nevojitet"><a id="what-you-need"></a>Ajo që ju nevojitet</h2>
+<ul>
+<li>telefon ose tablet Android.</li>
+<li>Për OCR më të mirë: një pamje e qartë e <strong>odometrit të pultit</strong> dhe <strong>totaleve të pompës</strong> (ose shkruani numrat me dorë).</li>
+<li>Opsionale: llogaritë <strong>ju kontrolloni</strong> për të dhënat e fletëllogaritjes dhe/ose rezervimin e fotografive (shihni <a href="#backups-and-multi-device-sync">Rezervimet dhe sinkronizimi me shumë pajisje</a>).</li>
+</ul>
+<hr />
+<h2 id="ikonat-me-nje-shikim"><a id="icons-at-a-glance"></a>Ikonat me një shikim</h2>
+<p>Këto shfaqen në ekranet kryesore. Njohja e tyre kursen shumë gjueti.</p>
+<table>
+<thead>
+<tr>
+<th>Ku</th>
+<th>Ikona / kontrolli</th>
+<th>Çfarë bën</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shiriti i sipërm</td>
+<td>**☰ Menu ** (hamburger)</td>
+<td>Hap sirtarin e lundrimit</td>
+</tr>
+<tr>
+<td>Shiriti i sipërm</td>
+<td><strong>ⓘ</strong> (ndihma e faqes)</td>
+<td>Ndihmë e shkurtër për faqen <strong>aktuale</strong> (pranë menysë kur është e disponueshme)</td>
+</tr>
+<tr>
+<td>Shiriti i sipërm</td>
+<td><strong><code>?N</code></strong> (e verdhë)</td>
+<td>Pyetje në pritje të shqyrtimit të importit — hapet Rishikimi i importit</td>
+</tr>
+<tr>
+<td>Shiriti i sipërm</td>
+<td><strong>*!</strong> (e kuqe)</td>
+<td>Një fletëllogaritëse ose destinacion fotografie dështoi së fundi — hapni <strong>Sinkronizimi</strong> për të rregulluar</td>
+</tr>
+<tr>
+<td>Shiriti i sipërm</td>
+<td><strong>☰ + ←</strong></td>
+<td>Raporti i fëmijëve dhe lista e shpenzimeve shfaq <strong>menynë dhe mbrapa</strong> së bashku; Qendra e raporteve është vetëm menu</td>
+</tr>
+<tr>
+<td>Cilësimet / redaktimi i karburantit</td>
+<td><strong>←</strong></td>
+<td>Mbrapa (tabela e cilësimeve/fotografia dhe redaktimi i karburantit qëndrojnë të fokusuara)</td>
+</tr>
+<tr>
+<td>Plotësoni</td>
+<td><strong>Rrethi i bardhë</strong> (qepeni)</td>
+<td>Kapni odometrin ose ekranin e pompës për OCR</td>
+</tr>
+<tr>
+<td>Plotësoni</td>
+<td>**Disku / Ruaj **</td>
+<td>Ruani mbushjen (ka nevojë për një automjet dhe të paktën një nga odo / vëllim / kosto)</td>
+</tr>
+<tr>
+<td>Plotësoni</td>
+<td><strong>↕ shigjeta</strong> (ndërprerës i modalitetit)</td>
+<td>Ndrysho modalitetin <strong>odometri ** kundrejt modalitetit </strong>pompë (kosto/vëllim) **. Kufiri i gjelbër thekson grupin e fushave aktive</td>
+</tr>
+<tr>
+<td>Plotësoni</td>
+<td><strong>↔ shigjeta</strong> (midis kostos dhe vëllimit)</td>
+<td>Ndryshoni koston dhe vëllimin nëse OCR i vendos ato në fushat e gabuara</td>
+</tr>
+<tr>
+<td>Plotësoni</td>
+<td><strong>Zmadhimi 1x / …</strong></td>
+<td>Raportet e zmadhimit të kamerës kur lentet i mbështet</td>
+</tr>
+<tr>
+<td>Plotësoni (pas kapjes)</td>
+<td><strong>Rifresko</strong> në butonin kryesor</td>
+<td>Hiq pamjen paraprake dhe kthehu te kamera e drejtpërdrejtë</td>
+</tr>
+<tr>
+<td>Plotësoni (gjatë përpunimit)</td>
+<td><strong>X</strong> në butonin kryesor</td>
+<td>Anulo regjistrimin në vazhdim/OCR</td>
+</tr>
+<tr>
+<td>Shpenzime</td>
+<td><strong>Ruaj</strong></td>
+<td>Ruani shpenzimet</td>
+</tr>
+<tr>
+<td>Shpenzime</td>
+<td><strong>Rrethi i grilave</strong></td>
+<td>Bëj një foto faturë</td>
+</tr>
+<tr>
+<td>Shpenzime</td>
+<td><strong>Galeria</strong></td>
+<td>Zgjidh një imazh dëftese nga biblioteka</td>
+</tr>
+<tr>
+<td>Shpenzime</td>
+<td><strong>Rimerre</strong></td>
+<td>Pastro foton e marrjes aktuale dhe shkrepi sërish</td>
+</tr>
+<tr>
+<td>Shpenzime / Menaxhoni automjete</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zmadhoni pamjen paraprake të fotografisë</td>
+</tr>
+<tr>
+<td>Dialogu i pikave të referimit</td>
+<td><strong>Modifiko OCR</strong> ​​</td>
+<td>Korrigjoni ose shtoni tekstin pikë referimi që motorët humbën</td>
+</tr>
+<tr>
+<td>Spreadsheet / Format e fotografive</td>
+<td>**🔍 Kërko **</td>
+<td>Shfletoni Google Drive për një fletë ose dosje (pas identifikimit)</td>
+</tr>
+</tbody>
+</table>
+<p>Simbolet e monedhës në fushat e kostos dhe <strong>G/L</strong> në fushat e volumit mund të preken: hapni një meny të vogël për të ndryshuar monedhën ose gallon kundrejt litrave për atë hyrje.</p>
+<hr />
+<h2 id="hap-menune"><a id="open-the-menu"></a>Hap menunë</h2>
+<ol>
+<li>Prekni <strong>☰</strong> lart majtas.</li>
+<li>Zgjidhni një faqe.</li>
+</ol>
+<p><img alt="Sirtari i navigimit" src="../images/01-drawer.jpg" /></p>
+<p><strong>Sirtari kryesor:</strong> Mbushja · Fillimi i udhëtimit · Menaxho automjetet · Shpenzime të reja · <strong>Raporte</strong> · Cilësimet · Sinkronizimi · Ndihma · Rreth.</p>
+<p><strong>Sirtari i eksperimentit</strong> (Cilësimet → Shfaq ekranet e eksperimentit): Eksperimenti i shtrirjes · Eksperimenti i pompës · <strong>Importoni fotografi të vjetra</strong>.</p>
+<p><strong>Përmes qendrës së raporteve (jo sirtar kryesor):</strong> Lista e shpenzimeve · Plotësoni historinë.</p>
+<hr />
+<h2 id="konfigurimi-per-here-te-pare-menaxho-automjetet"><a id="first-time-setup-manage-vehicles"></a>Konfigurimi për herë të parë: Menaxho automjetet</h2>
+<p>OCR dhe <strong>përputhja automatike e automjetit</strong> funksionojnë më mirë pasi të regjistroni çdo automjet me <strong>fotografinë e pultit të referencës</strong>, të ekzekutoni <strong>Discovery</strong>, të vendosni prerjen e odometrit nga fara e lopës dhe të ruani pikat referuese për atë vizë.</p>
+<h3 id="hap-menaxho-vehicles"><a id="open-manage-vehicles"></a>Hap Menaxho Vehicles</h3>
+<p>Menuja → <strong>Menaxho automjetet</strong>. Zgjidhni një automjet (ose <strong>Shto automjet të ri</strong>).</p>
+<p><img alt="Menaxho automjetet me pikë referimi, të korrat dhe zbulimin" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="shto-ose-modifiko-nje-automjet"><a id="add-or-edit-a-vehicle"></a>Shto ose modifiko një automjet</h3>
+<ol>
+<li>Hapni menynë rënëse <strong>Vehicle</strong> → zgjidhni një automjet ose <strong>Shto automjet të ri</strong>.</li>
+<li>Regjistroni ose zgjidhni një <strong>foto të qartë referimi</strong> (grumbull i plotë instrumentesh, i ndriçuar mirë, telefoni afërsisht katror). Përdorni <strong>Take Photo</strong> ose <strong>Galery</strong>.</li>
+<li>Prekni <strong>Run Discovery</strong> — zbulimi i vozit vendos <strong>farat</strong> të verdha në foto (pikat referuese përdorin të njëjtën <code>"ML Kit"</code> JSON si më parë).</li>
+<li>Prekni <strong>Zgjidhni Odo</strong>, prekni farën në shifra, rregulloni dorezat dhe më pas <strong>Ruaj</strong>.</li>
+<li><strong>Edit Odo</strong> rregullon një kuti që është tashmë aty. <strong>Pastro Odo</strong> e heq atë dhe butoni më pas lexon <strong>Zgjidh Odo</strong>.</li>
+<li>Rishikoni me <strong>Trego pikat e referimit</strong>. Përdorni <strong>Modifiko OCR</strong> ​​për të rregulluar leximet e gabuara ose <strong>shtuar</strong> tekstin e humbur.</li>
+<li>Plotësoni <strong>Emri i automjetit</strong> (kërkohet), plus markën/modelin/vitin/pllakën sipas dëshirës.</li>
+<li>Prekni <strong>Krijo automjet</strong> ose <strong>Ruaj ndryshimet</strong> (kërkon emrin + fotografinë e referencës për një automjet të ri).</li>
+</ol>
+<p><img alt="Shto fushat e reja të formularit të automjetit" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="pike-referimi-rregulloni-ate-qe-zbuloi"><a id="landmarks-fix-what-discovery-missed"></a>Pikë referimi: rregulloni atë që zbuloi</h3>
+<p>Pas <strong>Show Landmarks</strong>, lëvizni listën dhe korrigjoni vlerat. Motorët ndonjëherë humbasin shifra të vogla (për shembull një orë <strong>60</strong> në fund të djathtë të grupit). Përdorni <strong>Modifiko OCR</strong> ​​për t'i shtuar ose rregulluar në mënyrë që identiteti i automjetit të mbetet i besueshëm.</p>
+<p><img alt="Dialogu i Landmarks — rishiko dhe modifiko OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="shkrimi-pa-nje-foto-perfekte"><a id="typing-without-a-perfect-photo"></a>Shkrimi pa një foto perfekte</h3>
+<p>Mund ta përdorni ende aplikacionin duke zgjedhur një automjet dhe <strong>shkruar</strong> odometrin, volumin dhe koston në Plotësim - OCR është opsionale për çdo fushë. Importimi i galerisë funksionon për foton e pikës së referencës kur preferoni të mos shkrepni brenda aplikacionit.</p>
+<p><strong>Këshillë:</strong> Pas sinkronizimit të fletëllogaritjes, përkufizimet e automjeteve (të korrat, pikat referuese) jetojnë në bazën e të dhënave lokale — nuk keni nevojë të rihapni Manage Vehicles for Fill për t'i përdorur ato.</p>
+<hr />
+<h2 id="rezervimet-dhe-sinkronizimi-me-shume-pajisje"><a id="backups-and-multi-device-sync"></a>Rezervimet dhe sinkronizimi me shumë pajisje</h2>
+<p>Aplikacioni është ndërtuar në mënyrë që <strong>disa telefona ose tabletë të mund të ndajnë të njëjtat të dhëna të flotës</strong> dhe kështu të mund të mbani një <strong>kopje të të dhënave dhe fotove tuaja jashtë pajisjes</strong>. Kjo bëhet me destinacionet që <strong>ju</strong> i konfiguroni nën <strong>llogaritë tuaja</strong> ose <strong>serverët tuaj</strong> të vetë-strehuar - jo një "Reja e Shpenzimeve të Automjeteve" të drejtuar nga kompania që mund ta shohin njerëzit e tjerë.</p>
+<h3 id="cfare-shkon-ku"><a id="what-runs-where"></a>Çfarë shkon ku</h3>
+<table>
+<thead>
+<tr>
+<th>Lloj</th>
+<th>Çfarë ruan</th>
+<th>Përdorimi tipik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sinkronizimi i fletëllogaritjes/tabelës</strong></td>
+<td>Automjete, mbushje me karburant, shpenzime (rreshta dhe skeda)</td>
+<td>Bashkim shumë pajisjesh + kopje rezervë e strukturuar</td>
+</tr>
+<tr>
+<td><strong>Rezervimi i fotografisë</strong></td>
+<td>Imazhet binare (pika/pompa/fotot e marrjes/referencat)</td>
+<td>Rezervimi i fotografive + rivendosja e skedarëve që mungojnë</td>
+</tr>
+</tbody>
+</table>
+<p>Mund të konfiguroni <strong>shumë destinacione</strong> të çdo lloji (kapak i butë për çdo lloj). Punëtorët manuale <strong>Sinkronizoni tani</strong> dhe <strong>Sfondi</strong> ekzekutojnë ato të aktivizuara.</p>
+<h3 id="se-pari-jashte-linje"><a id="offline-first"></a>Së pari jashtë linje</h3>
+<ul>
+<li><strong>Nuk kërkohet rrjet</strong> për të shtuar një plotësim, shpenzim ose faturë. Gjithçka ruhet <strong>në vend të parë</strong>.</li>
+<li>Kur rrjeti është i disponueshëm, sinkronizimi dhe rezervimi i fotografive ekzekutohen si <strong>detyra në sfond</strong> (në një orar që vendosni dhe kur trokitni lehtë mbi <strong>Sinkronizoni tani</strong>). Dështimet shfaqen si tekst i kuq nën rreshtat e Cilësimeve dhe një <strong>!</strong> në shiritin e titullit të aplikacionit.</li>
+</ul>
+<h3 id="vetem-llogarite-tuaja"><a id="your-accounts-only"></a>Vetëm llogaritë tuaja</h3>
+<p>Identifikimi dhe shenjat qëndrojnë në pajisje për ofruesit që zgjidhni (Google, Microsoft, çelësat S3, URL-të e vetë-strehuara etj.). Destinacionet janë nën <strong>kontrollin e plotë të përdoruesit</strong> — llogaria juaj e Google, OneDrive juaj, kova juaj MinIO, hosti juaj EtherCalc, etj. Asgjë nuk ndahet me përdoruesit e tjerë të shpenzimeve të automjeteve përmes një fundi të përbashkët.</p>
+<h3 id="objektivat-e-mbeshtetur-te-dhena-tabelaretabelare"><a id="supported-targets--data-spreadsheet--tabular"></a>Objektivat e mbështetur — të dhëna (tabelare/tabelare)</h3>
+<p>Konfiguruar te <strong>Menyja → Sinkronizimi → Sinkronizimi i fletëllogaritjes</strong> (e arritshme gjithashtu nga rreshtat e përmbledhjes së Cilësimeve). Opsionet e zgjedhësve të klasit të parë:</p>
+<table>
+<thead>
+<tr>
+<th>Synimi</th>
+<th>Shënime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fletët e Google</strong></td>
+<td>Parazgjedhje e zakonshme; skeda për automjete, shpenzime dhe karburant për automjet</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Libri i punës i Microsoft përmes lidhjes Graph / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Dhomat e tabelave bashkëpunuese të organizuara vetë</td>
+</tr>
+<tr>
+<td><strong>Të tjera →</strong> mbështetëse të implementuara</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>E shtyrë / jo ende pa kokë (të listuara nën Tjetër por jo plotësisht të zbatuar): OnlyOffice, Collabora. Shihni gjithashtu <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeksi i vetë-pritësit</a>.</p>
+<p>CSV <strong>eksporti/importi</strong> (ZIP i skedës së njëjtë) ofrohet nga Cilësimet si një rezervë portative, pavarësisht nga sinkronizimi i drejtpërdrejtë.</p>
+<h3 id="objektivat-e-mbeshtetur-foto-rezerve-e-imazhit"><a id="supported-targets--photos-image-backup"></a>Objektivat e mbështetur — foto (rezervë e imazhit)</h3>
+<p>Konfiguruar te <strong>Menyja → Sinkronizimi → Rezervimi i fotografive</strong> (gjithashtu nga rreshtat përmbledhës të Cilësimeve):</p>
+<table>
+<thead>
+<tr>
+<th>Synimi</th>
+<th>Shënime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Dosja që zgjidhni (shfletoni ose ngjisni URL-në)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Llogaria Microsoft + prefiksi i rrugës</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO dhe pika të tjera përfundimtare të pajtueshme me S3</td>
+</tr>
+<tr>
+<td>**Të tjera **</td>
+<td>ruajtja e mbështetur nga rclone (p.sh. WebDAV, SFTP dhe telekomanda të tjera të kuruara të disponueshme në përzgjedhësin brenda aplikacionit)</td>
+</tr>
+</tbody>
+</table>
+<p>Konfiguro fletët e mashtrimit për objektivat e fotografive të vetë-strehuara dhe tabelore: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeksi i vetë-pritësit</a>.</p>
+<h3 id="sjellja-me-shume-pajisje-e-shkurter"><a id="multi-device-behavior-short"></a>Sjellja me shumë pajisje (e shkurtër)</h3>
+<ul>
+<li>Rreshtat bashkohen nga <strong>Sinkronizimi ID</strong> me <strong>fitimet e shkrimit të fundit</strong> në vulat kohore <strong>të përditësuara</strong>.</li>
+<li>Fshijet janë të buta; një modifikim më i ri në një pajisje tjetër mund të rivendosë një rresht.</li>
+<li>Duke futur <strong>të njëjtën mbushje dy herë</strong> në dy pajisje krijohen <strong>dy rreshta</strong> — fshini shtesën kur ta vini re.</li>
+<li>Më shumë detaje: <a href="#sync-behavior-notes">Sinkronizimi i shënimeve të sjelljes</a> dhe <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="shembull-shtoni-google-sheets-te-dhena"><a id="example-add-google-sheets-data"></a>Shembull: shtoni Google Sheets (të dhëna)</h3>
+<ol>
+<li><strong>Menyja → Sinkronizimi → Sinkronizimi i fletëllogaritjes</strong> (ose Cilësimet → Sinkronizimi i fletëllogaritjes).</li>
+</ol>
+<p><img alt="Lista e sinkronizimit të fletëllogaritjes" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Prekni <strong>Shto destinacionin e fletëllogaritjes</strong>.</li>
+</ol>
+<p><img alt="Zgjedhësi i ofruesit" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Zgjidhni <strong>Fletët e Google</strong>.</li>
+</ol>
+<p><img alt="Formulari i Fletëve Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Identifikohu me Google</strong> një herë — ky identifikim ju lejon gjithashtu të shfletoni. Emri i shfaqur → ngjisni një <strong>URL të fletës</strong> (ende e vlefshme) ose <strong>🔍</strong> shfletoni. Shfletimi hapet në <strong>Të gjitha dhe të ndara</strong> në mënyrë që të mund të zgjidhni një fletëllogaritëse ekzistuese që zotëroni ose që është e ndarë me ju. Më pas planifiko opsionet → aktivizo → ruaj.</li>
+<li><strong>Sinkronizoni tani</strong> një herë për të krijuar/përditësuar skedat: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="shembull-shtoni-google-drive-foto"><a id="example-add-google-drive-photos"></a>Shembull: shtoni Google Drive (foto)</h3>
+<ol>
+<li><strong>Menyja → Sinkronizimi → Rezervimi i fotografive</strong> (ose Cilësimet → Rezervimi i fotografisë).</li>
+</ol>
+<p><img alt="Lista rezervë e fotografive" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Prekni <strong>Shto destinacionin e fotografisë</strong>.</li>
+</ol>
+<p><img alt="Zgjedhësi i ofruesit të fotografive" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Zgjidhni <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Formulari i Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Identifikohu me Google (Drive)</strong> → URL e dosjes opsionale/shfleto → aktivizo → ruaj → <strong>Sinkronizoje tani</strong>.</li>
+</ol>
+<p>Manual <strong>Sinkronizo tani</strong> për fotot është një proces i plotë; kopjimi rezervë në sfond zakonisht përpunon vetëm ngarkimet <strong>në pritje</strong> sipas një orari.</p>
+<h3 id="sinkronizoni-shenimet-e-sjelljes"><a id="sync-behavior-notes"></a>Sinkronizoni shënimet e sjelljes</h3>
+<ul>
+<li>Pas azhurnimit të aplikacionit, mund të shihni shkurtimisht <strong>“Përditësimi i bazës së të dhënave pas përmirësimit…”</strong> (mbushja lokale e sinkronizimit me ID).</li>
+<li>Nëse ndërpritet një sinkronizim, sinkronizimi i ardhshëm ** i suksesshëm** ribashkohet dhe riparon skedat në distancë.</li>
+<li>Dështimet: përmbledhje e kuqe në kartat e sinkronizimit + <strong>!</strong> në shiritin e aplikacioneve.</li>
+</ul>
+<hr />
+<h2 id="mbush-karburant"><a id="fill-up-fuel"></a>Mbush (karburant)</h2>
+<p>Ky është <strong>ekrani bazë</strong> kur hapni aplikacionin.</p>
+<h3 id="zgjedhja-e-automjetit-zakonisht-automatike"><a id="vehicle-selection-usually-automatic"></a>Zgjedhja e automjetit (zakonisht automatike)</h3>
+<p>Ju <strong>nuk</strong> keni nevojë të zgjidhni më parë automjetin. Kur automjetet kanë <strong>pika referimi</strong> të konfiguruara te "Menaxho automjetet", Fill ** zbulon automatikisht se cilin automjet<strong> nga imazhi i vizës pasi të kapësh odometrin. Mund të hapësh gjithsesi listën rënëse </strong>Vehicle** për ta anuluar nëse është e nevojshme.</p>
+<h3 id="synoni-odometrin"><a id="aim-at-the-odometer"></a>Synoni odometrin</h3>
+<p>Qëndroni në modalitetin e odometrit dhe kornizojeni grupin. Udhëzim: <em>Synoni odometrin. Prekni grilat për të kapur.</em></p>
+<p><img alt="Mbush — kamera e drejtpërdrejtë në odometër (shembull imazhi i vizës në pamjen paraprake)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="pas-mbylljes-se-odometrit"><a id="after-the-odometer-shutter"></a>Pas mbylljes së odometrit</h3>
+<p>OCR mbush <strong>Odo</strong> dhe përpiqet të përputhet me automjetin nga pikat e referimit (rishiko të dyja nëse është e nevojshme). Butoni kryesor bëhet <strong>Riprovo</strong> për të rixhiruar. Udhëzimi përmbledh leximin.</p>
+<p><img alt="Plotëso - rezultati OCR i odometrit" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="modaliteti-i-pompes-kostoja-dhe-vellimi"><a id="pump-mode-cost-and-volume"></a>Modaliteti i pompës (kostoja dhe vëllimi)</h3>
+<ol>
+<li>Prekni <strong>↕</strong> për të kaluar në modalitetin e pompimit: <em>Synoni shfaqjen e pompës (kosto/vëllim). Prekni grilat.</em></li>
+<li>Kapni totalet e pompës. Plotësoni fushat e kostos dhe vëllimit; përdorni <strong>↔</strong> nëse ato ndërrohen.</li>
+<li>Prekni monedhën ose <strong>G/L</strong> nëse nevojitet, më pas <strong>Ruaj</strong> (disk). Fushat boshe bëjnë një <strong>mbushje të pjesshme</strong> (lejohet ende).</li>
+</ol>
+<p><img alt="Mbush — pamje paraprake e pompës / totalet (shembull imazhi i pompës në pamje paraprake)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Ju qëndroni në Fill për ndalesën tjetër (fushat pastrohen pas ruajtjes). Punoni plotësisht <strong>offline</strong>; sinkronizimi funksionon më vonë në sfond kur konfigurohet.</p>
+<h3 id="hyrja-manuale-pa-kamera-ocr-e-keqe"><a id="manual-entry-no-camera--bad-ocr"></a>Hyrja manuale (pa kamera / OCR e keqe)</h3>
+<ol>
+<li>Prekni <strong>Odo</strong>, <strong>kosto</strong> ose <strong>volumi</strong> dhe shkruani vlerat (portreti përdor tastierën e sistemit; peizazhi përdor një tastierë në ekran).</li>
+<li>Zgjidhni ose konfirmoni <strong>Vehicle</strong> nëse zbulimi automatik nuk funksionoi.</li>
+<li>Ruaj si më sipër.</li>
+</ol>
+<h3 id="modalitetet-dhe-kufijte"><a id="modes-and-borders"></a>Modalitetet dhe kufijtë</h3>
+<ul>
+<li><strong>Kufiri i gjelbër</strong> rreth automjetit+odo → kapja/redaktimi i odometrit.</li>
+<li><strong>Kufi i gjelbër</strong> rreth kosto+volumi → modaliteti i pompës.</li>
+<li><strong>Ruaj</strong> qëndron i çaktivizuar derisa të zgjidhet një automjet dhe të paktën njëra nga odo/kosto/vëllimi të ketë të dhëna dhe OCR nuk është ende në punë.</li>
+</ul>
+<p>Këshillë në ekran (nën vijën e udhëzimeve): <em>Gafra = kapja · Disku = ruaj · ↕ = modaliteti i odos/pompës · ↔ = ndërroni koston/vëllimin.</em></p>
+<hr />
+<h2 id="shpenzime"><a id="expenses"></a>Shpenzime</h2>
+<h3 id="shpenzim-i-ri"><a id="new-expense"></a>Shpenzim i ri</h3>
+<p>Menu → <strong>Shpenzim i ri</strong>.</p>
+<p><img alt="Formulari i ri i shpenzimeve dhe kontrollet e kamerës (shembull imazhi i vizës në brezin e kamerës kur është bosh)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Ruaj</strong> (disk), <strong>kapen ** (foto e marrjes) ose </strong>galeri** (zgjidh imazhin).</li>
+<li>Plotësoni <strong>Data</strong>, ** Automjeti<strong>, </strong>Shitësi<strong>, </strong>Përshkrimi<strong>, </strong>Shuma<strong> (simboli i monedhës mund të preket), </strong>Kategoria<strong>, </strong>Odometer** opsionale.</li>
+<li>Faturat me shumë faqe: kapni faqe shtesë nëse ndërfaqja e përdoruesit ofron faqezim (faqja 0 është marrja kryesore).</li>
+<li><strong>Ruaj</strong> për të ruajtur (së pari lokale; rezervimi i fotografive dhe sinkronizimi i fletëllogaritjes ndodhin në sfond kur konfigurohen).</li>
+</ol>
+<h3 id="lista-e-shpenzimeve"><a id="expense-list"></a>Lista e shpenzimeve</h3>
+<p>Menuja → <strong>Raportet</strong> → <strong>Lista e shpenzimeve</strong> — shfletoni shpenzimet e kaluara jo të karburantit; hapni një artikull për të modifikuar.</p>
+<p><img alt="Lista e shpenzimeve" src="../images/05-expense-list.jpg" /></p>
+<h3 id="redakto-shpenzimet"><a id="edit-expense"></a>Redakto shpenzimet</h3>
+<p>Hapni një rresht nga lista. Shitësi i saktë, sasia, kategoria, automjeti dhe përshkrimi. Nëse fatura është vetëm në kopje rezervë të fotografive (pa skedar lokal të lexueshëm), përdorni <strong>Merr imazhin nga arkivi</strong> kur shfaqet (funksionon nëpër destinacionet e konfiguruara të fotografive).</p>
+<p><img alt="Redakto shpenzimet" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="filloni-udhetimin"><a id="start-trip"></a>Filloni udhëtimin</h2>
+<p>Menuja → <strong>Fillimi i udhëtimit</strong> (pasi të mbushni sirtarin). Kapni ose futni odometrin, zgjidhni llojin e udhëtimit, ruajeni me ikonën <strong>disk</strong>. <strong>Stop</strong> është një shkurtore për Personal tani në vendndodhjen e mbajtur GPS. Përdorni <strong>ⓘ</strong> për rikujtuesit e kontrollit.</p>
+<p><img alt="Fillimi i udhëtimit" src="../images/start-trip.jpg" /></p>
+<p>Fillimet e udhëtimit ruhen si rreshta karburanti me <strong>Lloji i udhëtimit</strong> (jo mbushje normale). Ato shfaqen nën <strong>Raportet → Milje udhëtimi</strong>, jo nën Historia e karburantit.</p>
+<hr />
+<h2 id="raporton"><a id="reports"></a>Raporton</h2>
+<p>Menuja → <strong>Raportet</strong> hap qendrën e produktit (përmbledhja e të gjitha kohërave + kartat e katalogut). Kjo është e vetmja sipërfaqe e raporteve të produktit - nuk ka asnjë artikull të veçantë sirtar "Raporte dhe grafiku".</p>
+<p><img alt="Qendra e raporteve" src="../images/06-reports.jpg" /></p>
+<p>Hapni një kartë për modalitetin e automjetit (<strong>Të gjitha / Secili / Single</strong>), filtrat e periodave, grafikët dhe shpërndajeni (<strong>TEXT / CSV / PDF</strong>). Shiriti i sipërm për fëmijët e raportuar: <strong>☰ + ←</strong> (dhe <strong>ⓘ</strong> kur regjistrohen).</p>
+<h3 id="raporte-te-bazuara-ne-kohe"><a id="time-based-reports"></a>Raporte të bazuara në kohë</h3>
+<p>Karta kryesore e grafikut. Metrikë opsionale (mpg, vëllimi/distanca si G/mi, çmimi për njësi si p.sh. $/G, kosto/distanca, $ mujore, milje udhëtimi, % e udhëtimit sipas llojit) me <strong>kosha të qetë</strong> dhe <strong>peshore Y të pavarur</strong> (ekonomia majtas; paratë dhe familjet e udhëtimit në të djathtë).</p>
+<p><img alt="Raportet e bazuara në kohë" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Raporte të bazuara në kohë — metrikë të lëvizur" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detajet e matematikës ekonomike: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="historiku-i-mbushjes-kundrejt-historise-se-karburantit"><a id="fill-history-vs-fuel-history"></a>Historiku i mbushjes kundrejt historisë së karburantit</h3>
+<ul>
+<li><strong>Raporte → Plotëso histori</strong> — mbushje kronologjike për filtrat e raportit (<strong>mbushet vetëm</strong>; asnjë udhëtim nuk fillon).</li>
+</ul>
+<p><img alt="Plotëso raportin e historisë" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Historiku i karburantit</strong> (nëse është i pranishëm në navigimin e ndërtesës suaj) — inventari i mbushjes për çdo automjet, gjithashtu mbush vetëm; trokitni lehtë mbi një rresht për ta modifikuar.</li>
+</ul>
+<h3 id="udhetim-milje"><a id="trip-miles"></a>Udhëtim milje</h3>
+<p><strong>Raporte → Milje udhëtimi</strong> — milje sipas llojit, grafikëve dhe një <strong>liste kronologjike e fillimit të udhëtimit/segmenteve</strong>. Prekni një fillim të vërtetë për të hapur <strong>Modifiko mbushjen</strong> për atë rresht.</p>
+<p><img alt="Trip milje" src="../images/trip-miles.jpg" /></p>
+<h3 id="redakto-mbushjen"><a id="edit-fill"></a>Redakto mbushjen</h3>
+<p>Nga historiku i mbushjes, Historia e karburantit ose miljet e udhëtimit, hapni një mbushje. Paraqitja: automjeti dhe odometri, <strong>monedha para kostos</strong>, vëllimi, shënimet. Lloji i udhëtimit shfaqet vetëm kur rreshti është fillimi i udhëtimit. Vendndodhja ka një përmbledhje plus <strong>Detajet e vendndodhjes</strong>. Mungon fotografia lokale me identitetin e resë kompjuterike: <strong>Merr imazhin nga arkivi</strong>.</p>
+<p><img alt="Redakto mbushjen — Merr nga arkivi kur mungon fotografia lokale" src="../images/fuel-edit.jpg" /></p>
+<p>Kartat e tjera të katalogut përfshijnë shpenzimet sipas kategorisë, përmbledhjen e automjeteve dhe listën e shpenzimeve.</p>
+<p>Paraja përdor monedhën e çdo rreshti kur vendoset. Totalet e monedhës së përzier tregojnë <strong>nëntotalet për monedhë</strong> (pa konvertim të heshtur FX).</p>
+<hr />
+<h2 id="sinkronizimi"><a id="syncing"></a>Sinkronizimi</h2>
+<p>Menuja → <strong>Sinkronizimi</strong> është qendra për destinacionet e fletëllogaritjes dhe fotografive (jo vetëm e varrosur te Cilësimet).</p>
+<p><img alt="Sinkronizimi i qendrës" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kartat për <strong>sinkronizimin e fletëllogaritjes</strong> dhe <strong>Rezervimin e fotografive</strong> me status të shkurtër, <strong>Sinkronizimi</strong> për atë lloj dhe <strong>›</strong> në listën e destinacionit.</li>
+<li>Hapni një destinacion për <strong>Testoni lidhjen</strong> dhe <strong>Sinkronizoni tani (këtë destinacion)</strong> / të gjitha të konfiguruara.</li>
+<li>Dështimi <strong>Detajet</strong> dhe e kuqja <strong>!</strong> në shiritin e titullit bie këtu.</li>
+<li>Konfigurimi hap pas hapi i "Fletëve të Google" dhe "Diskut": <a href="#backups-and-multi-device-sync">Rezervimet dhe sinkronizimi me shumë pajisje</a>.</li>
+</ul>
+<hr />
+<h2 id="cilesimet-preferencat-lokale"><a id="settings-local-preferences"></a>Cilësimet (preferencat lokale)</h2>
+<p>Menuja → <strong>Cilësimet</strong>.</p>
+<p><img alt="Cilësimet" src="../images/07-settings.jpg" /></p>
+<p><img alt="Më shumë cilësime (të lëvizura)" src="../images/07b-settings-more.jpg" /></p>
+<p>Për destinacionet, preferoni <strong>Meny → Sinkronizimi</strong>. Cilësimet mund të shfaqin ende rreshta përmbledhës që hapin të njëjtat lista.</p>
+<h3 id="preferencat-lokale-te-zakonshme"><a id="local-preferences-common"></a>Preferencat lokale (të zakonshme)</h3>
+<ul>
+<li><strong>Ruaj fotografitë e faturës së karburantit</strong> / <strong>Ruaj fotografitë e shpenzimeve në vend</strong> — mbani imazhet në pajisje (mund të kërkojë leje për fotografitë).</li>
+<li><strong>Luaj tingullin e diafragmës</strong></li>
+<li><strong>Valuta</strong> / <strong>Njësia e volumit</strong> — parazgjedhjet e aplikacionit (sistemi ose i qartë). Ndryshimi i njësisë së volumit me të dhënat ekzistuese të karburantit mund të ofrojë një dialog konvertimi.</li>
+<li>**Modaliteti i errët **</li>
+<li><strong>Këshilla për konfigurimin</strong> — rihapni udhëzimet e makinës së parë / sinkronizimit.</li>
+<li><strong>Plotësimi i korrigjimit</strong> / <strong>Shfaq ekranet e eksperimentit (dev)</strong> — i avancuar; lini për përdorim të përditshëm. Ekranet e eksperimentit nuk janë të dokumentuara këtu.</li>
+</ul>
+<p>CSV <strong>eksporti/importi</strong> (ZIP i automjeteve / Shpenzimeve / skedave të karburantit) ofrohet nga Cilësimet kur ofrohet nga ndërtimi aktual.</p>
+<hr />
+<h2 id="ndihme-rreth"><a id="help--about"></a>Ndihmë &amp; Rreth</h2>
+<p><img alt="Ndihmë" src="../images/14-help.jpg" /></p>
+<p><img alt="Rreth" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Ndihmë</strong> — nisje e shpejtë në pajisje, udhëzime konfigurimi, lidhje me këtë manual, indeksi i konfigurimit të vetë hostit.</li>
+<li><strong>Rreth</strong> — versioni, licencat, GitHub, ky manual (i paketuar jashtë linje + HTML në linjë kur publikohet).</li>
+</ul>
+<hr />
+<h2 id="dokumente-te-ngjashme"><a id="related-docs"></a>Dokumente të ngjashme</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — udhëzues i shkurtër i përditshëm</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — foto e vetë-strehuar/konfigurim tabelor</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — bashkim, rikuperim, dublikatë</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detaje të matjeve ekonomike</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatizované náklady na vozidlo — Používateľská príručka</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatizovane-naklady-na-vozidlo-pouzivatelska-prirucka"><a id="vehicle-expenses-automated--user-manual"></a>Automatizované náklady na vozidlo — Používateľská príručka</h1>
+<blockquote>
+<p><strong>Upraviť zdroj (Markdown).</strong> Prehliadače a čítačka v aplikácii otvoria <strong>vykreslený kód HTML</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (obnoviť pomocou <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplikácia: Pomocník / Informácie → celý manuál (pribalený HTML + snímky obrazovky)</p>
+<p>Neukazujte koncovým používateľom na nespracované adresy URL <code>.md</code> – prehliadače zobrazujú iba obyčajný text.</p>
+</blockquote>
+<p>Sledovanie tankovania paliva a výdavkov vozidla prvou kamerou s voliteľnou synchronizáciou viacerých zariadení a zálohovaním pod <strong>vašimi</strong> cloudovými účtami.</p>
+<p>Toto je <strong>úplná príručka</strong> (snímky obrazovky + každý krok). V telefóne je <strong>Menu → Pomocník</strong> kratšia príručka pre začiatočníkov.</p>
+<p><strong>Tu nie je zahrnuté:</strong> Import starých obrázkov, Experiment so zarovnaním a Experiment s pumpou (nástroje pre vývojárov / pokročilé).</p>
+<hr />
+<h2 id="obsah"><a id="table-of-contents"></a>Obsah</h2>
+<ol>
+<li><a href="#what-you-need">Čo potrebujete</a></li>
+<li><a href="#icons-at-a-glance">Ikony na prvý pohľad</a></li>
+<li><a href="#open-the-menu">Otvoriť menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Prvé nastavenie: Správa vozidiel</a></li>
+<li><a href="#backups-and-multi-device-sync">Zálohy a synchronizácia viacerých zariadení</a></li>
+<li><a href="#fill-up-fuel">Naplniť (palivo)</a></li>
+<li><a href="#start-trip">Začiatok cesty</a></li>
+<li><a href="#expenses">Výdavky</a></li>
+<li><a href="#reports">Správy</a></li>
+<li><a href="#settings-local-preferences">Nastavenia (miestne preferencie)</a></li>
+<li><a href="#syncing">Synchronizácia</a></li>
+<li><a href="#help--about">Pomoc a informácie</a></li>
+<li><a href="#related-docs">Súvisiace dokumenty</a></li>
+</ol>
+<hr />
+<h2 id="co-potrebujete"><a id="what-you-need"></a>Čo potrebujete</h2>
+<ul>
+<li>Android telefón alebo tablet.<br />
+– Pre najlepšie OCR: čistý pohľad na váš <strong>počítadlo kilometrov</strong> na prístrojovej doske a <strong>súčty čerpadiel</strong> (alebo zadajte čísla ručne).</li>
+<li>Voliteľné: Účty <strong>ovládate</strong> pre tabuľkové údaje a/alebo zálohovanie fotografií (pozri <a href="#backups-and-multi-device-sync">Zálohy a synchronizácia viacerých zariadení</a>).</li>
+</ul>
+<hr />
+<h2 id="ikony-na-prvy-pohlad"><a id="icons-at-a-glance"></a>Ikony na prvý pohľad</h2>
+<p>Tieto sa zobrazia na hlavnej obrazovke. Ich poznanie ušetrí veľa lovu.</p>
+<table>
+<thead>
+<tr>
+<th>Kde</th>
+<th>Ikona / ovládanie</th>
+<th>Čo to robí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horná lišta</td>
+<td><strong>☰ Menu</strong> (hamburger)</td>
+<td>Otvorí navigačnú zásuvku</td>
+</tr>
+<tr>
+<td>Horná lišta</td>
+<td><strong>ⓘ</strong> (pomoc k stránke)</td>
+<td>Krátka pomoc pre <strong>aktuálnu</strong> stránku (vedľa ponuky, ak je k dispozícii)</td>
+</tr>
+<tr>
+<td>Horná lišta</td>
+<td><strong><code>?N</code></strong> (žltá)</td>
+<td>Čakajúce otázky kontroly importu – otvorí Kontrola importu</td>
+</tr>
+<tr>
+<td>Horná lišta</td>
+<td><strong>!</strong> (červená)</td>
+<td>Cieľová tabuľka alebo fotografia nedávno zlyhala – otvorte <strong>Synchronizácia</strong> a opravte</td>
+</tr>
+<tr>
+<td>Horná lišta</td>
+<td><strong>☰ + ←</strong></td>
+<td>Hlásiť deti a zoznam výdavkov zobrazuje <strong>menu a späť</strong> spolu; Centrum prehľadov je len ponuka</td>
+</tr>
+<tr>
+<td>Nastavenia / úprava paliva</td>
+<td><strong>←</strong></td>
+<td>Späť (nastavenia tabuľky/fotky a úpravy paliva zostanú zaostrené späť)</td>
+</tr>
+<tr>
+<td>Vyplniť</td>
+<td><strong>Biely kruh</strong> (uzávierka)</td>
+<td>Zachytenie zobrazenia počítadla kilometrov alebo pumpy pre OCR</td>
+</tr>
+<tr>
+<td>Vyplniť</td>
+<td><strong>Disk / Uložiť</strong></td>
+<td>Uložte si tankovanie (potrebuje vozidlo a aspoň jeden z pach/objem/cena)</td>
+</tr>
+<tr>
+<td>Vyplniť</td>
+<td><strong>↕ šípky</strong> (prepínač režimu)</td>
+<td>Prepnúť <strong>režim počítadla kilometrov</strong> vs <strong>režim pumpy (cena/objem)</strong>. Zelený okraj zvýrazňuje aktívnu skupinu polí</td>
+</tr>
+<tr>
+<td>Vyplniť</td>
+<td><strong>↔ šípky</strong> (medzi cenou a objemom)</td>
+<td>Vymeňte náklady a objem, ak ich OCR vložíte do nesprávnych polí</td>
+</tr>
+<tr>
+<td>Vyplniť</td>
+<td><strong>Priblíženie 1x / …</strong></td>
+<td>Pomery priblíženia fotoaparátu, keď ich objektív podporuje</td>
+</tr>
+<tr>
+<td>Vyplňte (po zachytení)</td>
+<td><strong>Obnoviť</strong> na hlavnom tlačidle</td>
+<td>Zahodiť náhľad a vrátiť sa do živého fotoaparátu</td>
+</tr>
+<tr>
+<td>Vyplňte (počas spracovania)</td>
+<td><strong>X</strong> na hlavnom tlačidle</td>
+<td>Zrušiť prebiehajúce snímanie/OCR</td>
+</tr>
+<tr>
+<td>Výdavok</td>
+<td><strong>Uložiť</strong></td>
+<td>Ušetrite náklady</td>
+</tr>
+<tr>
+<td>Výdavok</td>
+<td><strong>Kruh uzávierky</strong></td>
+<td>Odfotiť účtenku</td>
+</tr>
+<tr>
+<td>Výdavok</td>
+<td><strong>Galéria</strong></td>
+<td>Vyberte si obrázok účtenky z knižnice</td>
+</tr>
+<tr>
+<td>Výdavok</td>
+<td><strong>Opätovný záber</strong></td>
+<td>Vymažte aktuálnu fotografiu účtenky a nasnímajte znova</td>
+</tr>
+<tr>
+<td>Výdavky / Správa vozidiel</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Zväčšiť náhľad fotografie</td>
+</tr>
+<tr>
+<td>Dialógové okno orientačné body</td>
+<td><strong>Upraviť OCR</strong> ​​</td>
+<td>Opravte alebo pridajte orientačný text, ktorý motory vynechali</td>
+</tr>
+<tr>
+<td>Tabuľkový / Foto formuláre</td>
+<td><strong>🔍 Hľadať</strong></td>
+<td>Vyhľadajte na Disku Google hárok alebo priečinok (po prihlásení)</td>
+</tr>
+</tbody>
+</table>
+<p>Symboly meny v poliach ceny a <strong>G/L</strong> v poliach objemu sa dajú klepnúť: otvorte malú ponuku na zmenu meny alebo galónov vs litrov pre danú položku.</p>
+<hr />
+<h2 id="otvorte-menu"><a id="open-the-menu"></a>Otvorte menu</h2>
+<ol>
+<li>Klepnite na <strong>☰</strong> vľavo hore.</li>
+<li>Vyberte stránku.</li>
+</ol>
+<p><img alt="Navigačný vysúvací panel" src="../images/01-drawer.jpg" /></p>
+<p><strong>Hlavná zásuvka:</strong> Naplniť · Štart cesty · Správa vozidiel · Nové výdavky · <strong>Správy</strong> · Nastavenia · Synchronizácia · Pomocník · Informácie.</p>
+<p><strong>Zásuvka experimentu</strong> (Nastavenia → Zobraziť obrazovky experimentu): Experiment so zarovnaním · Experiment s pumpou · <strong>Import starých obrázkov</strong>.</p>
+<p><strong>Cez centrum správ (nie hlavná zásuvka):</strong> Zoznam výdavkov · História vypĺňania.</p>
+<hr />
+<h2 id="prve-nastavenie-sprava-vozidiel"><a id="first-time-setup-manage-vehicles"></a>Prvé nastavenie: Správa vozidiel</h2>
+<p>OCR a <strong>automatické priraďovanie vozidiel</strong> funguje najlepšie, keď zaregistrujete každé vozidlo pomocou <strong>referenčnej fotografie z palubnej dosky</strong>, spustíte <strong>Discovery</strong>, nastavíte orezanie počítadla kilometrov zo semena pádla a uložíte orientačné body pre danú pomlčku.</p>
+<h3 id="otvorit-spravu-vozidiel"><a id="open-manage-vehicles"></a>Otvoriť správu vozidiel</h3>
+<p>Menu → <strong>Správa vozidiel</strong>. Vyberte vozidlo (alebo <strong>Pridať nové vozidlo</strong>).</p>
+<p><img alt="Spravujte vozidlá pomocou referenčnej pomlčky, plodín a objavovania" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="pridajte-alebo-upravte-vozidlo"><a id="add-or-edit-a-vehicle"></a>Pridajte alebo upravte vozidlo</h3>
+<ol>
+<li>Otvorte rozbaľovaciu ponuku <strong>Vozidlo</strong> → vyberte vozidlo alebo <strong>Pridať nové vozidlo</strong>.</li>
+<li>Nasnímajte alebo vyberte jasnú <strong>referenčnú fotografiu pomlčky</strong> (úplný združený prístroj, dobre osvetlený, telefón je približne štvorcový). Použite <strong>Odfotiť</strong> alebo <strong>Galériu</strong>.</li>
+<li>Klepnite na <strong>Spustiť zisťovanie</strong> – detekcia pádla umiestni na fotografiu žlté <strong>semená</strong> (orientačné body používajú rovnaký <code>"ML Kit"</code> JSON ako predtým).</li>
+<li>Klepnite na <strong>Vybrať Odo</strong>, klepnite na semienko na číslice, upravte rukoväte a potom na <strong>Uložiť</strong>.</li>
+<li><strong>Upraviť Odo</strong> upraví pole, ktoré už existuje. <strong>Clear Odo</strong> ho odstráni a na tlačidle sa zobrazí nápis <strong>Select Odo</strong>.</li>
+<li>Skontrolujte pomocou <strong>Zobraziť orientačné body</strong>. Pomocou <strong>Upraviť OCR</strong> ​​opravte nesprávne prečítané položky alebo <strong>pridajte</strong> text, ktorý ste vynechali.</li>
+<li>Vyplňte <strong>Názov vozidla</strong> (povinné) plus značku/model/rok/štítok, ako chcete.</li>
+<li>Klepnite na <strong>Vytvoriť vozidlo</strong> alebo <strong>Uložiť zmeny</strong> (vyžaduje meno + referenčnú fotografiu pre nové vozidlo).</li>
+</ol>
+<p><img alt="Pridať nové polia formulára vozidla" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="orientacne-body-opravte-to-co-discovery-zmeskal"><a id="landmarks-fix-what-discovery-missed"></a> Orientačné body: opravte to, čo Discovery zmeškal</h3>
+<p>Po <strong>Zobraziť orientačné body</strong> prejdite zoznamom a opravte hodnoty. Motorom niekedy chýbajú malé číslice (napríklad hodiny <strong>60</strong> vpravo dole na klastri). Použite <strong>Upraviť OCR</strong> ​​na ich pridanie alebo opravu, aby identita vozidla zostala spoľahlivá.</p>
+<p><img alt="Dialógové okno Orientačné body – kontrola a úprava OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="pisanie-bez-dokonalej-fotografie"><a id="typing-without-a-perfect-photo"></a>Písanie bez dokonalej fotografie</h3>
+<p>Aplikáciu môžete naďalej používať výberom vozidla a <strong>zadaním</strong> počítadla kilometrov, objemu a ceny na Fill – OCR je voliteľné pre každé pole. Import galérie funguje pre referenčnú fotografiu, keď nechcete snímať v aplikácii.</p>
+<p><strong>Tip:</strong> Po synchronizácii tabuľky sú definície vozidiel (plodiny, orientačné body) uložené v lokálnej databáze – na ich použitie nemusíte znova otvárať Spravovať vozidlá na vyplnenie.</p>
+<hr />
+<h2 id="zalohy-a-synchronizacia-viacerych-zariadeni"><a id="backups-and-multi-device-sync"></a>Zálohy a synchronizácia viacerých zariadení</h2>
+<p>Aplikácia je vytvorená tak, aby <strong>niekoľko telefónov alebo tabletov mohlo zdieľať rovnaké údaje o vozovom parku</strong>, a tak si môžete ponechať <strong>kópiu svojich údajov a fotografií mimo zariadenia</strong>. To sa deje s cieľmi, ktoré <strong>vy</strong> konfigurujete pod <strong>vašimi</strong> účtami alebo <strong>vašimi</strong> servermi s vlastným hosťovaním – nie firemným „cloudom výdavkov na vozidlá“, ktorý môžu vidieť iní ľudia.</p>
+<h3 id="co-kde-bezi"><a id="what-runs-where"></a>Čo kde beží</h3>
+<table>
+<thead>
+<tr>
+<th>Druh</th>
+<th>Čo ukladá</th>
+<th>Typické použitie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tabuľková / tabuľková synchronizácia</strong></td>
+<td>Vozidlá, palivové nádrže, výdavky (riadky a záložky)</td>
+<td>Zlúčenie viacerých zariadení + štruktúrované zálohovanie</td>
+</tr>
+<tr>
+<td><strong>Záloha fotografií</strong></td>
+<td>Binárne obrázky (pomlčka/čerpadlo/účtenka/referenčné fotografie)</td>
+<td>Zálohovanie fotografií + obnovenie chýbajúcich súborov</td>
+</tr>
+</tbody>
+</table>
+<p>Môžete nakonfigurovať <strong>viaceré miesta určenia</strong> každého druhu (soft cap na typ). Manuálne <strong>Synchronizovať teraz</strong> a pracovníci <strong>na pozadí</strong> spúšťajú povolené.</p>
+<h3 id="najskor-offline"><a id="offline-first"></a>Najskôr offline</h3>
+<ul>
+<li><strong>Nie je potrebná žiadna sieť</strong> na pridanie výdaja, výdaja alebo účtenky. Všetko sa uloží <strong>najprv lokálne</strong>.</li>
+<li>Keď je dostupná sieť, synchronizácia a zálohovanie fotografií sa spustí ako <strong>úlohy na pozadí</strong> (podľa nastaveného plánu a keď klepnete na <strong>Synchronizovať teraz</strong>). Zlyhania sa zobrazia ako červený text pod riadkami Nastavenia a <strong>!</strong> v záhlaví aplikácie.</li>
+</ul>
+<h3 id="iba-vase-ucty"><a id="your-accounts-only"></a>Iba vaše účty</h3>
+<p>Prihlasovacie údaje a tokeny zostanú v zariadení pre poskytovateľov, ktorých si vyberiete (Google, Microsoft, kľúče S3, vlastné adresy URL atď.). Ciele sú pod <strong>úplnou kontrolou používateľa</strong> — váš účet Google, váš OneDrive, váš bucket MinIO, váš hostiteľ EtherCalc atď. Nič sa nezdieľa s ostatnými používateľmi nákladov na vozidlá prostredníctvom zdieľaného backendu.</p>
+<h3 id="podporovane-ciele-udaje-tabulkovytabulkovy"><a id="supported-targets--data-spreadsheet--tabular"></a>Podporované ciele — údaje (tabuľkový/tabuľkový)</h3>
+<p>Konfigurované v <strong>Menu → Synchronizácia → Synchronizácia hárka</strong> (dostupné aj z riadkov súhrnu nastavení). Prvotriedne možnosti výberu:</p>
+<table>
+<thead>
+<tr>
+<th>Cieľ</th>
+<th>Poznámky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tabuľky Google</strong></td>
+<td>Bežné predvolené nastavenie; karty pre vozidlá, výdavky a palivo pre vozidlo</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Pracovný zošit Microsoft cez väzbu v štýle Graph / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Samoobslužné miestnosti na spoluprácu s tabuľkami</td>
+</tr>
+<tr>
+<td><strong>Iné →</strong> implementované backendy</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Odložené / zatiaľ bez hlavy (uvedené v časti Iné, ale nie úplne implementované): OnlyOffice, Collabora. Pozri tiež <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">index vlastného hostiteľa</a>.</p>
+<p>CSV <strong>export/import</strong> (ZIP s rovnakým rozložením kariet) je dostupný v Nastaveniach ako prenosná záloha, nezávislá od živej synchronizácie.</p>
+<h3 id="podporovane-ciele-fotografie-zaloha-obrazkov"><a id="supported-targets--photos-image-backup"></a>Podporované ciele — fotografie (záloha obrázkov)</h3>
+<p>Konfigurované v <strong>Menu → Synchronizácia → Zálohovanie fotografií</strong> (tiež z riadkov súhrnu nastavení):</p>
+<table>
+<thead>
+<tr>
+<th>Cieľ</th>
+<th>Poznámky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disk Google</strong></td>
+<td>Priečinok, ktorý si vyberiete (prehliadať alebo prilepiť URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Účet Microsoft + predpona cesty</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO a ďalšie koncové body kompatibilné s S3</td>
+</tr>
+<tr>
+<td><strong>Iné</strong></td>
+<td>úložisko zálohované rclone (napr. WebDAV, SFTP a ďalšie spravované diaľkové ovládače dostupné vo výbere v aplikácii)</td>
+</tr>
+</tbody>
+</table>
+<p>Nastaviť cheatsheets pre self-hosted fotografie a tabuľkové ciele: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="spravanie-viacerych-zariadeni-kratke"><a id="multi-device-behavior-short"></a>Správanie viacerých zariadení (krátke)</h3>
+<ul>
+<li>Riadky sa zlúčia podľa <strong>ID synchronizácie</strong> s <strong>výhrami posledného zápisu</strong> na <strong>Aktualizovaných</strong> časových pečiatkach.</li>
+<li>Vymazania sú mäkké; novšia úprava na inom zariadení môže obnoviť riadok.<br />
+– Zadaním <strong>rovnakej výplne dvakrát</strong> na dvoch zariadeniach sa vytvoria <strong>dva riadky</strong> — keď si to všimnete, odstráňte navyše.</li>
+<li>Ďalšie podrobnosti: <a href="#sync-behavior-notes">Synchronizovať poznámky o správaní</a> a <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="priklad-pridajte-tabulky-google-udaje"><a id="example-add-google-sheets-data"></a>Príklad: pridajte Tabuľky Google (údaje)</h3>
+<ol>
+<li><strong>Menu → Synchronizácia → Synchronizácia hárka</strong> (alebo Nastavenia → Synchronizácia hárka).</li>
+</ol>
+<p><img alt="Zoznam synchronizácie tabuľky" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Klepnite na <strong>Pridať cieľ tabuľky</strong>.</li>
+</ol>
+<p><img alt="Výber poskytovateľa" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Vyberte <strong>Tabuľky Google</strong>.</li>
+</ol>
+<p><img alt="Formulár Tabuliek Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prihláste sa pomocou Google</strong> raz – toto prihlásenie vám tiež umožní prehliadať. Zobrazovaný názov → prilepte <strong>Webovú adresu hárka</strong> (stále platná) alebo <strong>🔍</strong> prehliadajte. Prehliadať sa otvorí na <strong>Všetky a zdieľané</strong>, takže si môžete vybrať existujúcu tabuľku, ktorú vlastníte alebo ktorú s vami zdieľame. Potom možnosti plánovania → povoliť → uložiť.</li>
+<li><strong>Synchronizujte teraz</strong> raz na vytvorenie/aktualizáciu kariet: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="priklad-pridat-disk-google-fotografie"><a id="example-add-google-drive-photos"></a>Príklad: pridať Disk Google (fotografie)</h3>
+<ol>
+<li><strong>Menu → Synchronizácia → Zálohovanie fotografií</strong> (alebo Nastavenia → Zálohovanie fotografií).</li>
+</ol>
+<p><img alt="Zoznam zálohovania fotografií" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Klepnite na <strong>Pridať cieľ fotografie</strong>.</li>
+</ol>
+<p><img alt="Výber poskytovateľa fotografií" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Vyberte <strong>Disk Google</strong>.</li>
+</ol>
+<p><img alt="Formulár Disku Google" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Prihlásiť sa pomocou Google (Disk)</strong> → voliteľná adresa URL priečinka/prehliadať → povoliť → uložiť → <strong>Synchronizovať teraz</strong>.</li>
+</ol>
+<p>Manuálna <strong>Synchronizácia teraz</strong> pre fotografie je úplná; zálohovanie na pozadí zvyčajne spracováva <strong>len čakajúce</strong> nahrávania podľa plánu.</p>
+<h3 id="synchronizovat-poznamky-k-spravaniu"><a id="sync-behavior-notes"></a>Synchronizovať poznámky k správaniu</h3>
+<p>– Po inovácii aplikácie sa môže krátko zobraziť <strong>„Aktualizácia databázy po aktualizácii...“</strong> (záloha miestneho synchronizačného ID).<br />
+- Ak sa synchronizácia preruší, ďalšia <strong>úspešná</strong> synchronizácia sa znova spojí a opraví vzdialené karty.<br />
+- Zlyhania: červený súhrn na kartách synchronizácie + <strong>!</strong> na paneli aplikácií.</p>
+<hr />
+<h2 id="doplnit-palivo"><a id="fill-up-fuel"></a>Doplniť (palivo)</h2>
+<p>Toto je <strong>domovská obrazovka</strong>, keď otvoríte aplikáciu.</p>
+<h3 id="vyber-vozidla-zvycajne-automaticky"><a id="vehicle-selection-usually-automatic"></a>Výber vozidla (zvyčajne automatický)</h3>
+<p><strong>nemusíte</strong> si najprv vybrať vozidlo. Keď majú vozidlá <strong>orientačné body</strong> nastavené v Manage Vehicles, Fill <strong>automaticky rozpozná, ktoré vozidlo</strong> z obrazu prístrojovej dosky po zachytení počítadla kilometrov. Stále môžete otvoriť rozbaľovaciu ponuku <strong>Vozidlo</strong> a v prípade potreby ju prepísať.</p>
+<h3 id="namierte-na-pocitadlo-kilometrov"><a id="aim-at-the-odometer"></a>Namierte na počítadlo kilometrov</h3>
+<p>Zostaňte v režime počítadla kilometrov a orámujte klaster. Pokyn: <em>Namierte na počítadlo kilometrov. Snímajte klepnutím na spúšť.</em></p>
+<p><img alt="Vyplniť — kamera v priamom prenose na počítadle kilometrov (v ukážke ukážkový obrázok pomlčky)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="po-uzavierke-pocitadla-kilometrov"><a id="after-the-odometer-shutter"></a>Po uzávierke počítadla kilometrov</h3>
+<p>OCR vyplní <strong>Odo</strong> a pokúsi sa priradiť vozidlo k orientačným bodom (v prípade potreby skontrolujte obe). Hlavné tlačidlo sa zmení na <strong>Opakovať</strong> na opätovné nasnímanie. Inštrukcia sumarizuje čítanie.</p>
+<p><img alt="Vyplniť — výsledok OCR počítadla kilometrov" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="rezim-pumpy-cena-a-objem"><a id="pump-mode-cost-and-volume"></a>Režim pumpy (cena a objem)</h3>
+<ol>
+<li>Klepnutím na <strong>↕</strong> prepnete do režimu pumpy: <em>Zamerajte na displej pumpy (cena/objem). Klepnite na uzávierku.</em></li>
+<li>Zaznamenajte súčty čerpadla. Vyplňte polia nákladov a objemu; použite <strong>↔</strong>, ak sú vymenené.</li>
+<li>V prípade potreby klepnite na menu alebo <strong>G/L</strong> a potom na <strong>Uložiť</strong> (disk). Prázdne polia tvoria <strong>čiastočnú výplň</strong> (stále povolené).</li>
+</ol>
+<p><img alt="Vyplniť — náhľad pumpy / súčty (príklad obrázku pumpy v náhľade)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Zostanete na Vyplniť na ďalšiu zastávku (polia sa po uložení vymažú). Pracujte plne <strong>offline</strong>; synchronizácia sa po nakonfigurovaní spustí neskôr na pozadí.</p>
+<h3 id="manualne-zadanie-ziadna-kamera-zle-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuálne zadanie (žiadna kamera / zlé OCR)</h3>
+<ol>
+<li>Klepnite na <strong>Odo</strong>, <strong>cena</strong> alebo <strong>objem</strong> a zadajte hodnoty (na výšku sa používa systémová klávesnica, na šírku sa používa klávesnica na obrazovke).</li>
+<li>Ak automatická detekcia neprebehla, vyberte alebo potvrďte <strong>Vehicle</strong>.</li>
+<li>Uložte ako vyššie.</li>
+</ol>
+<h3 id="rezimy-a-okraje"><a id="modes-and-borders"></a>Režimy a okraje</h3>
+<ul>
+<li><strong>Zelený okraj</strong> okolo vozidla+odo → zachytávanie/úprava počítadla kilometrov.</li>
+<li><strong>Zelený okraj</strong> okolo cena+objem → režim pumpy.</li>
+<li><strong>Uložiť</strong> zostane deaktivované, kým nie je vybraté vozidlo a aspoň jeden z parametrov odo/cena/objem nemá údaje a OCR stále nie je spustené.</li>
+</ul>
+<p>Tip na obrazovke (pod riadkom s pokynmi): <em>Uzávierka = snímanie · Disk = uloženie · ↕ = režim odo/pumpa · ↔ = výmenná cena/objem.</em></p>
+<hr />
+<h2 id="vydavky"><a id="expenses"></a>Výdavky</h2>
+<h3 id="novy-vydavok"><a id="new-expense"></a>Nový výdavok</h3>
+<p>Menu → <strong>Nové náklady</strong>.</p>
+<p><img alt="Nový výdajový formulár a ovládacie prvky fotoaparátu (príklad obrazu pomlčky v páse fotoaparátu, keď je prázdny)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Uložiť</strong> (disk), <strong>závierka</strong> (fotka účtenky) alebo <strong>galéria</strong> (vybrať obrázok).</li>
+<li>Vyplňte <strong>Dátum</strong>, <strong>Vozidlo</strong>, <strong>Predajcu</strong>, <strong>Popis</strong>, <strong>Sumu</strong> (symbol meny možno klepnúť), <strong>Kategóriu</strong>, voliteľné <strong>Počítadlo kilometrov</strong>.</li>
+<li>Viacstranové potvrdenky: zachytávajte ďalšie strany, ak používateľské rozhranie ponúka stránkovanie (strana 0 je primárna potvrdenka).</li>
+<li><strong>Uložiť</strong> na uloženie (najskôr lokálne; zálohovanie fotografií a synchronizácia tabuliek prebieha na pozadí, keď je nakonfigurovaná).</li>
+</ol>
+<h3 id="zoznam-vydavkov"><a id="expense-list"></a>Zoznam výdavkov</h3>
+<p>Menu → <strong>Správy</strong> → <strong>Zoznam výdavkov</strong> — prehliadať minulé výdavky, ktoré nesúvisia s palivom; otvorte položku na úpravu.</p>
+<p><img alt="Zoznam výdavkov" src="../images/05-expense-list.jpg" /></p>
+<h3 id="upravit-vydavky"><a id="edit-expense"></a>Upraviť výdavky</h3>
+<p>Otvorte riadok zo zoznamu. Správny predajca, množstvo, kategória, vozidlo a popis. Ak je účtenka iba v zálohe fotografie (žiadny čitateľný lokálny súbor), pri zobrazení použite možnosť <strong>Načítať obrázok z archívu</strong> (funguje v rámci nakonfigurovaných cieľových umiestnení fotografií).</p>
+<p><img alt="Upraviť náklady" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="zacat-cestu"><a id="start-trip"></a>Začať cestu</h2>
+<p>Menu → <strong>Začiatok cesty</strong> (po Vyplniť zásuvku). Zaznamenajte alebo zadajte počítadlo kilometrov, vyberte typ cesty a uložte pomocou ikony <strong>disk</strong>. <strong>Stop</strong> je skratka pre Osobné teraz v zadržanej polohe GPS. Na pripomenutia ovládania použite <strong>ⓘ</strong>.</p>
+<p><img alt="Začiatok cesty" src="../images/start-trip.jpg" /></p>
+<p>Začiatky jazdy sú uložené ako riadky paliva s <strong>Typom jazdy</strong> (nie normálne náplne). Zobrazujú sa v časti <strong>Správy → míle cesty</strong>, nie v časti História paliva.</p>
+<hr />
+<h2 id="spravy"><a id="reports"></a>Správy</h2>
+<p>Menu → <strong>Správy</strong> otvorí produktové centrum (celkový súhrn + katalógové karty). Toto je jediný povrch prehľadov produktov – neexistuje žiadna samostatná položka zásuvky „Správy a grafy“.</p>
+<p><img alt="Centrum prehľadov" src="../images/06-reports.jpg" /></p>
+<p>Otvorte kartu pre režim vozidla (<strong>Všetky / Každé / Jedno</strong>), filtre období, grafy a zdieľanie (<strong>TEXT / CSV / PDF</strong>). Horný panel na podriadených údajoch: <strong>☰ + ←</strong> (a <strong>ⓘ</strong> pri registrácii).</p>
+<h3 id="prehlady-zalozene-na-case"><a id="time-based-reports"></a>Prehľady založené na čase</h3>
+<p>Hlavná karta mapy. Voliteľné metriky (mpg, objem/vzdialenosť, napr. G/mi, jednotková cena, napr. $/G, cena/vzdialenosť, mesačné $, míle cesty, % cesty podľa typu) s <strong>Smooth</strong> zásobníkmi a <strong>nezávislou stupnicou Y</strong> (ekonomika vľavo; rodiny peňazí a výletov vpravo).</p>
+<p><img alt="Časové prehľady" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Prehľady založené na čase – posúvané metriky" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Podrobnosti o ekonomickej matematike: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="historia-vyplnovania-verzus-historia-paliva"><a id="fill-history-vs-fuel-history"></a>História vyplňovania verzus história paliva</h3>
+<ul>
+<li><strong>Správy → História vypĺňania</strong> — chronologické vyplnenie filtrov prehľadov (<strong>len výplne</strong>; žiadna cesta nezačína).</li>
+</ul>
+<p><img alt="Vyplňte správu o histórii" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>História paliva</strong> (ak je prítomná v navigácii vašej zostavy) – inventár naplnenia podľa vozidla sa tiež len vyplní; klepnite na riadok, ktorý chcete upraviť.</li>
+</ul>
+<h3 id="typ-mile"><a id="trip-miles"></a>Typ míle</h3>
+<p><strong>Správy → Míle cesty</strong> — míle podľa typu, mapy a chronologický <strong>zoznam začiatku cesty / segmentov</strong>. Klepnutím na skutočný začiatok otvoríte <strong>Upraviť výplň</strong> pre daný riadok.</p>
+<p><img alt="Trip miles" src="../images/trip-miles.jpg" /></p>
+<h3 id="upravit-vypln"><a id="edit-fill"></a>Upraviť výplň</h3>
+<p>Otvorte výplň z Histórie výplní, História paliva alebo Cestovné míle. Rozloženie: vozidlo a počítadlo kilometrov, <strong>mena pred nákladmi</strong>, objem, poznámky. Typ cesty sa zobrazí iba vtedy, keď je riadok začiatok cesty. Miesto má súhrn plus <strong>Podrobnosti o polohe</strong>. Chýba miestna fotografia s cloudovou identitou: <strong>Načítať obrázok z archívu</strong>.</p>
+<p><img alt="Upraviť výplň — Načítať z archívu, keď chýba miestna fotografia" src="../images/fuel-edit.jpg" /></p>
+<p>Ďalšie katalógové karty obsahujú výdavky podľa kategórie, súhrn vozidla a zoznam výdavkov.</p>
+<p>Money používa menu každého riadka, keď je nastavená. Súčty v zmiešaných menách zobrazujú <strong>medzisúčty za jednotlivé meny</strong> (bez tichého FX konverzie).</p>
+<hr />
+<h2 id="synchronizuje-sa"><a id="syncing"></a>Synchronizuje sa</h2>
+<p>Menu → <strong>Syncing</strong> je centrum pre tabuľky a fotografie (nielen v Nastaveniach).</p>
+<p><img alt="Rozbočovač synchronizácie" src="../images/syncing-hub.jpg" /></p>
+<p>– Karty pre <strong>Synchronizáciu tabuľky</strong> a <strong>Zálohovanie fotografií</strong> s krátkym stavom, <strong>Synchronizácia</strong> pre tento druh a <strong>›</strong> do zoznamu cieľov.<br />
+- Otvorte cieľ pre <strong>Testovať pripojenie</strong> a <strong>Synchronizovať teraz (tento cieľ)</strong> / všetko je nakonfigurované.<br />
+- Zlyhanie <strong>Podrobnosti</strong> a červené <strong>!</strong> v záhlaví tu pristanú.<br />
+– Podrobné nastavenie Tabuliek Google a Disku: [Zálohy a synchronizácia viacerých zariadení] (#backups-and-multi-device-sync).</p>
+<hr />
+<h2 id="nastavenia-miestne-preferencie"><a id="settings-local-preferences"></a>Nastavenia (miestne preferencie)</h2>
+<p>Menu → <strong>Nastavenia</strong>.</p>
+<p><img alt="Nastavenia" src="../images/07-settings.jpg" /></p>
+<p><img alt="Viac nastavení (posunuté)" src="../images/07b-settings-more.jpg" /></p>
+<p>Pre ciele uprednostnite <strong>Menu → Synchronizácia</strong>. Nastavenia môžu stále zobrazovať súhrnné riadky, ktoré otvárajú rovnaké zoznamy.</p>
+<h3 id="miestne-preferencie-bezne"><a id="local-preferences-common"></a>Miestne preferencie (bežné)</h3>
+<ul>
+<li><strong>Uložiť fotografie príjmu paliva</strong> / <strong>Uložiť fotografie výdavkov lokálne</strong> — uchovávajte obrázky v zariadení (môže požiadať o povolenie Fotografie).</li>
+<li><strong>Prehrať zvuk uzávierky</strong></li>
+<li><strong>Mena</strong> / <strong>Jednotka objemu</strong> – predvolené nastavenia aplikácie (systémové alebo explicitné). Zmena jednotky objemu s existujúcimi údajmi o palive môže ponúknuť dialógové okno konverzie.</li>
+<li><strong>Tmavý režim</strong></li>
+<li><strong>Tipy na nastavenie</strong> – znova otvorte návody na prvé spustenie vozidla / synchronizáciu.</li>
+<li><strong>Výplň ladenia</strong> / <strong>Zobrazenie obrazoviek experimentu (dev)</strong> – pokročilé; nechajte na každodenné použitie. Experimentálne obrazovky tu nie sú zdokumentované.</li>
+</ul>
+<p>CSV <strong>export/import</strong> (karty PSČ vozidiel / Výdavky / Palivo) je k dispozícii v Nastaveniach, ak ich ponúka aktuálna zostava.</p>
+<hr />
+<h2 id="pomoc-a-informacie"><a id="help--about"></a>Pomoc a informácie</h2>
+<p><img alt="Pomoc" src="../images/14-help.jpg" /></p>
+<p><img alt="O" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Pomocník</strong> — rýchly štart na zariadení, návody na nastavenie, odkaz na túto príručku, index nastavenia vlastného hostiteľa.</li>
+<li>**O ** — verzia, licencie, GitHub, táto príručka (pribalená offline + online HTML po zverejnení).</li>
+</ul>
+<hr />
+<h2 id="suvisiace-dokumenty"><a id="related-docs"></a>Súvisiace dokumenty</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — krátky každodenný sprievodca</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">vlastný hostiteľ/INDEX.md</a> — vlastné nastavenie fotografie/tabuľky</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — zlúčenie, obnovenie, duplikáty<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — podrobnosti ekonomických metrík</li>
+</ul>
+</body>
+</html>

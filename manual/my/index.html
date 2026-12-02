@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ယာဉ်အသုံးစရိတ်များ အလိုအလျောက် — အသုံးပြုသူလက်စွဲ</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a> ယာဉ်အသုံးစရိတ်များ အလိုအလျောက် — အသုံးပြုသူလက်စွဲ</h1>
+<blockquote>
+<p><strong>ရင်းမြစ်ကို တည်းဖြတ်ပါ (Markdown)။</strong> ဘရောက်ဆာများနှင့် အက်ပ်အတွင်းစာဖတ်သူသည် <strong>ပြန်ဆိုထားသော HTML</strong> ကို ဖွင့်ပါ-<br />
+- ဝဘ်- <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> ဖြင့် ပြန်ထုတ်သည်)<br />
+- အက်ပ်- အကူအညီ / အကြောင်း → လက်စွဲအပြည့်အစုံ ( HTML + ဖန်သားပြင်ဓာတ်ပုံများ ထုပ်ပိုးထားသည်)</p>
+<p>အသုံးပြုသူများအား ကုန်ကြမ်း <code>.md</code> URL များထံ မညွှန်ပါနှင့် — ဘရောက်ဆာများသည် ရိုးရိုးစာသားကိုသာ ပြသသည်။</p>
+</blockquote>
+<p><strong>သင်၏</strong> cloud အကောင့်များအောက်တွင် ရွေးချယ်နိုင်သော စက်ပေါင်းများစွာကို ထပ်တူပြုခြင်းနှင့် အရန်သိမ်းဆည်းခြင်းတို့ဖြင့် လောင်စာဆီဖြည့်ခြင်းနှင့် ယာဉ်ကုန်ကျစရိတ်များအတွက် ကင်မရာ-ပထမခြေရာခံခြင်း။</p>
+<p>ဒါက <strong>လက်စွဲစာအုပ်အပြည့်အစုံ</strong> (မျက်နှာပြင်ပုံများ + အဆင့်တိုင်း)။ ဖုန်းတွင်၊ <strong>Menu → Help</strong> သည် ပိုမိုတိုတောင်းသော စတင်ခြင်းလမ်းညွှန်တစ်ခုဖြစ်သည်။</p>
+<p><strong>ဤနေရာတွင် အကျုံးမဝင်ပါ-</strong> ပုံဟောင်းများ၊ ချိန်ညှိမှုစမ်းသပ်မှုနှင့် Pump စမ်းသပ်မှု (ဆော့ဖ်ဝဲရေးသားသူ/အဆင့်မြင့်ကိရိယာများ) တင်သွင်းပါ။</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a> မာတိကာ</h2>
+<p>၁။ <a href="#what-you-need">သင်လိုအပ်သောအရာ</a><br />
+2. <a href="#icons-at-a-glance">တစ်ချက်ကြည့်လိုက်လျှင် သင်္ကေတများ</a><br />
+၃။ <a href="#open-the-menu">မီနူးကိုဖွင့်ပါ</a><br />
+4. <a href="#first-time-setup-manage-vehicles">ပထမအကြိမ် စနစ်ထည့်သွင်းခြင်း- ယာဉ်များကို စီမံခန့်ခွဲခြင်း</a><br />
+5. <a href="#backups-and-multi-device-sync">အရန်သိမ်းဆည်းမှုများနှင့် စက်ပစ္စည်းပေါင်းများစွာ ထပ်တူပြုခြင်း</a><br />
+6. <a href="#fill-up-fuel">(ဆီဖြည့်)</a><br />
+7. <a href="#start-trip">ခရီးစတင်</a><br />
+၈။ <a href="#expenses">ကုန်ကျစရိတ်</a><br />
+၉။ <a href="#reports">အစီရင်ခံစာများ</a><br />
+10. <a href="#settings-local-preferences">ဆက်တင်များ (ဒေသဆိုင်ရာ ဦးစားပေးများ)</a><br />
+11. <a href="#syncing">ထပ်တူပြုခြင်း</a><br />
+12. <a href="#help--about">အကူအညီ &amp; အကြောင်း</a><br />
+13. <a href="#related-docs">ဆက်စပ်စာရွက်စာတမ်းများ</a></p>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a> ဘာလိုလဲ။</h2>
+<ul>
+<li>Android ဖုန်း သို့မဟုတ် တက်ဘလက်။</li>
+<li>အကောင်းဆုံး OCR အတွက်- သင်၏ <strong>ဒက်ရှ်ဘုတ် odometer</strong> နှင့် <strong>pump စုစုပေါင်း</strong> (သို့မဟုတ် နံပါတ်များကို လက်ဖြင့်ရိုက်ပါ)။</li>
+<li>ရွေးချယ်နိုင်သည်- စာရင်းဇယားဒေတာနှင့်/သို့မဟုတ် ဓာတ်ပုံအရန်ကူးရန်အတွက် <strong>သင်ထိန်းချုပ်ထားသော အကောင့်များ</strong> (<a href="#backups-and-multi-device-sync">အရန်သိမ်းဆည်းမှုများနှင့် စက်ပေါင်းများစွာ ထပ်တူပြုခြင်းကို ကြည့်ပါ</a>)။</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a> အိုင်ကွန်များကို တစ်ချက်ကြည့်လိုက်ပါ။</h2>
+<p>၎င်းတို့သည် ပင်မစခရင်များပေါ်တွင် ပေါ်လာသည်။ သူတို့ကို သိထားခြင်းဖြင့် အမဲလိုက်ခြင်းကို များစွာ သက်သာစေပါသည်။</p>
+<table>
+<thead>
+<tr>
+<th>ဘယ်မှာလဲ</th>
+<th>အိုင်ကွန် / ထိန်းချုပ်</th>
+<th>ဘာလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ထိပ်တန်းဘား</td>
+<td><strong>☰ Menu</strong> (ဟမ်ဘာဂါ)</td>
+<td>လမ်းညွှန်အံဆွဲ</td>
+</tr>
+<tr>
+<td>ထိပ်တန်းဘား</td>
+<td><strong>ⓘ</strong> (စာမျက်နှာအကူအညီ)</td>
+<td><strong>လက်ရှိ</strong> စာမျက်နှာအတွက် အကူအညီ အတိုချုံး (ရရှိနိုင်သည့်အခါ မီနူး၏ဘေးတွင်)</td>
+</tr>
+<tr>
+<td>ထိပ်တန်းဘား</td>
+<td><strong><code>?N</code></strong> (ဝါ)</td>
+<td>ဆိုင်းငံ့ထားသော တင်သွင်းမှုပြန်လည်သုံးသပ်ခြင်းမေးခွန်းများ — တင်သွင်းမှုပြန်လည်သုံးသပ်ခြင်း</td>
+</tr>
+<tr>
+<td>ထိပ်တန်းဘား</td>
+<td><strong>!</strong> (အနီရောင်)</td>
+<td>စာရင်းဇယား သို့မဟုတ် ဓာတ်ပုံဦးတည်ရာသည် မကြာသေးမီက မအောင်မြင်ခဲ့ပါ — ပြင်ဆင်ရန် <strong>စင့်ခ်လုပ်ခြင်း</strong> ကိုဖွင့်ပါ။</td>
+</tr>
+<tr>
+<td>ထိပ်တန်းဘား</td>
+<td><strong>☰ +←</strong></td>
+<td>ကလေးများကို အစီရင်ခံခြင်းနှင့် ကုန်ကျစရိတ်များစာရင်း <strong>menu နှင့် back</strong> ကို အတူတကွပြသပါ။ အစီရင်ခံစာများဗဟိုသည် မီနူးသာ</td>
+</tr>
+<tr>
+<td>ဆက်တင်များ/လောင်စာဆီ တည်းဖြတ်ခြင်း</td>
+<td><strong>←</strong></td>
+<td>နောက်သို့ (ဆက်တင်များ စာရင်းဇယား/ဓာတ်ပုံ နှင့် လောင်စာဆီ တည်းဖြတ်မှု)</td>
+</tr>
+<tr>
+<td>ဖြည့်</td>
+<td><strong>အဖြူရောင် စက်ဝိုင်း</strong> (ရှပ်တာ)</td>
+<td>OCR</td>
+</tr>
+<tr>
+<td>ဖြည့်</td>
+<td><strong>Disk/Save</strong></td>
+<td>ဖြည့်သွင်းမှုကို သိမ်းဆည်းပါ (ယာဉ်တစ်စီးနှင့် odo / ပမာဏ / ကုန်ကျစရိတ် အနည်းဆုံးတစ်ခု လိုအပ်သည်)</td>
+</tr>
+<tr>
+<td>ဖြည့်</td>
+<td><strong>↕ မြှားများ</strong> (မုဒ်ပြောင်း)</td>
+<td><strong>odometer မုဒ်</strong> နှင့် <strong>ပန့် (ကုန်ကျစရိတ်/ထုထည်) မုဒ်ကို ပြောင်းရန်</strong>။ အစိမ်းရောင်နယ်စပ်သည် တက်ကြွသော နယ်ပယ်အုပ်စု</td>
+</tr>
+<tr>
+<td>ဖြည့်</td>
+<td><strong>↔ မြှားများ</strong> (ကုန်ကျစရိတ်နှင့် ပမာဏကြား)</td>
+<td>OCR နယ်ပယ်တွင် မှားယွင်းထည့်သွင်းပါက ကုန်ကျစရိတ်နှင့် ပမာဏကို လဲလှယ်ပါ။</td>
+</tr>
+<tr>
+<td>ဖြည့်</td>
+<td>** Zoom 1x / …**</td>
+<td>မှန်ဘီလူးကို ပံ့ပိုးပေးသောအခါ ကင်မရာချုံ့ချဲ့မှုအချိုးများ</td>
+</tr>
+<tr>
+<td>ဖြည့်စွက် (after capture)</td>
+<td>ပင်မခလုတ်</td>
+<td>တွင် <strong>ပြန်လည်စတင်ရန်</strong> အစမ်းကြည့်ရှုခြင်းကို ဖျက်သိမ်းပြီး တိုက်ရိုက်ကင်မရာ</td>
+</tr>
+<tr>
+<td>ဖြည့်စွက်ခြင်း (လုပ်ဆောင်နေစဉ်)</td>
+<td>ပင်မခလုတ်</td>
+<td>X** လုပ်ဆောင်ဆဲ ရိုက်ကူးမှု/ OCR</td>
+</tr>
+<tr>
+<td>အသုံးစရိတ်</td>
+<td><strong>Save</strong></td>
+<td>ကုန်ကျစရိတ်ကို ချွေတာ</td>
+</tr>
+<tr>
+<td>အသုံးစရိတ်</td>
+<td><strong>ရှပ်တာအဝိုင်း</strong></td>
+<td>ပြေစာ ဓာတ်ပုံ</td>
+</tr>
+<tr>
+<td>အသုံးစရိတ်</td>
+<td><strong>ပြခန်း</strong></td>
+<td>စာကြည့်တိုက်မှ ပြေစာပုံတစ်ပုံကို ရွေးပါ။</td>
+</tr>
+<tr>
+<td>အသုံးစရိတ်</td>
+<td><strong>ပြန်ယူ</strong></td>
+<td>လက်ရှိလက်ခံရရှိထားသော ဓာတ်ပုံကို ရှင်းထုတ်ပြီး ထပ်မံရိုက်ကူးပါ။</td>
+</tr>
+<tr>
+<td>ကုန်ကျစရိတ်/ယာဉ်များကို စီမံခန့်ခွဲခြင်း</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>ဓာတ်ပုံအစမ်းကြည့်ရှုခြင်း</td>
+</tr>
+<tr>
+<td>အထင်ကရ ဒိုင်ယာလော့ခ်</td>
+<td>** OCR ** တည်းဖြတ်</td>
+<td>အင်ဂျင်လွတ်သွားသည်</td>
+</tr>
+<tr>
+<td>စာရင်းဇယား/ဓာတ်ပုံပုံစံများ</td>
+<td><strong>🔍 ရှာဖွေရန်</strong></td>
+<td>စာရွက် သို့မဟုတ် ဖိုင်တွဲအတွက် Google Drive ကို ရှာဖွေပါ (အကောင့်ဝင်ပြီးနောက်)</td>
+</tr>
+</tbody>
+</table>
+<p>ကုန်ကျစရိတ်အကွက်များရှိ ငွေကြေးသင်္ကေတများနှင့် အသံအတိုးအကျယ်အကွက်များပေါ်ရှိ <strong>G/L</strong> တို့ကို နှိပ်၍ရနိုင်သည်- ထိုထည့်သွင်းမှုအတွက် ငွေကြေး သို့မဟုတ် ဂါလံနှင့် လီတာများကို ပြောင်းလဲရန် မီနူးငယ်တစ်ခုကို ဖွင့်ပါ။</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a> မီနူးကိုဖွင့်ပါ။</h2>
+<ol>
+<li>ဘယ်ဘက်အပေါ်ရှိ <strong>☰</strong> ကိုနှိပ်ပါ။</li>
+<li>စာမျက်နှာတစ်ခုကို ရွေးချယ်ပါ။</li>
+</ol>
+<p><img alt="လမ်းပြအံဆွဲ" src="../images/01-drawer.jpg" /></p>
+<p><strong>ပင်မအံဆွဲ-</strong> ဖြည့်စွက် · ခရီးစဉ်စတင်ခြင်း · ယာဉ်များကို စီမံခန့်ခွဲ · ကုန်ကျစရိတ်အသစ် · ** အစီရင်ခံစာများ** · ဆက်တင်များ · စင့်ခ်လုပ်ခြင်း · အကူအညီ · အကြောင်း။</p>
+<p><strong>စမ်းသပ်မှု အံဆွဲ</strong> (ဆက်တင်များ → စမ်းသပ်မှု မျက်နှာပြင်များကို ပြပါ)- ချိန်ညှိမှု စမ်းသပ်မှု · Pump စမ်းသပ်ခြင်း · ** ပုံဟောင်းများကို တင်သွင်းခြင်း**။</p>
+<p><strong>အစီရင်ခံချက်အချက်အချာမှတဆင့် (ပင်မအံဆွဲမဟုတ်ပါ):</strong> ကုန်ကျစရိတ်စာရင်း · မှတ်တမ်းကို ဖြည့်ပါ။</p>
+<hr />
+<h2 id="-"><a id="first-time-setup-manage-vehicles"></a> ပထမအကြိမ် စနစ်ထည့်သွင်းခြင်း- ယာဉ်များကို စီမံပါ</h2>
+<p>OCR နှင့် <strong>အော်တိုမက်တစ်ယာဉ် ကိုက်ညီမှု</strong> သည် <strong>အကိုးအကား ဒက်ရှ်ဘုတ်ဓာတ်ပုံ</strong> ဖြင့် ယာဉ်တစ်ခုစီကို စာရင်းသွင်းပြီးနောက်၊ <strong>Discovery</strong> ကို ပြေးပါ၊ လှော်တက်အစေ့မှ အကာအထွာကို သတ်မှတ်ပြီး ထိုဒက်ရှ်အတွက် မှတ်တိုင်များကို သိမ်းဆည်းပါ။</p>
+<h3 id="_6"><a id="open-manage-vehicles"></a>ယာဉ်များကို စီမံခန့်ခွဲရန် ဖွင့်ပါ။</h3>
+<p>မီနူး → <strong>ယာဉ်များကို စီမံပါ</strong>။ ယာဉ်ကိုရွေးချယ်ပါ (သို့မဟုတ် <strong>ယာဉ်အသစ်ထပ်ထည့်ပါ</strong>)။</p>
+<p><img alt="ရည်ညွှန်း dash၊ သီးနှံများနှင့် ရှာဖွေတွေ့ရှိမှုဖြင့် ယာဉ်များကို စီမံခန့်ခွဲပါ" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_7"><a id="add-or-edit-a-vehicle"></a> ယာဉ်ကို ထည့်ပါ သို့မဟုတ် တည်းဖြတ်ပါ။</h3>
+<ol>
+<li><strong>ယာဉ်</strong>ကိုဖွင့်ပါ → ယာဉ်ကိုရွေးချယ်ပါ သို့မဟုတ် <strong>ယာဉ်အသစ်ထည့်ပါ</strong>။</li>
+<li>ကြည်လင်ပြတ်သားသော <strong>ကိုးကားချက် ဒက်ရှ်ဓာတ်ပုံ</strong> (ကိရိယာအစုအဝေး၊ အလင်းရောင်ကောင်းစွာ၊ ဖုန်းကို အကြမ်းဖျင်းအားဖြင့် စတုရန်းတွင်) ရိုက်ယူပါ သို့မဟုတ် ရွေးပါ။ <strong>ဓာတ်ပုံရိုက်ပါ</strong> သို့မဟုတ် <strong>ပြခန်း</strong>ကို အသုံးပြုပါ။</li>
+<li><strong>Run Discovery</strong> ကိုနှိပ်ပါ — လှော်တက်ရှာဖွေခြင်းသည် ဓာတ်ပုံပေါ်တွင် <strong>အစေ့များ</strong> အဝါရောင်ကို နေရာပေးသည် (အထင်ကရနေရာများသည် ယခင်ကဲ့သို့ <code>"ML Kit"</code> JSON ကို အသုံးပြုသည်)။</li>
+<li>** Odo ကို ရွေးပါ ** ကို နှိပ်ပါ၊ ဂဏန်းများပေါ်ရှိ မျိုးစေ့ကို နှိပ်ပါ၊ လက်ကိုင်များကို ချိန်ညှိပါ၊ ထို့နောက် ** သိမ်းဆည်းပါ ** ။</li>
+<li><strong>Edit Odo</strong> ရှိနှင့်ပြီးသား ဘောက်စ်ကို ချိန်ညှိပါ။ <strong>Clear Odo</strong> သည် ၎င်းကိုဖယ်ရှားပြီး ခလုတ်ကိုနှိပ်၍ <strong>Odo</strong> ကိုရွေးချယ်ပါ ။</li>
+<li>** အထင်ကရများကို ပြပါ<strong> ဖြင့် ပြန်လည်သုံးသပ်ပါ။ လွဲချော်နေသော စာသားများကို ပြင်ဆင်ရန် </strong>Edit OCR<strong> ​​ကို အသုံးပြုပါ သို့မဟုတ် လွတ်သွားသော စာသားကို </strong>ထည့်ပါ**။</li>
+<li><strong>ယာဉ်အမည်</strong> (လိုအပ်သော) ဖြည့်စွက်ကာ စိတ်ကြိုက်ပုံစံ/မော်ဒယ်/နှစ်/ပန်းကန်ပြားကို စိတ်ကြိုက်ပြုလုပ်ပါ။</li>
+<li><strong>ယာဉ်ဖန်တီးပါ</strong> သို့မဟုတ် <strong>ပြောင်းလဲမှုများကို သိမ်းဆည်းရန်</strong> ကိုနှိပ်ပါ (ယာဉ်အသစ်အတွက် အမည် + ရည်ညွှန်းဓာတ်ပုံ လိုအပ်သည်)။</li>
+</ol>
+<p><img alt="ယာဉ်ပုံစံအကွက်အသစ်များထည့်ပါ" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="-discovery"><a id="landmarks-fix-what-discovery-missed"></a> အထင်ကရနေရာများ- Discovery လွတ်သွားသည့်အရာကို ပြင်ဆင်ပါ</h3>
+<p><strong>အထင်ကရများကို ပြပြီးနောက်</strong>၊ စာရင်းကို ရွှေ့ကာ တန်ဖိုးများကို ပြုပြင်ပါ။ အင်ဂျင်များသည် တစ်ခါတစ်ရံတွင် ဂဏန်းငယ်များလွဲချော်သည် (ဥပမာ အစုအဝေး၏အောက်ခြေညာဘက်ရှိ <strong>60</strong> နာရီတစ်လုံး)။ ယာဉ်အထောက်အထား စိတ်ချရစေရန်အတွက် ၎င်းတို့ကို ထည့်ရန် သို့မဟုတ် ပြင်ဆင်ရန် <strong>တည်းဖြတ် OCR</strong> ​​ကို အသုံးပြုပါ။</p>
+<p><img alt="Landmarks dialog — ပြန်လည်သုံးသပ်ပြီး OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_8"><a id="typing-without-a-perfect-photo"></a> ပြီးပြည့်စုံသော ဓာတ်ပုံမပါဘဲ စာရိုက်ခြင်း။</h3>
+<p>ယာဉ်တစ်စီးကို ရွေးချယ်ခြင်းနှင့် <strong>စာရိုက်ခြင်း</strong> odometer၊ ထုထည်နှင့် ဖြည့်စွက်မှုတွင် ကုန်ကျစရိတ် — OCR သည် နယ်ပယ်တိုင်းအတွက် ရွေးချယ်နိုင်သဖြင့် အက်ပ်ကို သင်အသုံးပြုနိုင်သေးသည်။ အက်ပ်အတွင်း မရိုက်ကူးလိုသည့်အခါ ပြခန်းတင်သွင်းမှုသည် ရည်ညွှန်း dash ဓာတ်ပုံအတွက် အလုပ်လုပ်သည်။</p>
+<p><strong>အကြံပြုချက်-</strong> စာရင်းဇယားစင့်ခ်လုပ်ပြီးနောက်၊ ယာဉ်အဓိပ္ပာယ်ဖွင့်ဆိုချက်များ (ကောက်ပဲသီးနှံများ၊ အထင်ကရနေရာများ) သည် ဒေသတွင်းဒေတာဘေ့စ်တွင် နေထိုင်သည် — ၎င်းတို့ကိုအသုံးပြုရန်အတွက် ဖြည့်စွက်ရန်အတွက် စီမံကွပ်ကဲယာဉ်များကို သင်ပြန်လည်ဖွင့်ရန် မလိုအပ်ပါ။</p>
+<hr />
+<h2 id="_9"><a id="backups-and-multi-device-sync"></a> အရန်သိမ်းဆည်းမှုများနှင့် စက်ပစ္စည်းပေါင်းများစွာ စင့်ခ်လုပ်ခြင်း</h2>
+<p>အက်ပ်ကို တည်ဆောက်ထားသောကြောင့် <strong>ဖုန်းများ သို့မဟုတ် တက်ဘလက်အများအပြားသည် တူညီသောရေယာဉ်ဒေတာကို မျှဝေနိုင်သည်</strong>၊ ထို့ကြောင့် သင်သည် <strong>သင်၏ဒေတာနှင့် ဓာတ်ပုံများကို မိတ္တူကူးယူထားနိုင်သည်</strong>။ <strong>သင့်</strong> အကောင့်များ သို့မဟုတ် <strong>သင်၏</strong> ကိုယ်တိုင်လက်ခံဆောင်ရွက်ပေးထားသော ဆာဗာများအောက်တွင် သတ်မှတ်ထားသော ** သင်** ခရီးစဉ်များနှင့် လုပ်ဆောင်သည် — အခြားလူများမြင်နိုင်သည့် ကုမ္ပဏီမှလည်ပတ်သော “ယာဉ်စရိတ်များ cloud” မဟုတ်ပါ။</p>
+<h3 id="_10"><a id="what-runs-where"></a> ဘယ်ပြေးလဲ။</h3>
+<table>
+<thead>
+<tr>
+<th>ကြင်နာ</th>
+<th>စတိုးဆိုင်များ</th>
+<th>ပုံမှန်အသုံးပြုမှု</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spreadsheet/tabular sync</strong></td>
+<td>ယာဉ်များ၊ ဆီဖြည့်ခြင်း၊ ကုန်ကျစရိတ်များ (အတန်းများနှင့် တက်ဘ်များ)</td>
+<td>စက်ပစ္စည်းပေါင်းစုံ ပေါင်းစည်းခြင်း + ဖွဲ့စည်းတည်ဆောက်ထားသော အရန်သိမ်းဆည်းခြင်း</td>
+</tr>
+<tr>
+<td><strong>ဓာတ်ပုံအရန်</strong></td>
+<td>ဒွိပုံများ (dash/pump/receipt/reference photos)</td>
+<td>ဓာတ်ပုံ အရန်သိမ်း + ပျောက်ဆုံးနေသော ဖိုင်များ ပြန်လည်ရယူပါ</td>
+</tr>
+</tbody>
+</table>
+<p>အမျိုးအစားတစ်ခုစီ၏ <strong>ဦးတည်ရာများစွာ</strong>ကို သင်စီစဉ်သတ်မှတ်နိုင်သည် (အမျိုးအစားတစ်ခုလျှင် အပျော့စားထုပ်)။ လူကိုယ်တိုင် <strong>ယခုစင့်ခ်လုပ်ခြင်း</strong> နှင့် <strong>နောက်ခံ</strong> အလုပ်သမားများက ဖွင့်ထားသည့်အရာများကို လုပ်ဆောင်သည်။</p>
+<h3 id="_11"><a id="offline-first"></a> အော့ဖ်လိုင်းကို အရင်လုပ်ပါ။</h3>
+<ul>
+<li>ဖြည့်သွင်းခြင်း၊ ကုန်ကျစရိတ် သို့မဟုတ် ပြေစာထည့်ရန် <strong>ကွန်ရက်မလိုအပ်ပါ။ အရာအားလုံးကို </strong>ပြည်တွင်း၌ ဦးစွာသိမ်းဆည်းသည်**။</li>
+<li>ကွန်ရက်ကို ရရှိနိုင်သောအခါ၊ စင့်ခ်လုပ်ပြီး ဓာတ်ပုံအရန်ကူးယူခြင်းကို ** နောက်ခံလုပ်ဆောင်စရာများ ** (သင်သတ်မှတ်ထားသည့်အချိန်ဇယားအတိုင်း နှင့် <strong>ယခုစင့်ခ်လုပ်ခြင်း</strong> ကိုနှိပ်သည့်အခါ)။ ပျက်ကွက်မှုများသည် ဆက်တင်အတန်းများအောက်ရှိ အနီရောင်စာသားနှင့် အက်ပ်ခေါင်းစဉ်ဘားရှိ <strong>!</strong> တစ်ခုဖြစ်သည်။</li>
+</ul>
+<h3 id="_12"><a id="your-accounts-only"></a> သင့်အကောင့်များသာ</h3>
+<p>အကောင့်ဝင်ပြီး တိုကင်များသည် သင်ရွေးချယ်သော ဝန်ဆောင်မှုပေးသူများအတွက် စက်ပစ္စည်းပေါ်တွင် ရှိနေသည် (Google၊ Microsoft၊ S3 သော့များ၊ ကိုယ်တိုင်လက်ခံထားသော URL များနှင့် အခြားအရာများ)။ သွားမည့်နေရာများသည် <strong>အသုံးပြုသူ၏ အပြည့်အဝထိန်းချုပ်မှု</strong> အောက်တွင် — — သင်၏ Google အကောင့်၊ သင်၏ OneDrive၊ သင်၏ MinIO ပုံး၊ သင်၏ EtherCalc host စသည်တို့ဖြစ်သည်။ မည်သည့်အရာကိုမျှ မျှဝေထားသော နောက်ခံဖိုင်မှတစ်ဆင့် အခြားယာဉ်အသုံးစရိတ်များကို သုံးစွဲသူများနှင့် မျှဝေမည်မဟုတ်ပါ။</p>
+<h3 id="_13"><a id="supported-targets--data-spreadsheet--tabular"></a> ပံ့ပိုးထားသောပစ်မှတ်များ — ဒေတာ (စာရင်းဇယား/ဇယားကွက်)</h3>
+<p><strong>Menu → Syncing → Spreadsheet စင့်ခ်လုပ်ခြင်း</strong> (ဆက်တင်များ အကျဉ်းချုပ်အတန်းများမှလည်း ဆက်သွယ်နိုင်သည်) ပထမတန်းစား ရွေးစရာ ရွေးစရာများ-</p>
+<table>
+<thead>
+<tr>
+<th>ပစ်မှတ်</th>
+<th>မှတ်စုများ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>ဘုံပုံသေ; ယာဉ်၊ ကုန်ကျစရိတ်များနှင့် ယာဉ်တစ်စီးချင်းဆီအတွက် တက်ဘ်များ</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>ဂရပ်ဖစ်/OneDrive စတိုင် ပေါင်းစပ်ထားသော</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>ကိုယ်တိုင်လက်ခံကျင်းပသည့် ပူးပေါင်းဆောင်ရွက်သည့် စာရင်းဇယားအခန်းများ</td>
+</tr>
+<tr>
+<td><strong>အခြား →</strong> လုပ်ဆောင်ချက် နောက်ခံများ</td>
+<td><strong>Baserow</strong>၊ <strong>NocoDB</strong>၊ <strong>Airtable</strong>၊ <strong>PocketBase</strong>၊ <strong>Supabase</strong>၊ <strong>Firebase</strong>၊ <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ရွှေ့ဆိုင်းထားသည် / ခေါင်းမထောင်ရသေး (အခြားအောက်တွင်ဖော်ပြထားသော်လည်း အပြည့်အဝအကောင်အထည်မဖော်သေးပါ): OnlyOffice၊ Collabora။ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ကိုယ်ပိုင်အိမ်ရှင်အညွှန်းကိန်း</a>ကိုလည်း ကြည့်ပါ။</p>
+<p>CSV <strong>ပို့ကုန်/တင်သွင်းခြင်း</strong> (တူညီသောတက်ဘ်အပြင်အဆင်၏ ZIP) ကို တိုက်ရိုက်စင့်ခ်လုပ်ခြင်းမရှိဘဲ သယ်ဆောင်ရလွယ်ကူသော အရန်အဖြစ် ဆက်တင်များမှ ရရှိနိုင်ပါသည်။</p>
+<h3 id="_14"><a id="supported-targets--photos-image-backup"></a> ပံ့ပိုးထားသောပစ်မှတ်များ — ဓာတ်ပုံများ (ပုံအရန်ပုံ)</h3>
+<p>** မီနူး → စင့်ခ်လုပ်ခြင်း → ဓာတ်ပုံ အရန်ကူးခြင်း** (ဆက်တင်များ အနှစ်ချုပ်အတန်းများမှလည်း) အောက်တွင် စီစဉ်ထားသည်-</p>
+<table>
+<thead>
+<tr>
+<th>ပစ်မှတ်</th>
+<th>မှတ်စုများ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>သင်ရွေးချယ်သောဖိုင်တွဲ (URL ကိုရှာဖွေပါ သို့မဟုတ် ကူးထည့်ပါ)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft အကောင့် + လမ်းကြောင်းရှေ့ဆက်</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS၊ Wasabi၊ Cloudflare R2၊ MinIO နှင့် အခြား S3-သဟဇာတရှိသော အဆုံးမှတ်များ</td>
+</tr>
+<tr>
+<td><strong>အခြား</strong></td>
+<td>rclone-ကျောထောက်နောက်ခံပြုထားသော သိုလှောင်မှု (ဥပမာ WebDAV၊ SFTP၊ နှင့် အခြားရွေးချယ်ထားသော အဝေးထိန်းကိရိယာများ)</td>
+</tr>
+</tbody>
+</table>
+<p>ကိုယ်တိုင်ထည့်သွင်းထားသော ဓာတ်ပုံနှင့် ဇယားပစ်မှတ်များအတွက် ကောက်ချက်စာရွက်များကို စနစ်ထည့်သွင်းပါ- <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>။</p>
+<h3 id="_15"><a id="multi-device-behavior-short"></a> စက်ပစ္စည်းပေါင်းစုံ အပြုအမူ (အတိုချုပ်)</h3>
+<ul>
+<li><strong>အပ်ဒိတ်လုပ်ထားသော</strong> အချိန်တံဆိပ်ပေါ်တွင် <strong>နောက်ဆုံးရေးသားခြင်း-အနိုင်ရ</strong> ဖြင့် အတန်းများကို <strong>Sync ID</strong> ဖြင့် ပေါင်းစည်းပါ။</li>
+<li>ဖျက်မှုများသည် ပျော့ပျောင်းသည်။ အခြားစက်တွင် တည်းဖြတ်မှုအသစ်သည် အတန်းတစ်ခုကို ပြန်လည်ရယူနိုင်သည်။</li>
+<li>စက်နှစ်ခုတွင် <strong>တူညီသောဖြည့်စွက်ချက်</strong>ကို နှစ်ကြိမ်ထည့်ခြင်းဖြင့် <strong>အတန်းနှစ်ခု</strong> ကိုဖန်တီးပေးသည် — သင်သတိပြုမိသောအခါတွင် အပိုကိုဖျက်ပါ။</li>
+<li>နောက်ထပ်အသေးစိတ်- <a href="#sync-behavior-notes">ထပ်တူပြုမှုမှတ်စုများ</a> နှင့် <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>။</li>
+</ul>
+<h3 id="-google-sheets"><a id="example-add-google-sheets-data"></a> ဥပမာ- Google Sheets (ဒေတာ) ထည့်ပါ</h3>
+<ol>
+<li><strong>မီနူး → စင့်ခ်လုပ်ခြင်း → စာရင်းဇယားစင့်ခ်လုပ်ခြင်း</strong> (သို့မဟုတ် ဆက်တင်များ → စာရင်းဇယားစင့်ခ်လုပ်ခြင်း)။</li>
+</ol>
+<p><img alt="စာရင်းဇယားများ ထပ်တူကျခြင်း" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>စာရင်းဇယားထည့်ရန်</strong> ကိုနှိပ်ပါ။</li>
+</ol>
+<p><img alt="ပံ့ပိုးပေးသူ ရွေးပေးသူ" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<p>၃။ <strong>Google Sheets</strong> ကို ရွေးပါ။</p>
+<p><img alt="Google Sheets ပုံစံ" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google ဖြင့် တစ်ကြိမ်ဝင်ပါ</strong> — အကောင့်ဝင်ခြင်းသည်လည်း သင့်ကိုရှာဖွေနိုင်စေပါသည်။ ဖော်ပြပါအမည် → <strong>Sheet URL</strong> (တရားဝင်ဆဲ) သို့မဟုတ် <strong>🔍</strong> ရှာဖွေကြည့်ရှုပါ။ <strong>All &amp; shared</strong> တွင် Browse ကို ဖွင့်ထားသောကြောင့် သင်ပိုင်ဆိုင်သော သို့မဟုတ် သင်နှင့်မျှဝေထားသည့်ရှိပြီးသား စာရင်းဇယားတစ်ခုကို ရွေးချယ်နိုင်ပါသည်။ ထို့နောက် ရွေးချယ်မှုများကို အချိန်ဇယားဆွဲပါ → ဖွင့်ပါ → သိမ်းဆည်းပါ။</li>
+<li><strong>ယခု စင့်ခ်လုပ်ပါ</strong> တဘ်များကို ဖန်တီး/အပ်ဒိတ်လုပ်ရန် တစ်ကြိမ်- <code>Vehicles</code>၊ <code>Expenses</code>၊ <code>Fuel - {vehicle name}</code>။</li>
+</ol>
+<h3 id="-google-drive"><a id="example-add-google-drive-photos"></a> ဥပမာ- Google Drive (ဓာတ်ပုံများထည့်ပါ)</h3>
+<ol>
+<li><strong>Menu → Syncing → Photo Backup</strong> (သို့မဟုတ် Settings → Photo Backup)။</li>
+</ol>
+<p><img alt="ဓာတ်ပုံ အရန်စာရင်း" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>ဓာတ်ပုံထည့်မည့်နေရာ</strong> ကိုနှိပ်ပါ။</li>
+</ol>
+<p><img alt="ဓာတ်ပုံ ပံ့ပိုးပေးသူ" src="../images/12-photo-provider-picker.jpg" /></p>
+<p>၃။ <strong>Google Drive</strong> ကို ရွေးပါ။</p>
+<p><img alt="Google Drive form" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (Drive) ဖြင့် အကောင့်ဝင်ပါ</strong> → ရွေးချယ်နိုင်သော ဖိုင်တွဲ URL/browse → ဖွင့်ရန် → သိမ်းဆည်းခြင်း → <strong>ယခု Sync လုပ်ပါ</strong>။</li>
+</ol>
+<p>လက်စွဲ ** ဓာတ်ပုံများအတွက် ယခု ချိန်ကိုက်ခြင်း<strong> သည် အပြည့်အဝ လက်မှတ်ဖြစ်သည်။ နောက်ခံအရန်ကူးခြင်းသည် ပုံမှန်အားဖြင့် အချိန်ဇယားတစ်ခုပေါ်တွင် </strong>ဆိုင်းငံ့သီးသန့်** အပ်လုဒ်များကို လုပ်ဆောင်သည်။</p>
+<h3 id="_16"><a id="sync-behavior-notes"></a> ထပ်တူပြုမှုမှတ်စုများ</h3>
+<ul>
+<li>အက်ပ်အဆင့်မြှင့်ပြီးနောက် <strong>“အဆင့်မြှင့်ပြီးနောက် ဒေတာဘေ့စ်ကို အပ်ဒိတ်လုပ်ခြင်း…”</strong> (ဒေသတွင်း ထပ်တူပြုခြင်း-အိုင်ဒီ နောက်ခံဖြည့်စွက်မှု) ကို အကျဉ်းချုံးမြင်ရပေမည်။</li>
+<li>စင့်ခ်လုပ်ခြင်း ပြတ်တောက်သွားပါက၊ နောက်ထပ် <strong>အောင်မြင်ပါပြီ</strong> စင့်ခ်သည် ပြန်လည်ပေါင်းစည်းပြီး အဝေးထိန်းတက်ဘ်များကို ပြုပြင်ပေးပါသည်။</li>
+<li>ပျက်ကွက်မှုများ- အက်ပ်ဘားရှိ ကတ်များ ချိန်ကိုက်ခြင်းဆိုင်ရာ အနီရောင်အကျဉ်းချုပ် + <strong>!</strong>။</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a> ဆီဖြည့် (ဆီ)</h2>
+<p>၎င်းသည် သင်အက်ပ်ကိုဖွင့်သည့်အခါ <strong>ပင်မစခရင်</strong> ဖြစ်သည်။</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a> ယာဉ်ရွေးချယ်မှု (များသောအားဖြင့် အလိုအလျောက်)</h3>
+<p>သင် <strong>မဟုတ်ပါ</strong> ယာဉ်ကို ဦးစွာရွေးချယ်ရန် မလိုအပ်ပါ။ ယာဉ်များအား စီမံကွပ်ကဲမှုတွင် <strong>အထင်ကရနေရာများ</strong> ထားရှိသောအခါ၊ သင် odometer ကိုဖမ်းယူပြီးနောက် ဒိုင်ခွက်ပုံမှ မည်သည့်ယာဉ်ကို ရှာဖွေသည်ကို ** ဖြည့်စွက်ပါ။ လိုအပ်ပါက ထပ်ရေးရန် <strong>ယာဉ်</strong> dropdown ကို သင်ဖွင့်နိုင်ပါသေးသည်။</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a> အဝေးထိန်းမီတာကို ချိန်ပါ။</h3>
+<p>odometer မုဒ်တွင်နေ၍ အစုအဝေးကိုဘောင်သွင်းပါ။ ညွှန်ကြားချက်- * odometer ကို ချိန်ပါ။ ရိုက်ကူးရန် ရှပ်တာ ကို တို့ပါ။*</p>
+<p><img alt="Fill — odometer ပေါ်ရှိ တိုက်ရိုက်ကင်မရာကို ဖြည့်ပါ (အစမ်းကြည့်ရန် နမူနာ dash ပုံ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a> အဝေးထိန်းမီတာ ရှပ်တာပြီးနောက်၊</h3>
+<p>OCR သည် <strong>Odo</strong> ကိုဖြည့်ပြီး အထင်ကရနေရာများမှ ယာဉ်ကို ကိုက်ညီစေရန် ကြိုးစားသည် (လိုအပ်ပါက နှစ်ခုလုံးကို ပြန်လည်သုံးသပ်ပါ)။ ပြန်လည်ရိုက်ကူးရန် ပင်မခလုတ်သည် <strong>Retry</strong> ဖြစ်လာသည်။ ညွှန်ကြားချက်သည် စာဖတ်ခြင်းကို အကျဉ်းချုပ်ဖော်ပြသည်။</p>
+<p><img alt="ဖြည့်စွက် — odometer OCR ရလဒ်" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pump"><a id="pump-mode-cost-and-volume"></a> Pump မုဒ် (ကုန်ကျစရိတ်နှင့် ပမာဏ)</h3>
+<ol>
+<li>ပန့်မုဒ်သို့ပြောင်းရန် <strong>↕</strong> ကိုနှိပ်ပါ- <em>ပန့်ပုံပြသမှု (ကုန်ကျစရိတ်/ပမာဏ) ကို ဦးတည်ပါ။ ရှပ်တာကို တို့ပါ။</em></li>
+<li>စုပ်စက်စုစုပေါင်းများကို ဖမ်းယူပါ။ ကုန်ကျစရိတ်နှင့် အသံအတိုးအကျယ် အကွက်များ ဖြည့်စွက်ပါ။ ၎င်းတို့ကို လဲလှယ်ပါက <strong>↔</strong> ကို အသုံးပြုပါ။</li>
+<li>လိုအပ်ပါက ငွေကြေး သို့မဟုတ် <strong>G/L</strong> ကိုနှိပ်ပါ၊ ထို့နောက် <strong>Save</strong> (disk)။ ကွက်လပ်များ ** တစ်စိတ်တစ်ပိုင်း ဖြည့်စွက်ခြင်း** (ခွင့်ပြုဆဲ)။</li>
+</ol>
+<p><img alt="ဖြည့်စွက် — ပန့်အစမ်းကြည့်ရှုခြင်း/စုစုပေါင်းများ (ဥပမာ ပန့်ပုံအစမ်းကြည့်ရှုမှုတွင်)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>သင်သည် နောက်ထပ်မှတ်တိုင်အတွက် Fill တွင် ဆက်ရှိနေသည် (သိမ်းဆည်းပြီးနောက် အကွက်များကို ရှင်းလင်း)။ <strong>အော့ဖ်လိုင်း</strong> အပြည့်ဖြင့် အလုပ်လုပ်ပါ။ စီစဉ်သတ်မှတ်လိုက်သောအခါ နောက်ခံတွင် စင့်ခ်လုပ်သည် ။</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a> လူကိုယ်တိုင်ဝင်ရောက်ခြင်း (ကင်မရာမရှိ/မကောင်း OCR)</h3>
+<ol>
+<li><strong>Odo</strong>၊ <strong>ကုန်ကျစရိတ်</strong> သို့မဟုတ် <strong>အသံအတိုးအကျယ်</strong> ကိုနှိပ်ပြီး တန်ဖိုးများကို ရိုက်ပါ (ပုံတူစနစ်ကီးဘုတ်ကို အသုံးပြုသည်၊ အခင်းအကျင်းသည် မျက်နှာပြင်ပေါ်ရှိ ကီးဘုတ်ကို အသုံးပြုသည်)။</li>
+<li>အလိုအလျောက် သိရှိခြင်းမရှိပါက <strong>ယာဉ်</strong>ကို ရွေးပါ သို့မဟုတ် အတည်ပြုပါ။</li>
+<li>အထက်ပါအတိုင်း သိမ်းဆည်းပါ။</li>
+</ol>
+<h3 id="_21"><a id="modes-and-borders"></a> မုဒ်များနှင့် နယ်နိမိတ်များ</h3>
+<ul>
+<li>** အစိမ်းရောင် နယ်နိမိတ်** သည် ယာဉ်ပတ်ပတ်လည် + odo → ဖမ်း/တည်းဖြတ် odometer ။</li>
+<li><strong>အစိမ်းရောင်ဘောင်</strong> ကုန်ကျစရိတ်+ပမာဏ → ပန့်မုဒ်ဝန်းကျင်။</li>
+<li><strong>Save</strong> သည် ယာဉ်တစ်စီးကို ရွေးချယ်ပြီးသည်အထိ အနည်းဆုံး odo/cost/volume တစ်ခုတွင် ဒေတာရှိပြီး OCR သည် ဆက်လက်လည်ပတ်နေမည်မဟုတ်ပါ။</li>
+</ul>
+<p>စခရင်ပေါ်ရှိ အကြံပြုချက် (ညွှန်ကြားချက်စာကြောင်းအောက်)- <em>Shutter = ဖမ်းယူခြင်း · Disk = သိမ်းဆည်းခြင်း · ↕ = odo/pump မုဒ် · ↔ = လဲလှယ်စရိတ်/ပမာဏ။</em></p>
+<hr />
+<h2 id="_22"><a id="expenses"></a> အသုံးစရိတ်များ</h2>
+<h3 id="_23"><a id="new-expense"></a> ကုန်ကျစရိတ်အသစ်</h3>
+<p>မီနူး → <strong>ကုန်ကျစရိတ်အသစ်</strong>။</p>
+<p><img alt="ကုန်ကျစရိတ်ပုံစံအသစ်နှင့် ကင်မရာထိန်းချုပ်မှုများ (အလွတ်ဖြစ်နေသောအခါတွင် ကင်မရာဝိုင်းရှိ နမူနာ dash ပုံ)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>သိမ်းဆည်းရန်</strong> (ဒစ်ခ်)၊ <strong>ရှပ်တာ</strong> (ပြေစာဓာတ်ပုံ) သို့မဟုတ် <strong>ပြခန်း</strong> (ပုံကို ရွေးပါ)။</li>
+<li><strong>ရက်စွဲ</strong>၊ <strong>ယာဉ်</strong>၊ <strong>ရောင်းချသူ</strong>၊ <strong>ဖော်ပြချက်</strong>၊ <strong>ပမာဏ</strong> (သုံးနိုင်သော ငွေကြေးသင်္ကေတ)၊ <strong>အမျိုးအစား</strong>၊ ရွေးချယ်နိုင်သော <strong>Odometer</strong>။</li>
+<li>စာမျက်နှာပေါင်းများစွာ လက်ခံဖြတ်ပိုင်းများ- UI သည် စာမျက်နှာတင်ခြင်းကို ကမ်းလှမ်းပါက (စာမျက်နှာ 0 သည် အဓိကပြေစာဖြစ်သည်)။</li>
+<li><strong>သိမ်းဆည်းရန်</strong> ကို သိမ်းဆည်းရန် (စက်တွင်း ပထမ၊ ဓာတ်ပုံအရန်ကူးခြင်းနှင့် စာရင်းဇယားစင့်ခ်လုပ်ခြင်းကို နောက်ခံတွင် စီစဉ်သတ်မှတ်သည့်အခါ)။</li>
+</ol>
+<h3 id="_24"><a id="expense-list"></a> အသုံးစရိတ်စာရင်း</h3>
+<p>မီနူး → ** အစီရင်ခံစာများ ** → ** အသုံးစရိတ်များစာရင်း** — လောင်စာဆီမဟုတ်သော ကုန်ကျစရိတ်များကို ကြည့်ရှုပါ။ တည်းဖြတ်ရန် အကြောင်းအရာတစ်ခုကို ဖွင့်ပါ။</p>
+<p><img alt="ကုန်ကျစရိတ်စာရင်း" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_25"><a id="edit-expense"></a> ကုန်ကျစရိတ်ကို တည်းဖြတ်ပါ။</h3>
+<p>စာရင်းမှ အတန်းတစ်ခုကို ဖွင့်ပါ။ မှန်ကန်သော ရောင်းချသူ၊ ပမာဏ၊ အမျိုးအစား၊ ယာဉ်နှင့် ဖော်ပြချက်။ အကယ်၍ ပြေစာသည် ဓာတ်ပုံအရန်ဖိုင်တွင်သာ ရှိနေပါက (ဖတ်ရှုနိုင်သော ဒေသန္တရ ဖိုင်မရှိပါ)၊ ပြထားသည့်အခါ <strong>ဓာတ်ပုံကို မှတ်တမ်းဟောင်းမှ ရယူခြင်း</strong> ကို အသုံးပြုပါ (ပြင်ဆင်ထားသော ဓာတ်ပုံနေရာများတွင် အလုပ်လုပ်သည်)။</p>
+<p><img alt="ကုန်ကျစရိတ်ပြင်ဆင်ရန်" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_26"><a id="start-trip"></a> ခရီးစဉ် စတင်လိုက်ပါ။</h2>
+<p>မီနူး → <strong>ခရီးစဉ်စတင်ရန်</strong> (အံဆွဲကိုဖြည့်ပြီးနောက်)။ odometer ကိုရိုက်ပါ သို့မဟုတ် ရိုက်ထည့်ပါ၊ ခရီးအမျိုးအစားကိုရွေးချယ်ပါ၊ <strong>disk</strong> အိုင်ကွန်ဖြင့် သိမ်းဆည်းပါ။ <strong>Stop</strong> သည် ယခုကျင်းပနေသော GPS တည်နေရာရှိ Personal အတွက် ဖြတ်လမ်းတစ်ခုဖြစ်သည်။ ထိန်းချုပ်သတိပေးချက်များအတွက် <strong>ⓘ</strong> ကိုသုံးပါ။</p>
+<p><img alt="ခရီးစတင်" src="../images/start-trip.jpg" /></p>
+<p>ခရီးစဉ်စတင်ခြင်းကို <strong>Trip Type</strong> (သာမန်ဖြည့်သွင်းခြင်းမဟုတ်) ဖြင့် လောင်စာဆီတန်းများအဖြစ် သိမ်းဆည်းထားသည်။ ၎င်းတို့သည် လောင်စာဆီမှတ်တမ်းအောက်တွင်မဟုတ်ဘဲ <strong>အစီရင်ခံစာများ → ခရီးမိုင်</strong> အောက်တွင် ပေါ်လာသည်။</p>
+<hr />
+<h2 id="_27"><a id="reports"></a> အစီရင်ခံစာများ</h2>
+<p>မီနူး → <strong>အစီရင်ခံစာများ</strong> သည် ထုတ်ကုန်ဗဟိုချက် (အချိန်တိုင်း အကျဉ်းချုပ် + ကတ်တလောက်ကတ်များ) ကို ဖွင့်သည်။ ဤသည်မှာ တစ်ခုတည်းသော ထုတ်ကုန်အစီရင်ခံစာများဖြစ်သည် — သီးခြား "အစီရင်ခံစာများနှင့်ဇယားများ" အံဆွဲပါအကြောင်းအရာမရှိပါ။</p>
+<p><img alt="အစီရင်ခံချက်စင်တာ" src="../images/06-reports.jpg" /></p>
+<p>ယာဉ်မုဒ်အတွက် ကတ်တစ်ခုဖွင့်ပါ (<strong>အားလုံး / တစ်ခုစီ / Single</strong>)၊ ကာလအပိုင်းအခြားအလိုက် စစ်ထုတ်မှုများ၊ ဇယားများနှင့် မျှဝေပါ (<strong>TEXT / CSV / PDF</strong>)။ အစီရင်ခံစာကလေးများအတွက် ထိပ်တန်းဘား- <strong>☰ + ←</strong> (နှင့် <strong>ⓘ</strong> စာရင်းသွင်းသည့်အခါ)။</p>
+<h3 id="_28"><a id="time-based-reports"></a> အချိန်အခြေခံ အစီရင်ခံစာများ</h3>
+<p>ပင်မဇယားကတ်။ ရွေးချယ်နိုင်သော မက်ထရစ်များ (MPg၊ G/mi ကဲ့သို့သော အကွာအဝေး၊ $/G ကဲ့သို့သော ယူနစ်စျေးနှုန်း၊ ကုန်ကျစရိတ်/အကွာအဝေး၊ လစဉ် $၊ ခရီးမိုင်၊ ခရီးစဉ် % အမျိုးအစားအလိုက်) <strong>Smooth</strong> bins နှင့် <strong>independent Y scales</strong> (စီးပွားရေးဘယ်ဘက်၊ ငွေနှင့် ညာဘက်ရှိ မိသားစုခရီးစဉ်) တို့ပါရှိသော ရွေးချယ်နိုင်သော မက်ထရစ်များ။</p>
+<p><img alt="အချိန်အခြေခံ အစီရင်ခံစာများ" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="အချိန်အခြေခံအစီရင်ခံစာများ — လှိမ့်မက်ထရစ်များ" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>စီးပွားရေးသင်္ချာအသေးစိတ်- <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>။</p>
+<h3 id="fill-history-vs-fuel-history"><a id="fill-history-vs-fuel-history"></a> Fill history vs Fuel History</h3>
+<ul>
+<li>** အစီရင်ခံစာများ → မှတ်တမ်း ဖြည့်ခြင်း<strong> — အစီရင်ခံစာ စစ်ထုတ်မှုများ အတွက် အချိန်နှင့် တပြေးညီ ဖြည့်စွက်မှုများ (</strong> ဖြည့်ရန်သာ**၊ ခရီးစဉ် မစတင်ပါ)။</li>
+</ul>
+<p><img alt="မှတ်တမ်းဖြည့်တင်း" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>လောင်စာဆီမှတ်တမ်း</strong> (သင့်တည်ဆောက်မှု၏လမ်းညွှန်မှုတွင်ပါရှိလျှင်) — မော်တော်ယာဥ်တစ်ခုချင်းစီ ဖြည့်သွင်းထားသောစာရင်းကို ဖြည့်ရုံသာဖြစ်သည်။ တည်းဖြတ်ရန် အတန်းတစ်ခုကို နှိပ်ပါ။</li>
+</ul>
+<h3 id="_29"><a id="trip-miles"></a> ခရီးမိုင်</h3>
+<p><strong>အစီရင်ခံချက်များ → ခရီးမိုင်</strong> — အမျိုးအစားအလိုက် မိုင်များ၊ ဇယားများနှင့် အချိန်နှင့်တစ်ပြေးညီ <strong>ခရီးစဉ်အစ/အပိုင်းစာရင်း</strong>။ ထိုအတန်းအတွက် <strong>ဖြည့်စွက်တည်းဖြတ်ရန်</strong> ကိုဖွင့်ရန် တကယ့်စတင်မှုကို နှိပ်ပါ။</p>
+<p><img alt="ခရီးမိုင်" src="../images/trip-miles.jpg" /></p>
+<h3 id="_30"><a id="edit-fill"></a> ဖြည့်စွက်ပြင်ဆင်ပါ။</h3>
+<p>ဖြည့်စွက်မှတ်တမ်း၊ လောင်စာဆီမှတ်တမ်း သို့မဟုတ် ခရီးမိုင်များမှ ဖြည့်စွက်ချက်ကို ဖွင့်ပါ။ အပြင်အဆင်- ယာဉ်နှင့် အဝေးထိန်းမီတာ၊ ကုန်ကျစရိတ်မတိုင်မီ <strong>ငွေကြေး</strong>၊ ထုထည်၊ မှတ်စုများ။ အတန်းသည် ခရီးစဉ်စတင်ချိန်တွင်သာ ခရီးစဉ်အမျိုးအစား ပေါ်လာသည်။ တည်နေရာအကျဉ်းချုပ်နှင့် <strong>တည်နေရာအသေးစိတ်</strong> ပါရှိသည်။ cloud အထောက်အထားပါရှိသော ဒေသန္တရဓာတ်ပုံ ပျောက်ဆုံးနေသည်- <strong>မှတ်တမ်းမှ ဓာတ်ပုံကို ရယူပါ</strong>။</p>
+<p><img alt="ဖြည့်စွက်တည်းဖြတ်ပါ — စက်တွင်းဓာတ်ပုံပျောက်ဆုံးသည့်အခါ မှတ်တမ်းမှရယူပါ" src="../images/fuel-edit.jpg" /></p>
+<p>အခြားကတ်တလောက်ကတ်များတွင် အမျိုးအစားအလိုက် ကုန်ကျစရိတ်များ၊ ယာဉ်အကျဉ်းချုပ်နှင့် ကုန်ကျစရိတ်စာရင်းတို့ ပါဝင်သည်။</p>
+<p>ငွေသည် သတ်မှတ်သည့်အခါ အတန်းတစ်ခုစီ၏ ငွေကြေးကို အသုံးပြုသည်။ ရောနှောသောငွေကြေးစုစုပေါင်းသည် <strong>ငွေကြေးတစ်ခုခြင်းစီခွဲများ</strong> ကိုပြသသည် (အသံတိတ် FX ပြောင်းလဲခြင်းမရှိပါ)။</p>
+<hr />
+<h2 id="_31"><a id="syncing"></a> စင့်ခ်လုပ်ခြင်း။</h2>
+<p>မီနူး → <strong>စင့်ခ်လုပ်ခြင်း</strong> သည် စာရင်းဇယားနှင့် ဓာတ်ပုံနေရာများအတွက် အချက်အချာကျသည် (ဆက်တင်များအောက်တွင် မြှုပ်ထားရုံသာမက)။</p>
+<p><img alt="Syncing hub" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li><strong>Spreadsheet စင့်ခ်လုပ်ခြင်း</strong> နှင့် <strong>ဓာတ်ပုံအရန်ကူးခြင်း</strong> အတွက် ကတ်များသည် အတိုချုံးအခြေနေဖြင့်၊ ထိုအမျိုးအစားအတွက် <strong>Sync</strong> နှင့် <strong>›</strong>** သည် ဦးတည်ရာစာရင်းထဲသို့ ဝင်ပါ။</li>
+<li><strong>စမ်းသပ်ချိတ်ဆက်မှု</strong> အတွက် ဦးတည်ရာတစ်ခုကို ဖွင့်ပြီး <strong>ယခု (ဤဦးတည်ရာ)</strong> / အားလုံး စီစဉ်သတ်မှတ်ထားသည်။</li>
+<li>ပျက်ကွက် <strong>အသေးစိတ်</strong> နှင့် အနီရောင် <strong>!</strong> ခေါင်းစဉ်ဘားတွင် ဤနေရာတွင်။</li>
+<li>အဆင့်ဆင့်သော Google Sheets နှင့် Drive စနစ်ထည့်သွင်းခြင်း- <a href="#backups-and-multi-device-sync">အရန်သိမ်းဆည်းမှုများနှင့် စက်ပေါင်းများစွာ ထပ်တူပြုခြင်း</a>။</li>
+</ul>
+<hr />
+<h2 id="_32"><a id="settings-local-preferences"></a> ဆက်တင်များ (ဒေသဆိုင်ရာ ဦးစားပေးများ)</h2>
+<p>မီနူး → <strong>ဆက်တင်များ</strong>။</p>
+<p><img alt="ဆက်တင်များ" src="../images/07-settings.jpg" /></p>
+<p><img alt="နောက်ထပ် ဆက်တင်များ (ရွှေ့ထားသည်)" src="../images/07b-settings-more.jpg" /></p>
+<p>ဦးတည်ရာများအတွက်၊ <strong>Menu → Syncing</strong> ကို ဦးစားပေးပါ။ ဆက်တင်များသည် တူညီသောစာရင်းများကိုဖွင့်သည့် အကျဉ်းချုပ်အတန်းများကို ပြသနိုင်သေးသည်။</p>
+<h3 id="_33"><a id="local-preferences-common"></a> ဒေသဆိုင်ရာ ဦးစားပေးများ (ဘုံ)</h3>
+<ul>
+<li><strong>လောင်စာဆီပြေစာဓာတ်ပုံများကို သိမ်းဆည်းပါ</strong> / <strong>ဒေသအလိုက် ကုန်ကျစရိတ် ဓာတ်ပုံများကို သိမ်းဆည်းပါ</strong> — ရုပ်ပုံများကို စက်ပေါ်တွင် ထားရှိပါ (ဓာတ်ပုံများကို ခွင့်ပြုချက်တောင်းနိုင်သည်)။</li>
+<li><strong>Shutter အသံဖွင့်ရန်</strong></li>
+<li><strong>Currency</strong> / <strong>Volume Unit</strong> — အက်ပ်၏ ပုံသေများ (စနစ် သို့မဟုတ် ပြတ်သားစွာ)။ လက်ရှိလောင်စာဆီဒေတာဖြင့် ထုထည်ယူနစ်ကို ပြောင်းလဲခြင်းသည် convert dialog ကို ပေးနိုင်ပါသည်။</li>
+<li><strong>အမှောင်မုဒ်</strong></li>
+<li><strong>တပ်ဆင်ခြင်းဆိုင်ရာ အကြံပြုချက်များ</strong> — ပထမဆုံးပြေးဆွဲသည့် ယာဉ်/ထပ်တူကျသော သင်ခန်းစာများကို ပြန်လည်ဖွင့်ပါ။</li>
+<li><strong>Debug ဖြည့်စွက်ခြင်း</strong> / <strong>စမ်းသပ်မှု မျက်နှာပြင်များကို ပြပါ (dev)</strong> — အဆင့်မြင့်၊ နေ့စဉ်အသုံးပြုမှုအတွက်ချန်ထားပါ။ စမ်းသပ်မှုစခရင်များကို ဤနေရာတွင် မှတ်တမ်းတင်မထားပါ။</li>
+</ul>
+<p>CSV <strong>တင်ပို့/တင်သွင်းခြင်း</strong> (ယာဉ်/ကုန်ကျစရိတ်/လောင်စာဆီတက်ဘ်များ) ကို လက်ရှိတည်ဆောက်မှုမှ ကမ်းလှမ်းသည့်အခါ ဆက်တင်များမှ ရနိုင်ပါသည်။</p>
+<hr />
+<h2 id="_34"><a id="help--about"></a> အကူအညီ &amp; အကြောင်း</h2>
+<p><img alt="အကူအညီ" src="../images/14-help.jpg" /></p>
+<p><img alt="အကြောင်း" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>အကူအညီ</strong> — စက်ပစ္စည်းပေါ်တွင် အမြန်စတင်ခြင်း၊ စနစ်ထည့်သွင်းခြင်း သင်ခန်းစာများ၊ ဤလက်စွဲစာအုပ်သို့ လင့်ခ်၊ ကိုယ်တိုင်လက်ခံဆောင်ရွက်ပေးသည့် စနစ်ထည့်သွင်းမှု အညွှန်း။</li>
+<li><strong>အကြောင်း</strong> — ဗားရှင်း၊ လိုင်စင်များ၊ GitHub၊ ဤလက်စွဲစာအုပ် (ထုတ်ဝေသည့်အခါ အော့ဖ်လိုင်း + အွန်လိုင်း HTML ကို ထုပ်ပိုးထားသည်)။</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="related-docs"></a> ဆက်စပ်စာရွက်စာတမ်းများ</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — နေ့စဉ်လမ်းညွှန်အတို</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — ကိုယ်တိုင် host လုပ်ထားသော ဓာတ်ပုံ/tabular စနစ်ထည့်သွင်းမှု</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ပေါင်းစည်းခြင်း၊ ပြန်လည်ရယူခြင်း၊ ထပ်နေသည်</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — စီးပွားရေး တိုင်းတာမှုအသေးစိတ်</li>
+</ul>
+</body>
+</html>

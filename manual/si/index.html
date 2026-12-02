@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>වාහන වියදම් ස්වයංක්‍රීය — පරිශීලක අත්පොත</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>වාහන වියදම් ස්වයංක්‍රීය — පරිශීලක අත්පොත</h1>
+<blockquote>
+<p>** මූලාශ්‍රය සංස්කරණය කරන්න (මාර්ක්ඩවුන්).<strong> බ්‍රවුසර සහ යෙදුම තුළ කියවනය ** විදැහුම් කරන ලද HTML</strong> විවෘත කරන්න:<br />
+- වෙබ්: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> සමඟ නැවත උත්පාදනය කරන්න)<br />
+- යෙදුම: උදව් / ගැන → සම්පූර්ණ අත්පොත (Bundled HTML + screenshots)</p>
+<p>අවසාන පරිශීලකයන් අමු <code>.md</code> URL වෙත යොමු නොකරන්න - බ්‍රව්සර් සරල පෙළ පමණක් පෙන්වයි.</p>
+</blockquote>
+<p><strong>ඔබේ</strong> ක්ලවුඩ් ගිණුම් යටතේ විකල්ප බහු-උපාංග සමමුහුර්ත කිරීම සහ උපස්ථය සමඟින්, ඉන්ධන පිරවීම් සහ වාහන වියදම් සඳහා කැමරාව-පළමු ලුහුබැඳීම.</p>
+<p>මෙය <strong>සම්පූර්ණ අත්පොත</strong> (තිරපිටපත් + සෑම පියවරක්ම). දුරකථනයේ, <strong>මෙනුව → උදවු</strong> යනු කෙටි ආරම්භක මාර්ගෝපදේශයකි.</p>
+<p><strong>මෙහි ආවරණය නොවේ:</strong> පැරණි පින්තූර, පෙළගැස්වීමේ අත්හදා බැලීම සහ පොම්ප අත්හදා බැලීම (සංවර්ධක / උසස් මෙවලම්) ආයාත කරන්න.</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a> පටුන</h2>
+<ol>
+<li><a href="#what-you-need">ඔබට අවශ්‍ය දේ</a></li>
+<li><a href="#icons-at-a-glance">එක බැල්මකින් අයිකන</a></li>
+<li><a href="#open-the-menu">මෙනුව විවෘත කරන්න</a></li>
+<li><a href="#first-time-setup-manage-vehicles">පළමු වරට පිහිටුවීම: වාහන කළමනාකරණය කරන්න</a></li>
+<li><a href="#backups-and-multi-device-sync">උපස්ථ සහ බහු උපාංග සමමුහුර්තකරණය</a></li>
+<li><a href="#fill-up-fuel">පුරවන්න (ඉන්ධන)</a></li>
+<li><a href="#start-trip">ගමන අරඹන්න</a></li>
+<li><a href="#expenses">වියදම්</a></li>
+<li><a href="#reports">වාර්තා</a></li>
+<li><a href="#settings-local-preferences">සැකසීම් (දේශීය මනාප)</a></li>
+<li><a href="#syncing">සමමුහුර්ත කිරීම</a></li>
+<li><a href="#help--about">උදව් සහ ගැන</a></li>
+<li><a href="#related-docs">අදාළ ලේඛන</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>ඔබට අවශ්‍ය දේ</h2>
+<ul>
+<li>Android දුරකථනය හෝ ටැබ්ලටය.</li>
+<li>හොඳම OCR සඳහා: ඔබගේ ** උපකරණ පුවරුව odometer<strong> සහ ** පොම්ප එකතුව</strong> (හෝ අතින් අංක ටයිප් කරන්න) පිළිබඳ පැහැදිලි දසුනක්.</li>
+<li>විකල්ප: පැතුරුම්පත් දත්ත සහ/හෝ ඡායාරූප උපස්ථ සඳහා ගිණුම් <strong>ඔබ පාලනය කරයි</strong> (බලන්න <a href="#backups-and-multi-device-sync">උපස්ථ සහ බහු උපාංග සමමුහුර්ත</a>).</li>
+</ul>
+<hr />
+<h2 id="icons"><a id="icons-at-a-glance"></a>Icons එක බැල්මකින්</h2>
+<p>මේවා ප්‍රධාන තිරවල දිස්වේ. ඔවුන් දැන ගැනීමෙන් දඩයම් කිරීම බොහෝ ඉතිරි වේ.</p>
+<table>
+<thead>
+<tr>
+<th>කොහෙද</th>
+<th>නිරූපකය / පාලනය</th>
+<th>එය කරන්නේ කුමක්ද</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ඉහළ තීරුව</td>
+<td><strong>☰ මෙනුව</strong> (හැම්බර්ගර්)</td>
+<td>සංචාලන ලාච්චුව විවෘත කරයි</td>
+</tr>
+<tr>
+<td>ඉහළ තීරුව</td>
+<td><strong>ⓘ</strong> (පිටු උදවු)</td>
+<td><strong>වත්මන්</strong> පිටුව සඳහා කෙටි උපකාරය (පවතින විට මෙනුව අසල)</td>
+</tr>
+<tr>
+<td>ඉහළ තීරුව</td>
+<td><strong><code>?N</code></strong> (කහ)</td>
+<td>අපේක්ෂිත ආනයන සමාලෝචන ප්‍රශ්න — ආනයන සමාලෝචනය විවෘත කරයි</td>
+</tr>
+<tr>
+<td>ඉහළ තීරුව</td>
+<td><strong>!</strong> (රතු)</td>
+<td>පැතුරුම්පතක් හෝ ඡායාරූප ගමනාන්තයක් මෑතකදී අසාර්ථක විය — නිවැරදි කිරීමට <strong>සමමුහුර්ත කිරීම</strong> විවෘත කරන්න</td>
+</tr>
+<tr>
+<td>ඉහළ තීරුව</td>
+<td><strong>☰ + ←</strong></td>
+<td>ළමා වාර්තා සහ වියදම් ලැයිස්තුව පෙන්වන්න <strong>මෙනුව සහ ආපසු</strong> එකට; වාර්තා කේන්ද්‍රය මෙනුව පමණි</td>
+</tr>
+<tr>
+<td>සැකසුම් / ඉන්ධන සංස්කරණය</td>
+<td><strong>←</strong></td>
+<td>පසුපසට (සැකසීම් පැතුරුම්පත/ඡායාරූප සහ ඉන්ධන සංස්කරණය නැවත නාභිගතව සිටින්න)</td>
+</tr>
+<tr>
+<td>පුරවන්න</td>
+<td><strong>සුදු කවය</strong> (ෂටර්)</td>
+<td>OCR සඳහා odometer හෝ පොම්ප සංදර්ශකය ග්‍රහණය කරන්න</td>
+</tr>
+<tr>
+<td>පුරවන්න</td>
+<td><strong>තැටිය / සුරකින්න</strong></td>
+<td>පිරවීම සුරකින්න (වාහනයක් අවශ්‍ය වන අතර අවම වශයෙන් ඔඩෝ / පරිමාව / පිරිවැය)</td>
+</tr>
+<tr>
+<td>පුරවන්න</td>
+<td><strong>↕ ඊතල</strong> (මාදිලි මාරුව)</td>
+<td>ටොගල් <strong>ඕඩෝමීටර මාදිලිය</strong> එදිරිව <strong>පොම්ප (පිරිවැය/පරිමාව) මාදිලිය</strong>. හරිත මායිම සක්‍රීය ක්ෂේත්‍ර කණ්ඩායම ඉස්මතු කරයි</td>
+</tr>
+<tr>
+<td>පුරවන්න</td>
+<td><strong>↔ ඊතල</strong> (පිරිවැය සහ පරිමාව අතර)</td>
+<td>OCR ඒවා වැරදි ක්ෂේත්‍රවල දැමුවහොත් පිරිවැය සහ පරිමාව මාරු කරන්න</td>
+</tr>
+<tr>
+<td>පුරවන්න</td>
+<td>** Zoom 1x / …**</td>
+<td>කාච ඒවාට සහය දක්වන විට කැමරා විශාලන අනුපාත</td>
+</tr>
+<tr>
+<td>පුරවන්න (අල්ලා ගැනීමෙන් පසු)</td>
+<td>ප්‍රධාන බොත්තම මත <strong>Refresh</strong></td>
+<td>පෙරදසුන ඉවත දමා සජීවී කැමරාව වෙත ආපසු</td>
+</tr>
+<tr>
+<td>පුරවන්න (සැකසීමේදී)</td>
+<td><strong>X</strong> ප්‍රධාන බොත්තම මත</td>
+<td>ප්‍රගතිය ග්‍රහණය කිරීම අවලංගු කරන්න/OCR</td>
+</tr>
+<tr>
+<td>වියදම</td>
+<td><strong>සුරකින්න</strong></td>
+<td>වියදම ඉතිරි කරන්න</td>
+</tr>
+<tr>
+<td>වියදම</td>
+<td><strong>ෂටර් කවය</strong></td>
+<td>රිසිට් පතක් ගන්න</td>
+</tr>
+<tr>
+<td>වියදම</td>
+<td><strong>ගැලරිය</strong></td>
+<td>පුස්තකාලයෙන් රිසිට් පතක් තෝරන්න</td>
+</tr>
+<tr>
+<td>වියදම</td>
+<td><strong>නැවත ගන්න</strong></td>
+<td>වත්මන් රිසිට්පතේ ඡායාරූපය ඉවත් කර නැවත රූගත කරන්න</td>
+</tr>
+<tr>
+<td>වියදම් / වාහන කළමනාකරණය</td>
+<td><strong>+ / -</strong> FABs</td>
+<td>ඡායාරූප පෙරදසුන විශාලනය කරන්න</td>
+</tr>
+<tr>
+<td>බිම් සලකුණු සංවාදය</td>
+<td><strong>OCR සංස්කරණය කරන්න</strong></td>
+<td>එන්ජින් මග හැරුණු වැදගත් පෙළ නිවැරදි කරන්න හෝ එකතු කරන්න</td>
+</tr>
+<tr>
+<td>පැතුරුම්පත / ඡායාරූප ආකෘති</td>
+<td><strong>🔍 සොයන්න</strong></td>
+<td>පත්‍රයක් හෝ ෆෝල්ඩරයක් සඳහා Google Drive බ්‍රවුස් කරන්න (පුරනය වීමෙන් පසු)</td>
+</tr>
+</tbody>
+</table>
+<p>පිරිවැය ක්ෂේත්‍රවල මුදල් සංකේත සහ <strong>G/L</strong> වෙළුම් ක්ෂේත්‍රවල තට්ටු කළ හැකිය: එම ප්‍රවේශය සඳහා මුදල් හෝ ගැලුම් එදිරිව ලීටර් වෙනස් කිරීමට කුඩා මෙනුවක් විවෘත කරන්න.</p>
+<hr />
+<h2 id="_4"><a id="open-the-menu"></a>මෙනුව විවෘත කරන්න</h2>
+<ol>
+<li>ඉහළ වම්පස ඇති <strong>☰</strong> තට්ටු කරන්න.</li>
+<li>පිටුවක් තෝරන්න.</li>
+</ol>
+<p><img alt="සංචාලන ලාච්චුව" src="../images/01-drawer.jpg" /></p>
+<p><strong>ප්‍රධාන ලාච්චුව:</strong> පුරවන්න · ගමන ආරම්භ කරන්න · වාහන කළමනාකරණය · නව වියදම් · <strong>වාර්තා</strong> · සැකසීම් · සමමුහුර්ත කිරීම · උදවු · ගැන.</p>
+<p><strong>පරීක්ෂණ ලාච්චුව</strong> (සැකසීම් → පරීක්ෂණ තිර පෙන්වන්න): පෙළගැස්වීමේ අත්හදා බැලීම · පොම්ප අත්හදා බැලීම · <strong>පරණ පින්තූර ආනයනය කරන්න</strong>.</p>
+<p><strong>Reports hub හරහා (ප්‍රධාන ලාච්චුව නොවේ):</strong> වියදම් ලැයිස්තුව · ඉතිහාසය පුරවන්න.</p>
+<hr />
+<h2 id="-"><a id="first-time-setup-manage-vehicles"></a>පළමු-වර පිහිටුවීම: වාහන කළමනාකරණය</h2>
+<p>OCR සහ <strong>ස්වයංක්‍රීය වාහන ගැලපීම</strong> ඔබ සෑම වාහනයක්ම <strong>යොමු උපකරණ පුවරුවේ ඡායාරූපයක්</strong> සමඟ ලියාපදිංචි කිරීමෙන් පසුව, <strong>Discovery</strong> ධාවනය කර, පැඩල් බීජයකින් odometer බෝගය සකසා, එම ඉර සඳහා බිම් සලකුණු සුරැකීමෙන් පසුව වඩාත් හොඳින් ක්‍රියා කරයි.</p>
+<h3 id="vivicle-manage-vehicles"><a id="open-manage-vehicles"></a>Vivicle Manage Vehicles</h3>
+<p>මෙනුව → <strong>වාහන කළමනාකරණය</strong>. වාහනයක් තෝරන්න (හෝ <strong>නව වාහනයක් එකතු කරන්න</strong>).</p>
+<p><img alt="යොමු ඉර, භෝග, සහ සොයාගැනීම් සහිත වාහන කළමනාකරණය කරන්න" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_5"><a id="add-or-edit-a-vehicle"></a>වාහනයක් එක් කරන්න හෝ සංස්කරණය කරන්න</h3>
+<ol>
+<li><strong>වාහන</strong> පතන විවෘත කරන්න → වාහනයක් තෝරන්න හෝ <strong>නව වාහනයක් එක් කරන්න</strong>.</li>
+<li>පැහැදිලි <strong>යොමු ඩෑෂ් ඡායාරූපයක්</strong> ග්‍රහණය කර ගන්න හෝ තෝරන්න <strong>ඡායාරූප ගන්න</strong> හෝ <strong>ගැලරිය</strong> භාවිතා කරන්න.</li>
+<li><strong>Discovery ධාවනය කරන්න</strong> තට්ටු කරන්න — paddle අනාවරණය ඡායාරූපයේ කහ <strong>බීජ</strong> ස්ථානගත කරයි (බිම් සලකුණු පෙර පරිදිම <code>"ML Kit"</code> JSON භාවිතා කරයි).</li>
+<li><strong>ඔඩෝ තෝරන්න</strong> තට්ටු කරන්න, ඉලක්කම් මත ඇති බීජය තට්ටු කරන්න, හැන්ඩ්ල් සීරුමාරු කරන්න, ඉන්පසු <strong>සුරකින්න</strong>.</li>
+<li><strong>Edit Odo</strong> දැනටමත් ඇති පෙට්ටියක් සකසයි. <strong>Clear Odo</strong> එය ඉවත් කරයි, සහ බොත්තම පසුව කියවයි <strong>Odo තෝරන්න</strong>.</li>
+<li>** බිම් සලකුණු පෙන්වන්න<strong> සමඟ සමාලෝචනය කරන්න. වැරදි කියවීම් නිවැරදි කිරීමට </strong>සංස්කරණය OCR** ​​භාවිතා කරන්න හෝ මඟ හැරුණු පෙළ ** එකතු කරන්න.</li>
+<li><strong>වාහනයේ නම</strong> (අවශ්‍ය), ඊට අමතරව ඔබ කැමති පරිදි සාදන්න/ආකෘතිය/වසර/තහඩුව පුරවන්න.</li>
+<li>තට්ටු කරන්න <strong>වාහන සාදන්න</strong> හෝ <strong>වෙනස්කම් සුරකින්න</strong> (නව වාහනයක් සඳහා නම + යොමු ඡායාරූපයක් අවශ්‍ය වේ).</li>
+</ol>
+<p><img alt="නව වාහන ආකෘති ක්ෂේත්‍ර එකතු කරන්න" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landmarks-discovery"><a id="landmarks-fix-what-discovery-missed"></a>Landmarks: Discovery මග හැරුණු දේ නිවැරදි කරන්න</h3>
+<p>** බිම් සලකුණු පෙන්වන්න<strong> පසු, ලැයිස්තුව අනුචලනය කර අගයන් නිවැරදි කරන්න. එන්ජිමට සමහර විට කුඩා ඉලක්කම් මග හැරේ (උදාහරණයක් ලෙස පොකුරේ පහළ දකුණේ ඔරලෝසුව </strong>60<strong>). වාහන අනන්‍යතාවය විශ්වාසනීයව පවතින පරිදි ඒවා එක් කිරීමට හෝ නිවැරදි කිරීමට </strong>Edit OCR** ​​භාවිතා කරන්න.</p>
+<p><img alt="බිම් සලකුණු සංවාදය - OCR සමාලෝචනය කර සංස්කරණය කරන්න" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_6"><a id="typing-without-a-perfect-photo"></a> පරිපූර්ණ ඡායාරූපයක් නොමැතිව ටයිප් කිරීම</h3>
+<p>ඔබට වාහනයක් තේරීමෙන් සහ <strong>ටයිප් කිරීමෙන්</strong> ඕඩෝමීටරය, පරිමාව සහ පිරවුමේ පිරිවැය - OCR සෑම ක්ෂේත්‍රයක් සඳහාම වෛකල්පිත වේ. ඔබ යෙදුම තුළ රූගත නොකිරීමට කැමති විට ගැලරි ආයාත යොමු ඩෑෂ් ඡායාරූපය සඳහා ක්‍රියා කරයි.</p>
+<p><strong>ඉඟිය:</strong> පැතුරුම්පත් සමමුහුර්ත කිරීමෙන් පසු, වාහන නිර්වචන (බෝග, බිම් සලකුණු) දේශීය දත්ත ගබඩාවේ සජීවී වේ — ඔබට ඒවා භාවිතා කිරීමට පිරවීම සඳහා වාහන කළමනාකරණය නැවත විවෘත කිරීමට අවශ්‍ය නොවේ.</p>
+<hr />
+<h2 id="backups-multi-device-sync"><a id="backups-and-multi-device-sync"></a>Backups සහ multi-device sync</h2>
+<p>යෙදුම ගොඩනඟා ඇත්තේ <strong>දුරකථන කිහිපයකට හෝ ටැබ්ලට් පරිගණක කිහිපයකට එකම සමූහයේ දත්ත</strong> බෙදා ගැනීමට හැකි වන පරිදි, ඔබට <strong>ඔබගේ දත්ත සහ ඡායාරූපවල පිටපතක් උපාංගයෙන් බැහැරව තබාගත හැක</strong>. එය සිදු කරනු ලබන්නේ ගමනාන්ත <strong>ඔබේ</strong> ගිණුම් යටතේ වින්‍යාස කර ඇති <strong>ඔබේ</strong> ගිණුම් හෝ <strong>ඔබේ</strong> ස්වයං-සත්කාරක සේවාදායක - වෙනත් පුද්ගලයින්ට දැකිය හැකි සමාගමක් විසින් පවත්වාගෙන යනු ලබන “වාහන වියදම් වලාකුළක්” නොවේ.</p>
+<h3 id="_7"><a id="what-runs-where"></a> මොනවද දුවන්නේ කොහෙද</h3>
+<table>
+<thead>
+<tr>
+<th>කාරුණික</th>
+<th>එය ගබඩා කරන දේ</th>
+<th>සාමාන්‍ය භාවිතය</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>පැතුරුම්පත / වගු සමමුහුර්ත කිරීම</strong></td>
+<td>වාහන, ඉන්ධන පිරවීම, වියදම් (පේළි සහ ටැබ්)</td>
+<td>බහු උපාංග ඒකාබද්ධ කිරීම + ව්‍යුහගත උපස්ථය</td>
+</tr>
+<tr>
+<td><strong>ඡායාරූප උපස්ථ</strong></td>
+<td>ද්විමය රූප (ඩෑෂ්/පොම්ප/රිසිට්පත/යොමු ඡායාරූප)</td>
+<td>ඡායාරූප උපස්ථය + නැතිවූ ගොනු ප්‍රතිසාධනය</td>
+</tr>
+</tbody>
+</table>
+<p>ඔබට එක් එක් වර්ගයේ ** බහු ගමනාන්ත<strong> වින්‍යාසගත කළ හැක (වර්ගයකට මෘදු කැප්). අතින් </strong>දැන් සමමුහුර්ත කරන්න<strong> සහ </strong>පසුබිම්** කම්කරුවන් සබල කළ ඒවා ධාවනය කරයි.</p>
+<h3 id="offline"><a id="offline-first"></a>Offline පළමුව</h3>
+<ul>
+<li>පිරවීමක්, වියදමක් හෝ රිසිට්පතක් එක් කිරීමට <strong>ජාලයක් අවශ්‍ය නොවේ. සියල්ල සුරැකේ </strong>දේශීයව පළමුව**.</li>
+<li>ජාලය පවතින විට, සමමුහුර්ත කිරීම සහ ඡායාරූප උපස්ථය <strong>පසුබිම් කාර්යයන්</strong> ලෙස ධාවනය කරන්න (ඔබ සකසා ඇති කාලසටහනකට අනුව, සහ ඔබ <strong>සමමුහුර්ත කරන්න</strong> තට්ටු කළ විට). අසාර්ථකත්වයන් සැකසීම් පේළි යටතේ රතු පාඨ ලෙස සහ යෙදුම් මාතෘකා තීරුවේ <strong>!</strong> ලෙස පෙන්වයි.</li>
+</ul>
+<h3 id="_8"><a id="your-accounts-only"></a>ඔබගේ ගිණුම් පමණි</h3>
+<p>පුරනය වීම සහ ටෝකන ඔබ තෝරන සපයන්නන් සඳහා උපාංගයේ පවතිනු ඇත (Google, Microsoft, S3 යතුරු, ස්වයං-සත්කාරක URL, සහ වෙනත්). ගමනාන්තය <strong>පරිශීලකයාගේ සම්පූර්ණ පාලනය යටතේ පවතී</strong> — ඔබේ Google ගිණුම, ඔබේ OneDrive, ඔබේ MinIO බාල්දිය, ඔබේ EtherCalc සත්කාරක, ආදිය. හවුල් පසුතලයක් හරහා වෙනත් වාහන වියදම් පරිශීලකයන් සමඟ කිසිවක් බෙදා නොගනී.</p>
+<h3 id="_9"><a id="supported-targets--data-spreadsheet--tabular"></a>සහාය දක්වන ඉලක්ක — දත්ත (පැතුරුම්පත / වගු)</h3>
+<p><strong>මෙනුව → සමමුහුර්ත කිරීම → පැතුරුම්පත් සමමුහුර්ත කිරීම</strong> යටතේ වින්‍යාස කර ඇත (සැකසීම් සාරාංශ පේළි වලින් ද ළඟා විය හැක). පළමු පන්තියේ තේරීම් විකල්ප:</p>
+<table>
+<thead>
+<tr>
+<th>ඉලක්කය</th>
+<th>සටහන්</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>පොදු පෙරනිමිය; වාහන සඳහා ටැබ්, වියදම්, සහ එක් වාහනයකට ඉන්ධන</td>
+</tr>
+<tr>
+<td><strong>එක්සෙල්</strong></td>
+<td>Microsoft වැඩපොත Graph / OneDrive-style බන්ධනය හරහා</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>ස්වයං-සත්කාරක සහයෝගිතා පැතුරුම්පත් කාමර</td>
+</tr>
+<tr>
+<td><strong>වෙනත් →</strong> ක්‍රියාත්මක කළ පසුපෙළ</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>කල් දැමූ / තවමත් හිස නැති නැත (වෙනත් යටතේ ලැයිස්තුගත කර ඇත නමුත් සම්පූර්ණයෙන් ක්‍රියාත්මක කර නැත): ඔෆිස්, කොලබෝරා පමණි. <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ස්වයං සත්කාරක දර්ශකය</a> ද බලන්න.</p>
+<p>CSV ** අපනයනය/ආනයනය** (එකම ටැබ් පිරිසැලසුමේ ZIP) සජීවී සමමුහුර්තකරණයෙන් ස්වාධීනව, අතේ ගෙන යා හැකි උපස්ථයක් ලෙස සැකසීම් වෙතින් ලබා ගත හැකිය.</p>
+<h3 id="_10"><a id="supported-targets--photos-image-backup"></a>සහාය දක්වන ඉලක්ක — ඡායාරූප (රූප උපස්ථය)</h3>
+<p><strong>මෙනුව → සමමුහුර්ත කිරීම → ඡායාරූප උපස්ථය</strong> යටතේ වින්‍යාස කර ඇත (සැකසීම් සාරාංශ පේළි වලින්ද):</p>
+<table>
+<thead>
+<tr>
+<th>ඉලක්කය</th>
+<th>සටහන්</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>ඔබ තෝරා ගන්නා ෆෝල්ඩරය (URL බ්‍රවුස් කරන්න හෝ අලවන්න)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft ගිණුම + මාර්ගය උපසර්ගය</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, සහ අනෙකුත් S3-අනුකූල අන්ත ලක්ෂ්‍ය</td>
+</tr>
+<tr>
+<td><strong>වෙනත්</strong></td>
+<td>rclone පිටුබලය සහිත ආචයනය (උදා. WebDAV, SFTP, සහ යෙදුම-තුළ පිකර් තුළ ඇති වෙනත් තෝරාගත් දුරස්ථ)</td>
+</tr>
+</tbody>
+</table>
+<p>ස්වයං-සත්කාරක ඡායාරූප සහ වගු ඉලක්ක සඳහා cheatsheets සැකසීම: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="multi-device"><a id="multi-device-behavior-short"></a>Multi-device හැසිරීම (කෙටි)</h3>
+<ul>
+<li>පේළි ඒකාබද්ධ කිරීම <strong>සමමුහුර්ත හැඳුනුම්පත</strong> සමඟ <strong>අවසන් ලිවීම්-ජයග්‍රහණ</strong> <strong>යාවත්කාලීන කළ</strong> වේලා මුද්‍රා මත.</li>
+<li>මකාදැමීම් මෘදුයි; වෙනත් උපාංගයක නව සංස්කරණයක් මඟින් පේළියක් ප්‍රතිසාධනය කළ හැක.</li>
+<li>උපාංග දෙකක <strong>එකම පිරවුම දෙවරක්</strong> ඇතුළු කිරීමෙන් <strong>පේළි දෙකක්</strong> සෑදෙයි - ඔබ දුටු විට අමතර ඒවා මකන්න.</li>
+<li>වැඩි විස්තර: <a href="#sync-behavior-notes">චර්යා සටහන් සමමුහුර්ත කරන්න</a> සහ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>උදාහරණය: Google Sheets එක් කරන්න (දත්ත)</h3>
+<ol>
+<li><strong>මෙනුව → සමමුහුර්ත කිරීම → පැතුරුම්පත් සමමුහුර්ත කිරීම</strong> (හෝ සැකසීම් → පැතුරුම්පත් සමමුහුර්ත කිරීම).</li>
+</ol>
+<p><img alt="පැතුරුම්පත් සමමුහුර්ත ලැයිස්තුව" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>පැතුරුම්පත් ගමනාන්තය එක් කරන්න</strong> තට්ටු කරන්න.</li>
+</ol>
+<p><img alt="සැපයුම්කරු පිකර්" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Sheets</strong> තෝරන්න.</li>
+</ol>
+<p><img alt="Google පත්‍ර පෝරමය" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google සමඟ පුරන්න</strong> වරක් — එම පුරනය ඔබට බ්‍රවුස් කිරීමටද ඉඩ සලසයි. සංදර්ශක නම → <strong>පත්‍ර URL එකක්</strong> (තවමත් වලංගු) හෝ <strong>🔍</strong> බ්‍රවුස් කරන්න. බ්‍රවුස් කිරීම <strong>සියල්ල සහ බෙදාගත්</strong> මත විවෘත වේ, එවිට ඔබට ඔබට අයිති හෝ ඔබ සමඟ බෙදාගෙන ඇති පැතුරුම්පතක් තෝරාගත හැක. ඉන්පසු කාලසටහන් විකල්ප → enable → save කරන්න.</li>
+<li>ටැබ් සෑදීමට/යාවත්කාලීන කිරීමට <strong>දැන් සමමුහුර්ත කරන්න</strong>: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>උදාහරණය: Google Drive එක් කරන්න (ඡායාරූප)</h3>
+<ol>
+<li><strong>මෙනුව → සමමුහුර්ත කිරීම → ඡායාරූප උපස්ථ</strong> (හෝ සැකසීම් → ඡායාරූප උපස්ථ).</li>
+</ol>
+<p><img alt="ඡායාරූප උපස්ථ ලැයිස්තුව" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>ඡායාරූප ගමනාන්තය එක් කරන්න</strong> තට්ටු කරන්න.</li>
+</ol>
+<p><img alt="ඡායාරූප සැපයුම්කරු" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Drive</strong> තෝරන්න.</li>
+</ol>
+<p><img alt="Google Drive පෝරමය" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (Drive) සමඟින් පුරනය වන්න</strong> → විකල්ප ෆෝල්ඩරය URL/browse → enable → save → <strong>Sync now</strong>.</li>
+</ol>
+<p>අතින් <strong>දැන් සම්බන්ධ කරන්න</strong> හැමෝම පින්තූර සඳහා පූර්ණ පසුගිය ක්‍රියාවලියක් වන අතර, පසුබැසි ගබඩා කිරීම සාමාන්‍යයෙන් කාලසටහනක් අනුව <strong>රැඳී සිටින</strong> උඩුගත කිරීම් ක්‍රියාත්මක කරයි.</p>
+<h3 id="_11"><a id="sync-behavior-notes"></a>චර්යා සටහන් සමමුහුර්ත කරන්න</h3>
+<ul>
+<li>යෙදුම් උත්ශ්‍රේණිගත කිරීමෙන් පසු ඔබට කෙටියෙන් <strong>“උත්ශ්‍රේණිගත කිරීමෙන් පසු දත්ත සමුදාය යාවත්කාලීන කිරීම...”</strong> (දේශීය සමමුහුර්ත-id backfill) දැකිය හැක.</li>
+<li>සමමුහුර්ත කිරීමකට බාධාවක් සිදුවුවහොත්, මීළඟ <strong>සාර්ථක</strong> සමමුහුර්ත කිරීම නැවත ඒකාබද්ධ කර දුරස්ථ ටැබ් අලුත්වැඩියා කරයි.</li>
+<li>අසාර්ථකත්වය: යෙදුම් තීරුවේ සමමුහුර්ත කාඩ්පත් + <strong>!</strong> පිළිබඳ රතු සාරාංශය.</li>
+</ul>
+<hr />
+<h2 id="fill"><a id="fill-up-fuel"></a>Fill (ඉන්ධන)</h2>
+<p>ඔබ යෙදුම විවෘත කරන විට මෙය <strong>මුල් තිරය</strong> වේ.</p>
+<h3 id="_12"><a id="vehicle-selection-usually-automatic"></a>වාහන තේරීම (සාමාන්‍යයෙන් ස්වයංක්‍රීය)</h3>
+<p>ඔබට <strong>නෑ</strong> පළමුව වාහනය තෝරා ගැනීමට අවශ්‍ය වේ. වාහන කළමනාකරණය තුළ වාහන ** බිම් සලකුණු<strong> පිහිටුවා ඇති විට, ඔබ ඕඩෝමීටරය ග්‍රහණය කර ගත් පසු ඩෑෂ් රූපයෙන් ** කුමන වාහනයදැයි ස්වයංක්‍රීයව හඳුනා ගනී. ඔබට තවමත් අවශ්‍ය නම් අභිබවා යාමට </strong>වාහන** පතන විවෘත කළ හැක.</p>
+<h3 id="_13"><a id="aim-at-the-odometer"></a>ඕඩෝමීටරය ඉලක්ක කරන්න</h3>
+<p>odometer මාදිලියේ රැඳී පොකුර රාමු කරන්න. උපදෙස්: <em>ඕඩෝමීටරය ඉලක්ක කරන්න. අල්ලා ගැනීමට ෂටරය තට්ටු කරන්න.</em></p>
+<p><img alt="පුරවන්න — odometer මත සජීවී කැමරාව (පෙරදසුනෙහි උදාහරණ ඩෑෂ් රූපය)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="odometer"><a id="after-the-odometer-shutter"></a>odometer ෂටරයට පසුව</h3>
+<p>OCR <strong>Odo</strong> පුරවා, බිම් සලකුණු වලින් වාහනය ගැලපීමට උත්සාහ කරයි (අවශ්‍ය නම් දෙකම සමාලෝචනය කරන්න). ප්‍රධාන බොත්තම නැවත රූගත කිරීමට <strong>නැවත උත්සාහ කරන්න</strong> බවට පත් වේ. උපදෙස් කියවීම සාරාංශ කරයි.</p>
+<p><img alt="පුරවන්න — odometer OCR ප්‍රතිඵලය" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pump-mode"><a id="pump-mode-cost-and-volume"></a>Pump mode (පිරිවැය සහ පරිමාව)</h3>
+<ol>
+<li>පොම්ප ප්‍රකාරයට මාරු වීමට <strong>↕</strong> තට්ටු කරන්න: <em>පොම්ප සංදර්ශකය ඉලක්ක කරන්න (පිරිවැය/පරිමාව). ටැප් ෂටරය.</em></li>
+<li>පොම්ප එකතුව අල්ලා ගන්න. පිරිවැය සහ පරිමාව ක්ෂේත්ර පිරවීම; ඒවා මාරු කර ඇත්නම් <strong>↔</strong> භාවිතා කරන්න.</li>
+<li>අවශ්‍ය නම් මුදල් හෝ <strong>G/L</strong> තට්ටු කරන්න, ඉන්පසු <strong>සුරකින්න</strong> (තැටිය). හිස් ක්ෂේත්‍ර <strong>අර්ධ පිරවීමක්</strong> සිදු කරයි (තවමත් අවසර දී ඇත).</li>
+</ol>
+<p><img alt="පුරවන්න — පොම්ප පෙරදසුන / එකතුව (පෙරදසුනෙහි උදාහරණ පොම්ප රූපය)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>ඔබ ඊළඟ නැවතුම සඳහා පුරවන්න (සුරකීමෙන් පසු ක්ෂේත්‍ර පැහැදිලි). සම්පුර්ණයෙන්ම වැඩ කරන්න <strong>නොබැඳි</strong>; වින්‍යාස කළ විට සමමුහුර්තකරණය පසුව පසුබිමේ ක්‍රියාත්මක වේ.</p>
+<h3 id="manual-entry-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manual entry (කැමරාවක් නැත / නරක OCR)</h3>
+<ol>
+<li><strong>Odo</strong>, <strong>cost</strong>, හෝ ** Volume** තට්ටු කර අගයන් ටයිප් කරන්න (ආලේඛ්‍ය චිත්‍රය පද්ධති යතුරුපුවරුව භාවිතා කරයි; භූ දර්ශනය තිරයේ යතුරු පෑඩයක් භාවිතා කරයි).</li>
+<li>ස්වයංක්‍රීය හඳුනාගැනීම ක්‍රියාත්මක නොවූයේ නම් <strong>වාහන</strong> තෝරන්න හෝ තහවුරු කරන්න.</li>
+<li>ඉහත ආකාරයට සුරකින්න.</li>
+</ol>
+<h3 id="modes-borders"><a id="modes-and-borders"></a>Modes සහ borders</h3>
+<ul>
+<li><strong>හරිත මායිම</strong> වාහනය+ඕඩෝ → අල්ලා ගැනීම/සංස්කරණය ඕඩෝමීටරය වටා.</li>
+<li><strong>හරිත මායිම</strong> පිරිවැය+පරිමාව → පොම්ප මාදිලිය වටා.</li>
+<li>වාහනයක් තෝරා ගන්නා තෙක් <strong>සුරකින්න</strong> අක්‍රියව පවතින අතර අඩුම තරමින් odo/cost/volume එකක දත්ත ඇති අතර OCR තවමත් ක්‍රියාත්මක නොවේ.</li>
+</ul>
+<p>තිරයේ ඉඟිය (උපදෙස් රේඛාවට පහළින්): <em>Shutter = ග්‍රහණ · Disk = save · ↕ = odo/pomp mode · ↔ = swap පිරිවැය/පරිමාව.</em></p>
+<hr />
+<h2 id="_14"><a id="expenses"></a>වියදම්</h2>
+<h3 id="_15"><a id="new-expense"></a>නව වියදම</h3>
+<p>මෙනුව → <strong>නව වියදම්</strong>.</p>
+<p><img alt="නව වියදම් පෝරමය සහ කැමරා පාලන (උදාහරණ කැමරා බෑන්ඩ් හි ඇති ඉරි රූපය හිස් වූ විට)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li>** සුරකින්න<strong> (තැටිය), ** ෂටර්</strong> (රිසිට්පත් ඡායාරූපය), හෝ ** ගැලරිය** (පින්තූරය තෝරන්න).</li>
+<li><strong>දිනය</strong>, <strong>වාහන</strong>, <strong>වෙළෙන්දා</strong>, <strong>විස්තරය</strong>, <strong>මුදල්</strong> (මුදල් සංකේතය තට්ටු කළ හැකි), <strong>ප්‍රවර්ගය</strong>, විකල්ප <strong>Odometer</strong> පුරවන්න.</li>
+<li>බහු-පිටු රිසිට්පත්: UI විසින් පිටුකරණය ලබා දෙන්නේ නම් අමතර පිටු ග්‍රහණය කරන්න (පිටුව 0 ප්‍රාථමික ලදුපතයි).</li>
+<li>ගබඩා කිරීමට <strong>සුරකින්න</strong> (දේශීය පළමුව; ඡායාරූප උපස්ථ සහ පැතුරුම්පත් සමමුහුර්තකරණය වින්‍යාස කළ විට පසුබිමේ සිදු වේ).</li>
+</ol>
+<h3 id="_16"><a id="expense-list"></a>වියදම් ලැයිස්තුව</h3>
+<p>මෙනුව → <strong>වාර්තා</strong> → <strong>වියදම් ලැයිස්තුව</strong> — පසුගිය ඉන්ධන නොවන වියදම් පිරික්සන්න; සංස්කරණය කිරීමට අයිතමයක් විවෘත කරන්න.</p>
+<p><img alt="වියදම් ලැයිස්තුව" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_17"><a id="edit-expense"></a>සංස්කරණ වියදම</h3>
+<p>ලැයිස්තුවෙන් පේළියක් විවෘත කරන්න. නිවැරදි විකුණුම්කරු, මුදල, කාණ්ඩය, වාහනය සහ විස්තරය. කුවිතාන්සිය ඡායාරූප උපස්ථයේ පමණක් තිබේ නම් (කියවිය හැකි දේශීය ගොනුවක් නොමැත), පෙන්වන විට <strong>සංරක්ෂිතයෙන් රූපය ලබා ගන්න</strong> භාවිතා කරන්න (වින්‍යාස කළ ඡායාරූප ගමනාන්ත හරහා ක්‍රියා කරයි).</p>
+<p><img alt="වියදම් සංස්කරණය" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_18"><a id="start-trip"></a>සංචාරය අරඹන්න</h2>
+<p>මෙනුව → <strong>සංචාරය අරඹන්න</strong> (ලාච්චුව පිරවීමෙන් පසු). ග්‍රහණය කර හෝ ඇතුල් කරන්න odometer, සංචාර වර්ගය තෝරන්න, ** තැටිය ** නිරූපකය සමඟ සුරකින්න. <strong>Stop</strong> යනු GPS ස්ථානයෙහි පුද්ගලික සඳහා කෙටි මගකි. පාලන මතක් කිරීම් සඳහා <strong>ⓘ</strong> භාවිතා කරන්න.</p>
+<p><img alt="ගමන් අරඹන්න" src="../images/start-trip.jpg" /></p>
+<p>සංචාර ආරම්භයන් ඉන්ධන පේළි ලෙස ගබඩා කර ඇත්තේ <strong>සංචාර වර්ගය</strong> (සාමාන්‍ය පිරවුම් නොවේ). ඒවා ඉන්ධන ඉතිහාසය යටතේ නොව <strong>වාර්තා → සංචාර සැතපුම්</strong> යටතේ දිස්වේ.</p>
+<hr />
+<h2 id="reports"><a id="reports"></a>Reports</h2>
+<p>මෙනුව → <strong>වාර්තා</strong> නිෂ්පාදන කේන්ද්‍රය විවෘත කරයි (සියලු කාලීන සාරාංශය + නාමාවලි කාඩ්පත්). එකම නිෂ්පාදන වාර්තා මතුපිට මෙයයි - වෙනම "වාර්තා සහ ප්‍රස්ථාර" ලාච්චු අයිතමයක් නොමැත.</p>
+<p><img alt="වාර්තා කේන්ද්‍රය" src="../images/06-reports.jpg" /></p>
+<p>වාහන මාදිලිය සඳහා කාඩ්පතක් විවෘත කරන්න (<strong>සියල්ල / එක් එක් / තනි</strong>), කාල පෙරහන්, ප්‍රස්ථාර, සහ බෙදාගැනීම (<strong>TEXT / CSV / PDF</strong>). වාර්තා ළමුන් සඳහා ඉහළ තීරුව: <strong>☰ + ←</strong> (සහ <strong>ⓘ</strong> ලියාපදිංචි වූ විට).</p>
+<h3 id="_19"><a id="time-based-reports"></a>කාලය පදනම් වූ වාර්තා</h3>
+<p>ප්‍රධාන ප්‍රස්ථාර කාඩ්පත. විකල්ප ප්‍රමිතික (mpg, G/mi වැනි පරිමාව/දුර, $/G වැනි ඒකක මිල, පිරිවැය/දුර, මාසික $, චාරිකා සැතපුම්, වර්ගය අනුව සංචාරය %) <strong>Smooth</strong> බඳුන් සහ <strong>ස්වාධීන Y පරිමාණයන්</strong> (ආර්ථිකය වමේ; මුදල් සහ සංචාර පවුල් දකුණේ).</p>
+<p><img alt="කාලය පදනම් වාර්තා" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="කාලය පදනම් වූ වාර්තා — අනුචලනය කරන ලද මිතික" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>ආර්ථික ගණිතයේ විස්තර: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fill-history-vs-fuel-history"><a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History</h3>
+<ul>
+<li><strong>වාර්තා → ඉතිහාසය පුරවන්න</strong> — වාර්තා පෙරහන් සඳහා කාලානුක්‍රමික පිරවුම් (<strong>පුරවන්නේ පමණි</strong>; ගමනක් ආරම්භ නොවේ).</li>
+</ul>
+<p><img alt="ඉතිහාස වාර්තාව පුරවන්න" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>ඉන්ධන ඉතිහාසය</strong> (ඔබේ ගොඩනැගීමේ සංචාලනයේ තිබේ නම්) — එක් වාහනයකට පිරවුම් ඉන්වෙන්ටරි ද පුරවයි; සංස්කරණය කිරීමට පේළියක් තට්ටු කරන්න.</li>
+</ul>
+<h3 id="trip-miles"><a id="trip-miles"></a>Trip miles</h3>
+<p><strong>වාර්තා → සංචාර සැතපුම්</strong> — වර්ගය අනුව සැතපුම්, ප්‍රස්ථාර, සහ කාලානුක්‍රමික <strong>සංචාර ආරම්භය / ඛණ්ඩ ලැයිස්තුව</strong>. එම පේළිය සඳහා <strong>සංස්කරණ පිරවීම</strong> විවෘත කිරීමට සැබෑ ආරම්භයක් තට්ටු කරන්න.</p>
+<p><img alt="ගමන් සැතපුම්" src="../images/trip-miles.jpg" /></p>
+<h3 id="fill_1"><a id="edit-fill"></a>Fill සංස්කරණය කරන්න</h3>
+<p>පිරවුම් ඉතිහාසය, ඉන්ධන ඉතිහාසය හෝ සංචාර සැතපුම් වලින් පිරවුමක් විවෘත කරන්න. පිරිසැලසුම: වාහනය සහ ඕඩෝමීටරය, ** පිරිවැයට පෙර මුදල්<strong>, පරිමාව, සටහන්. සංචාර වර්ගය දිස්වන්නේ පේළිය චාරිකා ආරම්භයක් වූ විට පමණි. ස්ථානයට සාරාංශයක් සහ </strong>ස්ථාන විස්තර<strong> ඇත. වලාකුළු අනන්‍යතාවය සහිත දේශීය ඡායාරූපය අස්ථානගත වී ඇත: </strong>සංරක්ෂිතයෙන් රූපය ලබා ගන්න**.</p>
+<p><img alt="සංස්කරණය පිරවීම - දේශීය ඡායාරූපය නැති වූ විට සංරක්ෂිතයෙන් ලබා ගන්න" src="../images/fuel-edit.jpg" /></p>
+<p>අනෙකුත් නාමාවලි කාඩ්පත් වර්ග අනුව වියදම්, වාහන සාරාංශය සහ වියදම් ලැයිස්තුව ඇතුළත් වේ.</p>
+<p>මුදල් සැකසූ විට එක් එක් පේළියේ මුදල් භාවිත කරයි. මිශ්‍ර-මුදල් එකතුව <strong>එක් මුදල් උප එකතුව</strong> පෙන්වයි (නිහඬ FX පරිවර්තනයක් නැත).</p>
+<hr />
+<h2 id="syncing"><a id="syncing"></a>Syncing</h2>
+<p>Menu → <strong>Syncing</strong> යනු පැතුරුම්පත් සහ ඡායාරූප ගමනාන්ත සඳහා කේන්ද්‍රස්ථානයයි (සැකසීම් යටතේ පමණක් වළලනු නොලැබේ).</p>
+<p><img alt="සමමුහුර්ත මධ්‍යස්ථානය" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>කෙටි තත්ත්‍වයක් සහිත <strong>පැතුරුම්පත් සමමුහුර්ත කිරීම</strong> සහ <strong>ඡායාරූප උපස්ථ</strong> සඳහා කාඩ්පත්, <strong>සමමුහුර්ත කරන්න</strong>, සහ ගමනාන්ත ලැයිස්තුවට <strong>›</strong>.</li>
+<li><strong>පරීක්ෂණ සම්බන්ධතාවය</strong> සඳහා ගමනාන්තයක් විවෘත කරන්න සහ <strong>දැන් සමමුහුර්ත කරන්න (මෙම ගමනාන්තය)</strong> / සියල්ල වින්‍යාස කර ඇත.</li>
+<li>අසාර්ථක <strong>විස්තර</strong> සහ මෙහි හිමිකම් තීරුවේ ඉඩමේ රතු <strong>!</strong>.</li>
+<li>පියවරෙන් පියවර Google Sheets සහ Drive පිහිටුවීම: <a href="#backups-and-multi-device-sync">උපස්ථ සහ බහු උපාංග සමමුහුර්ත කිරීම</a>.</li>
+</ul>
+<hr />
+<h2 id="settings"><a id="settings-local-preferences"></a>Settings (දේශීය මනාප)</h2>
+<p>මෙනුව → <strong>සැකසීම්</strong>.</p>
+<p><img alt="සැකසීම්" src="../images/07-settings.jpg" /></p>
+<p><img alt="තවත් සැකසුම් (අනුචලනය කරන ලද)" src="../images/07b-settings-more.jpg" /></p>
+<p>ගමනාන්ත සඳහා, <strong>මෙනුව → සමමුහුර්ත කිරීම</strong> කැමති. සැකසීම් තවමත් එකම ලැයිස්තු විවෘත කරන සාරාංශ පේළි පෙන්විය හැක.</p>
+<h3 id="_20"><a id="local-preferences-common"></a>දේශීය මනාප (පොදු)</h3>
+<ul>
+<li><strong>ඉන්ධන ලදුපත් ඡායාරූප සුරකින්න</strong> / <strong>වියදම් ඡායාරූප දේශීයව සුරකින්න</strong> — පින්තූර උපාංගයේ තබා ගන්න (ඡායාරූප අවසරය ඉල්ලා සිටිය හැක).</li>
+<li><strong>Shutter Sound වාදනය කරන්න</strong></li>
+<li><strong>මුදල්</strong> / <strong>පරිමා ඒකකය</strong> — යෙදුම් පෙරනිමි (පද්ධතිය හෝ පැහැදිලි). පවතින ඉන්ධන දත්ත සමඟ පරිමා ඒකකය වෙනස් කිරීම පරිවර්තන සංවාදයක් ලබා දිය හැක.</li>
+<li><strong>අඳුරු මාදිලිය</strong></li>
+<li><strong>Setup tips</strong> — පළමු ධාවන වාහන / සමමුහුර්ත නිබන්ධන නැවත විවෘත කරන්න.</li>
+<li><strong>Debug Fill</strong> / <strong>පරීක්ෂණ තිර පෙන්වන්න (dev)</strong> — උසස්; දෛනික භාවිතය සඳහා නිවාඩු. අත්හදා බැලීම් තිර මෙහි ලේඛනගත කර නොමැත.</li>
+</ul>
+<p>CSV <strong>අපනයන/ආනයනය</strong> (වාහන / වියදම් / ඉන්ධන ටැබ් ZIP) වත්මන් ගොඩනැගීමෙන් පිරිනමන විට සැකසීම් වෙතින් ලබා ගත හැක.</p>
+<hr />
+<h2 id="_21"><a id="help--about"></a>උදව් සහ ගැන</h2>
+<p><img alt="උදව්" src="../images/14-help.jpg" /></p>
+<p><img alt="ගැන" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Help</strong> — උපාංගයේ ඉක්මන් ආරම්භය, නිබන්ධන සැකසීම, මෙම අත්පොත වෙත සබැඳිය, ස්වයං-ධාරක සැකසුම් දර්ශකය.</li>
+<li><strong>About</strong> — අනුවාදය, බලපත්‍ර, GitHub, මෙම අත්පොත (නොබැඳි + ප්‍රකාශනය කළ විට සබැඳි HTML).</li>
+</ul>
+<hr />
+<h2 id="_22"><a id="related-docs"></a>අදාළ ලේඛන</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — කෙටි එදිනෙදා මාර්ගෝපදේශය</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — ස්වයං-සත්කාරක ඡායාරූප/වගුව සැකසුම</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ඒකාබද්ධ කිරීම, ප්‍රතිසාධනය, අනුපිටපත්</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ආර්ථික ප්‍රමිතික විස්තර</li>
+</ul>
+</body>
+</html>

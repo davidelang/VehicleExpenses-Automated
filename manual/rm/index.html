@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="rm">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Custs da vehichels automatisads  Manual da l&#x27;utilisader</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="custs-da-vehichels-automatisads-manual-da-lutilisader"><a id="vehicle-expenses-automated--user-manual"></a>Custs da vehichels automatisads  Manual da l'utilisader</h1>
+<blockquote>
+<p><strong>Modifitgar la funtauna (markdown).</strong> Il navigatur ed il lectur da l'in-app avran il <strong>HTML generà</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (generar da nov cun <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Agid / Info → manual cumplet (HTML lià + screenshots)</p>
+<p>Na renviar betg ils utilisaders finals a URL crivas <code>.md</code> Ils navigaturs mussan mo text simpel.</p>
+</blockquote>
+<p>Persecuziun da tancadis e custs dal vehichel sin basa da camera, cun sincronisaziun opziunala e segirezza da plirs apparats sut <strong>Voss</strong> contos da cloud.</p>
+<p>Quai è il <strong>manual cumplet</strong> (screenshots + mintga pass). Sin il telefon è <strong>menu → agid</strong> in'instrucziun curta pli curta.</p>
+<p><strong>Betg tractà qua:</strong> Importar maletgs vegls, experiment d'orientaziun ed experiment da pumpa (tools da sviluppaders/extendids).</p>
+<hr />
+<h2 id="inhaltsverzeichnis"><a id="table-of-contents"></a> Inhaltsverzeichnis</h2>
+<ol>
+<li><a href="#what-you-need">Tge che Vus duvrais</a></li>
+<li><a href="#icons-at-a-glance">Symbols on a glance</a></li>
+<li><a href="#open-the-menu">Open Menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Emprima installaziun: administrar vehichels</a></li>
+<li><a href="#backups-and-multi-device-sync">backups e sincronisaziun da plirs apparats</a></li>
+<li><a href="#fill-up-fuel">emplenir (carburant) </a></li>
+<li><a href="#start-trip">starter il viadi</a></li>
+<li><a href="#expenses">expensas</a></li>
+<li><a href="#reports">Rapports</a></li>
+<li><a href="#settings-local-preferences">configuraziuns (preferenzas localas) </a></li>
+<li><a href="#syncing">Synchronisation</a></li>
+<li><a href="#help--about">Hilfe und Info</a></li>
+<li><a href="#related-docs">Related documents</a></li>
+</ol>
+<hr />
+<h2 id="tge-che-vus-duvrais"><a id="what-you-need"></a>Tge che Vus duvrais</h2>
+<p>Telefon u tablet Android.<br />
+Per il meglier OCR: ina clera vista sin Voss <strong>quintakilometers a la tavla d'armatura</strong> e <strong>valurs totalas da la pumpa</strong> (u endatai las cifras a maun).<br />
+Opziunal: contos <strong>controllads da Vus</strong> per datas da calculaziun da tabellas e/u segirezza da fotografias (vesair <a href="#backups-and-multi-device-sync">segirezzas e sincronisaziun da plirs apparats</a>).</p>
+<hr />
+<h2 id="icons-en-inegliada"><a id="icons-at-a-glance"></a> Icons en in'egliada</h2>
+<p>Quels cumparan sin ils visurs principals. Sch'ins enconuscha els, spargnan ins blera chatscha.</p>
+<table>
+<thead>
+<tr>
+<th>Nua</th>
+<th>Simbol / pilotadi</th>
+<th>Tge ch'i fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trav sura</td>
+<td>** Menu** (Hamburger)</td>
+<td>Avrir la trav da navigaziun</td>
+</tr>
+<tr>
+<td>trav sura</td>
+<td><strong>i</strong> (agid da la pagina)</td>
+<td>Agid curt a la pagina <strong>currenta</strong> (sper il menu, sche disponibel)</td>
+</tr>
+<tr>
+<td>Lingia superiura</td>
+<td><strong><code>?N</code></strong> (mellen)</td>
+<td>Dumondas pendentas da controlla d'import  avra controlla d'import</td>
+</tr>
+<tr>
+<td>trav sura</td>
+<td><strong>!</strong> (cotschen)</td>
+<td>Ina calculaziun da la tabella u ina mira da fotografar ha fatg dacurt naufragi. Avrir <strong>sincronisaziun</strong> per schliar il problem</td>
+</tr>
+<tr>
+<td>trav sura</td>
+<td>** + ←**</td>
+<td>Annunziar uffants e mussar la glista da spesas <strong>Menü ed enavos</strong> ensemen; Il hub da rapports è disponibel mo en il menu</td>
+</tr>
+<tr>
+<td>Configuraziuns / elavurar carburant</td>
+<td><strong>←</strong></td>
+<td>Enavos (configuraziuns, calculaziun da tabellas/fotografia ed elavuraziun da carburant restan en il focus)</td>
+</tr>
+<tr>
+<td>Emplenir</td>
+<td><strong>Circul alv</strong> (serrada)</td>
+<td>Registrar l'indicaziun dals kilometers u da las pumpas per OCR</td>
+</tr>
+<tr>
+<td>Emplenir</td>
+<td><strong>Purtaders da datas / arcunar</strong></td>
+<td>Spargnar il tancar (basegna in vehichel ed almain in dad odo / volumen / custs)</td>
+</tr>
+<tr>
+<td>Emplenir</td>
+<td>** frizzas** (interruptur da modus)</td>
+<td>Midar tranter il <strong>modus da quintar kilometers</strong> ed il <strong>modus da pumpa (custs/volumen)</strong>. L'ur verd marchescha la gruppa champestra activa</td>
+</tr>
+<tr>
+<td>Emplenir</td>
+<td>** frizzas** (tranter custs e volumen)</td>
+<td>Sbagliar custs e volumen sche OCR als metta en ils fauss champs</td>
+</tr>
+<tr>
+<td>Emplenir</td>
+<td><strong>Zoom 1x / ...</strong></td>
+<td>Relaziuns da zoom da la camera, sche l'objectiv las sustegna</td>
+</tr>
+<tr>
+<td>Emplenir (suenter la registraziun)</td>
+<td><strong>Actualisar</strong> sin il buttun principal</td>
+<td>Bittar la prevista e returnar a la camera live</td>
+</tr>
+<tr>
+<td>Emplenir (durant l'elavuraziun)</td>
+<td><strong>X</strong> sin il buttun principal</td>
+<td>Interrumper la registraziun currenta/OCR</td>
+</tr>
+<tr>
+<td>Expensas</td>
+<td><strong>Arcunar</strong></td>
+<td>Spargnar ils custs</td>
+</tr>
+<tr>
+<td>Expensas</td>
+<td><strong>Circul final</strong></td>
+<td>Faschai ina fotografia da quittanza</td>
+</tr>
+<tr>
+<td>Expensas</td>
+<td><strong>Galeria</strong></td>
+<td>Tscherni in maletg da cumprova da la biblioteca</td>
+</tr>
+<tr>
+<td>Expensas</td>
+<td><strong>Repetiziun</strong></td>
+<td>Stizzar e reprender la fotografia da cumprova actuala</td>
+</tr>
+<tr>
+<td>Custs / administrar vehichels</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zoomen Sie die Fotovorschau</td>
+</tr>
+<tr>
+<td>Champ da dialog Objects d'interess</td>
+<td><strong>Modifitgar OCR</strong></td>
+<td>Curreger u agiuntar text da mussavia che las Engines han survesì</td>
+</tr>
+<tr>
+<td>Calculaziun da tabellas / formulars da fotografias</td>
+<td>**</td>
+<td>Tschertga**</td>
+</tr>
+</tbody>
+</table>
+<p>Simbols da valuta sin champs da custs e <strong>G/L</strong> sin champs da volumen pon ins tippar: Avrir in pitschen menu per midar la valuta u gallons vs. liters per questa inscripziun.</p>
+<hr />
+<h2 id="avrir-il-menu"><a id="open-the-menu"></a> Avrir il menu</h2>
+<ol>
+<li>Tippai sisum a sanestra sin ****.</li>
+<li>Tscherni ina vart.</li>
+</ol>
+<p><img alt="Bar da navigaziun" src="../images/01-drawer.jpg" /></p>
+<p><strong>Taschetta principala:</strong> Emplenir · Cumenzar il viadi · Administrar ils vehichels · Novas ediziuns · <strong>Rapports</strong> · Configuraziuns · Sincronisaziun · Agid · Info.</p>
+<p><strong>Taschetta d'experiments</strong> (configuraziuns → mussar visurs d'experiments): experiment d'orientaziun · experiment da pumpa · <strong>Importar maletgs vegls</strong>.</p>
+<p><strong>Sur il Hub da rapports (betg en il truclet principal):</strong> Glista d'emissiuns · emplenir or il decurs.</p>
+<hr />
+<h2 id="emprima-installaziun-administrar-vehichels"><a id="first-time-setup-manage-vehicles"></a>Emprima installaziun: administrar vehichels</h2>
+<p>OCR e <strong>cumparegliaziun automatica dals vehichels</strong> funcziunan il meglier suenter che Vus avais registrà mintga vehichel cun ina <strong>fotografia dal dashboard da referenza</strong>, fatg <strong>discovery</strong>, fixà il tagl dals kilometers a maun d'in seed da remblar ed arcunà puncts d'orientaziun per quest armatur.</p>
+<h3 id="avrir-administrar-vehichels"><a id="open-manage-vehicles"></a> Avrir administrar vehichels.</h3>
+<p>Menu → <strong>Administrar vehichels</strong>. Tscherni in vehichel (u <strong>Agiuntar in nov vehichel</strong>).</p>
+<p><img alt="Verwalten Fahrzeuge mit Referenzstrich, Ernten und Entdeckung" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="agiuntar-u-modifitgar-in-vehichel"><a id="add-or-edit-a-vehicle"></a>Agiuntar u modifitgar in vehichel</h3>
+<ol>
+<li>Avrir il menu dropdown <strong>Vehichel</strong> → tscherner in vehichel u <strong>Agiuntar in nov vehichel</strong>.</li>
+<li>Prendai u tscherni ina clera <strong>fotografia da l'aissa d'armatura da referenza</strong> (instrument cumplet cumbinà, bain illuminà, telefon circa en il dretg angul). Duvrai <strong>prender si fotografia</strong> u <strong>gallaria</strong>.</li>
+<li>Tap on <strong>Execute recognition</strong>  the paddler recognition placed yellow <strong>seed</strong> on the photo (Sites use the same <code>"ML Kit"</code> JSON as before).</li>
+<li>Tap on <strong>Odo selecziunar</strong>, tap on the start value on the numbers, adjust the dots and then click on <strong>Save</strong>.</li>
+<li><strong>Edit Odo</strong> adattescha ina boxa ch'è gia avant maun. <strong>Clear Odo</strong> allontanescha ella ed il buttun è lura <strong>Select Odo</strong>.</li>
+<li>Controllar cun <strong>Mussar attracziuns</strong>. Duvrar <strong>modifitgar OCR</strong> per curreger sbagls da lectura u per agiuntar text survesì.</li>
+<li>Endatai <strong>num dal vehichel</strong> (necessari) sco er marca/model/annada/numer tenor giavisch.</li>
+<li>Tap on <strong>Crear il vehichel</strong> u <strong>Arcunar las midadas</strong> (per in vehichel nov dovri il num e la fotografia da referenza).</li>
+</ol>
+<p><img alt="Add new vehicle form fields" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="monuments-curreger-quai-che-discovery-ha-survesi"><a id="landmarks-fix-what-discovery-missed"></a> Monuments: Curreger quai che Discovery ha survesì</h3>
+<p>Scrolla suenter <strong>Mussar lieus d'attracziun</strong> tras la glista e curregia las valurs. Tar motors mancan mintgatant pitschnas cifras (p.ex. in'ura <strong>60</strong> giudim a dretga en il cluster). Dovra <strong>modifitgar OCR</strong> per agiuntar u curreger ellas, per che l'identitad dal vehichel restia fidada.</p>
+<p><img alt="Dialog d'orientaziun  controllar e modifitgar OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tippar-senza-ina-fotografia-perfetga"><a id="typing-without-a-perfect-photo"></a> Tippar senza ina fotografia perfetga</h3>
+<p>Vus pudais duvrar vinavant l'app cun tscherner in vehichel e cun <strong>dar en il dumbrader da kilometers, il volumen ed ils custs</strong> tar l'emplenir  OCR è opziunal per mintga champ. L'import da la galaria funcziuna per la fotografia da dash da referenza, sche Vus na vulais betg fotografar en l'app.</p>
+<p><strong>Tip:</strong> Suenter la sincronisaziun da la tabella restan las definiziuns dals vehichels (plantas da cultura, puncts d'orientaziun) arcunadas en la banca da datas locala  Vus na stuais betg avrir danovamain administratar vehichels per emplenir per als duvrar.</p>
+<hr />
+<h2 id="backups-e-sincronisaziun-da-plirs-apparats"><a id="backups-and-multi-device-sync"></a> Backups e sincronisaziun da plirs apparats</h2>
+<p>L'app è concepida uschia che <strong>plirs telefonins u tablets pon parter las medemas datas da la flotta</strong> e che Vus pudais tegnair ina <strong>copia da Vossas datas e da Vossas fotografias davent da l'apparat</strong>. Quai vegn fatg sur destinaziuns che Vus configurais sut <strong>Voss</strong> contos u <strong>Voss</strong> servers ospitads sezs  e betg sur in cloud da custs da viadi gestiunà da l'interpresa che autras persunas pon vesair.</p>
+<h3 id="tge-curra-nua"><a id="what-runs-where"></a>Tge curra nua</h3>
+<table>
+<thead>
+<tr>
+<th>Amiaivel</th>
+<th>Tge ch'el memorisescha</th>
+<th>Diever tipic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calculaziun da tabellas/sincronisaziun da tabellas</strong></td>
+<td>Vehichels, emplenidas da tancs, expensas (lingias e cartas da register)</td>
+<td>Reunir plirs apparats + backup structurà</td>
+</tr>
+<tr>
+<td><strong>Fotosicherung</strong></td>
+<td>Bilder binär (Armaturenbrett/Pumpe/Quittung/Referenzfotos)</td>
+<td>Fotosicherung + fehlende Dateien wiederherstellen</td>
+</tr>
+</tbody>
+</table>
+<p>Vus pudais configurar <strong>pliras finamiras</strong> da mintga gener (soft-cap per tip). Manuals <strong>Sincronisar uss</strong> e <strong>lavuraturs da funs</strong> exequeschan ils lavuraturs activads.</p>
+<h3 id="lemprim-offline"><a id="offline-first"></a>L'emprim offline</h3>
+<p><strong>I na dovra nagina rait</strong> per agiuntar in tancament, ina sortida u in quittanza. Tut vegn arcunà <strong>l'emprim localmain</strong>.<br />
+Sche la rait è disponibla, vegnan la sincronisaziun e la segirezza da fotografias fatgas sco <strong>incumbensas da funs</strong> (tenor in urari che Vus definis e sche Vus smatgais sin <strong>sincronisar uss</strong>). Sbagls vegnan mussads sco text cotschen sut las lingias da configuraziun e sco <strong>!</strong> en la trav da titel da l'app.</p>
+<h3 id="mo-voss-contos"><a id="your-accounts-only"></a>Mo Voss contos</h3>
+<p>L'annunzia ed ils tokens restan sin l'apparat per ils purschiders che Vus avais tschernì (Google, Microsoft, clavs S3, URLs ospitadas sez, e.u.v.). Las finamiras èn suttamessas a la <strong>controlla cumpletta da l'utilisader</strong>  Voss conto da Google, Voss OneDrive, Voss MinIO-Bucket, Voss EtherCalc-Host e.u.v. Sur in backend communabel na vegn partì nagut cun auters utilisaders da Vehicle Expenses.</p>
+<h3 id="finamiras-sustegnidas-datas-calculaziun-da-tabellastabella"><a id="supported-targets--data-spreadsheet--tabular"></a>Finamiras sustegnidas  Datas (calculaziun da tabellas/tabella)</h3>
+<p>Configurescha sut <strong>Menü → sincronisaziun → sincronisaziun da tabella</strong> (cuntanschibel er sur las lingias da resumaziun da las configuraziuns). Opziuns da picker d'emprima classa:</p>
+<table>
+<thead>
+<tr>
+<th>Finamira</th>
+<th>Notizias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Standard cuminaivel; cartas da register per vehichels, expensas e carburant per vehichel</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Mappa da lavur da Microsoft via graph/OneDrive binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Spazis da calculaziun da tabellas collavurativs auto-ospitads</td>
+</tr>
+<tr>
+<td><strong>Auters →</strong> backends implementads</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Mess enavos/anc betg Headless (menziunà sut Auters, ma betg implementà cumplettamain): OnlyOffice, Collabora. Guardar er <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">Selbsthost-Index</a>.</p>
+<p>CSV <strong>Export/Import</strong> (ZIP cun il medem layout da tab) è disponibel en las configuraziuns sco backup purtabel, independentamain da la sincronisaziun live.</p>
+<h3 id="targets-sustegnids-fotografias-segirezza-dal-maletg"><a id="supported-targets--photos-image-backup"></a>Targets sustegnids  Fotografias (segirezza dal maletg)</h3>
+<p>Configurescha sut <strong>Menü → sincronisaziun → segirezza da fotografias</strong> (er da las lingias da resumaziun da las configuraziuns):</p>
+<table>
+<thead>
+<tr>
+<th>Finamira</th>
+<th>Notizias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Ordner tschernì da Vus (tschertgar u inserir URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>conto da Microsoft + prefix da la senda</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO ed auters endpoints cumpatibels cun S3</td>
+</tr>
+<tr>
+<td><strong>Auter</strong></td>
+<td>arcun sustegnì da rclone (p.ex. WebDAV, SFTP ed auters remotes curads ch'èn disponibels en la selecziun in-app)</td>
+</tr>
+</tbody>
+</table>
+<p>Configurar cheatsheets per destinaziuns da fotografias e tabellas ospitadas sez: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">Selbsthost-Index</a>.</p>
+<h3 id="cumportament-da-multi-device-curt"><a id="multi-device-behavior-short"></a> Cumportament da multi-device (curt)</h3>
+<p>Lingias vegnan reunidas suenter <strong>Sync-ID</strong> cun <strong>Last-Write-Win</strong> sin <strong>Actualisads</strong> buls da temp.<br />
+Elavuraziuns da stizzar èn lomas; in'elavuraziun pli nova sin in auter apparat po restabilir ina lingia.<br />
+Sche Vus endatais sin dus apparats la <strong>medema emplenida duas giadas</strong>, resultan <strong>duas lingias</strong>  stizzai las lingias supplementaras, sche Vus remartgais.<br />
+Ulteriurs detagls: <a href="#sync-behavior-notes">Indicaziuns davart il cumportament da sincronisaziun</a> e <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="exempel-agiuntar-google-sheets-datas"><a id="example-add-google-sheets-data"></a>Exempel: agiuntar Google Sheets (datas)</h3>
+<ol>
+<li><strong>Menu → sincronisaziun → sincronisaziun calculaziun da tabellas</strong> (u Configuraziuns → sincronisaziun calculaziun da tabellas).</li>
+</ol>
+<p><img alt="Glista da sincronisaziun tabellas" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Tap on <strong>Add Table Goal</strong>.</li>
+</ol>
+<p><img alt="Selecziun dals purschiders" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Tscherni <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets-Formular" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>S'annunziar ina giada cun Google</strong>  cun questa annunzia pudais Vus er navigar. Num d'annunzia → Metter en ina <strong>URL da tabella</strong> (anc valaivla) u <strong>|</strong> tschertgar. Tschertgar vegn avert sut <strong>Tuts &amp; partì</strong>, uschia che Vus pudais tscherner ina tabella existenta che tutga a Vus u ch'è vegnida partida cun Vus. Lura Opziuns d'urari → Activar → Memorisar.</li>
+<li><strong>Uss sincronisar</strong> ina giada per crear/actualisar tabs: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="exempel-agiuntar-google-drive-fotos"><a id="example-add-google-drive-photos"></a>Exempel: agiuntar Google Drive (Fotos)</h3>
+<ol>
+<li><strong>Menu → sincronisaziun → segirezza da fotografias</strong> (u preferenzas → segirezza da fotografias).</li>
+</ol>
+<p><img alt="Foto-Backup-Liste" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Tap on <strong>Add photo target</strong>.</li>
+</ol>
+<p><img alt="Fotoanbieter-Auswahl" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Tscherni <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive-Formular" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>S'annunziar cun Google (Drive)</strong> → URL dal ordinatur opziunala/Tschertgar → Activar → Memorisar → <strong>Sincronisar uss</strong>.</li>
+</ol>
+<p>Manual <strong>Sincronisar uss</strong> per fotografias è in passadi cumplet; La segirezza da funs elavura normalmain <strong>mo pendents</strong> uploads tenor in urari.</p>
+<h3 id="sincronisar-notizias-da-cumportament"><a id="sync-behavior-notes"></a>Sincronisar notizias da cumportament</h3>
+<p>Suenter l'upgrade da l'app vegn eventualmain mussà curt <strong>Banca da datas vegn actualisada suenter l'upgrade...</strong> (backfill local da la sincronisaziun ID).<br />
+Sch'ina sincronisaziun vegn interrutta, vegnan tar la proxima <strong>sincronisaziun reussida</strong> tabs remots puspè reunids e reparads.<br />
+sbagl: resumaziun cotschna tar la sincronisaziun da chartas + <strong>!</strong> en la trav da l'app.</p>
+<hr />
+<h2 id="emplenir-carburant"><a id="fill-up-fuel"></a> Emplenir (carburant)</h2>
+<p>Quai è il <strong>monitur da partenza</strong> sche Vus avris l'app.</p>
+<h3 id="selecziun-dal-vehichel-normalmain-automaticamain"><a id="vehicle-selection-usually-automatic"></a> Selecziun dal vehichel (normalmain automaticamain)</h3>
+<p>Vus na stuais <strong>betg</strong> selecziunar l'emprim il vehichel. Sche per vehichels en administratar vehichels èn endrizzads <strong>puncts d'orientaziun</strong>, enconuscha Fill <strong>automaticamain tge vehichel</strong> ch'è avant maun a maun dal maletg da la tavla d'armatura, suenter che Vus avais registrà il dumbrader da kilometers. Vus pudais vinavant avrir il menu da dropdown <strong>vehichel</strong> per al transferir en cas da basegn.</p>
+<h3 id="mira-sin-il-quintakilometers"><a id="aim-at-the-odometer"></a>Mira sin il quintakilometers</h3>
+<p>Restar en il modus dal quintakilometers ed enramar il cluster. Instrucziun: <em>Mirar sin il quintakilometers. Tappa per registrar sin il cumandader.</em></p>
+<p><img alt="Füllen  Live-Kamera auf Kilometerzähler (Beispiel-Dash-Bild in der Vorschau)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="suenter-la-serradira-dals-kilometers"><a id="after-the-odometer-shutter"></a>Suenter la serradira dals kilometers</h3>
+<p>OCR emplenescha <strong>Odo</strong> ed emprova d'egualisar il vehichel cun agid da puncts d'orientaziun (controllar sche necessari omadus). Il buttun principal daventa <strong>repeti</strong> per sajettar danovamain. L'instrucziun resumescha la lectura.</p>
+<p><img alt="Füllen  OCR-Ergebnis des Kilometerzählers" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumpmodus-custs-e-volumen"><a id="pump-mode-cost-and-volume"></a>Pumpmodus (custs e volumen)</h3>
+<ol>
+<li>Tippai sin **<em><em> per midar en il modus da pumpa: </em>Verifitgai l'indicaziun da la pumpa (custs/volumen). Tippai sin il cumenzament.</em></li>
+<li>Registrar las summas da pumpa. Emplenir ils champs dals custs e dal volumen; duvrar ****, sch'els èn confundids.</li>
+<li>Tippai tenor basegn sin valuta u <strong>cudesch da materia</strong> e lura sin <strong>Archivar</strong> (portader da datas). Champs vids mainan ad ina <strong>emplenida parziala</strong> (anc adina admissibla).</li>
+</ol>
+<p><img alt="Füllen  Pumpenvorschau/Summen (Beispielpumpenbild in der Vorschau)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Vus restais tar l'emplenir per il proxim stop (champs vegnan stizzads suenter l'arcunar). Lavurar cumplettamain <strong>offline</strong>; la sincronisaziun vegn exequida pli tard en il fund, sche la configuraziun correspundenta.</p>
+<h3 id="endataziun-manuala-nagina-camera-schlet-ocr"><a id="manual-entry-no-camera--bad-ocr"></a> Endataziun manuala (nagina camera / schlet OCR)</h3>
+<ol>
+<li>Tippai sin <strong>Odo</strong>, <strong>custs</strong> u <strong>volumen</strong> ed endatai valurs (format aut dovra la tastatura da sistem, format traversal dovra ina tastatura da monitur).</li>
+<li>Tscherni u confermai il <strong>vehichel</strong>, sche l'identificaziun automatica n'è betg vegnida fatga.</li>
+<li>Memorisar sco sura.</li>
+</ol>
+<h3 id="modi-e-cunfins"><a id="modes-and-borders"></a>Modi e cunfins</h3>
+<ul>
+<li><strong>Ur verd</strong> enturn vehichel+odo → registrar/modifitgar quintaders da kilometers.<br />
+<strong>Ur verd</strong> enturn custs+volumen → modus da pumpa.<br />
+<strong>Arcunar</strong> resta deactivà fin ch'in vehichel vegn selecziunà ed ha almain ina da datas da kilometers/custs/volumen e OCR na va anc betg.</li>
+</ul>
+<p>Tip sin il monitur (sut la lingia d'instrucziun): <em>Trigger = Aufnahme · Festplatte = Speichern ·  = Odo-/Pumpmodus ·  = Kosten/Volumen tauschen.</em></p>
+<hr />
+<h2 id="custs"><a id="expenses"></a> Custs</h2>
+<h3 id="nova-ediziun"><a id="new-expense"></a>Nova ediziun</h3>
+<p>Menu → <strong>Nova ediziun</strong>.</p>
+<p><img alt="Nov formular da spesas e cumond da la camera (exempel: maletg da stritg en il bindel da la camera, sch'el è vid) " src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Archivar</strong> (portader da datas), <strong>trigader</strong> (fotografia da la quittanza) u <strong>gallaria</strong> (eleger il maletg).</li>
+<li>Endatai <strong>data</strong>, <strong>vehichel</strong>, <strong>purschider</strong>, <strong>descripziun</strong>, <strong>import</strong> (simbol da valuta palpabel), <strong>categoria</strong>, opziunalmain <strong>kilometer</strong>.</li>
+<li>Cumprovas da pliras paginas: Registrai paginas supplementaras, sche l'interfatscha d'utilisader porscha paging (pagina 0 è la cumprovas primara).</li>
+<li><strong>Arcunar</strong> per arcunar (l'emprim local; segirezza da fotografias e sincronisaziun da la tabella succeda tar configuraziun en il fund).</li>
+</ol>
+<h3 id="glista-dals-custs"><a id="expense-list"></a> Glista dals custs</h3>
+<p>Menu → <strong>Rapports</strong> → <strong>Glista d'ediziuns</strong>  tschertgar ediziuns passadas che n'han betg da far cun carburant; avrir in element per modifitgar.</p>
+<p><img alt="glista da custs" src="../images/05-expense-list.jpg" /></p>
+<h3 id="modifitgar-lediziun"><a id="edit-expense"></a> Modifitgar l'ediziun</h3>
+<p>Avrir ina lingia da la glista. Curreger il purschider, la quantitad, la categoria, il vehichel e la descripziun. Sche la quittanza sa chatta mo en la segirezza da fotografias (nagina datoteca locala legibla), duvrar <strong>Clamar giu maletg da l'archiv</strong> sche inditgà (funcziuna per tut las destinaziuns da fotografias configuradas).</p>
+<p><img alt="modifitgar l'ediziun" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="starten-viadi"><a id="start-trip"></a>starten viadi</h2>
+<p>Menu → <strong>Cumenzar il viadi</strong> (suenter avair emplenì il truclet). Tschiffar u endatar il dumbrader da kilometers, tscherner il tip da viadi e l'arcunar cun il <strong>simbol da la dischetta</strong>. <strong>Stop</strong> è ina scursanida per Persunalmain uss al lieu da GPS tegnì. Duvrar <strong>i</strong> per regurdientschas da controlla.</p>
+<p><img alt="Reise starten" src="../images/start-trip.jpg" /></p>
+<p>Partenzas vegnan arcunadas sco lingias da carburant cun in <strong>tip da viadi</strong> (naginas emplenidas normalas). Ellas cumparan sut <strong>Rapports → miglias da viadi</strong>, betg sut Curs dal carburant.</p>
+<hr />
+<h2 id="rapports"><a id="reports"></a> Rapports</h2>
+<p>Menu → <strong>Rapports</strong> avra il hub da products (resumaziun adina + cartas da catalog). Quai è la suletta surfatscha da rapports da products  i na dat nagin element da truclet separà Rapports e diagrams.</p>
+<p><img alt="Hub da rapports" src="../images/06-reports.jpg" /></p>
+<p>Avrir ina charta per il modus dal vehichel (<strong>Tuts / Mintgin / Singul</strong>), filters da temp, diagrams e parter (<strong>TEXT / CSV / PDF</strong>). trav sura tar uffants da rapport: ** + ←<strong> (e </strong>i** tar registraziun).</p>
+<h3 id="rapports-che-sa-basan-sin-il-temp"><a id="time-based-reports"></a>Rapports che sa basan sin il temp</h3>
+<p>La carta principala. Metricas opziunalas (mpg, volumen/distanza sco G/mi, pretsch per toc sco $/G, custs/distanza, $ mensil, miglias da viadi, viadi % tenor tip) cun <strong>bins glischs</strong> e <strong>scalas independentas Y</strong> (economia sanestra; famiglias da daners e da viadi dretga).</p>
+<p><img alt="Rapports basads sin il temp" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Rapports basads sin il temp  metricas scrolladas" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detagls davart la matematica economica: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fullverlauf-vs-treibstoffverlauf"><a id="fill-history-vs-fuel-history"></a>Füllverlauf vs. Treibstoffverlauf</h3>
+<p><strong>Rapports → Curs da l'emplenida</strong>  emplenidas cronologicas per ils filters dals rapports (<strong>mo emplenidas</strong>; naginas partenzas da viadi).</p>
+<p><img alt="emplenir il rapport d'andament" src="../images/fill-history.jpg" /></p>
+<p><strong>Istorgia dal carburant</strong> (sche avant maun en la navigaziun da Voss build)  Inventari d'emplenidas per vehichel, er mo emplenidas; tippar sin ina lingia per la modifitgar.</p>
+<h3 id="meilas-da-viadi"><a id="trip-miles"></a>Meilas da viadi</h3>
+<p><strong>Rapports → miglias da viadi</strong>  miglias tenor tip, diagrams ed ina glista cronologica <strong>da partenza/segment da viadi</strong>. Tippai sin in cumenzament real per avrir <strong>modifitgar l'emplenida</strong> per questa lingia.</p>
+<p><img alt="Reisemeilen" src="../images/trip-miles.jpg" /></p>
+<h3 id="modifitgar-lemplenida"><a id="edit-fill"></a> Modifitgar l'emplenida</h3>
+<p>Avrir sut Istorgia d'emplenida, Istorgia da carburant u miglia da viadi in'emplenida. Layout: vehichel e quintadur da kilometers, <strong>Munaida avant custs</strong>, volumen, notizias. Il tip da viadi vegn mussà mo, sch'i sa tracta tar la lingia d'in cumenzament dal viadi. Il lieu dispona d'ina resumaziun sco er da <strong>detagls dal lieu</strong>. Fotografia locala cun identitad da cloud che manca: <strong>Clamar giu maletg da l'archiv</strong>.</p>
+<p><img alt="modifitgar l'emplenida  Clamar giu da l'archiv sche la fotografia locala manca" src="../images/fuel-edit.jpg" /></p>
+<p>Autras cartas da catalog cuntegnan ediziuns tenor categoria, ina survista dals vehichels ed ina glista da las ediziuns.</p>
+<p>Money dovra la valuta da mintga lingia, sche quella è fixada. Mussar summas totalas en valutas maschadadas <strong>Summas intermediaras per valuta</strong> (nagina conversiun da devisas taciturna).</p>
+<hr />
+<h2 id="sincronisaziun"><a id="syncing"></a> Sincronisaziun</h2>
+<p>Menü → <strong>Sincronisaziun</strong> è la centrala per finamiras da calculaziun da tabellas e da fotografias (betg mo sut Einstellungen vergraben).</p>
+<p><img alt="Synchronisation-Hub" src="../images/syncing-hub.jpg" /></p>
+<p>chartas per <strong>calculaziun da tabellas</strong> e <strong>segiranza da fotografias</strong> cun status curt, <strong>sincronisaziun</strong> per quest gener e <strong>›</strong> en la glista da destinaziun.<br />
+Avrir ina destinaziun per <strong>testar la colliaziun</strong> e <strong>sincronisar uss (questa destinaziun)</strong> / configurar tut.<br />
+sbagls <strong>detagls</strong> ed il cotschen <strong>!</strong> en la trav da titel sa tschentan qua.<br />
+Configuraziun pass per pass da Google Sheets e Drive: [backups e sincronisaziun da plirs apparats] (#backups-and-multi-device-sync).</p>
+<hr />
+<h2 id="configuraziuns-preferenzas-localas"><a id="settings-local-preferences"></a> Configuraziuns (preferenzas localas)</h2>
+<p>Menu → <strong>Configuraziuns</strong>.</p>
+<p><img alt="Configuraziuns" src="../images/07-settings.jpg" /></p>
+<p><img alt="Ulteriuras configuraziuns (scroll) " src="../images/07b-settings-more.jpg" /></p>
+<p>Per finamiras preferis Vus <strong>Menü → sincronisaziun</strong>. En las configuraziuns vegnan forsa anc adina mussadas lingias da resumaziun ch'avran las medemas glistas.</p>
+<h3 id="preferenzas-localas-frequentas"><a id="local-preferences-common"></a>Preferenzas localas (frequentas)</h3>
+<p><strong>Arcunar fotografias da cumprovas da carburant</strong> / <strong>Arcunar fotografias da spesas localmain</strong>  Tegnair maletgs sin l'apparat (eventualmain vegn dumandada ina permissiun da fotografar).<br />
+<strong>Laschar ir il tun da lantschada</strong><br />
+<strong>Munaida</strong> / <strong>Unitad da volumen</strong>  Configuraziuns da standard da l'app (sistem u explicit). Cun midar l'unitad da volumen cun datas da carburant avant maun vegn eventualmain mussà in dialog da conversiun.<br />
+<strong>Modus stgir</strong><br />
+<strong>Tipps da setup</strong>  Avrir danovamain ils tutorials davart l'emprim vehichel/sincronisaziun.<br />
+<strong>Debug Fill</strong> / <strong>Show experiment screens (dev)</strong>  erweitert; Für den täglichen Gebrauch weglassen. Experimenterbildschirme werden hier nicht dokumentiert.</p>
+<p>CSV <strong>Export/Import</strong> (Numer postal da las cartas da register Vehichels/Expensas/Carburant) è disponibel en las configuraziuns, sche quai vegn purschì da la construcziun actuala.</p>
+<hr />
+<h2 id="agid-ed-info"><a id="help--about"></a> Agid ed info</h2>
+<p><img alt="Hilfe" src="../images/14-help.jpg" /></p>
+<p><img alt="Über" src="../images/15-about.jpg" /></p>
+<p><strong>Agid</strong>  Start svelt sin l'apparat, tutorials da setup, link a quest manual, Self-Host-Setup-Index.<br />
+<strong>Info</strong>  versiun, licenzas, GitHub, quest manual (bundlà offline + HTML online tar la publicaziun).</p>
+<hr />
+<h2 id="documents-parentads"><a id="related-docs"></a> Documents parentads</h2>
+<p><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a>  curt mussavia per il mintgadi<br />
+<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a>  setup da fotos/ tabellas ospità sez<br />
+<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>  Reuniun, restabiliment, duplicats<br />
+<a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>  Detagl dals indizis economics</p>
+</body>
+</html>

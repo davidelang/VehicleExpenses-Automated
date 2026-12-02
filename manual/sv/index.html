@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatiska fordonskostnader — Användarmanual</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatiska-fordonskostnader-anvandarmanual"><a id="vehicle-expenses-automated--user-manual"></a>Automatiska fordonskostnader — Användarmanual</h1>
+<blockquote>
+<p><strong>Redigera källa (Markdown).</strong> Webbläsare och läsaren i appen öppnar den <strong>renderade HTML-koden</strong>:<br />
+- Webb: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (återskapa med <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Hjälp / Om → fullständig manual (medföljande HTML + skärmdumpar)</p>
+<p>Peka inte slutanvändare på obearbetade <code>.md</code>-webbadresser – webbläsare visar endast vanlig text.</p>
+</blockquote>
+<p>Kamera-först spårning för bränslepåfyllning och fordonskostnader, med valfri synkronisering och backup för flera enheter under <strong>dina</strong> molnkonton.</p>
+<p>Detta är den <strong>fullständiga manualen</strong> (skärmdumpar + varje steg). På telefonen är <strong>Meny → Hjälp</strong> en kortare guide för att komma igång.</p>
+<p><strong>Täcks inte här:</strong> Importera gamla bilder, inriktningsexperiment och pumpexperiment (utvecklare/avancerade verktyg).</p>
+<hr />
+<h2 id="innehallsforteckning"><a id="table-of-contents"></a> Innehållsförteckning</h2>
+<ol>
+<li><a href="#what-you-need">Vad du behöver</a></li>
+<li><a href="#icons-at-a-glance">Ikoner i ett ögonkast</a></li>
+<li><a href="#open-the-menu">Öppna menyn</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Förstagångsinstallation: Hantera fordon</a></li>
+<li><a href="#backups-and-multi-device-sync">Säkerhetskopiering och synkronisering av flera enheter</a></li>
+<li><a href="#fill-up-fuel">Fylla (bränsle)</a></li>
+<li><a href="#start-trip">Starta resan</a></li>
+<li><a href="#expenses">Utgifter</a></li>
+<li><a href="#reports">Rapporter</a></li>
+<li><a href="#settings-local-preferences">Inställningar (lokala inställningar)</a></li>
+<li><a href="#syncing">Synkronisering</a></li>
+<li><a href="#help--about">Hjälp och om</a></li>
+<li><a href="#related-docs">Relaterade dokument</a></li>
+</ol>
+<hr />
+<h2 id="vad-du-behover"><a id="what-you-need"></a>Vad du behöver</h2>
+<ul>
+<li>Android-telefon eller surfplatta.</li>
+<li>För bästa OCR: en tydlig vy av din <strong>instrumentpanels vägmätare</strong> och <strong>pumpsummor</strong> (eller skriv siffrorna för hand).</li>
+<li>Valfritt: konton <strong>du kontrollerar</strong> för kalkylbladsdata och/eller fotosäkerhetskopiering (se <a href="#backups-and-multi-device-sync">Säkerhetskopiering och synkronisering av flera enheter</a>).</li>
+</ul>
+<hr />
+<h2 id="ikoner-i-ett-ogonkast"><a id="icons-at-a-glance"></a> Ikoner i ett ögonkast</h2>
+<p>Dessa visas på huvudskärmarna. Att känna till dem sparar mycket jakt.</p>
+<table>
+<thead>
+<tr>
+<th>Var</th>
+<th>Ikon / kontroll</th>
+<th>Vad det gör</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Översta bar</td>
+<td><strong>☰ Meny</strong> (hamburgare)</td>
+<td>Öppnar navigeringslådan</td>
+</tr>
+<tr>
+<td>Översta bar</td>
+<td><strong>ⓘ</strong> (sidahjälp)</td>
+<td>Kort hjälp för den <strong>aktuella</strong> sidan (bredvid menyn när tillgänglig)</td>
+</tr>
+<tr>
+<td>Översta bar</td>
+<td><strong><code>?N</code></strong> (gul)</td>
+<td>Väntande frågor om importgranskning — öppnar Importgranskning</td>
+</tr>
+<tr>
+<td>Översta bar</td>
+<td><strong>!</strong> (röd)</td>
+<td>Ett kalkylark eller fotomål misslyckades nyligen — öppna <strong>Synkronisera</strong> för att fixa</td>
+</tr>
+<tr>
+<td>Översta bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Rapportera barn och utgifter lista visa <strong>meny och tillbaka</strong> tillsammans; Rapporthubb är endast meny</td>
+</tr>
+<tr>
+<td>Inställningar / bränsleredigering</td>
+<td><strong>←</strong></td>
+<td>Tillbaka (inställningar kalkylblad/foto och bränsleredigering förblir bakåtfokuserad)</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Vit cirkel</strong> (slutare)</td>
+<td>Fånga vägmätare eller pumpdisplay för OCR</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Disk / Spara</strong></td>
+<td>Spara påfyllningen (behöver ett fordon och minst en av odo / volym / kostnad)</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>↕ pilar</strong> (lägesomkopplare)</td>
+<td>Växla <strong>vägmätarläge</strong> vs <strong>pumpläge (kostnad/volym)</strong>. Grön kant markerar den aktiva fältgruppen</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>↔ pilar</strong> (mellan kostnad och volym)</td>
+<td>Byt kostnad och volym om OCR placerar dem i fel fält</td>
+</tr>
+<tr>
+<td>Fyll</td>
+<td><strong>Zooma 1x / …</strong></td>
+<td>Kamerazoomförhållanden när objektivet stöder dem</td>
+</tr>
+<tr>
+<td>Fyll (efter fångst)</td>
+<td><strong>Uppdatera</strong> på huvudknappen</td>
+<td>Släng förhandsgranskningen och återgå till livekamera</td>
+</tr>
+<tr>
+<td>Fyll (under bearbetning)</td>
+<td><strong>X</strong> på huvudknappen</td>
+<td>Avbryt pågående inspelning/OCR</td>
+</tr>
+<tr>
+<td>Kostnad</td>
+<td><strong>Spara</strong></td>
+<td>Spara kostnaden</td>
+</tr>
+<tr>
+<td>Kostnad</td>
+<td><strong>Slutarcirkel</strong></td>
+<td>Ta ett kvittofoto</td>
+</tr>
+<tr>
+<td>Kostnad</td>
+<td><strong>Galleri</strong></td>
+<td>Välj en kvittobild från biblioteket</td>
+</tr>
+<tr>
+<td>Kostnad</td>
+<td><strong>Ta om</strong></td>
+<td>Rensa aktuellt kvittofoto och fotografera igen</td>
+</tr>
+<tr>
+<td>Kostnad / Hantera fordon</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zooma bilden förhandsvisning</td>
+</tr>
+<tr>
+<td>Dialogrutan Landmärken</td>
+<td><strong>Redigera OCR</strong> ​​</td>
+<td>Korrigera eller lägg till landmärke som motorerna missade</td>
+</tr>
+<tr>
+<td>Kalkylblad / Fotoformulär</td>
+<td>** sökning**</td>
+<td>Bläddra i Google Drive efter ett ark eller en mapp (efter inloggning)</td>
+</tr>
+</tbody>
+</table>
+<p>Valutasymboler på kostnadsfält och <strong>G/L</strong> på volymfält går att trycka på: öppna en liten meny för att ändra valuta eller gallon kontra liter för den posten.</p>
+<hr />
+<h2 id="oppna-menyn"><a id="open-the-menu"></a>Öppna menyn</h2>
+<ol>
+<li>Tryck på <strong>☰</strong> längst upp till vänster.</li>
+<li>Välj en sida.</li>
+</ol>
+<p><img alt="Navigeringslåda" src="../images/01-drawer.jpg" /></p>
+<p><strong>Huvudlåda:</strong> Fyll på · Starta resa · Hantera fordon · Ny utgift · <strong>Rapporter</strong> · Inställningar · Synkronisering · Hjälp · Om.</p>
+<p><strong>Experimentlåda</strong> (Inställningar → Visa experimentskärmar): Justeringsexperiment · Pumpexperiment · <strong>Importera gamla bilder</strong>.</p>
+<p><strong>Via Reports hub (inte huvudlådan):</strong> Kostnadslista · Fyll historik.</p>
+<hr />
+<h2 id="forstagangsinstallation-hantera-fordon"><a id="first-time-setup-manage-vehicles"></a>Förstagångsinstallation: Hantera fordon</h2>
+<p>OCR och <strong>automatisk fordonsmatchning</strong> fungerar bäst efter att du registrerat varje fordon med ett <strong>referensfoto på instrumentbrädan</strong>, kört <strong>Discovery</strong>, ställer in vägmätaren från ett paddelfrö och sparar landmärken för det instrumentbrädan.</p>
+<h3 id="oppna-hantera-fordon"><a id="open-manage-vehicles"></a>Öppna Hantera fordon</h3>
+<p>Meny → <strong>Hantera fordon</strong>. Välj ett fordon (eller <strong>Lägg till nytt fordon</strong>).</p>
+<p><img alt="Hantera fordon med referensstreck, grödor och upptäckt" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="lagg-till-eller-redigera-ett-fordon"><a id="add-or-edit-a-vehicle"></a>Lägg till eller redigera ett fordon</h3>
+<ol>
+<li>Öppna rullgardinsmenyn <strong>Fordon</strong> → välj ett fordon eller <strong>Lägg till nytt fordon</strong>.</li>
+<li>Ta eller välj ett tydligt <strong>referensstreckfoto</strong> (helt instrumentkluster, väl upplyst, telefonen ungefär kvadratisk). Använd <strong>Ta foto</strong> eller <strong>Galleri</strong>.</li>
+<li>Tryck på <strong>Kör upptäckt</strong> — paddeldetektering placerar gula <strong>frön</strong> på fotot (landmärken använder samma <code>"ML Kit"</code> JSON som tidigare).</li>
+<li>Tryck på <strong>Välj Odo</strong>, tryck på fröet på siffrorna, justera handtagen och sedan på <strong>Spara</strong>.</li>
+<li><strong>Redigera Odo</strong> justerar en ruta som redan finns där. <strong>Clear Odo</strong> tar bort det och knappen läser sedan <strong>Select Odo</strong>.</li>
+<li>Granska med <strong>Visa landmärken</strong>. Använd <strong>Redigera OCR</strong> ​​för att åtgärda felläsningar eller <strong>lägga till</strong> text som missats.</li>
+<li>Fyll i <strong>Fordonets namn</strong> (obligatoriskt), plus märke/modell/år/skylt som du vill.</li>
+<li>Tryck på <strong>Skapa fordon</strong> eller <strong>Spara ändringar</strong> (kräver namn + referensfoto för ett nytt fordon).</li>
+</ol>
+<p><img alt="Lägg till nya fordonsformulärfält" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landmarken-fixa-vad-discovery-missade"><a id="landmarks-fix-what-discovery-missed"></a>Landmärken: fixa vad Discovery missade</h3>
+<p>Efter <strong>Visa landmärken</strong>, bläddra i listan och korrigera värden. Motorer missar ibland små siffror (till exempel en klocka <strong>60</strong> längst ner till höger i klustret). Använd <strong>Redigera OCR</strong> ​​för att lägga till eller fixa dem så att fordonsidentiteten förblir pålitlig.</p>
+<p><img alt="Landmärken dialog — granska och redigera OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="skriver-utan-ett-perfekt-foto"><a id="typing-without-a-perfect-photo"></a> Skriver utan ett perfekt foto</h3>
+<p>Du kan fortfarande använda appen genom att välja ett fordon och <strong>skriva</strong> vägmätare, volym och kostnad vid fyllning — OCR är valfritt för varje fält. Galleriimport fungerar för referensstreckbilden när du föredrar att inte fotografera i appen.</p>
+<p><strong>Tips:</strong> Efter synkronisering av kalkylblad finns fordonsdefinitioner (grödor, landmärken) i den lokala databasen – du behöver inte öppna Hantera fordon för fyllning igen för att använda dem.</p>
+<hr />
+<h2 id="sakerhetskopiering-och-synkronisering-av-flera-enheter"><a id="backups-and-multi-device-sync"></a>Säkerhetskopiering och synkronisering av flera enheter</h2>
+<p>Appen är byggd så att <strong>flera telefoner eller surfplattor kan dela samma flottadata</strong>, och så att du kan hålla en <strong>kopia av dina data och foton utanför enheten</strong>. Det görs med destinationer <strong>du</strong> konfigurerar under <strong>dina</strong> konton eller <strong>dina</strong> servrar som är värdar för sig själva – inte ett företagsdrivet "Vehicle Expenses-moln" som andra kan se.</p>
+<h3 id="vad-gar-vart"><a id="what-runs-where"></a>Vad går vart</h3>
+<table>
+<thead>
+<tr>
+<th>Snäll</th>
+<th>Vad den lagrar</th>
+<th>Typisk användning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kalkylblad / tabellsynkronisering</strong></td>
+<td>Fordon, bränslepåfyllningar, utgifter (rader och flikar)</td>
+<td>Sammanfoga flera enheter + strukturerad säkerhetskopiering</td>
+</tr>
+<tr>
+<td><strong>Fotobackup</strong></td>
+<td>Binära bilder (streck/pump/kvitto/referensbilder)</td>
+<td>Fotosäkerhetskopiering + återställ saknade filer</td>
+</tr>
+</tbody>
+</table>
+<p>Du kan konfigurera <strong>flera destinationer</strong> av varje slag (soft cap per typ). Manuell <strong>Synkronisera nu</strong> och **bakgrundsarbetare kör de aktiverade.</p>
+<h3 id="offline-forst"><a id="offline-first"></a>Offline först</h3>
+<ul>
+<li><strong>Inget nätverk krävs</strong> för att lägga till en påfyllning, kostnad eller kvitto. Allt sparas <strong>lokalt först</strong>.</li>
+<li>När nätverket är tillgängligt körs synkronisering och fotosäkerhetskopiering som <strong>bakgrundsuppgifter</strong> (enligt ett schema som du ställer in och när du trycker på <strong>Synkronisera nu</strong>). Fel visas som röd text under Inställningar-raderna och ett <strong>!</strong> i appens namnlist.</li>
+</ul>
+<h3 id="endast-dina-konton"><a id="your-accounts-only"></a> Endast dina konton</h3>
+<p>Inloggning och tokens stannar på enheten för de leverantörer du väljer (Google, Microsoft, S3-nycklar, webbadresser som är värdar och så vidare). Destinationer är under <strong>full kontroll av användaren</strong> — ditt Google-konto, din OneDrive, din MinIO-hink, din EtherCalc-värd, etc. Ingenting delas med andra fordonskostnader-användare via en delad backend.</p>
+<h3 id="mal-som-stods-data-kalkylbladtabell"><a id="supported-targets--data-spreadsheet--tabular"></a> Mål som stöds — data (kalkylblad/tabell)</h3>
+<p>Konfigurerad under <strong>Meny → Synkronisering → Synkronisering av kalkylblad</strong> (kan även nås från inställningsöversiktsrader). Förstklassiga väljaralternativ:</p>
+<table>
+<thead>
+<tr>
+<th>Mål</th>
+<th>Anteckningar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Kalkylark</strong></td>
+<td>Vanlig standard; flikar för fordon, utgifter och bränsle per fordon</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-arbetsbok via Graph / OneDrive-liknande bindning</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Egen värd för samarbetande kalkylbladsrum</td>
+</tr>
+<tr>
+<td><strong>Andra →</strong> implementerade backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Uppskjuten / inte huvudlös ännu (listad under Annat men inte fullt implementerat): OnlyOffice, Collabora. Se även <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">egenvärdindex</a>.</p>
+<p>CSV <strong>export/import</strong> (ZIP med samma fliklayout) är tillgängligt från Inställningar som en bärbar säkerhetskopia, oberoende av livesynkronisering.</p>
+<h3 id="mal-som-stods-foton-bildsakerhetskopiering"><a id="supported-targets--photos-image-backup"></a> Mål som stöds — foton (bildsäkerhetskopiering)</h3>
+<p>Konfigurerad under <strong>Meny → Synkronisering → Fotosäkerhetskopiering</strong> (även från inställningsöversiktsrader):</p>
+<table>
+<thead>
+<tr>
+<th>Mål</th>
+<th>Anteckningar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Mapp du väljer (bläddra eller klistra in URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-konto + sökvägsprefix</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO och andra S3-kompatibla slutpunkter</td>
+</tr>
+<tr>
+<td><strong>Övrigt</strong></td>
+<td>rclone-stödd lagring (t.ex. WebDAV, SFTP och andra kurerade fjärrkontroller tillgängliga i appväljaren)</td>
+</tr>
+</tbody>
+</table>
+<p>Ställ in cheatsheets för foto- och tabellmål: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="beteende-for-flera-enheter-kort"><a id="multi-device-behavior-short"></a>Beteende för flera enheter (kort)</h3>
+<ul>
+<li>Rader sammanfogas med <strong>Synkroniserings-ID</strong> med <strong>sista-skriv-vinster</strong> på <strong>Uppdaterade</strong> tidsstämplar.</li>
+<li>Borttagningar är mjuka; en nyare redigering på en annan enhet kan återställa en rad.</li>
+<li>Om du anger <strong>samma fyllning två gånger</strong> på två enheter skapas <strong>två rader</strong> — radera extra när du märker det.</li>
+<li>Mer detaljer: <a href="#sync-behavior-notes">Synkroniseringsbeteendeanteckningar</a> och <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="exempel-lagg-till-google-sheets-data"><a id="example-add-google-sheets-data"></a>Exempel: lägg till Google Sheets (data)</h3>
+<ol>
+<li><strong>Meny → Synkronisering → Synkronisering av kalkylblad</strong> (eller Inställningar → Synkronisering av kalkylblad).</li>
+</ol>
+<p><img alt="Synklista för kalkylark" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Tryck på <strong>Lägg till kalkylarksmål</strong>.</li>
+</ol>
+<p><img alt="Leverantörsväljare" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Välj <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets-formulär" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logga in med Google</strong> en gång — den inloggningen låter dig också surfa. Visningsnamn → klistra in en <strong>Arkwebbadress</strong> (fortfarande giltig) eller <strong><em>*</em>* bläddra. Bläddra öppnas på </strong>Alla och delade** så att du kan välja ett befintligt kalkylark som du äger eller som delas med dig. Sedan schemalägg alternativ → aktivera → spara.</li>
+<li><strong>Synkronisera nu</strong> en gång för att skapa/uppdatera flikar: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="exempel-lagg-till-google-drive-foton"><a id="example-add-google-drive-photos"></a>Exempel: lägg till Google Drive (foton)</h3>
+<ol>
+<li><strong>Meny → Synkronisering → Fotosäkerhetskopiering</strong> (eller Inställningar → Fotosäkerhetskopiering).</li>
+</ol>
+<p><img alt="Foto backup lista" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Tryck på <strong>Lägg till fotodestination</strong>.</li>
+</ol>
+<p><img alt="Fotoleverantörsväljare" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Välj <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive-formulär" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logga in med Google (Drive)</strong> → valfri mappadress/bläddra → aktivera → spara → <strong>Synkronisera nu</strong>.</li>
+</ol>
+<p>Manuell <strong>Synkronisera nu</strong> för foton är ett helt pass; bakgrundssäkerhetskopiering behandlar vanligtvis <strong>endast väntande</strong> uppladdningar enligt ett schema.</p>
+<h3 id="synkronisera-beteendeanteckningar"><a id="sync-behavior-notes"></a>Synkronisera beteendeanteckningar</h3>
+<ul>
+<li>Efter appuppgradering kan du kort se <strong>“Uppdaterar databasen efter uppgradering...”</strong> (lokal sync-id-återfyllning).</li>
+<li>Om en synkronisering avbryts, slås nästa <strong>lyckade</strong> synkronisering samman igen och reparerar fjärrflikar.</li>
+<li>Misslyckanden: röd sammanfattning på synkroniseringskort + <strong>!</strong> i appfältet.</li>
+</ul>
+<hr />
+<h2 id="fyll-bransle"><a id="fill-up-fuel"></a>Fyll (bränsle)</h2>
+<p>Detta är <strong>startskärmen</strong> när du öppnar appen.</p>
+<h3 id="val-av-fordon-vanligtvis-automatiskt"><a id="vehicle-selection-usually-automatic"></a>Val av fordon (vanligtvis automatiskt)</h3>
+<p>Du behöver <strong>inte</strong> välja fordonet först. När fordon har <strong>landmärken</strong> inställda i Hantera fordon, upptäcker Fill automatiskt vilket fordon<strong> från streckbilden efter att du har tagit vägmätaren. Du kan fortfarande öppna rullgardinsmenyn </strong>Fordon** för att åsidosätta om det behövs.</p>
+<h3 id="sikta-pa-vagmataren"><a id="aim-at-the-odometer"></a>Sikta på vägmätaren</h3>
+<p>Stanna i vägmätarläge och rama in klustret. Instruktion: <em>Sikta på vägmätaren. Tryck på slutaren för att fånga.</em></p>
+<p><img alt="Fyll — livekamera på vägmätaren (exempel på streckbild i förhandsvisning)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="efter-vagmatarslutaren"><a id="after-the-odometer-shutter"></a>Efter vägmätarslutaren</h3>
+<p>OCR fyller <strong>Odo</strong> och försöker matcha fordonet från landmärken (granska båda om det behövs). Huvudknappen blir <strong>Försök igen</strong> för att fotografera igen. Instruktionen sammanfattar läsningen.</p>
+<p><img alt="Fyll — OCR-resultat för vägmätaren" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumplage-kostnad-och-volym"><a id="pump-mode-cost-and-volume"></a>Pumpläge (kostnad och volym)</h3>
+<ol>
+<li>Tryck på <strong>↕</strong> för att växla till pumpläge: <em>Sikta på pumpens display (kostnad/volym). Tryck på slutaren.</em></li>
+<li>Fånga pumpsumman. Kostnads- och volymfält fyller; använd <strong>↔</strong> om de byts ut.</li>
+<li>Tryck på valuta eller <strong>G/L</strong> om det behövs och sedan på <strong>Spara</strong> (diskett). Tomma fält gör en <strong>partiell fyllning</strong> (fortfarande tillåtet).</li>
+</ol>
+<p><img alt="Fyll — pumpförhandsgranskning/summor (exempel på pumpbild i förhandsgranskning)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Du stannar på Fill för nästa stopp (fälten rensas efter spara). Arbeta helt <strong>offline</strong>; synkronisering körs senare i bakgrunden när den är konfigurerad.</p>
+<h3 id="manuell-inmatning-ingen-kamera-dalig-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuell inmatning (ingen kamera / dålig OCR)</h3>
+<ol>
+<li>Tryck på <strong>Odo</strong>, <strong>kostnad</strong> eller <strong>volym</strong> och typvärden (stående använder systemets tangentbord, liggande använder en knappsats på skärmen).</li>
+<li>Välj eller bekräfta <strong>Fordon</strong> om automatisk avkänning inte kördes.</li>
+<li>Spara enligt ovan.</li>
+</ol>
+<h3 id="lagen-och-kanter"><a id="modes-and-borders"></a>Lägen och kanter</h3>
+<ul>
+<li><strong>Grön kant</strong> runt fordon+odo → fånga/redigera vägmätare.</li>
+<li><strong>Grön kant</strong> runt kostnad+volym → pumpläge.</li>
+<li><strong>Spara</strong> förblir inaktiverat tills ett fordon väljs och minst en av odo/kostnad/volym har data och OCR fortfarande inte körs.</li>
+</ul>
+<p>Tips på skärmen (under instruktionsraden): <em>Slutare = fånga · Disk = spara · ↕ = odo/pumpläge · ↔ = byta kostnad/volym.</em></p>
+<hr />
+<h2 id="utgifter"><a id="expenses"></a>Utgifter</h2>
+<h3 id="ny-utgift"><a id="new-expense"></a>Ny utgift</h3>
+<p>Meny → <strong>Ny utgift</strong>.</p>
+<p><img alt="Nytt utgiftsformulär och kamerakontroller (exempel streckbild i kamerabandet när det är tomt)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Spara</strong> (diskett), <strong>slutare</strong> (kvittofoto) eller <strong>galleri</strong> (välj bild).</li>
+<li>Fyll i <strong>Datum</strong>, <strong>Fordon</strong>, <strong>Leverant</strong>, <strong>Beskrivning</strong>, <strong>Belopp</strong> (kan tryckas på valutasymbol), <strong>Kategori</strong>, valfri <strong>Kilometermätare</strong>.</li>
+<li>Flersidiga kvitton: fånga ytterligare sidor om användargränssnittet erbjuder personsökning (sida 0 är det primära kvittot).</li>
+<li><strong>Spara</strong> för att lagra (lokal först; fotosäkerhetskopiering och kalkylarkssynkronisering sker i bakgrunden när de konfigureras).</li>
+</ol>
+<h3 id="utgiftslista"><a id="expense-list"></a>Utgiftslista</h3>
+<p>Meny → <strong>Rapporter</strong> → <strong>Utgiftslista</strong> — bläddra bland tidigare icke-bränsleutgifter; öppna ett objekt för att redigera.</p>
+<p><img alt="Utgiftslista" src="../images/05-expense-list.jpg" /></p>
+<h3 id="redigera-kostnad"><a id="edit-expense"></a>Redigera kostnad</h3>
+<p>Öppna en rad från listan. Rätt leverantör, belopp, kategori, fordon och beskrivning. Om kvittot endast finns i fotobackup (ingen läsbar lokal fil), använd <strong>Hämta bild från arkiv</strong> när det visas (fungerar över konfigurerade fotodestinationer).</p>
+<p><img alt="Redigera kostnad" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="starta-resan"><a id="start-trip"></a>Starta resan</h2>
+<p>Meny → <strong>Starta resa</strong> (efter Fyll i lådan). Fånga eller ange vägmätare, välj resetyp, spara med ikonen <strong>disk</strong>. <strong>Stopp</strong> är en genväg för Personal nu på den hållna GPS-platsen. Använd <strong>ⓘ</strong> för kontrollpåminnelser.</p>
+<p><img alt="Starta resan" src="../images/start-trip.jpg" /></p>
+<p>Tripsstarter lagras som bränslerader med en <strong>Trip Type</strong> (ej normal fyllning). De visas under <strong>Rapporter → Resemil</strong>, inte under Bränslehistorik.</p>
+<hr />
+<h2 id="rapporter"><a id="reports"></a>Rapporter</h2>
+<p>Meny → <strong>Rapporter</strong> öppnar produkthubben (sammanfattning av alla tider + katalogkort). Detta är den enda produktrapportytan – det finns ingen separat "Rapporter och diagram"-låda.</p>
+<p><img alt="Rapporthubb" src="../images/06-reports.jpg" /></p>
+<p>Öppna ett kort för fordonsläge (<strong>Alla / Varje / Enstaka</strong>), periodfilter, diagram och dela (<strong>TEXT / CSV / PDF</strong>). Översta fältet för anmälan av barn: <strong>☰ + ←</strong> (och <strong>ⓘ</strong> när de är registrerade).</p>
+<h3 id="tidsbaserade-rapporter"><a id="time-based-reports"></a>Tidsbaserade rapporter</h3>
+<p>Huvudsjökortskortet. Valfria mätvärden (mpg, volym/avstånd som G/mi, enhetspris som $/G, kostnad/sträcka, månatliga $, resa mil, resa i % per typ) med <strong>Släta</strong> papperskorgar och <strong>oberoende Y-skalor</strong> (ekonomi till vänster; pengar och resefamiljer till höger).</p>
+<p><img alt="Tidsbaserade rapporter" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Tidsbaserade rapporter — rullade mätvärden" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detaljer om ekonomi matematik: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fyllhistorik-vs-branslehistorik"><a id="fill-history-vs-fuel-history"></a>Fyllhistorik vs bränslehistorik</h3>
+<ul>
+<li><strong>Rapporter → Fyllhistorik</strong> — kronologiska fyllningar för rapportfiltren (<strong>endast fyllningar</strong>; ingen resa börjar).</li>
+</ul>
+<p><img alt="Fyll historikrapport" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Bränslehistorik</strong> (om det finns i din byggnads navigering) - fyllning per fordon, fyller också endast; tryck på en rad för att redigera.</li>
+</ul>
+<h3 id="resemil"><a id="trip-miles"></a> Resemil</h3>
+<p><strong>Rapporter → Resemil</strong> — miles per typ, diagram och en kronologisk <strong>lista för resestart/segment</strong>. Tryck på en riktig start för att öppna <strong>Redigera fyllning</strong> för den raden.</p>
+<p><img alt="Resemil" src="../images/trip-miles.jpg" /></p>
+<h3 id="redigera-fyllning"><a id="edit-fill"></a>Redigera fyllning</h3>
+<p>Öppna en påfyllning från Fyllningshistorik, Bränslehistorik eller Tripmil. Layout: fordon och vägmätare, <strong>valuta före kostnad</strong>, volym, anteckningar. Resetyp visas endast när raden är en resstart. Platsen har en sammanfattning plus <strong>Platsinformation</strong>. Lokalt foto med molnidentitet saknas: <strong>Hämta bild från arkiv</strong>.</p>
+<p><img alt="Redigera fyllning — Hämta från arkiv när lokalt foto saknas" src="../images/fuel-edit.jpg" /></p>
+<p>Andra katalogkort inkluderar utgifter per kategori, fordonssammanfattning och utgiftslista.</p>
+<p>Pengar använder varje rads valuta när den är inställd. Summor i blandad valuta visar <strong>subtotal per valuta</strong> (ingen tyst valutaomvandling).</p>
+<hr />
+<h2 id="synkronisera"><a id="syncing"></a>Synkronisera</h2>
+<p>Meny → <strong>Synkronisering</strong> är navet för kalkylarks- och fotodestinationer (inte bara begravd under Inställningar).</p>
+<p><img alt="Synkroniseringshubb" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kort för <strong>Kalkylarkssynkronisering</strong> och <strong>Fotosäkerhetskopiering</strong> med kort status, <strong>Synkronisering</strong> för den typen och <strong>›</strong> till destinationslistan.</li>
+<li>Öppna en destination för <strong>Testa anslutning</strong> och <strong>Synkronisera nu (denna destination)</strong> / allt konfigurerat.</li>
+<li>Misslyckande <strong>Detaljer</strong> och det röda <strong>!</strong> i titelfältet landar här.</li>
+<li>Steg-för-steg-konfiguration av Google Kalkylark och Drive: <a href="#backups-and-multi-device-sync">Säkerhetskopiering och synkronisering av flera enheter</a>.</li>
+</ul>
+<hr />
+<h2 id="installningar-lokala-installningar"><a id="settings-local-preferences"></a>Inställningar (lokala inställningar)</h2>
+<p>Meny → <strong>Inställningar</strong>.</p>
+<p><img alt="Inställningar" src="../images/07-settings.jpg" /></p>
+<p><img alt="Fler inställningar (rullad)" src="../images/07b-settings-more.jpg" /></p>
+<p>För destinationer, föredra <strong>Meny → Synkronisering</strong>. Inställningar kan fortfarande visa sammanfattningsrader som öppnar samma listor.</p>
+<h3 id="lokala-installningar-vanligt"><a id="local-preferences-common"></a>Lokala inställningar (vanligt)</h3>
+<ul>
+<li><strong>Spara bränslekvittofoton</strong> / <strong>Spara utgiftsfoton lokalt</strong> — spara bilder på enheten (kan begära fototillstånd).</li>
+<li><strong>Spela slutarljud</strong></li>
+<li><strong>Valuta</strong> / <strong>Volymenhet</strong> — appens standardinställningar (system eller explicit). Att ändra volymenhet med befintliga bränsledata kan erbjuda en konverteringsdialog.</li>
+<li><strong>Mörkt läge</strong></li>
+<li><strong>Installationstips</strong> — öppna självstudier för första körning av fordon/synkronisering igen.</li>
+<li><strong>Debug Fill</strong> / <strong>Visa experimentskärmar (dev)</strong> — avancerat; lämna för dagligt bruk. Experimentskärmar dokumenteras inte här.</li>
+</ul>
+<p>CSV <strong>export/import</strong> (ZIP för fordon / Kostnader / Bränsle flikar) är tillgängligt från Inställningar när det erbjuds av den aktuella versionen.</p>
+<hr />
+<h2 id="hjalp-om"><a id="help--about"></a>Hjälp &amp; Om</h2>
+<p><img alt="Hjälp" src="../images/14-help.jpg" /></p>
+<p><img alt="Om" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Hjälp</strong> — snabbstart på enheten, installationshandledningar, länk till den här handboken, index för självvärdinställning.</li>
+<li><strong>Om</strong> — version, licenser, GitHub, denna manual (paketerad offline + online HTML när den publiceras).</li>
+</ul>
+<hr />
+<h2 id="relaterade-dokument"><a id="related-docs"></a>Relaterade dokument</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — kort vardagsguide</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — self-hosted foto/tabellinställning</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — sammanfogning, återställning, dubbletter</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ekonomimått detalj</li>
+</ul>
+</body>
+</html>

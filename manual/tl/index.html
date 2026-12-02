@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mga Gastos sa Sasakyan Automated — User Manual</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="mga-gastos-sa-sasakyan-automated-user-manual"><a id="vehicle-expenses-automated--user-manual"></a>Mga Gastos sa Sasakyan Automated — User Manual</h1>
+<blockquote>
+<p><strong>I-edit ang pinagmulan (Markdown).</strong> Binubuksan ng mga browser at in-app reader ang <strong>na-render na HTML</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regenerate gamit ang <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Tulong / Tungkol → buong manual (naka-bundle na HTML + mga screenshot)</p>
+<p>Huwag ituro ang mga end user sa mga hilaw na <code>.md</code> URL — ang mga browser ay nagpapakita lamang ng plain text.</p>
+</blockquote>
+<p>Camera-first tracking para sa mga fuel fill-up at gastos sa sasakyan, na may opsyonal na multi-device na pag-sync at backup sa ilalim ng <strong>iyong</strong> cloud account.</p>
+<p>Ito ang <strong>buong manual</strong> (mga screenshot + bawat hakbang). Sa telepono, ang <strong>Menu → Help</strong> ay isang mas maikling gabay sa pagsisimula.</p>
+<p><strong>Hindi saklaw dito:</strong> Mag-import ng Mga Lumang Larawan, Eksperimento sa Pag-align, at Eksperimento ng Pump (developer / advanced na tool).</p>
+<hr />
+<h2 id="talaan-ng-nilalaman"><a id="table-of-contents"></a>Talaan ng nilalaman</h2>
+<ol>
+<li><a href="#what-you-need">Ano ang kailangan mo</a></li>
+<li><a href="#icons-at-a-glance">Mga icon sa isang sulyap</a></li>
+<li><a href="#open-the-menu">Buksan ang menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Unang beses na pag-setup: Pamahalaan ang Mga Sasakyan</a></li>
+<li><a href="#backups-and-multi-device-sync">Mga backup at multi-device na pag-sync</a></li>
+<li><a href="#fill-up-fuel">Punan (gatong)</a></li>
+<li><a href="#start-trip">Simulan ang biyahe</a></li>
+<li><a href="#expenses">Mga Gastos</a></li>
+<li><a href="#reports">Mga Ulat</a></li>
+<li><a href="#settings-local-preferences">Mga Setting (mga lokal na kagustuhan)</a></li>
+<li><a href="#syncing">Nagsi-sync</a></li>
+<li><a href="#help--about">Tulong at Tungkol Sa</a></li>
+<li><a href="#related-docs">Mga kaugnay na doc</a></li>
+</ol>
+<hr />
+<h2 id="ano-ang-kailangan-mo"><a id="what-you-need"></a>Ano ang kailangan mo</h2>
+<ul>
+<li>Android phone o tablet.</li>
+<li>Para sa pinakamahusay na OCR: isang malinaw na view ng iyong <strong>dashboard odometer</strong> at <strong>mga kabuuan ng pump</strong> (o i-type ang mga numero sa pamamagitan ng kamay).</li>
+<li>Opsyonal: mga account <strong>kinokontrol mo</strong> para sa data ng spreadsheet at/o backup ng larawan (tingnan ang <a href="#backups-and-multi-device-sync">Mga pag-backup at multi-device na pag-sync</a>).</li>
+</ul>
+<hr />
+<h2 id="mga-icon-sa-isang-sulyap"><a id="icons-at-a-glance"></a>Mga icon sa isang sulyap</h2>
+<p>Lumilitaw ang mga ito sa mga pangunahing screen. Ang pag-alam sa kanila ay nakakatipid ng maraming pangangaso.</p>
+<table>
+<thead>
+<tr>
+<th>Saan</th>
+<th>Icon / kontrol</th>
+<th>Ano ang ginagawa nito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nangungunang bar</td>
+<td><strong>☰ Menu</strong> (hamburger)</td>
+<td>Binubuksan ang navigation drawer</td>
+</tr>
+<tr>
+<td>Nangungunang bar</td>
+<td><strong>ⓘ</strong> (tulong sa pahina)</td>
+<td>Maikling tulong para sa <strong>kasalukuyang</strong> page (sa tabi ng menu kapag available)</td>
+</tr>
+<tr>
+<td>Nangungunang bar</td>
+<td><strong><code>?N</code></strong> (dilaw)</td>
+<td>Nakabinbing mga tanong sa pagsusuri sa pag-import — nagbubukas ng pagsusuri sa pag-import</td>
+</tr>
+<tr>
+<td>Nangungunang bar</td>
+<td><strong>!</strong> (pula)</td>
+<td>Nabigo kamakailan ang isang spreadsheet o destinasyon ng larawan — buksan ang <strong>Pag-sync</strong> upang ayusin</td>
+</tr>
+<tr>
+<td>Nangungunang bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Iulat ang mga bata at ang listahan ng mga gastos ay nagpapakita ng <strong>menu at pabalik</strong> nang magkasama; Ang hub ng mga ulat ay menu lamang</td>
+</tr>
+<tr>
+<td>Mga setting / pag-edit ng gasolina</td>
+<td><strong>←</strong></td>
+<td>Bumalik (mga setting ng spreadsheet/larawan at pag-edit ng gasolina ay mananatiling nakatutok)</td>
+</tr>
+<tr>
+<td>Punan</td>
+<td><strong>Puting bilog</strong> (shutter)</td>
+<td>Kunin ang odometer o pump display para sa OCR</td>
+</tr>
+<tr>
+<td>Punan</td>
+<td><strong>Disk / I-save</strong></td>
+<td>I-save ang fill-up (kailangan ng sasakyan at kahit isa sa odo / volume / gastos)</td>
+</tr>
+<tr>
+<td>Punan</td>
+<td><strong>↕ arrow</strong> (mode switch)</td>
+<td>I-toggle ang <strong>odometer mode</strong> vs <strong>pump (cost/volume) mode</strong>. Binibigyang-diin ng berdeng hangganan ang aktibong pangkat ng field</td>
+</tr>
+<tr>
+<td>Punan</td>
+<td><strong>↔ mga arrow</strong> (sa pagitan ng gastos at dami)</td>
+<td>Magpalit ng gastos at volume kung inilagay sila ng OCR sa mga maling field</td>
+</tr>
+<tr>
+<td>Punan</td>
+<td><strong>Mag-zoom 1x / …</strong></td>
+<td>Mga ratio ng zoom ng camera kapag sinusuportahan sila ng lens</td>
+</tr>
+<tr>
+<td>Punan (pagkatapos makuha)</td>
+<td><strong>I-refresh</strong> sa pangunahing button</td>
+<td>Itapon ang preview at bumalik sa live na camera</td>
+</tr>
+<tr>
+<td>Punan (habang pinoproseso)</td>
+<td><strong>X</strong> sa pangunahing button</td>
+<td>Kanselahin ang kasalukuyang pagkuha/OCR</td>
+</tr>
+<tr>
+<td>Gastos</td>
+<td><strong>I-save</strong></td>
+<td>I-save ang gastos</td>
+</tr>
+<tr>
+<td>Gastos</td>
+<td><strong>Shutter circle</strong></td>
+<td>Kumuha ng larawan ng resibo</td>
+</tr>
+<tr>
+<td>Gastos</td>
+<td><strong>Gallery</strong></td>
+<td>Pumili ng larawan ng resibo mula sa library</td>
+</tr>
+<tr>
+<td>Gastos</td>
+<td><strong>Kunin muli</strong></td>
+<td>I-clear ang kasalukuyang larawan ng resibo at kunan muli</td>
+</tr>
+<tr>
+<td>Gastos / Pamahalaan ang Mga Sasakyan</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>I-zoom ang preview ng larawan</td>
+</tr>
+<tr>
+<td>Dialog ng mga Landmark</td>
+<td><strong>I-edit ang OCR</strong> ​​</td>
+<td>Itama o magdagdag ng landmark text na hindi nakuha ng mga makina</td>
+</tr>
+<tr>
+<td>Spreadsheet / Mga form ng larawan</td>
+<td><strong>🔍 Maghanap</strong></td>
+<td>Mag-browse sa Google Drive para sa isang sheet o folder (pagkatapos mag-sign-in)</td>
+</tr>
+</tbody>
+</table>
+<p>Maaaring i-tap ang mga simbolo ng currency sa mga field ng gastos at <strong>G/L</strong> sa mga field ng volume: magbukas ng maliit na menu upang baguhin ang currency o gallons vs liters para sa entry na iyon.</p>
+<hr />
+<h2 id="buksan-ang-menu"><a id="open-the-menu"></a>Buksan ang menu</h2>
+<ol>
+<li>I-tap ang <strong>☰</strong> sa kaliwang bahagi sa itaas.</li>
+<li>Pumili ng pahina.</li>
+</ol>
+<p><img alt="Navigation drawer" src="../images/01-drawer.jpg" /></p>
+<p><strong>Pangunahing drawer:</strong> Punan · Simulan ang biyahe · Pamahalaan ang Mga Sasakyan · Bagong gastos · <strong>Mga Ulat</strong> · Mga Setting · Pag-sync · Tulong · Tungkol sa.</p>
+<p><strong>Experiment drawer</strong> (Mga Setting → Ipakita ang mga screen ng eksperimento): Alignment Experiment · Pump Experiment · <strong>Import Old Pictures</strong>.</p>
+<p><strong>Sa pamamagitan ng Reports hub (hindi pangunahing drawer):</strong> Listahan ng mga gastos · Punan ang kasaysayan.</p>
+<hr />
+<h2 id="unang-beses-na-pag-setup-pamahalaan-ang-mga-sasakyan"><a id="first-time-setup-manage-vehicles"></a>Unang beses na pag-setup: Pamahalaan ang Mga Sasakyan</h2>
+<p>Mas maayos gumana ang OCR at <strong>awtomatikong pagtutugma ng sasakyan</strong> pagkatapos mong irehistro ang bawat sasakyan gamit ang <strong>larawan ng dashboard bilang sanggunian</strong>, patakbuhin ang <strong>Discovery</strong>, itakda ang odometer crop mula sa paddle seed, at i-save ang mga landmark para sa dashboard na iyon.</p>
+<h3 id="buksan-pamahalaan-ang-mga-sasakyan"><a id="open-manage-vehicles"></a>Buksan Pamahalaan ang Mga Sasakyan</h3>
+<p>Menu → <strong>Pamahalaan ang Mga Sasakyan</strong>. Pumili ng sasakyan (o <strong>Magdagdag ng Bagong Sasakyan</strong>).</p>
+<p><img alt="Pamahalaan ang Mga Sasakyan gamit ang reference na gitling, mga pananim, at pagtuklas" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="magdagdag-o-mag-edit-ng-sasakyan"><a id="add-or-edit-a-vehicle"></a>Magdagdag o mag-edit ng sasakyan</h3>
+<ol>
+<li>Buksan ang dropdown na <strong>Vehicle</strong> → pumili ng sasakyan o <strong>Add New Vehicle</strong>.</li>
+<li>Kumuha o pumili ng malinaw na <strong>reference dash photo</strong> (full instrument cluster, well lit, phone roughly square-on). Gamitin ang <strong>Kumuha ng Larawan</strong> o <strong>Gallery</strong>.</li>
+<li>I-tap ang <strong>Run Discovery</strong> — ang paddle detection ay naglalagay ng dilaw na <strong>seeds</strong> sa larawan (ang mga landmark ay gumagamit ng parehong <code>"ML Kit"</code> JSON gaya ng dati).</li>
+<li>I-tap ang <strong>Select Odo</strong>, i-tap ang seed sa mga digit, ayusin ang mga handle, pagkatapos ay <strong>I-save</strong>.</li>
+<li>Ang <strong>Edit Odo</strong> ay inaayos ang isang kahon na naroon na. Inaalis ito ng <strong>Clear Odo</strong>, at pagkatapos ay babasahin ng button ang <strong>Select Odo</strong>.</li>
+<li>Suriin gamit ang <strong>Show Landmarks</strong>. Gamitin ang <strong>Edit OCR</strong> ​​para ayusin ang mga maling pagbasa o <strong>magdagdag</strong> ng text na hindi nakuha.</li>
+<li>Punan ang <strong>Pangalan ng Sasakyan</strong> (kinakailangan), kasama ang make/modelo/taon/plate ayon sa gusto mo.</li>
+<li>I-tap ang <strong>Gumawa ng Sasakyan</strong> o <strong>I-save ang Mga Pagbabago</strong> (nangangailangan ng pangalan + reference na larawan para sa isang bagong sasakyan).</li>
+</ol>
+<p><img alt="Magdagdag ng mga bagong field ng form ng sasakyan" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="mga-landmark-ayusin-ang-hindi-nakuha-ng-discovery"><a id="landmarks-fix-what-discovery-missed"></a>Mga Landmark: ayusin ang hindi nakuha ng Discovery</h3>
+<p>Pagkatapos <strong>Show Landmarks</strong>, i-scroll ang listahan at iwasto ang mga value. Minsan nakakaligtaan ng mga makina ang maliliit na digit (halimbawa, isang orasan <strong>60</strong> sa kanang ibaba ng cluster). Gamitin ang <strong>Edit OCR</strong> ​​upang idagdag o ayusin ang mga ito para manatiling maaasahan ang pagkakakilanlan ng sasakyan.</p>
+<p><img alt="Dialog ng mga Landmark — suriin at i-edit ang OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="pagta-type-nang-walang-perpektong-larawan"><a id="typing-without-a-perfect-photo"></a>Pagta-type nang walang perpektong larawan</h3>
+<p>Magagamit mo pa rin ang app sa pamamagitan ng pagpili ng sasakyan at <strong>pagta-type</strong> odometer, volume, at gastos sa Fill — Opsyonal ang OCR para sa bawat field. Gumagana ang pag-import ng gallery para sa reference na dash na larawan kapag mas gusto mong huwag mag-shoot ng in-app.</p>
+<p><strong>Tip:</strong> Pagkatapos ng pag-sync ng spreadsheet, ang mga kahulugan ng sasakyan (mga pananim, landmark) ay nakatira sa lokal na database — hindi mo na kailangang muling buksan ang Manage Vehicles for Fill para magamit ang mga ito.</p>
+<hr />
+<h2 id="mga-backup-at-multi-device-na-pag-sync"><a id="backups-and-multi-device-sync"></a>Mga backup at multi-device na pag-sync</h2>
+<p>Binuo ang app para <strong>maaring magbahagi ng parehong fleet data ang ilang mga telepono o tablet</strong>, at para makapagtago ka ng <strong>kopya ng iyong data at mga larawan mula sa device</strong>. Ginagawa iyon sa mga patutunguhan <strong>iyong</strong> iko-configure sa ilalim ng <strong>iyong</strong> mga account o <strong>iyong</strong> mga server na naka-host sa sarili — hindi isang "cloud ng Mga Gastos sa Sasakyan" na pinapatakbo ng kumpanya na makikita ng ibang tao.</p>
+<h3 id="ano-ang-tumatakbo-kung-saan"><a id="what-runs-where"></a>Ano ang tumatakbo kung saan</h3>
+<table>
+<thead>
+<tr>
+<th>Mabait</th>
+<th>Ano ang iniimbak nito</th>
+<th>Karaniwang paggamit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spreadsheet / tabular sync</strong></td>
+<td>Mga sasakyan, pagpuno ng gasolina, gastos (mga hilera at tab)</td>
+<td>Multi-device merge + structured backup</td>
+</tr>
+<tr>
+<td><strong>Pag-backup ng larawan</strong></td>
+<td>Binary na mga larawan (dash/pump/resibo/reference na larawan)</td>
+<td>Backup ng larawan + ibalik ang mga nawawalang file</td>
+</tr>
+</tbody>
+</table>
+<p>Maaari mong i-configure ang <strong>maraming destinasyon</strong> ng bawat uri (soft cap bawat uri). Manual <strong>Sync now</strong> at <strong>background</strong> na mga manggagawa ang nagpapatakbo ng mga naka-enable.</p>
+<h3 id="offline-muna"><a id="offline-first"></a>Offline muna</h3>
+<ul>
+<li><strong>Walang network ang kinakailangan</strong> upang magdagdag ng fill-up, gastos, o resibo. Lahat ay nai-save <strong>lokal muna</strong>.</li>
+<li>Kapag available na ang network, tumakbo ang pag-sync at pag-backup ng larawan bilang <strong>mga gawain sa background</strong> (sa iskedyul na itinakda mo, at kapag na-tap mo ang <strong>I-sync ngayon</strong>). Lumalabas ang mga pagkabigo bilang pulang text sa ilalim ng mga row ng Mga Setting at isang <strong>!</strong> sa title bar ng app.</li>
+</ul>
+<h3 id="ang-iyong-mga-account-lang"><a id="your-accounts-only"></a>Ang iyong mga account lang</h3>
+<p>Ang pag-sign in at mga token ay mananatili sa device para sa mga provider na pipiliin mo (Google, Microsoft, S3 keys, self-hosted URL, at iba pa). Ang mga destinasyon ay nasa ilalim ng <strong>ganap na kontrol ng user</strong> — ang iyong Google account, ang iyong OneDrive, ang iyong MiniIO bucket, ang iyong EtherCalc host, atbp. Walang ibabahagi sa iba pang mga user ng Vehicle Expenses sa pamamagitan ng shared backend.</p>
+<h3 id="mga-sinusuportahang-target-data-spreadsheet-tabular"><a id="supported-targets--data-spreadsheet--tabular"></a>Mga sinusuportahang target — data (spreadsheet / tabular)</h3>
+<p>Na-configure sa ilalim ng <strong>Menu → Pag-sync → Pag-sync ng spreadsheet</strong> (maaabot din mula sa mga row ng buod ng Mga Setting). Mga opsyon sa first-class picker:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Mga Tala</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Karaniwang default; mga tab para sa Mga Sasakyan, Gastos, at bawat-sasakyan na gasolina</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft workbook sa pamamagitan ng Graph / OneDrive-style binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Self-host na collaborative na mga spreadsheet na kwarto</td>
+</tr>
+<tr>
+<td><strong>Iba pa →</strong> ipinatupad na mga backend</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ipinagpaliban / hindi pa walang ulo (nakalista sa ilalim ng Iba ngunit hindi ganap na ipinatupad): OnlyOffice, Collabora. Tingnan din ang <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>Ang CSV <strong>export/import</strong> (ZIP ng parehong layout ng tab) ay available mula sa Settings bilang portable na backup, na independyente sa live sync.</p>
+<h3 id="mga-sinusuportahang-target-mga-larawan-backup-ng-imahe"><a id="supported-targets--photos-image-backup"></a>Mga sinusuportahang target — mga larawan (backup ng imahe)</h3>
+<p>Na-configure sa ilalim ng <strong>Menu → Pag-sync → Backup ng larawan</strong> (mula rin sa mga row ng buod ng Mga Setting):</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Mga Tala</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Folder na pipiliin mo (mag-browse o mag-paste ng URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft account + path prefix</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MiniIO, at iba pang mga endpoint na katugma sa S3</td>
+</tr>
+<tr>
+<td><strong>Iba pa</strong></td>
+<td>rclone-backed storage (hal. WebDAV, SFTP, at iba pang na-curate na remote na available sa in-app picker)</td>
+</tr>
+</tbody>
+</table>
+<p>I-setup ang mga cheatsheet para sa self-host na larawan at mga target na tabular: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="multi-device-na-gawi-maikli"><a id="multi-device-behavior-short"></a>Multi-device na gawi (maikli)</h3>
+<ul>
+<li>Ang mga row ay pinagsama sa pamamagitan ng <strong>Sync ID</strong> na may <strong>last-write-wins</strong> sa <strong>Updated</strong> timestamp.</li>
+<li>Malambot ang pagtanggal; ang isang mas bagong pag-edit sa isa pang device ay maaaring mag-restore ng isang row.</li>
+<li>Ang pagpasok ng <strong>parehong fill nang dalawang beses</strong> sa dalawang device ay lilikha ng <strong>dalawang row</strong> — tanggalin ang dagdag kapag napansin mo.</li>
+<li>Higit pang detalye: <a href="#sync-behavior-notes">Mga tala ng gawi sa pag-sync</a> at <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="halimbawa-magdagdag-ng-google-sheets-data"><a id="example-add-google-sheets-data"></a>Halimbawa: magdagdag ng Google Sheets (data)</h3>
+<ol>
+<li><strong>Menu → Pag-sync → Pag-sync ng spreadsheet</strong> (o Mga Setting → Pag-sync ng Spreadsheet).</li>
+</ol>
+<p><img alt="Listahan ng pag-sync ng spreadsheet" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>I-tap ang <strong>Magdagdag ng patutunguhan ng spreadsheet</strong>.</li>
+</ol>
+<p><img alt="Tagapili ng provider" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Piliin ang <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets form" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Mag-sign in gamit ang Google</strong> nang isang beses — hinahayaan ka rin ng pag-sign-in na iyon na mag-browse. Display name → mag-paste ng <strong>Sheet URL</strong> (valid pa rin) o <strong>🔍</strong> browse. Magbubukas ang pag-browse sa <strong>Lahat at ibinahagi</strong> para makapili ka ng umiiral nang spreadsheet na pagmamay-ari mo o ibinahagi sa iyo. Pagkatapos ay mag-iskedyul ng mga opsyon → paganahin → i-save.</li>
+<li><strong>I-sync ngayon</strong> nang isang beses para gumawa/mag-update ng mga tab: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="halimbawa-magdagdag-ng-google-drive-mga-larawan"><a id="example-add-google-drive-photos"></a>Halimbawa: magdagdag ng Google Drive (mga larawan)</h3>
+<ol>
+<li><strong>Menu → Pag-sync → Backup ng larawan</strong> (o Mga Setting → Backup ng larawan).</li>
+</ol>
+<p><img alt="Listahan ng backup ng larawan" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>I-tap ang <strong>Magdagdag ng destinasyon ng larawan</strong>.</li>
+</ol>
+<p><img alt="Photo provider picker" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Piliin ang <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive form" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Mag-sign in gamit ang Google (Drive)</strong> → opsyonal na URL ng folder/browse → paganahin → i-save → <strong>I-sync ngayon</strong>.</li>
+</ol>
+<p>Manual <strong>Sync now</strong> para sa mga larawan ay isang full pass; ang background backup ay karaniwang nagpoproseso ng <strong>nakabinbin-lamang</strong> na mga pag-upload sa isang iskedyul.</p>
+<h3 id="i-sync-ang-mga-tala-ng-gawi"><a id="sync-behavior-notes"></a>I-sync ang mga tala ng gawi</h3>
+<ul>
+<li>Pagkatapos ng pag-upgrade ng app maaari mong panandaliang makita ang <strong>"Pag-update ng database pagkatapos ng pag-upgrade..."</strong> (local sync-id backfill).</li>
+<li>Kung ang isang pag-sync ay naantala, ang susunod na <strong>matagumpay</strong> na pag-sync ay muling magsasama at aayusin ang mga malalayong tab.</li>
+<li>Mga Pagkabigo: pulang buod sa Pag-sync ng mga card + <strong>!</strong> sa app bar.</li>
+</ul>
+<hr />
+<h2 id="punan-gasolina"><a id="fill-up-fuel"></a>Punan (gasolina)</h2>
+<p>Ito ang <strong>home screen</strong> kapag binuksan mo ang app.</p>
+<h3 id="pagpili-ng-sasakyan-karaniwan-ay-awtomatiko"><a id="vehicle-selection-usually-automatic"></a>Pagpili ng sasakyan (karaniwan ay awtomatiko)</h3>
+<p>Hindi mo ** kailangang pumili muna ng sasakyan. Kapag may naka-set up na <strong>landmark</strong> ang mga sasakyan sa Manage Vehicles, Punan ang <strong>auto-detect kung aling sasakyan</strong> mula sa dash image pagkatapos mong makuha ang odometer. Maaari mo pa ring buksan ang dropdown na <strong>Vehicle</strong> upang i-override kung kinakailangan.</p>
+<h3 id="layunin-ang-odometer"><a id="aim-at-the-odometer"></a>Layunin ang odometer</h3>
+<p>Manatili sa odometer mode at i-frame ang cluster. Panuto: <em>Layunin ang odometer. I-tap ang shutter para makuha.</em></p>
+<p><img alt="Fill — live na camera sa odometer (halimbawang dash image sa preview)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="pagkatapos-ng-shutter-ng-odometer"><a id="after-the-odometer-shutter"></a>Pagkatapos ng shutter ng odometer</h3>
+<p>Pinupuno ng OCR ang <strong>Odo</strong> at sinusubukang itugma ang sasakyan mula sa mga palatandaan (suriin ang parehong kung kinakailangan). Ang pangunahing button ay nagiging <strong>Retry</strong> para muling kunan. Ibinubuod ng instruksyon ang pagbabasa.</p>
+<p><img alt="Punan — resulta ng OCR ng odometer" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pump-mode-gastos-at-volume"><a id="pump-mode-cost-and-volume"></a>Pump mode (gastos at volume)</h3>
+<ol>
+<li>I-tap ang <strong>↕</strong> para lumipat sa pump mode: <em>Layunin ang pump display (gastos/volume). I-tap ang shutter.</em></li>
+<li>Kunin ang kabuuang pump. Punan ang mga patlang ng gastos at dami; gamitin ang <strong>↔</strong> kung sila ay ipinagpalit.</li>
+<li>I-tap ang currency o <strong>G/L</strong> kung kinakailangan, pagkatapos ay <strong>I-save</strong> (disk). Ang mga walang laman na field ay gumagawa ng <strong>partial fill</strong> (pinapayagan pa rin).</li>
+</ol>
+<p><img alt="Fill — pump preview / mga kabuuan (halimbawa ng pump image sa preview)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Mananatili ka sa Fill para sa susunod na hintuan (malinaw ang mga field pagkatapos i-save). Magtrabaho nang buo <strong>offline</strong>; ang pag-sync ay tumatakbo sa ibang pagkakataon sa background kapag na-configure.</p>
+<h3 id="manual-na-pagpasok-walang-camera-masamang-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manual na pagpasok (walang camera / masamang OCR)</h3>
+<ol>
+<li>I-tap ang <strong>Odo</strong>, <strong>cost</strong>, o <strong>volume</strong> at mga value ng uri (ginagamit ng portrait ang keyboard ng system; gumagamit ang landscape ng on-screen na keypad).</li>
+<li>Piliin o kumpirmahin ang <strong>Vehicle</strong> kung hindi tumakbo ang auto-detect.</li>
+<li>I-save tulad ng nasa itaas.</li>
+</ol>
+<h3 id="mga-mode-at-hangganan"><a id="modes-and-borders"></a>Mga mode at hangganan</h3>
+<ul>
+<li><strong>Berdeng hangganan</strong> sa paligid ng sasakyan+odo → pagkuha/pag-edit ng odometer.</li>
+<li><strong>Green border</strong> sa paligid ng cost+volume → pump mode.</li>
+<li>Mananatiling naka-disable ang <strong>Save</strong> hanggang sa mapili ang isang sasakyan at kahit isa sa odo/cost/volume ay may data, at hindi pa rin tumatakbo ang OCR.</li>
+</ul>
+<p>On-screen tip (sa ibaba ng linya ng pagtuturo): <em>Shutter = capture · Disk = save · ↕ = odo/pump mode · ↔ = swap cost/volume.</em></p>
+<hr />
+<h2 id="mga-gastos"><a id="expenses"></a>Mga gastos</h2>
+<h3 id="bagong-gastos"><a id="new-expense"></a>Bagong gastos</h3>
+<p>Menu → <strong>Bagong gastos</strong>.</p>
+<p><img alt="Bagong form ng gastos at mga kontrol sa camera (halimbawang dash image sa camera band kapag walang laman)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>I-save</strong> (disk), <strong>shutter</strong> (larawan ng resibo), o <strong>gallery</strong> (pumili ng larawan).</li>
+<li>Punan ang <strong>Petsa</strong>, <strong>Sasakyan</strong>, <strong>Vendor</strong>, <strong>Paglalarawan</strong>, <strong>Halaga</strong> (maaaring i-tap ang simbolo ng pera), <strong>Kategorya</strong>, opsyonal <strong>Odometer</strong>.</li>
+<li>Mga multi-page na resibo: kumuha ng mga karagdagang pahina kung nag-aalok ang UI ng paging (pahina 0 ang pangunahing resibo).</li>
+<li><strong>I-save</strong> upang mag-imbak (lokal muna; ang backup ng larawan at pag-sync ng spreadsheet ay nangyayari sa background kapag na-configure).</li>
+</ol>
+<h3 id="listahan-ng-gastos"><a id="expense-list"></a>Listahan ng gastos</h3>
+<p>Menu → <strong>Mga Ulat</strong> → <strong>Listahan ng mga gastos</strong> — i-browse ang mga nakaraang gastos na hindi panggatong; buksan ang isang item upang i-edit.</p>
+<p><img alt="Listahan ng gastos" src="../images/05-expense-list.jpg" /></p>
+<h3 id="i-edit-ang-gastos"><a id="edit-expense"></a>I-edit ang gastos</h3>
+<p>Magbukas ng row mula sa listahan. Tamang vendor, halaga, kategorya, sasakyan, at paglalarawan. Kung ang resibo ay nasa backup lang ng larawan (walang nababasang lokal na file), gamitin ang <strong>Kunin ang larawan mula sa archive</strong> kapag ipinakita (gumagana sa mga naka-configure na destinasyon ng larawan).</p>
+<p><img alt="I-edit ang gastos" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="simulan-ang-biyahe"><a id="start-trip"></a>Simulan ang biyahe</h2>
+<p>Menu → <strong>Simulan ang biyahe</strong> (pagkatapos Punan ang drawer). Kunin o ilagay ang odometer, piliin ang uri ng biyahe, i-save gamit ang <strong>disk</strong> icon. Ang <strong>Stop</strong> ay isang shortcut para sa Personal ngayon sa hawak na lokasyon ng GPS. Gamitin ang <strong>ⓘ</strong> para sa mga paalala sa pagkontrol.</p>
+<p><img alt="Simulan ang biyahe" src="../images/start-trip.jpg" /></p>
+<p>Ang mga pagsisimula ng biyahe ay iniimbak bilang mga hilera ng gasolina na may <strong>Uri ng Biyahe</strong> (hindi normal na pagpuno). Lumalabas ang mga ito sa ilalim ng <strong>Mga Ulat → Mga milya ng biyahe</strong>, hindi sa ilalim ng Kasaysayan ng Fuel.</p>
+<hr />
+<h2 id="mga-ulat"><a id="reports"></a>Mga Ulat</h2>
+<p>Menu → <strong>Reports</strong> binubuksan ang product hub (buong-panahon na buod + mga card ng katalogo). Ito lang ang lugar ng mga ulat ng produkto — walang hiwalay na item sa drawer na “Reports &amp; Charts”.</p>
+<p><img alt="Reports hub" src="../images/06-reports.jpg" /></p>
+<p>Magbukas ng card para sa vehicle mode (<strong>All / Each / Single</strong>), period filters, chart, at share (<strong>TEXT / CSV / PDF</strong>). Nangungunang bar sa ulat ng mga bata: <strong>☰ + ←</strong> (at <strong>ⓘ</strong> kapag nakarehistro).</p>
+<h3 id="mga-ulat-batay-sa-oras"><a id="time-based-reports"></a>Mga ulat batay sa oras</h3>
+<p>Ang pangunahing chart card. Mga opsyonal na sukatan (mpg, volume/distansya gaya ng G/mi, presyo ng unit gaya ng $/G, gastos/distansya, buwanang $, trip miles, trip % ayon sa uri) na may <strong>Smooth</strong> bins at <strong>independent Y scales</strong> (ekonomiya sa kaliwa; pera at mga pamilya ng biyahe sa kanan).</p>
+<p><img alt="Mga ulat batay sa oras" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Mga ulat batay sa oras — mga naka-scroll na sukatan" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Mga detalye ng economic math: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fill-history-vs-fuel-history"><a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History</h3>
+<ul>
+<li><strong>Mga Ulat → Kasaysayan ng punan</strong> — mga kronolohikal na pagpuno para sa mga filter ng ulat (<strong>mga punan lamang</strong>; walang magsisimulang biyahe).</li>
+</ul>
+<p><img alt="Punan ang ulat sa kasaysayan" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Kasaysayan ng Panggatong</strong> (kung naroroon sa nabigasyon ng iyong build) — imbentaryo ng bawat punan ng sasakyan, napupuno lang din; i-tap ang isang row para i-edit.</li>
+</ul>
+<h3 id="mga-milya-ng-biyahe"><a id="trip-miles"></a>Mga milya ng biyahe</h3>
+<p><strong>Mga Ulat → Mga milya ng biyahe</strong> — milya ayon sa uri, mga chart, at isang kronolohikal na <strong>pagsisimula ng paglalakbay / listahan ng segment</strong>. I-tap ang totoong simula para buksan ang <strong>Edit fill</strong> para sa row na iyon.</p>
+<p><img alt="Trip miles" src="../images/trip-miles.jpg" /></p>
+<h3 id="i-edit-ang-punan"><a id="edit-fill"></a>I-edit ang punan</h3>
+<p>Mula sa Fill history, Fuel History, o Trip miles, magbukas ng fill. Layout: sasakyan at odometer, <strong>currency bago ang gastos</strong>, volume, mga tala. Lalabas lang ang uri ng biyahe kapag ang row ay simula ng biyahe. Ang lokasyon ay may buod at <strong>Mga detalye ng lokasyon</strong>. Nawawalang lokal na larawan na may cloud identity: <strong>Kunin ang larawan mula sa archive</strong>.</p>
+<p><img alt="I-edit ang fill — Kunin mula sa archive kapag nawawala ang lokal na larawan" src="../images/fuel-edit.jpg" /></p>
+<p>Kasama sa iba pang mga card ng katalogo ang mga gastos ayon sa kategorya, buod ng sasakyan, at listahan ng mga gastos.</p>
+<p>Ginagamit ng pera ang currency ng bawat row kapag nakatakda. Ang mga kabuuan ng pinaghalong currency ay nagpapakita ng <strong>mga subtotal sa bawat currency</strong> (walang tahimik na conversion ng FX).</p>
+<hr />
+<h2 id="si-sync"><a id="syncing"></a>Si-sync</h2>
+<p>Menu → <strong>Pag-sync</strong> ay ang hub para sa mga patutunguhan ng spreadsheet at larawan (hindi lamang nakabaon sa ilalim ng Mga Setting).</p>
+<p><img alt="Pag-sync ng hub" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Mga card para sa <strong>Spreadsheet sync</strong> at <strong>Photo backup</strong> na may maikling status, <strong>Sync</strong> para sa ganoong uri, at <strong>›</strong> sa listahan ng patutunguhan.</li>
+<li>Magbukas ng patutunguhan para sa <strong>Subukan ang koneksyon</strong> at <strong>I-sync ngayon (ang destinasyong ito)</strong> / lahat ay na-configure.</li>
+<li>Pagkabigo <strong>Mga Detalye</strong> at ang pulang <strong>!</strong> sa title bar ay dumapo dito.</li>
+<li>Hakbang-hakbang na pag-setup ng Google Sheets at Drive: <a href="#backups-and-multi-device-sync">Mga pag-backup at pag-sync ng maraming device</a>.</li>
+</ul>
+<hr />
+<h2 id="mga-setting-mga-lokal-na-kagustuhan"><a id="settings-local-preferences"></a>Mga Setting (mga lokal na kagustuhan)</h2>
+<p>Menu → <strong>Mga Setting</strong>.</p>
+<p><img alt="Mga Setting" src="../images/07-settings.jpg" /></p>
+<p><img alt="Higit pang mga setting (naka-scroll)" src="../images/07b-settings-more.jpg" /></p>
+<p>Para sa mga destinasyon, mas gusto ang <strong>Menu → Pag-sync</strong>. Maaaring magpakita pa rin ang mga setting ng mga row ng buod na nagbubukas ng parehong mga listahan.</p>
+<h3 id="mga-lokal-na-kagustuhan-karaniwan"><a id="local-preferences-common"></a>Mga lokal na kagustuhan (karaniwan)</h3>
+<ul>
+<li><strong>I-save ang Mga Larawan ng Resibo ng Gasolina</strong> / <strong>I-save ang Mga Larawan ng Gastos nang Lokal</strong> — panatilihin ang mga larawan sa device (maaaring humiling ng pahintulot sa Mga Larawan).</li>
+<li><strong>I-play ang Shutter Sound</strong></li>
+<li><strong>Currency</strong> / <strong>Volume unit</strong> — mga default ng app (system o tahasan). Ang pagpapalit ng unit ng volume gamit ang kasalukuyang data ng gasolina ay maaaring mag-alok ng convert dialog.</li>
+<li><strong>Dark mode</strong></li>
+<li><strong>Mga tip sa pag-setup</strong> — muling buksan ang mga tutorial sa unang pagtakbo ng sasakyan / pag-sync.</li>
+<li><strong>Debug Fill</strong> / <strong>Ipakita ang mga screen ng eksperimento (dev)</strong> — advanced; iwanan para sa pang-araw-araw na paggamit. Hindi nakadokumento dito ang mga screen ng eksperimento.</li>
+</ul>
+<p>CSV <strong>export/import</strong> (ZIP of Vehicles / Expenses / Fuel tabs) ay available mula sa Settings kapag inaalok ng kasalukuyang build.</p>
+<hr />
+<h2 id="tulong-at-tungkol-sa"><a id="help--about"></a>Tulong at Tungkol sa</h2>
+<p><img alt="Tulong" src="../images/14-help.jpg" /></p>
+<p><img alt="Tungkol sa" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Tulong</strong> — mabilis na pagsisimula sa device, mga tutorial sa pag-setup, link sa manual na ito, index ng pag-setup ng self-host.</li>
+<li><strong>Tungkol sa</strong> — bersyon, mga lisensya, GitHub, ang manwal na ito (naka-bundle offline + online HTML kapag na-publish).</li>
+</ul>
+<hr />
+<h2 id="mga-kaugnay-na-doc"><a id="related-docs"></a>Mga kaugnay na doc</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — maikling gabay sa araw-araw</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — self-host na larawan/tabular setup</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — pagsamahin, pagbawi, mga duplicate</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detalye ng sukatan ng ekonomiya</li>
+</ul>
+</body>
+</html>

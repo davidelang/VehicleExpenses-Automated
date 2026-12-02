@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>வாகனச் செலவுகள் தானியங்கி — பயனர் கையேடு</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>வாகனச் செலவுகள் தானியங்கி — பயனர் கையேடு</h1>
+<blockquote>
+<p><strong>மூலத்தைத் திருத்து (மார்க் டவுன்).</strong> உலாவிகள் மற்றும் ஆப்ஸ் ரீடர் மூலம் <strong>ரெண்டர் செய்யப்பட்ட HTML</strong>ஐத் திறக்கவும்:<br />
+- இணையம்: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> உடன் மீண்டும் உருவாக்கவும்)<br />
+- ஆப்: உதவி / பற்றி → முழு கையேடு (தொகுக்கப்பட்ட HTML + திரைக்காட்சிகள்)</p>
+<p>இறுதிப் பயனர்களை மூல <code>.md</code> URLகளில் சுட்டிக்காட்ட வேண்டாம் - உலாவிகள் எளிய உரையை மட்டுமே காட்டுகின்றன.</p>
+</blockquote>
+<p><strong>உங்கள்</strong> கிளவுட் கணக்குகளின் கீழ் விருப்பமான பல சாதன ஒத்திசைவு மற்றும் காப்புப்பிரதியுடன் எரிபொருள் நிரப்புதல்கள் மற்றும் வாகனச் செலவுகளுக்கான கேமரா-முதல் கண்காணிப்பு.</p>
+<p>இது <strong>முழு கையேடு</strong> (ஸ்கிரீன்ஷாட்கள் + ஒவ்வொரு அடியிலும்). தொலைபேசியில், <strong>மெனு → உதவி</strong> என்பது ஒரு குறுகிய தொடக்க வழிகாட்டியாகும்.</p>
+<p><strong>இங்கே குறிப்பிடப்படவில்லை:</strong> பழைய படங்கள், சீரமைப்பு பரிசோதனை மற்றும் பம்ப் பரிசோதனை (டெவலப்பர் / மேம்பட்ட கருவிகள்) ஆகியவற்றை இறக்குமதி செய்யவும்.</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>உள்ளடக்க அட்டவணை</h2>
+<ol>
+<li><a href="#what-you-need">உங்களுக்கு என்ன தேவை</a></li>
+<li><a href="#icons-at-a-glance">ஒரு பார்வையில் சின்னங்கள்</a></li>
+<li><a href="#open-the-menu">மெனுவைத் திற</a></li>
+<li><a href="#first-time-setup-manage-vehicles">முதல் முறை அமைவு: வாகனங்களை நிர்வகித்தல்</a></li>
+<li><a href="#backups-and-multi-device-sync">காப்புப்பிரதிகள் மற்றும் பல சாதன ஒத்திசைவு</a></li>
+<li><a href="#fill-up-fuel">நிரப்பு (எரிபொருள்)</a></li>
+<li><a href="#start-trip">பயணத்தைத் தொடங்கு</a></li>
+<li><a href="#expenses">செலவுகள்</a></li>
+<li><a href="#reports">அறிக்கைகள்</a></li>
+<li><a href="#settings-local-preferences">அமைப்புகள் (உள்ளூர் விருப்பத்தேர்வுகள்)</a></li>
+<li><a href="#syncing">ஒத்திசைத்தல்</a></li>
+<li><a href="#help--about">உதவி &amp; பற்றி</a></li>
+<li><a href="#related-docs">தொடர்புடைய ஆவணங்கள்</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>உங்களுக்கு என்ன தேவை</h2>
+<ul>
+<li>Android தொலைபேசி அல்லது டேப்லெட்.</li>
+<li>சிறந்த OCRக்கு: உங்கள் <strong>டாஷ்போர்டு ஓடோமீட்டர்</strong> மற்றும் <strong>பம்ப் மொத்தம்</strong> (அல்லது எண்களை கையால் தட்டச்சு செய்யவும்) பற்றிய தெளிவான பார்வை.</li>
+<li>விருப்பமானது: விரிதாள் தரவு மற்றும்/அல்லது புகைப்பட காப்புப்பிரதிக்கான <strong>நீங்கள் கட்டுப்படுத்தும்</strong> கணக்குகள் (பார்க்க <a href="#backups-and-multi-device-sync">காப்புப்பிரதிகள் மற்றும் பல சாதன ஒத்திசைவு</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>ஐகான்கள் ஒரே பார்வையில்</h2>
+<p>இவை பிரதான திரைகளில் தோன்றும். அவற்றை அறிந்துகொள்வது வேட்டையாடுவதை மிச்சப்படுத்துகிறது.</p>
+<table>
+<thead>
+<tr>
+<th>எங்கே</th>
+<th>ஐகான் / கட்டுப்பாடு</th>
+<th>அது என்ன செய்கிறது</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>மேல் பட்டை</td>
+<td><strong>☰ மெனு</strong> (ஹாம்பர்கர்)</td>
+<td>வழிசெலுத்தல் டிராயரை திறக்கிறது</td>
+</tr>
+<tr>
+<td>மேல் பட்டை</td>
+<td><strong>ⓘ</strong> (பக்கம் உதவி)</td>
+<td><strong>தற்போதைய</strong> பக்கத்திற்கான சிறு உதவி (மெனு கிடைக்கும் போது)</td>
+</tr>
+<tr>
+<td>மேல் பட்டை</td>
+<td><strong><code>?N</code></strong> (மஞ்சள்)</td>
+<td>இறக்குமதி மதிப்பாய்வு கேள்விகள் நிலுவையில் உள்ளன — இறக்குமதி மதிப்பாய்வை திறக்கிறது</td>
+</tr>
+<tr>
+<td>மேல் பட்டை</td>
+<td><strong>!</strong> (சிவப்பு)</td>
+<td>ஒரு விரிதாள் அல்லது புகைப்பட இலக்கு சமீபத்தில் தோல்வியடைந்தது — சரிசெய்ய <strong>ஒத்திசைத்தல்</strong> திறக்கவும்</td>
+</tr>
+<tr>
+<td>மேல் பட்டை</td>
+<td><strong>☰ + ←</strong></td>
+<td>குழந்தைகள் மற்றும் செலவுகள் பட்டியல் <strong>மெனு மற்றும் பின்</strong> ஆகியவற்றை ஒன்றாகக் காட்டுகிறது; அறிக்கைகள் மையம் மெனு மட்டுமே</td>
+</tr>
+<tr>
+<td>அமைப்புகள் / எரிபொருள் திருத்தம்</td>
+<td><strong>←</strong></td>
+<td>பின் (அமைப்புகள் விரிதாள்/புகைப்படம் மற்றும் எரிபொருள் திருத்தம் மீண்டும் கவனம் செலுத்து)</td>
+</tr>
+<tr>
+<td>நிரப்பு</td>
+<td><strong>வெள்ளை வட்டம்</strong> (ஷட்டர்)</td>
+<td>OCR க்கான கேப்சர் ஓடோமீட்டர் அல்லது பம்ப் டிஸ்ப்ளே</td>
+</tr>
+<tr>
+<td>நிரப்பு</td>
+<td><strong>வட்டு / சேமி</strong></td>
+<td>நிரப்புதலைச் சேமிக்கவும் (வாகனம் தேவை மற்றும் குறைந்தபட்சம் ஓடோ / வால்யூம் / செலவு)</td>
+</tr>
+<tr>
+<td>நிரப்பு</td>
+<td><strong>↕ அம்புகள்</strong> (முறை சுவிட்ச்)</td>
+<td><strong>ஓடோமீட்டர் பயன்முறை</strong> vs <strong>பம்ப் (செலவு/தொகுதி) பயன்முறை</strong>. பச்சை நிற பார்டர் செயலில் உள்ள புலக் குழுவை எடுத்துக்காட்டுகிறது</td>
+</tr>
+<tr>
+<td>நிரப்பு</td>
+<td><strong>↔ அம்புகள்</strong> (செலவுக்கும் தொகுதிக்கும் இடையில்)</td>
+<td>OCR தவறான புலங்களில் அவற்றைப் போட்டால் செலவு மற்றும் அளவை மாற்றவும்</td>
+</tr>
+<tr>
+<td>நிரப்பு</td>
+<td><strong>பெரிதாக்கு 1x / …</strong></td>
+<td>லென்ஸ் ஆதரிக்கும் போது கேமரா ஜூம் விகிதங்கள்</td>
+</tr>
+<tr>
+<td>நிரப்பு (பிடித்த பிறகு)</td>
+<td>பிரதான பொத்தானில் <strong>புதுப்பித்தல்</strong></td>
+<td>முன்னோட்டத்தை நிராகரித்து லைவ் கேமராவிற்கு திரும்பவும்</td>
+</tr>
+<tr>
+<td>நிரப்பு (செயலாக்கும்போது)</td>
+<td><strong>X</strong> முக்கிய பொத்தானில்</td>
+<td>செயல்பாட்டில் உள்ள பிடிப்பு/OCR ஐ ரத்துசெய்</td>
+</tr>
+<tr>
+<td>செலவு</td>
+<td><strong>சேமி</strong></td>
+<td>செலவைச் சேமிக்கவும்</td>
+</tr>
+<tr>
+<td>செலவு</td>
+<td><strong>ஷட்டர் வட்டம்</strong></td>
+<td>ரசீது புகைப்படம் எடுக்கவும்</td>
+</tr>
+<tr>
+<td>செலவு</td>
+<td><strong>தொகுப்பு</strong></td>
+<td>லைப்ரரியில் இருந்து ரசீது படத்தை தேர்ந்தெடு</td>
+</tr>
+<tr>
+<td>செலவு</td>
+<td><strong>ரீடேக்</strong></td>
+<td>தற்போதைய ரசீது புகைப்படத்தை அழித்து மீண்டும் சுடவும்</td>
+</tr>
+<tr>
+<td>செலவு / வாகனங்களை நிர்வகித்தல்</td>
+<td><strong>+ / −</strong> FABகள்</td>
+<td>புகைப்பட முன்னோட்டத்தை பெரிதாக்க</td>
+</tr>
+<tr>
+<td>அடையாளங்கள் உரையாடல்</td>
+<td><strong>ஓசிஆர் திருத்து</strong></td>
+<td>என்ஜின்கள் தவறவிட்ட மைல்கல் உரையை சரி செய்யவும் அல்லது சேர்க்கவும்</td>
+</tr>
+<tr>
+<td>விரிதாள் / புகைப்பட படிவங்கள்</td>
+<td><strong>🔍 தேடல்</strong></td>
+<td>தாள் அல்லது கோப்புறைக்கு Google இயக்ககத்தில் உலாவவும் (உள்நுழைந்த பிறகு)</td>
+</tr>
+</tbody>
+</table>
+<p>காஸ்ட் ஃபீல்டுகளில் கரன்சி சின்னங்கள் மற்றும் வால்யூம் ஃபீல்டுகளில் <strong>G/L</strong> ஆகியவை தட்டக்கூடியவை: நாணயத்தை மாற்ற சிறிய மெனுவைத் திறக்கவும் அல்லது அந்த நுழைவுக்கான கேலன்கள் லிட்டருக்கு எதிராகவும்.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>மெனுவைத் திறக்கவும்</h2>
+<ol>
+<li>மேல் இடதுபுறத்தில் <strong>☰</strong> என்பதைத் தட்டவும்.</li>
+<li>ஒரு பக்கத்தைத் தேர்ந்தெடுக்கவும்.</li>
+</ol>
+<p><img alt="வழிசெலுத்தல் டிராயர்" src="../images/01-drawer.jpg" /></p>
+<p><strong>முதன்மை அலமாரி:</strong> நிரப்புதல் · பயணத்தைத் தொடங்குதல் · வாகனங்களை நிர்வகித்தல் · புதிய செலவு · <strong>அறிக்கைகள்</strong> · அமைப்புகள் · ஒத்திசைத்தல் · உதவி · பற்றி.</p>
+<p><strong>பரிசோதனை டிராயர்</strong> (அமைப்புகள் → பரிசோதனை திரைகளைக் காட்டு): சீரமைப்பு சோதனை · பம்ப் பரிசோதனை · <strong>பழைய படங்களை இறக்குமதி</strong>.</p>
+<p><strong>அறிக்கைகள் மையம் வழியாக (முதன்மை அலமாரி அல்ல):</strong> செலவுகள் பட்டியல் · வரலாற்றை நிரப்பவும்.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>முதல் முறை அமைவு: வாகனங்களை நிர்வகி</h2>
+<p>OCR மற்றும் <strong>தானியங்கி வாகனப் பொருத்தம்</strong> நீங்கள் ஒவ்வொரு வாகனத்தையும் <strong>குறிப்பு டாஷ்போர்டு புகைப்படத்துடன்</strong> பதிவுசெய்து, <strong>டிஸ்கவரி</strong>யை இயக்கி, துடுப்பு விதையிலிருந்து ஓடோமீட்டர் க்ராப்பை அமைத்து, அந்த கோடுக்கான அடையாளங்களைச் சேமித்த பிறகு சிறப்பாகச் செயல்படும்.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>திறந்த நிர்வகி வாகனங்கள்</h3>
+<p>மெனு → <strong>வாகனங்களை நிர்வகி</strong>. வாகனத்தைத் தேர்ந்தெடுக்கவும் (அல்லது <strong>புதிய வாகனத்தைச் சேர்</strong>).</p>
+<p><img alt="குறிப்புக் கோடு, பயிர்கள் மற்றும் கண்டுபிடிப்புடன் வாகனங்களை நிர்வகிக்கவும்" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>வாகனத்தைச் சேர்க்கவும் அல்லது திருத்தவும்</h3>
+<ol>
+<li><strong>வாகனம்</strong> கீழ்தோன்றும் → வாகனத்தைத் தேர்ந்தெடுக்கவும் அல்லது <strong>புதிய வாகனத்தைச் சேர்</strong>.</li>
+<li>தெளிவான <strong>குறிப்புக் கோடு புகைப்படத்தைப் பிடிக்கவும் அல்லது எடுக்கவும் </strong>படம் எடு<strong> அல்லது </strong>கேலரி** பயன்படுத்தவும்.</li>
+<li><strong>கண்டறிதலை இயக்கு</strong> என்பதைத் தட்டவும் — துடுப்பு கண்டறிதல் புகைப்படத்தில் மஞ்சள் <strong>விதைகளை</strong> இடுகிறது.</li>
+<li><strong>ஓடோ தேர்ந்தெடு</strong> என்பதைத் தட்டவும், இலக்கங்களில் விதையைத் தட்டி, கைப்பிடிகளைச் சரிசெய்து, பிறகு <strong>சேமி</strong>.</li>
+<li><strong>Edit Odo</strong> ஏற்கனவே உள்ள பெட்டியை சரிசெய்கிறது. <strong>கிளியர் ஓடோ</strong> அதை நீக்கி, பொத்தான் <strong>ஓடோவை தேர்ந்தெடு</strong> என்று வாசிக்கிறது.</li>
+<li><strong>Show Landmarks</strong> உடன் மதிப்பாய்வு செய்யவும். தவறான வாசிப்புகளை சரிசெய்ய <strong>OCR ஐ திருத்து</strong> பயன்படுத்தவும் அல்லது தவறவிட்ட உரையை <strong>சேர்</strong>.</li>
+<li><strong>வாகனத்தின் பெயர்</strong> (தேவை), மேலும் நீங்கள் விரும்பியபடி உருவாக்கவும்/மாடல்/ஆண்டு/தட்டு.</li>
+<li><strong>வாகனத்தை உருவாக்கு</strong> அல்லது <strong>மாற்றங்களைச் சேமி</strong> என்பதைத் தட்டவும் (புதிய வாகனத்திற்கு பெயர் + குறிப்பு புகைப்படம் தேவை).</li>
+</ol>
+<p><img alt="புதிய வாகனப் படிவப் புலங்களைச் சேர்" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landmarks"><a id="landmarks-fix-what-discovery-missed"></a>Landmarks: டிஸ்கவரி தவறவிட்டதை சரிசெய்யவும்</h3>
+<p><strong>லேண்ட்மார்க்குகளைக் காண்பி</strong>க்குப் பிறகு, பட்டியலை உருட்டி, மதிப்புகளைச் சரி செய்யவும். எஞ்சின்கள் சில நேரங்களில் சிறிய இலக்கங்களைத் தவறவிடுகின்றன (உதாரணமாக கிளஸ்டரின் கீழ் வலதுபுறத்தில் ஒரு கடிகாரம் <strong>60</strong>). அவற்றைச் சேர்க்க அல்லது சரிசெய்ய <strong>OCR ஐத் திருத்து</strong> பயன்படுத்தவும், இதனால் வாகன அடையாளம் நம்பகமானதாக இருக்கும்.</p>
+<p><img alt="லேண்ட்மார்க்ஸ் உரையாடல் — OCR மதிப்பாய்வு செய்து திருத்தவும்" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>சரியான புகைப்படம் இல்லாமல் தட்டச்சு செய்தல்</h3>
+<p>வாகனத்தைத் தேர்ந்தெடுத்து, <strong>டைப்பிங்</strong> ஓடோமீட்டர், வால்யூம் மற்றும் ஃபில்ல் செலவு - OCR ஒவ்வொரு துறைக்கும் விருப்பமானது. பயன்பாட்டில் படமெடுக்க வேண்டாம் என நீங்கள் விரும்பினால், குறிப்பு கோடு புகைப்படத்திற்கு கேலரி இறக்குமதி வேலை செய்கிறது.</p>
+<p><strong>உதவிக்குறிப்பு:</strong> விரிதாள் ஒத்திசைவுக்குப் பிறகு, வாகன வரையறைகள் (பயிர்கள், அடையாளங்கள்) உள்ளூர் தரவுத்தளத்தில் இருக்கும் — அவற்றைப் பயன்படுத்த, நிரப்புவதற்கு வாகனங்களை நிர்வகிப்பதை நீங்கள் மீண்டும் திறக்க வேண்டியதில்லை.</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>காப்புப்பிரதிகள் மற்றும் பல சாதன ஒத்திசைவு</h2>
+<p>பயன்பாடு கட்டமைக்கப்பட்டுள்ளது, எனவே <strong>பல ஃபோன்கள் அல்லது டேப்லெட்டுகள் ஒரே ஃப்ளீட் தரவைப் பகிர முடியும்</strong>, எனவே உங்கள் தரவு மற்றும் புகைப்படங்களின் நகலை சாதனத்திலிருந்து ** வைத்திருக்கலாம். இது <strong>நீங்கள்</strong> <strong>உங்கள்</strong> கணக்குகள் அல்லது <strong>உங்கள்</strong> சுய-ஹோஸ்ட் செய்யப்பட்ட சேவையகங்களின் கீழ் உள்ளமைக்கப்பட்ட இலக்குகளுடன் செய்யப்படுகிறது — மற்றவர்கள் பார்க்கக்கூடிய நிறுவனத்தால் நடத்தப்படும் “வாகனச் செலவுகள் கிளவுட்” அல்ல.</p>
+<h3 id="_11"><a id="what-runs-where"></a>எது எங்கே இயங்குகிறது</h3>
+<table>
+<thead>
+<tr>
+<th>வகையான</th>
+<th>அது என்ன சேமிக்கிறது</th>
+<th>வழக்கமான பயன்பாடு</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>விரிதாள் / அட்டவணை ஒத்திசைவு</strong></td>
+<td>வாகனங்கள், எரிபொருள் நிரப்புதல், செலவுகள் (வரிசைகள் மற்றும் தாவல்கள்)</td>
+<td>பல சாதன இணைப்பு + கட்டமைக்கப்பட்ட காப்புப்பிரதி</td>
+</tr>
+<tr>
+<td><strong>புகைப்பட காப்புப்பிரதி</strong></td>
+<td>பைனரி படங்கள் (கோடு/பம்ப்/ரசீது/குறிப்பு புகைப்படங்கள்)</td>
+<td>புகைப்பட காப்புப்பிரதி + காணாமல் போன கோப்புகளை மீட்டமை</td>
+</tr>
+</tbody>
+</table>
+<p>நீங்கள் ஒவ்வொரு வகையிலும் <strong>பல இடங்களை</strong> உள்ளமைக்கலாம் (ஒரு வகைக்கு மென்மையான தொப்பி). கைமுறையாக <strong>இப்போது ஒத்திசைக்கவும்</strong> மற்றும் <strong>பின்னணி</strong> பணியாளர்கள் இயக்கப்பட்டவற்றை இயக்குகிறார்கள்.</p>
+<h3 id="offline"><a id="offline-first"></a>Offline முதலில்</h3>
+<ul>
+<li>நிரப்புதல், செலவு அல்லது ரசீதைச் சேர்க்க <strong>நெட்வொர்க் தேவையில்லை</strong>. எல்லாம் சேமிக்கப்பட்டது <strong>உள்ளூரில் முதலில்</strong>.</li>
+<li>நெட்வொர்க் கிடைக்கும்போது, ​​ஒத்திசைவு மற்றும் புகைப்பட காப்புப்பிரதி <strong>பின்னணிப் பணிகளாக</strong> இயங்கும் (நீங்கள் அமைத்த அட்டவணையில், <strong>இப்போது ஒத்திசை</strong> என்பதைத் தட்டினால்). செயலிழப்புகள் அமைப்புகள் வரிசைகளின் கீழ் சிவப்பு உரையாகவும், பயன்பாட்டின் தலைப்புப் பட்டியில் <strong>!</strong> ஆகவும் காட்டப்படும்.</li>
+</ul>
+<h3 id="_12"><a id="your-accounts-only"></a>உங்கள் கணக்குகள் மட்டும்</h3>
+<p>உள்நுழைவு மற்றும் டோக்கன்கள் நீங்கள் தேர்வு செய்யும் வழங்குநர்களுக்கான சாதனத்தில் இருக்கும் (Google, Microsoft, S3 விசைகள், சுய-ஹோஸ்ட் செய்யப்பட்ட URLகள் மற்றும் பல). இலக்குகள் <strong>பயனரின் முழுக் கட்டுப்பாட்டில் உள்ளது</strong> — உங்கள் Google கணக்கு, உங்கள் OneDrive, உங்கள் MinIO பக்கெட், உங்கள் EtherCalc ஹோஸ்ட் போன்றவை. பகிரப்பட்ட பின்தளத்தின் மூலம் மற்ற வாகனச் செலவுகள் பயனர்களுடன் எதுவும் பகிரப்படாது.</p>
+<h3 id="_13"><a id="supported-targets--data-spreadsheet--tabular"></a>ஆதரவு இலக்குகள் — தரவு (விரிதாள் / அட்டவணை)</h3>
+<p><strong>மெனு → ஒத்திசைத்தல் → விரிதாள் ஒத்திசைவு</strong> (அமைப்புகள் சுருக்க வரிசைகளிலிருந்தும் அணுகலாம்) என்பதன் கீழ் கட்டமைக்கப்பட்டது. முதல் தர தேர்வு விருப்பங்கள்:</p>
+<table>
+<thead>
+<tr>
+<th>இலக்கு</th>
+<th>குறிப்புகள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google தாள்கள்</strong></td>
+<td>பொதுவான இயல்புநிலை; வாகனங்கள், செலவுகள் மற்றும் ஒவ்வொரு வாகன எரிபொருளுக்கான தாவல்கள்</td>
+</tr>
+<tr>
+<td><strong>எக்செல்</strong></td>
+<td>மைக்ரோசாஃப்ட் பணிப்புத்தகம் வரைபடம் / OneDrive பாணி பிணைப்பு வழியாக</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>சுய-ஹோஸ்ட் செய்யப்பட்ட கூட்டு விரிதாள் அறைகள்</td>
+</tr>
+<tr>
+<td><strong>பிற →</strong> செயல்படுத்தப்பட்ட பின்தளங்கள்</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ஒத்திவைக்கப்பட்டது / இன்னும் தலையில்லாதது (மற்றவற்றின் கீழ் பட்டியலிடப்பட்டுள்ளது ஆனால் முழுமையாக செயல்படுத்தப்படவில்லை): Office, Collabora மட்டும். மேலும் பார்க்கவும் <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">சுய ஹோஸ்ட் இன்டெக்ஸ்</a>.</p>
+<p>CSV <strong>ஏற்றுமதி/இறக்குமதி</strong> (அதே தாவல் தளவமைப்பின் ஜிப்) நேரடி ஒத்திசைவு இல்லாமல், போர்ட்டபிள் காப்புப்பிரதியாக அமைப்புகளிலிருந்து கிடைக்கிறது.</p>
+<h3 id="_14"><a id="supported-targets--photos-image-backup"></a>ஆதரவு இலக்குகள் — புகைப்படங்கள் (பட காப்புப்பிரதி)</h3>
+<p><strong>மெனு → ஒத்திசைத்தல் → புகைப்பட காப்பு</strong> (அமைப்புகள் சுருக்க வரிசைகளிலிருந்தும்) கீழ் கட்டமைக்கப்பட்டது:</p>
+<table>
+<thead>
+<tr>
+<th>இலக்கு</th>
+<th>குறிப்புகள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google இயக்ககம்</strong></td>
+<td>நீங்கள் தேர்வு செய்யும் கோப்புறை (உலாவு அல்லது ஒட்டவும்)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft கணக்கு + பாதை முன்னொட்டு</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO மற்றும் பிற S3-இணக்கமான இறுதிப்புள்ளிகள்</td>
+</tr>
+<tr>
+<td><strong>மற்றவை</strong></td>
+<td>rclone-ஆதரவு சேமிப்பு (எ.கா. WebDAV, SFTP மற்றும் பிற க்யூரேட்டட் ரிமோட்டுகள் இன்-ஆப் பிக்கரில் கிடைக்கும்)</td>
+</tr>
+</tbody>
+</table>
+<p>சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம் மற்றும் அட்டவணை இலக்குகளுக்கான சீட்ஷீட்களை அமைக்கவும்: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="_15"><a id="multi-device-behavior-short"></a>பல சாதன நடத்தை (குறுகிய)</h3>
+<ul>
+<li>வரிசைகள் <strong>ஒத்திசைவு ஐடி</strong> மூலம் <strong>புதுப்பிக்கப்பட்ட</strong> நேர முத்திரைகளில் <strong>கடைசியாக எழுதப்பட்ட வெற்றி</strong> மூலம் ஒன்றிணைக்கப்படும்.</li>
+<li>நீக்குதல்கள் மென்மையானவை; மற்றொரு சாதனத்தில் ஒரு புதிய திருத்தம் ஒரு வரிசையை மீட்டெடுக்க முடியும்.</li>
+<li>இரண்டு சாதனங்களில் <strong>ஒரே நிரப்புதலை இருமுறை</strong> உள்ளிடுவது <strong>இரண்டு வரிசைகளை</strong> உருவாக்குகிறது - நீங்கள் கவனிக்கும்போது கூடுதல் நீக்கவும்.</li>
+<li>மேலும் விவரம்: <a href="#sync-behavior-notes">ஒத்திசைவு நடத்தை குறிப்புகள்</a> மற்றும் <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>எடுத்துக்காட்டு: Google தாள்களைச் சேர்க்கவும் (தரவு)</h3>
+<ol>
+<li><strong>மெனு → ஒத்திசைத்தல் → விரிதாள் ஒத்திசைவு</strong> (அல்லது அமைப்புகள் → விரிதாள் ஒத்திசைவு).</li>
+</ol>
+<p><img alt="விரிதாள் ஒத்திசைவு பட்டியல்" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>விரிதாள் சேருமிடத்தைச் சேர்</strong> என்பதைத் தட்டவும்.</li>
+</ol>
+<p><img alt="வழங்குபவர் தேர்வாளர்" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Sheets</strong> என்பதைத் தேர்ந்தெடுக்கவும்.</li>
+</ol>
+<p><img alt="Google தாள்கள் படிவம்" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google மூலம் உள்நுழைக</strong> ஒருமுறை — அந்த உள்நுழைவு உங்களை உலாவவும் அனுமதிக்கிறது. காட்சிப் பெயர் → <strong>தாள் URL ஐ ஒட்டவும்</strong> (இன்னும் செல்லுபடியாகும்) அல்லது <strong>🔍</strong> உலாவவும். உலாவல் <strong>அனைத்து &amp; பகிரப்பட்டது</strong> இல் திறக்கும், எனவே உங்களுக்குச் சொந்தமான அல்லது உங்களுடன் பகிரப்பட்ட விரிதாளை நீங்கள் தேர்ந்தெடுக்கலாம். பின்னர் அட்டவணை விருப்பங்கள் → இயக்கு → சேமி.</li>
+<li><strong>இப்போது ஒத்திசைக்கவும்</strong> தாவல்களை உருவாக்க/புதுப்பிக்க ஒருமுறை: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google_1"><a id="example-add-google-drive-photos"></a>உதாரணம்: Google இயக்ககத்தைச் சேர் (புகைப்படங்கள்)</h3>
+<ol>
+<li><strong>மெனு → ஒத்திசைத்தல் → புகைப்பட காப்புப்பிரதி</strong> (அல்லது அமைப்புகள் → புகைப்பட காப்புப்பிரதி).</li>
+</ol>
+<p><img alt="பட காப்புப் பட்டியல்" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>பட சேருமிடத்தைச் சேர்</strong> என்பதைத் தட்டவும்.</li>
+</ol>
+<p><img alt="புகைப்பட வழங்குநர் தேர்வாளர்" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Drive</strong> என்பதைத் தேர்ந்தெடுக்கவும்.</li>
+</ol>
+<p><img alt="Google இயக்ககப் படிவம்" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li>**Google (Drive) மூலம் உள்நுழைக</li>
+</ol>
+<p>கையேடு <strong>இப்போது ஒத்திசைக்க</strong> புகைப்படங்களுக்கான முழு பாஸ்; பின்னணி காப்புப் பிரதி பொதுவாக <strong>நிலுவையில் உள்ளவை</strong> ஒரு அட்டவணையில் பதிவேற்றங்களைச் செயல்படுத்துகிறது.</p>
+<h3 id="_16"><a id="sync-behavior-notes"></a> நடத்தை குறிப்புகளை ஒத்திசைக்கவும்</h3>
+<ul>
+<li>பயன்பாட்டை மேம்படுத்திய பிறகு, <strong>“மேம்படுத்திய பிறகு தரவுத்தளத்தைப் புதுப்பிக்கிறது…”</strong> (உள்ளூர் ஒத்திசைவு-ஐடி பேக்ஃபில்) என்பதை நீங்கள் சுருக்கமாகப் பார்க்கலாம்.</li>
+<li>ஒத்திசைவு குறுக்கிடப்பட்டால், அடுத்த <strong>வெற்றிகரமான</strong> ஒத்திசைவு ரிமோட் டேப்களை மீண்டும் ஒன்றிணைத்து சரிசெய்கிறது.</li>
+<li>தோல்விகள்: ஆப்ஸ் பட்டியில் கார்டுகளை ஒத்திசைப்பதில் சிவப்பு சுருக்கம் + <strong>!</strong>.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>நிரப்பு (எரிபொருள்)</h2>
+<p>நீங்கள் பயன்பாட்டைத் திறக்கும்போது இது <strong>முகப்புத் திரை</strong>.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>வாகனத் தேர்வு (பொதுவாக தானியங்கி)</h3>
+<p>நீங்கள் <strong>இல்லை</strong> முதலில் வாகனத்தை எடுக்க வேண்டும். வாகனங்களை நிர்வகித்தல் என்பதில் வாகனங்கள் <strong>மைன் அடையாளங்கள்</strong> அமைக்கப்பட்டால், ஓடோமீட்டரைப் பிடித்த பிறகு, கோடு படத்திலிருந்து ** எந்த வாகனத்தை தானாகக் கண்டறியும்<strong> என்பதை நிரப்பவும். தேவைப்பட்டால் மேலெழுத, நீங்கள் இன்னும் </strong>வாகனம்** கீழ்தோன்றலைத் திறக்கலாம்.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>ஓடோமீட்டரை நோக்கவும்</h3>
+<p>ஓடோமீட்டர் பயன்முறையில் இருங்கள் மற்றும் கிளஸ்டரை வடிவமைக்கவும். வழிமுறை: <em>ஓடோமீட்டரை நோக்கவும். படமெடுக்க ஷட்டரைத் தட்டவும்.</em></p>
+<p><img alt="பூர்த்தி — ஓடோமீட்டரில் நேரடி கேமராக்கள் (முன்னோட்டத்தில் விளக்கப்படமான டாஷ் படம்)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>ஓடோமீட்டர் ஷட்டருக்குப் பிறகு</h3>
+<p>OCR <strong>Odo</strong> ஐ நிரப்புகிறது மற்றும் வாகனத்தை அடையாளங்களிலிருந்து பொருத்த முயற்சிக்கிறது (தேவைப்பட்டால் இரண்டையும் மதிப்பாய்வு செய்யவும்). மீண்டும் படமெடுக்க பிரதான பொத்தான் <strong>மீண்டும் முயற்சி</strong> ஆகிவிடும். அறிவுறுத்தல் வாசிப்பை சுருக்கமாகக் கூறுகிறது.</p>
+<p><img alt="நிரப்பு — ஓடோமீட்டர் OCR முடிவு" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>பம்ப் பயன்முறை (செலவு மற்றும் அளவு)</h3>
+<ol>
+<li>பம்ப் பயன்முறைக்கு மாற <strong>↕</strong> என்பதைத் தட்டவும்: <em>பம்ப் டிஸ்ப்ளேவை நோக்கமாகக் கொள்ளவும் (செலவு/தொகுதி). தட்டவும்.</em></li>
+<li>பம்ப் மொத்தத்தை கைப்பற்றவும். செலவு மற்றும் தொகுதி புலங்கள் நிரப்பப்படுகின்றன; அவை மாற்றப்பட்டால் <strong>↔</strong> ஐப் பயன்படுத்தவும்.</li>
+<li>நாணயம் அல்லது <strong>G/L</strong> தேவைப்பட்டால், <strong>சேமி</strong> (வட்டு) என்பதைத் தட்டவும். வெற்றுப் புலங்கள் <strong>பகுதி நிரப்புதலை</strong> (இன்னும் அனுமதிக்கப்படுகின்றன).</li>
+</ol>
+<p><img alt="நிரப்பு — பம்ப் முன்னோட்டம் / மொத்தங்கள் (முன்னோட்டத்தில் எடுத்துக்காட்டு பம்ப் படம்)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>அடுத்த நிறுத்தத்திற்கு நீங்கள் நிரப்பி இருக்கிறீர்கள் (சேமித்த பிறகு புலங்கள் அழிக்கப்படும்). முழுமையாக வேலை <strong>ஆஃப்லைனில்</strong>; உள்ளமைக்கப்படும் போது பின்னனியில் ஒத்திசைவு இயங்கும்.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>கைமுறை நுழைவு (கேமரா இல்லை / மோசமான OCR)</h3>
+<ol>
+<li><strong>Odo</strong>, <strong>cost</strong>, அல்லது <strong>volume</strong> என்பதைத் தட்டவும் மற்றும் மதிப்புகளைத் தட்டச்சு செய்யவும் (உருவப்படம் கணினி விசைப்பலகையைப் பயன்படுத்துகிறது; நிலப்பரப்பு ஆன்-ஸ்கிரீன் கீபேடைப் பயன்படுத்துகிறது).</li>
+<li>தானாக கண்டறிதல் இயங்கவில்லை எனில் <strong>வாகனத்தை</strong> தேர்வு செய்யவும் அல்லது உறுதிப்படுத்தவும்.</li>
+<li>மேலே உள்ளவாறு சேமிக்கவும்.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>முறைகள் மற்றும் எல்லைகள்</h3>
+<ul>
+<li>வாகனத்தைச் சுற்றி <strong>பச்சை கரை</strong>+ஓடோ → கேப்சரிங்/எடிட்டிங் ஓடோமீட்டர்.</li>
+<li><strong>பச்சை கரை</strong> செலவு+தொகுதி → பம்ப் பயன்முறையைச் சுற்றி.</li>
+<li>வாகனம் தேர்ந்தெடுக்கப்படும் வரை <strong>சேமி</strong> முடக்கப்பட்டிருக்கும் மற்றும் குறைந்தபட்சம் ஒடோ/செலவு/தொகுதியில் ஏதேனும் தரவு இருக்கும், மேலும் OCR இன்னும் இயங்கவில்லை.</li>
+</ul>
+<p>ஆன்-ஸ்கிரீன் டிப் (அறிவுறுத்தல் வரிக்கு கீழே): <em>ஷட்டர் = கேப்சர் · டிஸ்க் = சேவ் · ↕ = ஓடோ/பம்ப் பயன்முறை · ↔ = இடமாற்று செலவு/தொகுதி.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>செலவுகள்</h2>
+<h3 id="_24"><a id="new-expense"></a>புதிய செலவு</h3>
+<p>மெனு → <strong>புதிய செலவு</strong>.</p>
+<p><img alt="புதிய செலவுப் படிவம் மற்றும் கேமரா கட்டுப்பாடுகள் (காலியாக இருக்கும் போது கேமரா பேண்டில் உள்ள கோடு படம் உதாரணம்)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>சேமி</strong> (வட்டு), ** ஷட்டர்<strong> (ரசீது புகைப்படம்), அல்லது </strong>கேலரி** (படத்தைத் தேர்ந்தெடு).</li>
+<li><strong>தேதி</strong>, <strong>வாகனம்</strong>, <strong>விற்பனையாளர்</strong>, <strong>விளக்கம்</strong>, <strong>தொகை</strong> (நாணய சின்னம் தட்டக்கூடியது), <strong>வகை</strong>, விருப்பமான <strong>ஓடோமீட்டர்</strong> ஆகியவற்றை நிரப்பவும்.</li>
+<li>பல பக்க ரசீதுகள்: UI பேஜிங்கை வழங்கினால் கூடுதல் பக்கங்களைப் பிடிக்கவும் (பக்கம் 0 முதன்மை ரசீது).</li>
+<li>சேமிக்க <strong>சேமி</strong> (உள்ளூர் முதலில்; புகைப்பட காப்பு மற்றும் விரிதாள் ஒத்திசைவு உள்ளமைக்கப்படும் போது பின்னணியில் நடக்கும்).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>செலவு பட்டியல்</h3>
+<p>மெனு → <strong>அறிக்கைகள்</strong> → <strong>செலவுகள் பட்டியல்</strong> — கடந்த எரிபொருள் அல்லாத செலவுகளை உலாவுதல்; திருத்த ஒரு உருப்படியைத் திறக்கவும்.</p>
+<p><img alt="செலவு பட்டியல்" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>செலவைத் திருத்தவும்</h3>
+<p>பட்டியலிலிருந்து ஒரு வரிசையைத் திறக்கவும். சரியான விற்பனையாளர், தொகை, வகை, வாகனம் மற்றும் விளக்கம். ரசீது புகைப்பட காப்புப்பிரதியில் மட்டுமே இருந்தால் (படிக்கக்கூடிய உள்ளூர் கோப்பு இல்லை), காண்பிக்கப்படும் போது <strong>காப்பகத்திலிருந்து படத்தைப் பெறுங்கள்</strong> ஐப் பயன்படுத்தவும் (கட்டமைக்கப்பட்ட புகைப்பட இலக்குகள் முழுவதும் வேலை செய்யும்).</p>
+<p><img alt="செலவைத் திருத்து" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>பயணத்தைத் தொடங்கவும்</h2>
+<p>மெனு → <strong>பயணத்தைத் தொடங்கு</strong> (டிராயரை நிரப்பிய பிறகு). ஓடோமீட்டரைப் பிடிக்கவும் அல்லது உள்ளிடவும், பயண வகையைத் தேர்வுசெய்து, <strong>வட்டு</strong> ஐகானுடன் சேமிக்கவும். <strong>நிறுத்து</strong> என்பது இப்போது வைத்திருக்கும் ஜி.பி.எஸ் இருப்பிடத்தில் தனிப்பட்டவிற்கான குறுக்குவழி. கட்டுப்பாட்டு நினைவூட்டல்களுக்கு <strong>ⓘ</strong> ஐப் பயன்படுத்தவும்.</p>
+<p><img alt="பயணத்தைத் தொடங்கு" src="../images/start-trip.jpg" /></p>
+<p>பயணத் தொடக்கங்கள் எரிபொருள் வரிசையாக <strong>பயண வகை</strong> (சாதாரண நிரப்பல்கள் அல்ல) மூலம் சேமிக்கப்படும். அவை <strong>அறிக்கைகள் → பயண மைல்கள்</strong> கீழ் தோன்றும், எரிபொருள் வரலாற்றின் கீழ் அல்ல.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>அறிக்கைகள்</h2>
+<p>மெனு → <strong>அறிக்கைகள்</strong> தயாரிப்பு மையத்தைத் திறக்கும் (எல்லா நேர சுருக்கம் + பட்டியல் அட்டைகள்). இது மட்டுமே தயாரிப்பு அறிக்கைகளின் மேற்பரப்பு - தனி "அறிக்கைகள் &amp; விளக்கப்படங்கள்" டிராயர் உருப்படி இல்லை.</p>
+<p><img alt="அறிக்கைகள் மையம்" src="../images/06-reports.jpg" /></p>
+<p>வாகனப் பயன்முறைக்கான கார்டைத் திறக்கவும் (<strong>அனைத்தும் / ஒவ்வொன்றும் / ஒற்றை</strong>), கால வடிப்பான்கள், விளக்கப்படங்கள் மற்றும் பகிர்வு (<strong>TEXT / CSV / PDF</strong>). குழந்தைகள் அறிக்கையின் மேல் பட்டி: <strong>☰ + ←</strong> (மற்றும் <strong>ⓘ</strong> பதிவு செய்யும் போது).</p>
+<h3 id="_29"><a id="time-based-reports"></a>நேர அடிப்படையிலான அறிக்கைகள்</h3>
+<p>முக்கிய விளக்கப்பட அட்டை. விருப்ப அளவீடுகள் (எம்பிஜி, ஜி/மை போன்ற தொகுதி/தொலைவு, $/ஜி போன்ற யூனிட் விலை, செலவு/தொலைவு, மாத $, பயண மைல்கள், வகையின்படி பயணம் %) <strong>மென்மையான</strong> தொட்டிகள் மற்றும் <strong>சுதந்திரமான Y அளவுகள்</strong> (பொருளாதாரம் இடது; வலதுபுறம் பணம் மற்றும் பயணக் குடும்பங்கள்).</p>
+<p><img alt="நேர அடிப்படையிலான அறிக்கைகள்" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="நேர அடிப்படையிலான அறிக்கைகள் — உருட்டப்பட்ட அளவீடுகள்" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>பொருளாதாரக் கணிதத்தின் விவரங்கள்: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fill-history-vs-fuel-history"><a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History</h3>
+<ul>
+<li><strong>அறிக்கைகள் → வரலாற்றை நிரப்பு</strong> — அறிக்கை வடிப்பான்களுக்கான காலவரிசை நிரப்புதல்கள் (<strong> நிரப்புகிறது மட்டும்</strong>; பயணம் தொடங்கவில்லை).</li>
+</ul>
+<p><img alt="வரலாற்று அறிக்கையை நிரப்பவும்" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>எரிபொருள் வரலாறு</strong> (உங்கள் கட்டமைப்பின் வழிசெலுத்தலில் இருந்தால்) — ஒரு வாகனத்திற்கான நிரப்பு சரக்கு, மேலும் நிரப்பப்படும்; திருத்த ஒரு வரிசையைத் தட்டவும்.</li>
+</ul>
+<h3 id="_30"><a id="trip-miles"></a>டிரிப் மைல்கள்</h3>
+<p><strong>அறிக்கைகள் → பயண மைல்கள்</strong> — வகை, விளக்கப்படங்கள் மற்றும் காலவரிசைப்படி மைல்கள் <strong>பயண தொடக்கம் / பிரிவு பட்டியல்</strong>. அந்த வரிசையில் <strong>திருத்து நிரப்பு</strong> திறக்க உண்மையான தொடக்கத்தைத் தட்டவும்.</p>
+<p><img alt="டிரிப் மைல்கள்" src="../images/trip-miles.jpg" /></p>
+<h3 id="_31"><a id="edit-fill"></a>திருத்து நிரப்பவும்</h3>
+<p>நிரப்பு வரலாறு, எரிபொருள் வரலாறு அல்லது பயண மைல்கள் ஆகியவற்றிலிருந்து நிரப்புதலைத் திறக்கவும். தளவமைப்பு: வாகனம் மற்றும் ஓடோமீட்டர், <strong>செலவுக்கு முன் நாணயம்</strong>, தொகுதி, குறிப்புகள். வரிசை பயணம் தொடங்கும் போது மட்டுமே பயண வகை தோன்றும். இருப்பிடத்தில் சுருக்கம் மற்றும் <strong>இருப்பிட விவரங்கள்</strong> உள்ளது. கிளவுட் அடையாளத்துடன் உள்ளூர் புகைப்படம் இல்லை: <strong>காப்பகத்தில் இருந்து படத்தைப் பெறவும்</strong>.</p>
+<p><img alt="நிரப்பைத் திருத்து - உள்ளூர் புகைப்படம் இல்லாதபோது காப்பகத்திலிருந்து பெறவும்" src="../images/fuel-edit.jpg" /></p>
+<p>பிற பட்டியல் அட்டைகளில் வகை வாரியான செலவுகள், வாகனச் சுருக்கம் மற்றும் செலவுகள் பட்டியல் ஆகியவை அடங்கும்.</p>
+<p>பணம் ஒவ்வொரு வரிசையின் நாணயத்தையும் அமைக்கும் போது பயன்படுத்துகிறது. கலப்பு-நாணய மொத்தங்கள் <strong>ஒவ்வொரு நாணயத்தின் துணைத்தொகைகளையும்</strong> காட்டுகின்றன (அமைதியான FX மாற்றம் இல்லை).</p>
+<hr />
+<h2 id="syncing"><a id="syncing"></a>Syncing</h2>
+<p>Menu → <strong>Syncing</strong> என்பது விரிதாள் மற்றும் புகைப்பட இடங்களுக்கான மையமாகும் (அமைப்புகளின் கீழ் மட்டும் புதைக்கப்படவில்லை).</p>
+<p><img alt="ஒத்திசைவு மையம்" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>குறுகிய நிலையுடன் <strong>விரிதாள் ஒத்திசைவு</strong> மற்றும் <strong>புகைப்பட காப்புப்பிரதி</strong>க்கான கார்டுகள், அந்த வகையான <strong>ஒத்திசைவு</strong> மற்றும் <strong>›</strong> இலக்கு பட்டியலில்.</li>
+<li><strong>சோதனை இணைப்பு</strong>க்கான இலக்கைத் திறக்கவும் மற்றும் <strong>இப்போது ஒத்திசைக்கவும் (இந்த இலக்கு)</strong> / அனைத்தும் கட்டமைக்கப்பட்டுள்ளன.</li>
+<li>தோல்வி <strong>விவரங்கள்</strong> மற்றும் இங்கே தலைப்பு பட்டியில் உள்ள சிவப்பு <strong>!</strong>.</li>
+<li>படி-படி-படி Google தாள்கள் மற்றும் இயக்கக அமைவு: <a href="#backups-and-multi-device-sync">காப்புப்பிரதிகள் மற்றும் பல சாதன ஒத்திசைவு</a>.</li>
+</ul>
+<hr />
+<h2 id="_32"><a id="settings-local-preferences"></a>அமைப்புகள் (உள்ளூர் விருப்பத்தேர்வுகள்)</h2>
+<p>மெனு → <strong>அமைப்புகள்</strong>.</p>
+<p><img alt="அமைப்புகள்" src="../images/07-settings.jpg" /></p>
+<p><img alt="மேலும் அமைப்புகள் (ஸ்க்ரோல் செய்யப்பட்டவை)" src="../images/07b-settings-more.jpg" /></p>
+<p>சேருமிடங்களுக்கு, <strong>மெனு → ஒத்திசைத்தல்</strong> என்பதைத் தேர்ந்தெடுக்கவும். அமைப்புகள் இன்னும் அதே பட்டியல்களைத் திறக்கும் சுருக்க வரிசைகளைக் காட்டலாம்.</p>
+<h3 id="_33"><a id="local-preferences-common"></a>உள்ளூர் விருப்பத்தேர்வுகள் (பொது)</h3>
+<ul>
+<li><strong>எரிபொருள் ரசீது புகைப்படங்களை சேமிக்கவும்</strong> / <strong>செலவு புகைப்படங்களை உள்நாட்டில் சேமிக்கவும்</strong> — படங்களை சாதனத்தில் வைத்திருக்கலாம் (புகைப்பட அனுமதி கோரலாம்).</li>
+<li><strong>ப்ளே ஷட்டர் சவுண்ட்</strong></li>
+<li><strong>நாணயம்</strong> / <strong>வால்யூம் யூனிட்</strong> — ஆப்ஸ் இயல்புநிலைகள் (கணினி அல்லது வெளிப்படையானது). தற்போதுள்ள எரிபொருள் தரவுடன் தொகுதி அலகு மாற்றுவது மாற்றும் உரையாடலை வழங்கலாம்.</li>
+<li><strong>இருண்ட பயன்முறை</strong></li>
+<li><strong>அமைவு உதவிக்குறிப்புகள்</strong> — முதலில் இயங்கும் வாகனம் / ஒத்திசைவு பயிற்சிகளை மீண்டும் திறக்கவும்.</li>
+<li><strong>பிழைத்திருத்த நிரப்பு</strong> / <strong>சோதனை திரைகளைக் காட்டு (dev)</strong> — மேம்பட்டது; தினசரி பயன்பாட்டிற்கு விடுங்கள். பரிசோதனைத் திரைகள் இங்கு ஆவணப்படுத்தப்படவில்லை.</li>
+</ul>
+<p>CSV <strong>ஏற்றுமதி/இறக்குமதி</strong> (வாகனங்கள் / செலவுகள் / எரிபொருள் தாவல்களின் ஜிப்) தற்போதைய உருவாக்கம் வழங்கும் போது அமைப்புகளில் இருந்து கிடைக்கும்.</p>
+<hr />
+<h2 id="_34"><a id="help--about"></a>உதவி &amp; பற்றி</h2>
+<p><img alt="உதவி" src="../images/14-help.jpg" /></p>
+<p><img alt="பற்றி" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>உதவி</strong> — சாதனத்தில் விரைவான தொடக்கம், அமைவு பயிற்சிகள், இந்த கையேடுக்கான இணைப்பு, சுய-ஹோஸ்ட் அமைவு அட்டவணை.</li>
+<li><strong>About</strong> — பதிப்பு, உரிமங்கள், GitHub, இந்த கையேடு (வெளியிடப்படும் போது ஆஃப்லைனில் தொகுக்கப்பட்ட + ஆன்லைன் HTML).</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="related-docs"></a>தொடர்புடைய ஆவணங்கள்</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — குறுகிய தினசரி வழிகாட்டி</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம்/அட்டவணை அமைப்பு</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ஒன்றிணைத்தல், மீட்பு, நகல்</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — பொருளாதார அளவீடுகள் விவரம்</li>
+</ul>
+</body>
+</html>

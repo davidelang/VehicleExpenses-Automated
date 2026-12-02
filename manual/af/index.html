@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Voertuiguitgawes outomaties — Gebruikershandleiding</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="voertuiguitgawes-outomaties-gebruikershandleiding"><a id="vehicle-expenses-automated--user-manual"></a>Voertuiguitgawes outomaties — Gebruikershandleiding</h1>
+<blockquote>
+<p><strong>Redigeer bron (Markdown).</strong> Blaaiers en die inprogram-leser maak die <strong>weergegee HTML</strong> oop:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (hergenereer met <code>./scripts/render-user-manual.sh</code>)<br />
+- Toepassing: Hulp / Meer oor → volledige handleiding (gebundelde HTML + skermkiekies)</p>
+<p>Moenie eindgebruikers na rou <code>.md</code> URL's wys nie — blaaiers wys slegs gewone teks.</p>
+</blockquote>
+<p>Kamera-eerste dop vir brandstofopvulling en voertuiguitgawes, met opsionele sinchronisasie en rugsteun van verskeie toestelle onder <strong>jou</strong> wolkrekeninge.</p>
+<p>Dit is die <strong>volledige handleiding</strong> (skermkiekies + elke stap). Op die telefoon is <strong>Kieslys → Hulp</strong> 'n korter begingids.</p>
+<p><strong>Nie hier gedek nie:</strong> Voer ou prente in, belyningseksperiment en pompeksperiment (ontwikkelaar / gevorderde gereedskap).</p>
+<hr />
+<h2 id="inhoudsopgawe"><a id="table-of-contents"></a> Inhoudsopgawe</h2>
+<ol>
+<li><a href="#what-you-need">Wat jy nodig het</a></li>
+<li><a href="#icons-at-a-glance">Ikone in 'n oogopslag</a></li>
+<li><a href="#open-the-menu">Maak die spyskaart oop</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Eerste keer opstelling: Bestuur voertuie</a></li>
+<li>[Rugsteune en multi-toestelsinkronisering] (#backups-and-multi-device-sync)</li>
+<li><a href="#fill-up-fuel">Vul (brandstof)</a></li>
+<li><a href="#start-trip">Begin reis</a></li>
+<li><a href="#expenses">Onkoste</a></li>
+<li><a href="#reports">Verslae</a></li>
+<li><a href="#settings-local-preferences">Instellings (plaaslike voorkeure)</a></li>
+<li><a href="#syncing">Sinkronisering</a></li>
+<li><a href="#help--about">Hulp en meer oor</a></li>
+<li><a href="#related-docs">Verwante dokumente</a></li>
+</ol>
+<hr />
+<h2 id="wat-jy-nodig-het"><a id="what-you-need"></a>Wat jy nodig het</h2>
+<ul>
+<li>Android-foon of -tablet.</li>
+<li>Vir die beste OCR: 'n duidelike aansig van jou <strong>dashboard-odometer</strong> en <strong>pomptotale</strong> (of tik die nommers met die hand).</li>
+<li>Opsioneel: rekeninge <strong>jy beheer</strong> vir sigbladdata en/of fotorugsteun (sien <a href="#backups-and-multi-device-sync">Rugsteune en multi-toestelsinkronisering</a>).</li>
+</ul>
+<hr />
+<h2 id="ikone-in-n-oogopslag"><a id="icons-at-a-glance"></a>Ikone in 'n oogopslag</h2>
+<p>Dit verskyn op die hoofskerms. Om hulle te ken, spaar baie jag.</p>
+<table>
+<thead>
+<tr>
+<th>Waar</th>
+<th>Ikoon / beheer</th>
+<th>Wat dit doen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ Spyskaart</strong> (hamburger)</td>
+<td>Maak die navigasielaai oop</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>ⓘ</strong> (bladsyhulp)</td>
+<td>Kort hulp vir die <strong>huidige</strong> bladsy (langs spyskaart wanneer beskikbaar)</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong><code>?N</code></strong> (geel)</td>
+<td>Hangende invoerhersieningvrae — maak Invoerhersiening oop</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>!</strong> (rooi)</td>
+<td>'n Sigblad of fotobestemming het onlangs misluk — maak <strong>Sinkroniseer</strong> oop om reg te maak</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Rapporteer kinders en Uitgawes lys wys <strong>spyskaart en terug</strong> saam; Verslae-hub is slegs spyskaart</td>
+</tr>
+<tr>
+<td>Instellings / brandstof wysig</td>
+<td><strong>←</strong></td>
+<td>Terug (instellings sigblad/foto en brandstofwysiging bly teruggefokus)</td>
+</tr>
+<tr>
+<td>Vul</td>
+<td><strong>Wit sirkel</strong> (sluiter)</td>
+<td>Vang kilometerteller of pompskerm vas vir OCR</td>
+</tr>
+<tr>
+<td>Vul</td>
+<td><strong>Skyf / Stoor</strong></td>
+<td>Stoor die opvul (benodig 'n voertuig en ten minste een van odo / volume / koste)</td>
+</tr>
+<tr>
+<td>Vul</td>
+<td><strong>↕ pyle</strong> (modusskakelaar)</td>
+<td>Wissel <strong>kilometermodus</strong> vs <strong>pompmodus (koste/volume)</strong>. Groen rand beklemtoon die aktiewe veldgroep</td>
+</tr>
+<tr>
+<td>Vul</td>
+<td><strong>↔ pyle</strong> (tussen koste en volume)</td>
+<td>Ruil koste en volume om as OCR dit in die verkeerde velde plaas</td>
+</tr>
+<tr>
+<td>Vul</td>
+<td><strong>Zoom 1x / …</strong></td>
+<td>Kamerazoemverhoudings wanneer die lens dit ondersteun</td>
+</tr>
+<tr>
+<td>Vul (na vang)</td>
+<td><strong>Verfris</strong> op hoofknoppie</td>
+<td>Gooi voorskou weg en keer terug na regstreekse kamera</td>
+</tr>
+<tr>
+<td>Vul (terwyl verwerking)</td>
+<td><strong>X</strong> op hoofknoppie</td>
+<td>Kanselleer aan die gang vasvang/OCR</td>
+</tr>
+<tr>
+<td>Uitgawe</td>
+<td><strong>Stoor</strong></td>
+<td>Bespaar die uitgawe</td>
+</tr>
+<tr>
+<td>Uitgawe</td>
+<td><strong>Sluitersirkel</strong></td>
+<td>Neem 'n kwitansiefoto</td>
+</tr>
+<tr>
+<td>Uitgawe</td>
+<td><strong>Galery</strong></td>
+<td>Kies 'n kwitansieprent uit die biblioteek</td>
+</tr>
+<tr>
+<td>Uitgawe</td>
+<td><strong>Oorneem</strong></td>
+<td>Vee huidige kwitansiefoto uit en skiet weer</td>
+</tr>
+<tr>
+<td>Uitgawes / Bestuur voertuie</td>
+<td><strong>+ / −</strong> FAB'e</td>
+<td>Zoem die fotovoorskou</td>
+</tr>
+<tr>
+<td>Landmerke dialoog</td>
+<td><strong>Redigeer OCR</strong> ​​</td>
+<td>Korrigeer of voeg landmerkteks by wat die enjins gemis het</td>
+</tr>
+<tr>
+<td>Sigblad / Fotovorms</td>
+<td>** ** Soek**</td>
+<td>Blaai deur Google Drive vir 'n blad of vouer (na aanmelding)</td>
+</tr>
+</tbody>
+</table>
+<p>Geldeenheidsimbole op kostevelde en <strong>G/L</strong> op volumevelde is tikbaar: maak 'n klein spyskaart oop om geldeenheid of liter teenoor liter vir daardie inskrywing te verander.</p>
+<hr />
+<h2 id="maak-die-spyskaart-oop"><a id="open-the-menu"></a>Maak die spyskaart oop</h2>
+<ol>
+<li>Tik <strong>☰</strong> links bo.</li>
+<li>Kies 'n bladsy.</li>
+</ol>
+<p><img alt="Navigasielaai" src="../images/01-drawer.jpg" /></p>
+<p><strong>Hooflaai:</strong> Vul in · Begin rit · Bestuur voertuie · Nuwe uitgawe · <strong>Verslae</strong> · Instellings · Sinkronisering · Hulp · Oor.</p>
+<p><strong>Eksperimentlaai</strong> (Instellings → Wys eksperimentskerms): Belyningseksperiment · Pompeksperiment · <strong>Voer ou prente in</strong>.</p>
+<p><strong>Via Verslae-hub (nie hooflaai nie):</strong> Uitgaweslys · Vul geskiedenis in.</p>
+<hr />
+<h2 id="eerste-keer-opstelling-bestuur-voertuie"><a id="first-time-setup-manage-vehicles"></a>Eerste keer opstelling: Bestuur voertuie</h2>
+<p>OCR en <strong>outomatiese voertuigpassing</strong> werk die beste nadat jy elke voertuig met 'n <strong>verwysingspaneelbordfoto</strong> geregistreer het, <strong>Discovery</strong> hardloop, die kilometerteller-oes vanaf 'n paddle-saad stel en landmerke vir daardie dash stoor.</p>
+<h3 id="maak-bestuur-voertuie-oop"><a id="open-manage-vehicles"></a> Maak Bestuur voertuie oop</h3>
+<p>Kieslys → <strong>Bestuur voertuie</strong>. Kies 'n voertuig (of <strong>Voeg nuwe voertuig by</strong>).</p>
+<p><img alt="Bestuur voertuie met verwysingsstreep, oeste en ontdekking" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="voeg-of-wysig-n-voertuig"><a id="add-or-edit-a-vehicle"></a>Voeg of wysig 'n voertuig</h3>
+<ol>
+<li>Maak die <strong>Voertuig</strong> aftreklys oop → kies 'n voertuig of <strong>Voeg nuwe voertuig by</strong>.</li>
+<li>Vang of kies 'n duidelike <strong>verwysingsstreepfoto</strong> (volledige instrumentgroep, goed belig, telefoon min of meer vierkantig). Gebruik <strong>Neem foto</strong> of <strong>Galery</strong>.</li>
+<li>Tik <strong>Run Discovery</strong> — paddle-detectie plaas geel <strong>sade</strong> op die foto (landmerke gebruik dieselfde <code>"ML Kit"</code> JSON as voorheen).</li>
+<li>Tik <strong>Kies Odo</strong>, tik die saad op die syfers, pas die handvatsels aan, dan <strong>Stoor</strong>.</li>
+<li><strong>Redigeer Odo</strong> verstel 'n blokkie wat reeds daar is. <strong>Clear Odo</strong> verwyder dit, en die knoppie lees dan <strong>Select Odo</strong>.</li>
+<li>Hersien met <strong>Wys landmerke</strong>. Gebruik <strong>Redigeer OCR</strong> ​​om verkeerd geleesde tekste reg te stel of **voeg teks by wat gemis is nie.</li>
+<li>Vul <strong>Voertuignaam</strong> (vereis), plus fabrikaat/model/jaar/plaat in soos jy wil.</li>
+<li>Tik op <strong>Skep voertuig</strong> of <strong>Stoor veranderinge</strong> (vereis naam + verwysingsfoto vir 'n nuwe voertuig).</li>
+</ol>
+<p><img alt="Voeg nuwe voertuigvormvelde by" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landmerke-maak-reg-wat-discovery-gemis-het"><a id="landmarks-fix-what-discovery-missed"></a>Landmerke: maak reg wat Discovery gemis het</h3>
+<p>Na <strong>Wys landmerke</strong>, blaai deur die lys en korrigeer waardes. Enjins mis soms klein syfers (byvoorbeeld 'n horlosie <strong>60</strong> regs onder in die groepie). Gebruik <strong>Redigeer OCR</strong> ​​om dit by te voeg of reg te stel sodat voertuigidentiteit betroubaar bly.</p>
+<p><img alt="Landmerke-dialoog - hersien en wysig OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tik-sonder-n-perfekte-foto"><a id="typing-without-a-perfect-photo"></a>Tik sonder 'n perfekte foto</h3>
+<p>Jy kan steeds die toepassing gebruik deur 'n voertuig te kies en <strong>tik</strong> kilometerteller, volume en koste op Vul - OCR is opsioneel vir elke veld. Galery-invoer werk vir die verwysingsstreepfoto wanneer jy verkies om nie inprogram te skiet nie.</p>
+<p><strong>Wenk:</strong> Na sigbladsinkronisering, is voertuigdefinisies (gewasse, landmerke) in die plaaslike databasis beskikbaar - jy hoef nie Bestuur voertuie vir vul weer oop te maak om dit te gebruik nie.</p>
+<hr />
+<h2 id="rugsteune-en-multi-toestel-sinkronisering"><a id="backups-and-multi-device-sync"></a>Rugsteune en multi-toestel-sinkronisering</h2>
+<p>Die toepassing is so gebou dat <strong>verskeie fone of tablette dieselfde vlootdata kan deel</strong>, en dus kan jy 'n <strong>kopie van jou data en foto's van die toestel af hou</strong>. Dit word gedoen met bestemmings <strong>jy</strong> konfigureer onder <strong>jou</strong> rekeninge of <strong>jou</strong> bedieners wat self aangebied word – nie 'n maatskappybestuurde "Voertuiguitgawes-wolk" wat ander mense kan sien nie.</p>
+<h3 id="wat-loop-waarheen"><a id="what-runs-where"></a>Wat loop waarheen</h3>
+<table>
+<thead>
+<tr>
+<th>Soort</th>
+<th>Wat dit stoor</th>
+<th>Tipiese gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sigblad / tabelvormsinkronisering</strong></td>
+<td>Voertuie, brandstofvulsels, uitgawes (rye en oortjies)</td>
+<td>Multi-toestel samesmelting + gestruktureerde rugsteun</td>
+</tr>
+<tr>
+<td><strong>Foto rugsteun</strong></td>
+<td>Binêre beelde (streep / pomp / kwitansie / verwysing foto's)</td>
+<td>Foto rugsteun + herstel ontbrekende lêers</td>
+</tr>
+</tbody>
+</table>
+<p>Jy kan <strong>veelvuldige bestemmings</strong> van elke soort instel (sagte pet per tipe). Handmatige <strong>Sinkroniseer nou</strong> en <strong>agtergrond</strong>-werkers loop die geaktiveerdes.</p>
+<h3 id="eers-vanlyn"><a id="offline-first"></a> Eers vanlyn</h3>
+<ul>
+<li><strong>Geen netwerk word benodig</strong> om 'n opvulling, uitgawe of kwitansie by te voeg nie. Alles word <strong>eerste plaaslik</strong> gestoor.</li>
+<li>Wanneer die netwerk beskikbaar is, loop sinkronisering en foto-rugsteun as <strong>agtergrondtake</strong> (op 'n skedule wat jy stel, en wanneer jy <strong>Sinkroniseer nou</strong> tik). Mislukkings wys as rooi teks onder die instellingsrye en 'n <strong>!</strong> in die programtitelbalk.</li>
+</ul>
+<h3 id="slegs-jou-rekeninge"><a id="your-accounts-only"></a>Slegs jou rekeninge</h3>
+<p>Aanmelding en tekens bly op die toestel vir die verskaffers wat jy kies (Google, Microsoft, S3-sleutels, URL's wat self aangebied word, ensovoorts). Bestemmings is onder <strong>volle beheer van die gebruiker</strong> — jou Google-rekening, jou OneDrive, jou MinIO-emmer, jou EtherCalc-gasheer, ens. Niks word met ander Voertuiguitgawes-gebruikers gedeel deur 'n gedeelde agterkant nie.</p>
+<h3 id="ondersteunde-teikens-data-sigblad-tabel"><a id="supported-targets--data-spreadsheet--tabular"></a>Ondersteunde teikens — data (sigblad / tabel)</h3>
+<p>Gekonfigureer onder <strong>Kieslys → Sinkronisering → Sigbladsinkronisering</strong> (ook bereikbaar vanaf Instellingsopsommingsrye). Eersteklas kieser opsies:</p>
+<table>
+<thead>
+<tr>
+<th>Teiken</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Blaaie</strong></td>
+<td>Algemene verstek; oortjies vir voertuie, uitgawes en brandstof per voertuig</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft werkboek via Graph / OneDrive-styl binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Self-gasheer samewerkende sigbladkamers</td>
+</tr>
+<tr>
+<td><strong>Ander →</strong> geïmplementeerde backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Uitgestel / nog nie koploos nie (gelys onder Ander maar nie ten volle geïmplementeer nie): OnlyOffice, Collabora. Sien ook <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">selfgasheerindeks</a>.</p>
+<p>CSV <strong>uitvoer/invoer</strong> (zip van dieselfde oortjie-uitleg) is beskikbaar vanaf Instellings as 'n draagbare rugsteun, onafhanklik van lewendige sinkronisering.</p>
+<h3 id="ondersteunde-teikens-fotos-prentrugsteun"><a id="supported-targets--photos-image-backup"></a>Ondersteunde teikens — foto's (prentrugsteun)</h3>
+<p>Gekonfigureer onder <strong>Kieslys → Sinkronisering → Foto-rugsteun</strong> (ook vanaf Instellings-opsommingsrye):</p>
+<table>
+<thead>
+<tr>
+<th>Teiken</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Voer wat jy kies (blaai of plak URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-rekening + pad voorvoegsel</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO en ander S3-versoenbare eindpunte</td>
+</tr>
+<tr>
+<td><strong>Ander</strong></td>
+<td>rkloon-gesteunde berging (bv. WebDAV, SFTP en ander saamgestelde afstandbeheerders beskikbaar in die inprogram-kieser)</td>
+</tr>
+</tbody>
+</table>
+<p>Stel cheatsheets op vir foto- en tabelteikens wat self aangebied word: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-gasheer-indeks</a>.</p>
+<h3 id="multi-toestel-gedrag-kort"><a id="multi-device-behavior-short"></a>Multi-toestel gedrag (kort)</h3>
+<ul>
+<li>Rye smelt saam deur <strong>Sinkroniseer-ID</strong> met <strong>laasskryf-wen</strong> op <strong>Opgedateerde</strong> tydstempels.</li>
+<li>Delete is sag; 'n nuwer wysiging op 'n ander toestel kan 'n ry herstel.</li>
+<li>Deur die <strong>dieselfde vul twee keer</strong> op twee toestelle in te voer, word <strong>twee rye</strong> geskep - vee die ekstra uit wanneer jy agterkom.</li>
+<li>Meer besonderhede: <a href="#sync-behavior-notes">Sinkroniseer gedragnotas</a> en <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="voorbeeld-voeg-google-sheets-data-by"><a id="example-add-google-sheets-data"></a>Voorbeeld: voeg Google Sheets (data) by</h3>
+<ol>
+<li><strong>Kieslys → Sinkronisering → Sigbladsinkronisering</strong> (of Instellings → Sigbladsinkronisering).</li>
+</ol>
+<p><img alt="Sigbladsinkroniseringlys" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Tik <strong>Voeg sigbladbestemming by</strong>.</li>
+</ol>
+<p><img alt="Verskafferkieser" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Kies <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Blaaie-vorm" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Meld een keer aan met Google</strong> — daardie aanmelding laat jou ook blaai. Vertoonnaam → plak 'n <strong>Blad-URL</strong> (nog geldig) of <strong><em>*</em>* blaai. Blaai maak oop op </strong>Alles en gedeel** sodat jy 'n bestaande sigblad wat jy besit of wat met jou gedeel word, kan kies. Skeduleer dan opsies → aktiveer → stoor.</li>
+<li><strong>Sinkroniseer nou</strong> een keer om oortjies te skep/opdateer: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="voorbeeld-voeg-google-drive-fotos-by"><a id="example-add-google-drive-photos"></a>Voorbeeld: voeg Google Drive (foto's) by</h3>
+<ol>
+<li><strong>Kieslys → Sinkronisering → Foto-rugsteun</strong> (of Instellings → Foto-rugsteun).</li>
+</ol>
+<p><img alt="Foto rugsteun lys" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Tik op <strong>Voeg fotobestemming by</strong>.</li>
+</ol>
+<p><img alt="Fotoverskafferkieser" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Kies <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive-vorm" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Meld aan met Google (Drive)</strong> → opsionele vouer-URL/blaai → aktiveer → stoor → <strong>Sinkroniseer nou</strong>.</li>
+</ol>
+<p>Handleiding <strong>Sinkroniseer nou</strong> vir foto's is 'n volpas; agtergrondrugsteun verwerk tipies <strong>slegs hangende</strong> oplaaie volgens 'n skedule.</p>
+<h3 id="sinkroniseer-gedragsnotas"><a id="sync-behavior-notes"></a>Sinkroniseer gedragsnotas</h3>
+<ul>
+<li>Na die opgradering van die toepassing kan u dalk kortliks <strong>“Dateer databasis opdateer na opgradering …”</strong> (plaaslike sinchronisasie-ID-aanvulling) sien.</li>
+<li>As 'n sinkronisering onderbreek word, smelt die volgende <strong>suksesvolle</strong> sinkronisering weer saam en herstel afgeleë oortjies.</li>
+<li>Mislukkings: rooi opsomming oor sinkroniseringskaarte + <strong>!</strong> in die toepassingbalk.</li>
+</ul>
+<hr />
+<h2 id="vul-brandstof"><a id="fill-up-fuel"></a>Vul (brandstof)</h2>
+<p>Dit is die <strong>tuisskerm</strong> wanneer jy die toepassing oopmaak.</p>
+<h3 id="voertuigkeuse-gewoonlik-outomaties"><a id="vehicle-selection-usually-automatic"></a>Voertuigkeuse (gewoonlik outomaties)</h3>
+<p>Jy hoef <strong>nie</strong> eers die voertuig te kies nie. Wanneer voertuie <strong>landmerke</strong> opgestel het in Bestuur voertuie, bespeur Fill <strong>outo-bespeur watter voertuig</strong> vanaf die dash-prent nadat jy die kilometerteller vasgelê het. Jy kan steeds die <strong>Voertuig</strong>-aftreklys oopmaak om te ignoreer indien nodig.</p>
+<h3 id="mik-na-die-kilometerteller"><a id="aim-at-the-odometer"></a>Mik na die kilometerteller</h3>
+<p>Bly in die kilometertellermodus en raam die groepering. Instruksie: <em>Mik op kilometerteller. Tik die sluiter om vas te vang.</em></p>
+<p><img alt="Vul — lewendige kamera op kilometerteller (voorbeeld streepprent in voorskou)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="na-die-kilometerteller-sluiter"><a id="after-the-odometer-shutter"></a>Na die kilometerteller-sluiter</h3>
+<p>OCR vul <strong>Odo</strong> en probeer om die voertuig vanaf landmerke te pas (hersien albei indien nodig). Die hoofknoppie word <strong>Herprobeer</strong> om weer te skiet. Instruksie som die leeswerk op.</p>
+<p><img alt="Vul — kilometerteller OCR-resultaat" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pompmodus-koste-en-volume"><a id="pump-mode-cost-and-volume"></a> Pompmodus (koste en volume)</h3>
+<ol>
+<li>Tik <strong>↕</strong> om na pompmodus oor te skakel: <em>Mik na pompvertoning (koste/volume). Tik die sluiter.</em></li>
+<li>Vang die pomptotale vas. Koste en volume velde vul; gebruik <strong>↔</strong> as hulle omgeruil word.</li>
+<li>Tik geldeenheid of <strong>G/L</strong> indien nodig, dan <strong>Stoor</strong> (skyf). Leë velde maak 'n <strong>gedeeltelike vulling</strong> (steeds toegelaat).</li>
+</ol>
+<p><img alt="Vul — pompvoorskou / totale (voorbeeld pompprent in voorskou)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Jy bly op Vul vir die volgende stop (velde word skoongemaak na stoor). Werk ten volle <strong>vanlyn</strong>; sinchronisasie loop later op die agtergrond wanneer dit opgestel is.</p>
+<h3 id="handmatige-invoer-geen-kamera-slegte-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Handmatige invoer (geen kamera / slegte OCR)</h3>
+<ol>
+<li>Tik <strong>Odo</strong>, <strong>koste</strong> of <strong>volume</strong> en tipe waardes (portret gebruik die stelselsleutelbord; landskap gebruik 'n skermsleutelbord).</li>
+<li>Kies of bevestig die <strong>Voertuig</strong> as outo-opsporing nie geloop het nie.</li>
+<li>Stoor soos hierbo.</li>
+</ol>
+<h3 id="modusse-en-grense"><a id="modes-and-borders"></a>Modusse en grense</h3>
+<ul>
+<li><strong>Groen rand</strong> om voertuig+odo → vasvang/redigeer kilometerteller.</li>
+<li><strong>Groen rand</strong> rondom koste+volume → pompmodus.</li>
+<li><strong>Stoor</strong> bly gedeaktiveer totdat 'n voertuig gekies word en ten minste een van odo/koste/volume het data, en OCR werk nie steeds nie.</li>
+</ul>
+<p>Wenk op die skerm (onder die instruksielyn): <em>Sluiter = vasvang · Skyf = stoor · ↕ = odo/pompmodus · ↔ = ruil koste/volume.</em></p>
+<hr />
+<h2 id="uitgawes"><a id="expenses"></a> Uitgawes</h2>
+<h3 id="nuwe-uitgawe"><a id="new-expense"></a>Nuwe uitgawe</h3>
+<p>Kieslys → <strong>Nuwe uitgawe</strong>.</p>
+<p><img alt="Nuwe uitgawevorm en kamerakontroles (voorbeeld streepprent in kameraband wanneer leeg)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Stoor</strong> (skyf), <strong>sluiter</strong> (kwitansiefoto), of <strong>galery</strong> (kies prent).</li>
+<li>Vul <strong>Datum</strong>, <strong>Voertuig</strong>, <strong>Verskaffer</strong>, <strong>Beskrywing</strong>, <strong>Bedrag</strong> (geldeenheidsimbool tikbaar), <strong>Kategorie</strong>, opsioneel <strong>Kilometerteller</strong>.</li>
+<li>Multi-bladsy kwitansies: neem bykomende bladsye vas as die UI blaaier bied (bladsy 0 is die primêre kwitansie).</li>
+<li><strong>Stoor</strong> om te stoor (plaaslik eerste; foto-rugsteun en sigbladsinkronisering vind op die agtergrond plaas wanneer dit opgestel is).</li>
+</ol>
+<h3 id="onkostelys"><a id="expense-list"></a>Onkostelys</h3>
+<p>Kieslys → <strong>Verslae</strong> → <strong>Uitgaweslys</strong> — blaai deur verlede nie-brandstofuitgawes; maak 'n item oop om te wysig.</p>
+<p><img alt="Onkostelys" src="../images/05-expense-list.jpg" /></p>
+<h3 id="redigeer-uitgawe"><a id="edit-expense"></a>Redigeer uitgawe</h3>
+<p>Maak 'n ry uit die lys oop. Korrekte verkoper, bedrag, kategorie, voertuig en beskrywing. As die kwitansie slegs in foto-rugsteun is (geen leesbare plaaslike lêer nie), gebruik <strong>Haal prent uit argief</strong> wanneer dit gewys word (werk oor gekonfigureerde fotobestemmings).</p>
+<p><img alt="Redigeer uitgawe" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="begin-reis"><a id="start-trip"></a>Begin reis</h2>
+<p>Kieslys → <strong>Begin reis</strong> (na Vul die laai in). Vang of voer kilometerteller in, kies rittipe, stoor met die <strong>skyf</strong>-ikoon. <strong>Stop</strong> is 'n kortpad vir Persoonlik nou by die gehoue ​​GPS-ligging. Gebruik <strong>ⓘ</strong> vir beheeraanmanings.</p>
+<p><img alt="Begin reis" src="../images/start-trip.jpg" /></p>
+<p>Ritbegin word as brandstofrye met 'n <strong>Trip Tipe</strong> gestoor (nie normale vullings nie). Hulle verskyn onder <strong>Verslae → Reismyle</strong>, nie onder Brandstofgeskiedenis nie.</p>
+<hr />
+<h2 id="verslae"><a id="reports"></a>Verslae</h2>
+<p>Kieslys → <strong>Verslae</strong> maak die produksentrum oop (opsomming van alle tye + kataloguskaarte). Dit is die enigste produkverslae-oppervlak - daar is geen aparte "Verslae en grafieke"-laaiitem nie.</p>
+<p><img alt="Verslae-hub" src="../images/06-reports.jpg" /></p>
+<p>Maak 'n kaart oop vir voertuigmodus (<strong>Alles / Elk / Enkel</strong>), periodefilters, kaarte en deel (<strong>TEKS / CSV / PDF</strong>). Topbalk op rapporteer kinders: <strong>☰ + ←</strong> (en <strong>ⓘ</strong> wanneer geregistreer).</p>
+<h3 id="tydgebaseerde-verslae"><a id="time-based-reports"></a>Tydgebaseerde verslae</h3>
+<p>Die hoofkaartkaart. Opsionele maatstawwe (mpg, volume/afstand soos G/mi, eenheidsprys soos $/G, koste/afstand, maandelikse $, ritmyl, rit% volgens tipe) met <strong>Gladde</strong>-bakke en <strong>onafhanklike Y-skale</strong> (ekonomie links; geld- en reisgesinne aan die regterkant).</p>
+<p><img alt="Tydgebaseerde verslae" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Tydgebaseerde verslae — gerolde statistieke" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Besonderhede van ekonomiese wiskunde: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="vul-geskiedenis-vs-brandstofgeskiedenis"><a id="fill-history-vs-fuel-history"></a>Vul geskiedenis vs brandstofgeskiedenis</h3>
+<ul>
+<li><strong>Verslae → Vul geskiedenis in</strong> — chronologiese invul vir die verslagfilters (<strong>vul slegs</strong>; geen reis begin nie).</li>
+</ul>
+<p><img alt="Vul geskiedenisverslag in" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Brandstofgeskiedenis</strong> (indien teenwoordig in jou gebou se navigasie) - vulvoorraad per voertuig, vul ook net; tik 'n ry om te wysig.</li>
+</ul>
+<h3 id="reis-myl"><a id="trip-miles"></a> Reis myl</h3>
+<p><strong>Verslae → Reismyl</strong> — myl volgens tipe, kaarte en 'n chronologiese <strong>reisbegin-/segmentlys</strong>. Tik 'n regte begin om <strong>Redigeer vul</strong> vir daardie ry oop te maak.</p>
+<p><img alt="Trip myl" src="../images/trip-miles.jpg" /></p>
+<h3 id="redigeer-vul"><a id="edit-fill"></a>Redigeer vul</h3>
+<p>Van Vulgeskiedenis, Brandstofgeskiedenis of Reismyl, maak 'n vul oop. Uitleg: voertuig en kilometerteller, <strong>geldeenheid voor koste</strong>, volume, notas. Rittipe verskyn slegs wanneer die ry 'n ritbegin is. Ligging het 'n opsomming plus <strong>Liggingbesonderhede</strong>. Ontbrekende plaaslike foto met wolkidentiteit: <strong>Haal prent uit argief</strong>.</p>
+<p><img alt="Redigeer vul — Haal uit argief wanneer plaaslike foto ontbreek" src="../images/fuel-edit.jpg" /></p>
+<p>Ander kataloguskaarte sluit uitgawes volgens kategorie, voertuigopsomming en uitgawelys in.</p>
+<p>Geld gebruik elke ry se geldeenheid wanneer dit gestel is. Gemengde-valuta-totale wys <strong>per-geldeenheid-subtotale</strong> (geen stille FX-omskakeling nie).</p>
+<hr />
+<h2 id="sinkronisering"><a id="syncing"></a>Sinkronisering</h2>
+<p>Kieslys → <strong>Sinkronisering</strong> is die middelpunt vir sigblad- en fotobestemmings (nie net onder Instellings begrawe nie).</p>
+<p><img alt="Sinkroniseringspilpunt" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kaarte vir <strong>Sigbladsinkronisering</strong> en <strong>Fotorugsteun</strong> met kort status, <strong>Sinkronisering</strong> vir daardie soort, en <strong>›</strong> in die bestemmingslys.</li>
+<li>Maak 'n bestemming oop vir <strong>Toetsverbinding</strong> en <strong>Sinkroniseer nou (hierdie bestemming)</strong> / alles gekonfigureer.</li>
+<li>Mislukking <strong>Besonderhede</strong> en die rooi <strong>!</strong> in die titelbalk land hier.</li>
+<li>Stap-vir-stap Google Sheets en Drive-opstelling: [Rugsteune en multi-toestel-sinkronisering] (#backups-and-multi-device-sync).</li>
+</ul>
+<hr />
+<h2 id="instellings-plaaslike-voorkeure"><a id="settings-local-preferences"></a>Instellings (plaaslike voorkeure)</h2>
+<p>Kieslys → <strong>Instellings</strong>.</p>
+<p><img alt="Instellings" src="../images/07-settings.jpg" /></p>
+<p><img alt="Meer instellings (geblaai)" src="../images/07b-settings-more.jpg" /></p>
+<p>Vir bestemmings, verkies <strong>Menu → Sinkronisering</strong>. Instellings kan steeds opsommingsrye wys wat dieselfde lyste oopmaak.</p>
+<h3 id="plaaslike-voorkeure-algemeen"><a id="local-preferences-common"></a>Plaaslike voorkeure (algemeen)</h3>
+<ul>
+<li><strong>Stoor brandstofkwitansiefoto's</strong> / <strong>Stoor uitgawefoto's plaaslik</strong> — hou prente op die toestel (kan foto's toestemming versoek).</li>
+<li><strong>Speel sluiterklank</strong></li>
+<li><strong>Geldeenheid</strong> / <strong>Volume-eenheid</strong> — toepassingsverstellings (stelsel of eksplisiet). Die verandering van volume-eenheid met bestaande brandstofdata kan 'n omskakeldialoog bied.</li>
+<li><strong>Donker modus</strong></li>
+<li><strong>Opstellingswenke</strong> — heropen eerste-run voertuig / sinchroniseer tutoriale.</li>
+<li><strong>Debug Fill</strong> / <strong>Wys eksperimentskerms (dev)</strong> — gevorderd; los vir daaglikse gebruik. Eksperimentskerms word nie hier gedokumenteer nie.</li>
+</ul>
+<p>CSV <strong>uitvoer/invoer</strong> (zip van voertuie / uitgawes / brandstof-oortjies) is beskikbaar vanaf Instellings wanneer dit deur die huidige gebou aangebied word.</p>
+<hr />
+<h2 id="hulp-en-meer-oor"><a id="help--about"></a>Hulp en meer oor</h2>
+<p><img alt="Hulp" src="../images/14-help.jpg" /></p>
+<p><img alt="Oor" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Help</strong> — vinnige begin op die toestel, opstel tutoriale, skakel na hierdie handleiding, self-gasheer opstel indeks.</li>
+<li><strong>About</strong> — weergawe, lisensies, GitHub, hierdie handleiding (vanlyn saamgebondel + aanlyn HTML wanneer gepubliseer).</li>
+</ul>
+<hr />
+<h2 id="verwante-dokumente"><a id="related-docs"></a>Verwante dokumente</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — kort daaglikse gids</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-gasheer/INDEX.md</a> — self-gasheer foto/tabelopstelling</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> - saamsmelt, herstel, duplikate</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ekonomiese statistieke detail</li>
+</ul>
+</body>
+</html>

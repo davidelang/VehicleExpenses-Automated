@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ຄ່າໃຊ້ຈ່າຍຍານພາຫະນະອັດຕະໂນມັດ — ຄູ່ມືຜູ້ໃຊ້</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a> ຄ່າໃຊ້ຈ່າຍຍານພາຫະນະອັດຕະໂນມັດ — ຄູ່ມືຜູ້ໃຊ້</h1>
+<blockquote>
+<p><strong>ແກ້ໄຂແຫຼ່ງທີ່ມາ (Markdown).</strong> ໂປຣແກຣມທ່ອງເວັບ ແລະຕົວອ່ານໃນແອັບຈະເປີດ ** HTML ທີ່ສະແດງ **:<br />
+- ເວັບ: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (ສ້າງໃໝ່ດ້ວຍ <code>./scripts/render-user-manual.sh</code>)<br />
+- ແອັບ: ຊ່ວຍເຫຼືອ / ກ່ຽວກັບ → ຄູ່ມືເຕັມ (ຊຸດ HTML + ຮູບໜ້າຈໍ)</p>
+<p>ຫ້າມຊີ້ຜູ້ໃຊ້ປາຍທາງໄປທີ່ <code>.md</code> URLs ດິບ — ຕົວທ່ອງເວັບສະແດງຂໍ້ຄວາມທໍາມະດາເທົ່ານັ້ນ.</p>
+</blockquote>
+<p>ການ​ຕິດ​ຕາມ​ກ້ອງ​ຖ່າຍ​ຮູບ​ຄັ້ງ​ທໍາ​ອິດ​ສໍາ​ລັບ​ການ​ຕື່ມ​ນ​້​ໍາ​ມັນ​ແລະ​ຄ່າ​ໃຊ້​ຈ່າຍ​ຂອງ​ຍານ​ພາ​ຫະ​ນະ​, ມີ​ທາງ​ເລືອກ​ໃນ​ການ​ຊິງ​ອຸ​ປະ​ກອນ​ຫຼາຍ​ແລະ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ພາຍ​ໃຕ້ **ບັນ​ຊີ​ຄລາວ ** ຂອງ​ທ່ານ​.</p>
+<p>ນີ້ແມ່ນ ** ຄູ່ມືເຕັມ ** (ພາບຫນ້າຈໍ + ທຸກຂັ້ນຕອນ). ໃນໂທລະສັບ, <strong>Menu → Help</strong> ເປັນຄຳແນະນຳການເລີ່ມຕົ້ນທີ່ສັ້ນກວ່າ.</p>
+<p><strong>ບໍ່ໄດ້ກວມເອົາທີ່ນີ້:</strong> ນໍາເຂົ້າຮູບເກົ່າ, ການທົດລອງການຈັດຮຽງ, ແລະການທົດລອງປັ໊ມ (ຜູ້ພັດທະນາ/ເຄື່ອງມືຂັ້ນສູງ).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a> ສາລະບານ</h2>
+<ol>
+<li><a href="#what-you-need">ສິ່ງທີ່ທ່ານຕ້ອງການ</a></li>
+<li><a href="#icons-at-a-glance">ໄອຄອນໃນທັນທີ</a></li>
+<li><a href="#open-the-menu">ເປີດເມນູ</a></li>
+<li><a href="#first-time-setup-manage-vehicles">ການຕັ້ງຄ່າຄັ້ງທຳອິດ: ຈັດການພາຫະນະ</a></li>
+<li><a href="#backups-and-multi-device-sync">ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ແລະ​ການ​ຊິງ​ຫຼາຍ​ອຸ​ປະ​ກອນ​</a></li>
+<li><a href="#fill-up-fuel">ເຕີມ (ນໍ້າມັນ)</a></li>
+<li><a href="#start-trip">ເລີ່ມຕົ້ນການເດີນທາງ</a></li>
+<li><a href="#expenses">ຄ່າໃຊ້ຈ່າຍ</a></li>
+<li><a href="#reports">ບົດລາຍງານ</a></li>
+<li><a href="#settings-local-preferences">ການຕັ້ງຄ່າ (ຄວາມມັກໃນທ້ອງຖິ່ນ)</a></li>
+<li><a href="#syncing">Syncing</a></li>
+<li><a href="#help--about">ຊ່ວຍເຫຼືອ &amp; ກ່ຽວກັບ</a></li>
+<li><a href="#related-docs">ເອກະສານທີ່ກ່ຽວຂ້ອງ</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a> ສິ່ງທີ່ທ່ານຕ້ອງການ</h2>
+<ul>
+<li>ໂທລະສັບ ຫຼືແທັບເລັດ Android.</li>
+<li>ສໍາລັບ OCR ທີ່ດີທີ່ສຸດ: ມຸມເບິ່ງທີ່ຊັດເຈນຂອງ <strong>dashboard odometer</strong> ແລະ ** pump ທັງໝົດ** (ຫຼືພິມຕົວເລກດ້ວຍມື).</li>
+<li>ທາງເລືອກ: ບັນຊີ <strong>ເຈົ້າຄວບຄຸມ</strong> ສຳລັບຂໍ້ມູນສະເປຣດຊີດ ແລະ/ຫຼື ການສຳຮອງຂໍ້ມູນຮູບພາບ (ເບິ່ງ <a href="#backups-and-multi-device-sync">ການສຳຮອງ ແລະ ຊິງຄ໌ຫຼາຍອຸປະກອນ</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a> ໄອຄອນໃນທັນທີ</h2>
+<p>ສິ່ງເຫຼົ່ານີ້ປາກົດຢູ່ໃນໜ້າຈໍຫຼັກ. ການຮູ້ຈັກເຂົາເຈົ້າຊ່ວຍປະຢັດການລ່າສັດຫຼາຍ.</p>
+<table>
+<thead>
+<tr>
+<th>ຢູ່ໃສ</th>
+<th>ໄອຄອນ / ຄວບຄຸມ</th>
+<th>ມັນເຮັດຫຍັງ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ແຖບເທິງ</td>
+<td><strong>☰ ເມນູ</strong> (ແຮມເບີເກີ)</td>
+<td>ເປີດລິ້ນຊັກນໍາທາງ</td>
+</tr>
+<tr>
+<td>ແຖບເທິງ</td>
+<td><strong>ⓘ</strong> (ໜ້າຊ່ວຍ)</td>
+<td>ການຊ່ວຍເຫຼືອສັ້ນສຳລັບໜ້າ <strong>ປັດຈຸບັນ</strong> (ຖັດຈາກເມນູເມື່ອມີ)</td>
+</tr>
+<tr>
+<td>ແຖບເທິງ</td>
+<td><strong><code>?N</code></strong> (ສີເຫຼືອງ)</td>
+<td>ຄໍາຖາມການທົບທວນຄືນການນໍາເຂົ້າທີ່ຍັງຄ້າງ — ເປີດການທົບທວນຄືນການນໍາເຂົ້າ</td>
+</tr>
+<tr>
+<td>ແຖບເທິງ</td>
+<td><strong>!</strong> (ສີແດງ)</td>
+<td>ສະເປຣດຊີດ ຫຼືຈຸດໝາຍປາຍທາງຂອງຮູບລົ້ມເຫລວເມື່ອບໍ່ດົນມານີ້ — ເປີດ <strong>ການຊິງຄ໌</strong> ເພື່ອແກ້ໄຂ</td>
+</tr>
+<tr>
+<td>ແຖບເທິງ</td>
+<td><strong>☰ + ←</strong></td>
+<td>ລາຍ​ງານ​ເດັກ​ນ້ອຍ​ແລະ​ລາຍ​ການ​ລາຍ​ຈ່າຍ​ສະ​ແດງ **ເມ​ນູ​ແລະ​ກັບ​ຄືນ​ໄປ​ບ່ອນ ** ຮ່ວມ​ກັນ​; ສູນກາງລາຍງານແມ່ນເມນູເທົ່ານັ້ນ</td>
+</tr>
+<tr>
+<td>ການຕັ້ງຄ່າ / ການແກ້ໄຂນໍ້າມັນເຊື້ອໄຟ</td>
+<td><strong>←</strong></td>
+<td>ກັບ​ຄືນ​ໄປ​ບ່ອນ (ການ​ຕັ້ງ​ຄ່າ​ສະ​ເປ​ຣ​ດ​ຊີດ / ຮູບ​ພາບ​ແລະ​ການ​ແກ້​ໄຂ​ນໍ້າມັນ​ເຊື້ອ​ໄຟ​ຢູ່​ກັບ​ຄືນ​ໄປ​ບ່ອນ​ສຸມ​ໃສ່​)</td>
+</tr>
+<tr>
+<td>ຕື່ມ</td>
+<td><strong>ວົງສີຂາວ</strong> (ຊັດເຕີ)</td>
+<td>ບັນທຶກ odometer ຫຼືສະແດງ pump ສໍາລັບ OCR</td>
+</tr>
+<tr>
+<td>ຕື່ມ</td>
+<td><strong>Disk / Save</strong></td>
+<td>ຊ່ວຍປະຢັດການຕື່ມຂໍ້ມູນ (ຕ້ອງການຍານພາຫະນະແລະຢ່າງຫນ້ອຍຫນຶ່ງຂອງ odo / ປະລິມານ / ຄ່າໃຊ້ຈ່າຍ)</td>
+</tr>
+<tr>
+<td>ຕື່ມ</td>
+<td><strong>↕ ລູກສອນ</strong> (ປ່ຽນໂໝດ)</td>
+<td>ສະຫຼັບ <strong>ໂໝດເຄື່ອງວັດແທກໄລຍະທາງ</strong> ທຽບກັບໂໝດປ້ຳ ** (ຄ່າໃຊ້ຈ່າຍ/ປະລິມານ)**. ຂອບສີຂຽວຊີ້ໃຫ້ເຫັນກຸ່ມພາກສະຫນາມທີ່ມີການເຄື່ອນໄຫວ</td>
+</tr>
+<tr>
+<td>ຕື່ມ</td>
+<td><strong>↔ ລູກສອນ</strong> (ລະຫວ່າງຄ່າໃຊ້ຈ່າຍ ແລະປະລິມານ)</td>
+<td>Swap ຄ່າໃຊ້ຈ່າຍແລະປະລິມານຖ້າຫາກວ່າ OCR ໃຫ້ພວກເຂົາຢູ່ໃນຊ່ອງທີ່ບໍ່ຖືກຕ້ອງ</td>
+</tr>
+<tr>
+<td>ຕື່ມ</td>
+<td><strong>ຊູມ 1x / …</strong></td>
+<td>ອັດຕາສ່ວນການຊູມຂອງກ້ອງຖ່າຍຮູບເມື່ອເລນຮອງຮັບພວກມັນ</td>
+</tr>
+<tr>
+<td>ຕື່ມ (ຫຼັງຈາກ capture)</td>
+<td><strong>Refresh</strong> ໃນ​ປຸ່ມ​ຕົ້ນ​ຕໍ</td>
+<td>ຍົກເລີກການສະແດງຕົວຢ່າງ ແລະກັບຄືນຫາກ້ອງສົດ</td>
+</tr>
+<tr>
+<td>ຕື່ມ (ໃນຂະນະທີ່ການປຸງແຕ່ງ)</td>
+<td><strong>X</strong> ສຸດ​ປຸ່ມ​ຕົ້ນ​ຕໍ</td>
+<td>ຍົກເລີກການບັນທຶກ/OCR</td>
+</tr>
+<tr>
+<td>ຄ່າໃຊ້ຈ່າຍ</td>
+<td><strong>ບັນທຶກ</strong></td>
+<td>ປະຫຍັດຄ່າໃຊ້ຈ່າຍ</td>
+</tr>
+<tr>
+<td>ຄ່າໃຊ້ຈ່າຍ</td>
+<td><strong>ວົງມົນ</strong></td>
+<td>ຖ່າຍຮູບໃບຮັບເງິນ</td>
+</tr>
+<tr>
+<td>ຄ່າໃຊ້ຈ່າຍ</td>
+<td><strong>ຄັງຮູບ</strong></td>
+<td>ເລືອກຮູບໃບຮັບເງິນຈາກຫ້ອງສະໝຸດ</td>
+</tr>
+<tr>
+<td>ຄ່າໃຊ້ຈ່າຍ</td>
+<td><strong>ເອົາ​ຄືນ</strong></td>
+<td>ລຶບຮູບໃບຮັບເງິນປັດຈຸບັນແລ້ວຖ່າຍໃໝ່</td>
+</tr>
+<tr>
+<td>ຄ່າໃຊ້ຈ່າຍ / ການຄຸ້ມຄອງຍານພາຫະນະ</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>ຊູມເບິ່ງຕົວຢ່າງຮູບ</td>
+</tr>
+<tr>
+<td>ໂຕ້ຕອບ Landmarks</td>
+<td><strong>ແກ້ໄຂ OCR</strong> ​​</td>
+<td>ແກ້ໄຂ ຫຼືເພີ່ມຂໍ້ຄວາມຫຼັກທີ່ເຄື່ອງຈັກພາດ</td>
+</tr>
+<tr>
+<td>ຕາຕະລາງ / ແບບຟອມຮູບ</td>
+<td><strong>🔍 ຊອກຫາ</strong></td>
+<td>ຄົ້ນຫາ Google Drive ສໍາລັບຊີດຫຼືໂຟນເດີ (ຫຼັງຈາກເຂົ້າສູ່ລະບົບ)</td>
+</tr>
+</tbody>
+</table>
+<p>ສັນຍາລັກເງິນຕາໃນຊ່ອງຄ່າໃຊ້ຈ່າຍ ແລະ <strong>G/L</strong> ໃນຊ່ອງປະລິມານສາມາດແຕະໄດ້: ເປີດເມນູນ້ອຍໆເພື່ອປ່ຽນສະກຸນເງິນ ຫຼືກາລອນທຽບກັບລິດສຳລັບລາຍການນັ້ນ.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a> ເປີດເມນູ</h2>
+<ol>
+<li>ແຕະ <strong>☰</strong> ຢູ່ມຸມຊ້າຍເທິງ.</li>
+<li>ເລືອກໜ້າ.</li>
+</ol>
+<p><img alt="ແຖບນຳທາງ" src="../images/01-drawer.jpg" /></p>
+<p><strong>ລິ້ນຊັກຫຼັກ:</strong> ຕື່ມຂໍ້ມູນ · ເລີ່ມຕົ້ນການເດີນທາງ · ຄຸ້ມຄອງພາຫະນະ · ຄ່າໃຊ້ຈ່າຍໃໝ່ · ** ລາຍງານ** · ການຕັ້ງຄ່າ · ການຊິ້ງຂໍ້ມູນ · ຊ່ວຍເຫຼືອ · ກ່ຽວກັບ.</p>
+<p><strong>ແຖບທົດລອງ</strong> (ການຕັ້ງຄ່າ → ສະແດງໜ້າຈໍການທົດລອງ): ການທົດລອງການຈັດຕຳແໜ່ງ · ການທົດລອງປ້ຳ · <strong>ນຳເຂົ້າຮູບເກົ່າ</strong>.</p>
+<p><strong>ຜ່ານສູນລາຍງານ (ບໍ່ແມ່ນລິ້ນຊັກຫຼັກ):</strong> ລາຍການຄ່າໃຊ້ຈ່າຍ · ຕື່ມປະຫວັດ.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a> ການຕັ້ງຄ່າຄັ້ງທຳອິດ: ຈັດການພາຫະນະ</h2>
+<p>OCR ແລະ <strong>ການຈັບຄູ່ລົດອັດຕະໂນມັດ</strong> ເຮັດວຽກໄດ້ດີທີ່ສຸດຫຼັງຈາກທີ່ທ່ານລົງທະບຽນລົດແຕ່ລະຄັນດ້ວຍ <strong>ຮູບ dashboard ອ້າງອີງ</strong>, ແລ່ນ <strong>Discovery</strong>, ຕັ້ງເຄື່ອງວັດແທກໄລຍະໄກຈາກເມັດ paddle, ແລະບັນທຶກຈຸດສໍາຄັນສໍາລັບ dash ນັ້ນ.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a> ເປີດຄຸ້ມຄອງພາຫະນະ</h3>
+<p>ເມນູ → <strong>ຈັດການພາຫະນະ</strong>. ເລືອກພາຫະນະ (ຫຼື <strong>ເພີ່ມລົດໃໝ່</strong>).</p>
+<p><img alt="ຈັດການພາຫະນະທີ່ມີເສັ້ນຂີດອ້າງອີງ, ການປູກພືດ, ແລະການຄົ້ນພົບ" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a> ເພີ່ມ ຫຼື ແກ້ໄຂລົດ</h3>
+<ol>
+<li>ເປີດລາຍການເລື່ອນລົງ <strong>ພາຫະນະ</strong> → ເລືອກພາຫະນະ ຫຼື <strong>ເພີ່ມລົດໃໝ່</strong>.</li>
+<li>ຖ່າຍຮູບ ຫຼືເລືອກຮູບທີ່ຊັດເຈນ <strong>ຮູບ dash ອ້າງອີງ</strong> (ກຸ່ມເຄື່ອງມືເຕັມ, ມີແສງດີ, ໂທລະສັບປະມານສີ່ຫຼ່ຽມເປີດ). ໃຊ້ <strong>ຖ່າຍຮູບ</strong> ຫຼື <strong>ຄັງຮູບ</strong>.</li>
+<li>ແຕະ <strong>Run Discovery</strong> — ການກວດຫາ paddle ວາງ <strong>ແກ່ນ</strong> ສີເຫຼືອງໃສ່ໃນຮູບ (ຈຸດສຳຄັນໃຊ້ <code>"ML Kit"</code> JSON ຄືກັນ).</li>
+<li>ແຕະ <strong>ເລືອກ Odo</strong>, ແຕະເມັດພືດໃສ່ຕົວເລກ, ປັບຕົວຈັບ, ຈາກນັ້ນ <strong>ບັນທຶກ</strong>.</li>
+<li><strong>Edit Odo</strong> ປັບກ່ອງທີ່ມີແລ້ວ. <strong>Clear Odo ** ເອົາ​ມັນ​ອອກ​, ແລະ​ປຸ່ມ​ຫຼັງ​ຈາກ​ນັ້ນ​ອ່ານ </strong>ເລືອກ Odo**​.</li>
+<li>ທົບທວນກັບ <strong>ສະແດງຈຸດສຳຄັນ</strong>. ໃຊ້ <strong>ແກ້ໄຂ OCR</strong> ​​ເພື່ອແກ້ໄຂການອ່ານຜິດ ຫຼື <strong>ເພີ່ມ</strong> ຂໍ້ຄວາມທີ່ພາດໄປ.</li>
+<li>ຕື່ມ <strong>ຊື່ລົດ</strong> (ຕ້ອງການ), ບວກກັບ make/model/year/plate ຕາມທີ່ທ່ານຕ້ອງການ.</li>
+<li>ແຕະ <strong>ສ້າງພາຫະນະ</strong> ຫຼື <strong>ບັນທຶກການປ່ຽນແປງ</strong> (ຕ້ອງການຊື່ + ຮູບອ້າງອີງສຳລັບພາຫະນະໃໝ່).</li>
+</ol>
+<p><img alt="ເພີ່ມຊ່ອງໃສ່ແບບຟອມລົດໃໝ່" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a> ສະຖານທີ່ສຳຄັນ: ແກ້ໄຂສິ່ງທີ່ Discovery ພາດ</h3>
+<p>ຫຼັງຈາກ <strong>ສະແດງຈຸດສຳຄັນ</strong>, ເລື່ອນລາຍການ ແລະຄ່າທີ່ຖືກຕ້ອງ. ບາງຄັ້ງເຄື່ອງຈັກພາດຕົວເລກນ້ອຍໆ (ຕົວຢ່າງໂມງ <strong>60</strong> ຢູ່ເບື້ອງຂວາລຸ່ມຂອງກຸ່ມ). ໃຊ້ <strong>ແກ້ໄຂ OCR</strong> ​​ເພື່ອເພີ່ມ ຫຼືແກ້ໄຂພວກມັນ ເພື່ອໃຫ້ການລະບຸຕົວຕົນຂອງພາຫະນະມີຄວາມໜ້າເຊື່ອຖື.</p>
+<p><img alt="ກ່ອງຂໍ້ຄວາມ — ກວດເບິ່ງ ແລະແກ້ໄຂ OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a> ພິມໂດຍບໍ່ມີຮູບທີ່ສົມບູນແບບ</h3>
+<p>ທ່ານ​ຍັງ​ສາ​ມາດ​ນໍາ​ໃຊ້ app ໄດ້​ໂດຍ​ການ​ເລືອກ​ຍານ​ພາ​ຫະ​ນະ​ແລະ **ການ​ພິມ ** odometer​, ປະ​ລິ​ມານ​, ແລະ​ຄ່າ​ໃຊ້​ຈ່າຍ​ໃນ​ການ​ຕື່ມ — OCR ເປັນ​ທາງ​ເລືອກ​ສໍາ​ລັບ​ທຸກ​ພາກ​ສະ​ຫນາມ​. ການນຳເຂົ້າແກເລີຣີໃຊ້ໄດ້ກັບຮູບ dash ອ້າງອີງເມື່ອທ່ານບໍ່ຕ້ອງການຖ່າຍໃນແອັບ.</p>
+<p><strong>ເຄັດລັບ:</strong> ຫຼັງຈາກການຊິງຄ໌ສະເປຣດຊີດ, ຄໍານິຍາມຂອງຍານພາຫະນະ (ການປູກພືດ, ສະຖານທີ່ສຳຄັນ) ຢູ່ໃນຖານຂໍ້ມູນທ້ອງຖິ່ນ — ທ່ານບໍ່ຈໍາເປັນຕ້ອງເປີດ Manage Vehicles ຄືນໃໝ່ເພື່ອໃຊ້ພວກມັນ.</p>
+<hr />
+<h2 id="backup-sync"><a id="backups-and-multi-device-sync"></a> Backup ແລະ sync ຫຼາຍອຸປະກອນ</h2>
+<p>ແອັບ​ນີ້​ຖືກ​ສ້າງ​ຂຶ້ນ​ເພື່ອ​ໃຫ້ ** ໂທລະ​ສັບ​ຫຼື​ແທັບ​ເລັດ​ຈໍາ​ນວນ​ຫນຶ່ງ​ສາ​ມາດ​ແບ່ງ​ປັນ​ຂໍ້​ມູນ​ເຮືອ​ບິນ​ດຽວ​ກັນ <strong>​, ແລະ​ດັ່ງ​ນັ້ນ​ທ່ານ​ສາ​ມາດ​ເກັບ ** ສໍາ​ເນົາ​ຂອງ​ຂໍ້​ມູນ​ແລະ​ຮູບ​ພາບ​ຂອງ​ທ່ານ​ອອກ​ຈາກ​ອຸ​ປະ​ກອນ </strong>​. ອັນນັ້ນແມ່ນເຮັດກັບຈຸດໝາຍປາຍທາງ <strong>ເຈົ້າ</strong> ກຳນົດຄ່າພາຍໃຕ້ <strong>ບັນຊີ</strong> ຂອງທ່ານ ຫຼື <strong>ເຊີບເວີ</strong> ຂອງເຈົ້າເອງທີ່ໂຮສເອງ — ບໍ່ແມ່ນບໍລິສັດທີ່ດໍາເນີນການ “ຄລາວຄ່າໃຊ້ຈ່າຍພາຫະນະ” ທີ່ຄົນອື່ນສາມາດເຫັນໄດ້.</p>
+<h3 id="_10"><a id="what-runs-where"></a> ແລ່ນຢູ່ໃສ</h3>
+<table>
+<thead>
+<tr>
+<th>ປະເພດ</th>
+<th>ມັນເກັບຮັກສາຫຍັງ</th>
+<th>ການນໍາໃຊ້ທົ່ວໄປ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spreadsheet / tabular sync</strong></td>
+<td>ພາຫະນະ, ເຕີມນ້ຳມັນ, ຄ່າໃຊ້ຈ່າຍ (ແຖວ ແລະ ແຖບ)</td>
+<td>ການລວມອຸປະກອນຫຼາຍ + ໂຄງສ້າງສໍາຮອງຂໍ້ມູນ</td>
+</tr>
+<tr>
+<td>** ການ​ສໍາ​ຮອງ​ຮູບ​ພາບ **</td>
+<td>ຮູບພາບຄູ່ (dash/pump/receipt/reference photos)</td>
+<td>ການ​ສໍາ​ຮອງ​ຮູບ​ພາບ + ຟື້ນ​ຟູ​ໄຟລ​໌​ທີ່​ຂາດ​ຫາຍ</td>
+</tr>
+</tbody>
+</table>
+<p>​ທ່ານ​ສາ​ມາດ​ກໍາ​ນົດ​ຄ່າ <strong>ຈຸດ​ຫມາຍ​ປາຍ​ທາງ​ຫຼາຍ ** ຂອງ​ແຕ່​ລະ​ປະ​ເພດ (ຝາ​ອ່ອນ​ຕໍ່​ປະ​ເພດ​)​. ຄູ່​ມື </strong>ການ​ຊິງ​ຄ໌​ດຽວ​ນີ້<strong> ແລະ </strong>ພື້ນ​ຖານ** ຄົນ​ງານ​ແລ່ນ​ອັນ​ທີ່​ເປີດ​ໃຊ້​ງານ.</p>
+<h3 id="_11"><a id="offline-first"></a> ອອບໄລນ໌ກ່ອນ</h3>
+<ul>
+<li><strong>ບໍ່​ຕ້ອງ​ການ​ເຄືອ​ຂ່າຍ</strong> ເພື່ອ​ຕື່ມ​ການ​ຕື່ມ​ຂໍ້​ມູນ​, ຄ່າ​ໃຊ້​ຈ່າຍ​, ຫຼື​ໃບ​ຮັບ​ເງິນ​. ທຸກ​ສິ່ງ​ທຸກ​ຢ່າງ​ໄດ້​ຮັບ​ການ​ບັນ​ທຶກ​ໄວ້ <strong>ໃນ​ທ້ອງ​ຖິ່ນ​ທໍາ​ອິດ </strong>​.</li>
+<li>ເມື່ອ​ເຄືອ​ຂ່າຍ​ມີ​ໃຫ້​, ຊິງ​ຄ໌​ແລະ​ການ​ສໍາ​ຮອງ​ຮູບ​ພາບ​ດໍາ​ເນີນ​ການ​ເປັນ <strong>ຫນ້າ​ທີ່​ໃນ​ເບື້ອງ​ຫຼັງ</strong> (ຕາມ​ກໍາ​ນົດ​ເວ​ລາ​ທີ່​ທ່ານ​ກໍາ​ນົດ​ໄວ້​, ແລະ​ໃນ​ເວ​ລາ​ທີ່​ທ່ານ​ແຕະ <strong>Sync ໃນ​ປັດ​ຈຸ​ບັນ </strong>​)​. ຄວາມລົ້ມເຫຼວສະແດງເປັນຂໍ້ຄວາມສີແດງພາຍໃຕ້ແຖວການຕັ້ງຄ່າແລະ <strong>!</strong> ໃນແຖບຫົວຂໍ້ app.</li>
+</ul>
+<h3 id="_12"><a id="your-accounts-only"></a> ບັນຊີຂອງເຈົ້າເທົ່ານັ້ນ</h3>
+<p>ເຂົ້າສູ່ລະບົບ ແລະໂທເຄັນຢູ່ໃນອຸປະກອນສຳລັບຜູ້ໃຫ້ບໍລິການທີ່ທ່ານເລືອກ (ປຸ່ມ Google, Microsoft, S3, URL ທີ່ໂຮສເອງ, ແລະອື່ນໆ). ປາຍທາງແມ່ນຢູ່ພາຍໃຕ້ <strong>ການຄວບຄຸມຂອງຜູ້ໃຊ້ຢ່າງເຕັມທີ່</strong> — ບັນຊີ Google ຂອງທ່ານ, OneDrive ຂອງທ່ານ, ຖັງ MinIO ຂອງທ່ານ, ໂຮດ EtherCalc ຂອງທ່ານ, ແລະອື່ນໆ. ບໍ່ມີຫຍັງຖືກແບ່ງປັນກັບຜູ້ໃຊ້ຄ່າໃຊ້ຈ່າຍໃນຍານພາຫະນະອື່ນໆຜ່ານ backend ທີ່ໃຊ້ຮ່ວມກັນ.</p>
+<h3 id="_13"><a id="supported-targets--data-spreadsheet--tabular"></a> ເປົ້າໝາຍທີ່ຮອງຮັບ — ຂໍ້ມູນ (ຕາຕະລາງ/ຕາຕະລາງ)</h3>
+<p>ກຳນົດຄ່າພາຍໃຕ້ <strong>ເມນູ → ການຊິງຄ໌ → ການຊິງຄ໌ສະເປຣດຊີດ</strong> (ຍັງສາມາດເຂົ້າຫາໄດ້ຈາກແຖວສະຫຼຸບການຕັ້ງຄ່າ). ຕົວເລືອກຕົວເລືອກຊັ້ນໜຶ່ງ:</p>
+<table>
+<thead>
+<tr>
+<th>ເປົ້າໝາຍ</th>
+<th>ໝາຍເຫດ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>ຄ່າເລີ່ມຕົ້ນທົ່ວໄປ; ແຖບສໍາລັບຍານພາຫະນະ, ຄ່າໃຊ້ຈ່າຍ, ແລະນໍ້າມັນຕໍ່ຍານພາຫະນະ</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft workbook ຜ່ານ Graph / OneDrive-style binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>ຫ້ອງຕາຕະລາງການຮ່ວມມືທີ່ເປັນເຈົ້າພາບຂອງຕົນເອງ</td>
+</tr>
+<tr>
+<td><strong>Other →</strong> ປະຕິບັດ backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ເລື່ອນເວລາ / ຍັງບໍ່ຫົວເທື່ອ (ລະບຸໄວ້ພາຍໃຕ້ການອື່ນໆ ແຕ່ບໍ່ໄດ້ປະຕິບັດຢ່າງເຕັມສ່ວນ): OnlyOffice, Collabora. ເບິ່ງ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ດັດຊະນີເຈົ້າພາບຕົນເອງ</a>.</p>
+<p>CSV <strong>ການສົ່ງອອກ/ນໍາເຂົ້າ</strong> (ZIP ຂອງຮູບແບບແຖບດຽວກັນ) ສາມາດໃຊ້ໄດ້ຈາກການຕັ້ງຄ່າເປັນການສໍາຮອງແບບເຄື່ອນທີ່, ບໍ່ຂຶ້ນກັບການຊິງຄ໌ສົດ.</p>
+<h3 id="_14"><a id="supported-targets--photos-image-backup"></a> ເປົ້າໝາຍທີ່ຮອງຮັບ — ຮູບພາບ (ສຳຮອງຮູບພາບ)</h3>
+<p>​ໄດ້​ຮັບ​ການ​ຕັ້ງ​ຄ່າ​ພາຍ​ໃຕ້ **ເມ​ນູ → ການ​ຊິງ​ຄ໌ → ການ​ສໍາ​ຮອງ​ຮູບ​ພາບ ** (ຍັງ​ຈາກ​ແຖວ​ສະ​ຫຼຸບ​ການ​ຕັ້ງ​ຄ່າ):</p>
+<table>
+<thead>
+<tr>
+<th>ເປົ້າໝາຍ</th>
+<th>ໝາຍເຫດ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>ໂຟນເດີທີ່ທ່ານເລືອກ (ເບິ່ງ ຫຼືວາງ URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>ບັນຊີ Microsoft + ຄຳນຳໜ້າເສັ້ນທາງ</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, ແລະຈຸດສິ້ນສຸດອື່ນໆທີ່ເຂົ້າກັນໄດ້ກັບ S3</td>
+</tr>
+<tr>
+<td><strong>ອື່ນໆ</strong></td>
+<td>ພື້ນທີ່ເກັບຂໍ້ມູນ rclone-backed (ເຊັ່ນ: WebDAV, SFTP, ແລະຣີໂໝດທີ່ຄັດສັນມາອື່ນໆທີ່ມີຢູ່ໃນຕົວເລືອກໃນແອັບ)</td>
+</tr>
+</tbody>
+</table>
+<p>ຕັ້ງຄ່າ cheatsheets ສໍາລັບຮູບພາບທີ່ເປັນເຈົ້າພາບ ແລະເປົ້າໝາຍຕາຕະລາງ: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="_15"><a id="multi-device-behavior-short"></a> ພຶດຕິກໍາອຸປະກອນຫຼາຍອັນ (ສັ້ນ)</h3>
+<ul>
+<li>ແຖວເຂົ້າກັນໂດຍ <strong>Sync ID</strong> ກັບ <strong>write-write-wins</strong> ໃນ <strong>ອັບເດດ</strong> timestamps.</li>
+<li>ລົບແມ່ນອ່ອນ; ການແກ້ໄຂທີ່ໃໝ່ກວ່າຢູ່ໃນອຸປະກອນອື່ນສາມາດຟື້ນຟູແຖວໄດ້.</li>
+<li>ການໃສ່ <strong>ການຕື່ມຂໍ້ມູນດຽວກັນສອງຄັ້ງ</strong> ຢູ່ໃນສອງອຸປະກອນຈະສ້າງ <strong>ສອງແຖວ</strong> — ລຶບສ່ວນເພີ່ມເຕີມເມື່ອທ່ານສັງເກດເຫັນ.</li>
+<li>ລາຍລະອຽດເພີ່ມເຕີມ: <a href="#sync-behavior-notes">ບັນທຶກພຶດຕິກໍາ</a> ແລະ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a> ຕົວຢ່າງ: ເພີ່ມ Google Sheets (ຂໍ້ມູນ)</h3>
+<ol>
+<li><strong>Menu → Syncing → Spreadsheet sync</strong> (ຫຼື Settings → Spreadsheet sync).</li>
+</ol>
+<p><img alt="Spreadsheet sync list" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>ແຕະ <strong>ເພີ່ມປາຍທາງສະເປຣດຊີດ</strong>.</li>
+</ol>
+<p><img alt="ຕົວເລືອກຜູ້ໃຫ້ບໍລິການ" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>ເລືອກ <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets form" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>ເຂົ້າ​ສູ່​ລະ​ບົບ​ດ້ວຍ Google</strong> ຄັ້ງ​ດຽວ — ການ​ເຂົ້າ​ສູ່​ລະ​ບົບ​ຍັງ​ເຮັດ​ໃຫ້​ທ່ານ​ທ່ອງ​ເບິ່ງ. ສະແດງຊື່ → ວາງ ** URL ຂອງຊີດ ** (ຍັງຖືກຕ້ອງ) ຫຼື <strong>🔍</strong> ທ່ອງເວັບ. ເປີດການທ່ອງເວັບໃນ <strong>ທັງໝົດ &amp; ແບ່ງປັນ</strong> ເພື່ອໃຫ້ທ່ານສາມາດເລືອກສະເປຣດຊີດທີ່ມີຢູ່ແລ້ວທີ່ທ່ານເປັນເຈົ້າຂອງ ຫຼືທີ່ແບ່ງປັນກັບທ່ານ. ຈາກນັ້ນເລືອກກຳນົດເວລາ → ເປີດໃຊ້ງານ → ບັນທຶກ.</li>
+<li><strong>ຊິ້ງດຽວນີ້</strong> ເພື່ອສ້າງ/ອັບເດດແຖບ: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a> ຕົວຢ່າງ: ເພີ່ມ Google Drive (ຮູບພາບ)</h3>
+<ol>
+<li><strong>ເມນູ → ການຊິງຄ໌ → ການສຳຮອງຂໍ້ມູນຮູບພາບ</strong> (ຫຼື ການຕັ້ງຄ່າ → ການສຳຮອງຂໍ້ມູນຮູບພາບ).</li>
+</ol>
+<p><img alt="ລາຍການສຳຮອງຮູບ" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>ແຕະ <strong>ເພີ່ມຮູບປາຍທາງ</strong>.</li>
+</ol>
+<p><img alt="ຕົວເລືອກຜູ້ໃຫ້ບໍລິການຮູບພາບ" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>ເລືອກ <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="ແບບຟອມ Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>ເຂົ້າສູ່ລະບົບດ້ວຍ Google (Drive)</strong> → ໂຟນເດີທາງເລືອກ URL/browse → ເປີດໃຊ້ງານ → save → <strong>Sync now</strong>.</li>
+</ol>
+<p>ຄູ່​ມື <strong>ຊິງ​ຄ໌​ດຽວ​ນີ້</strong> ສໍາ​ລັບ​ຮູບ​ພາບ​ແມ່ນ​ຜ່ານ​ເຕັມ​; ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ພື້ນ​ຖານ​ໂດຍ​ປົກ​ກະ​ຕິ​ປະ​ຕິ​ບັດ <strong>ການ​ອັບ​ໂຫລດ​ທີ່​ຍັງ​ຄ້າງ​ເທົ່າ​ນັ້ນ</strong> ໃນ​ກໍາ​ນົດ​ເວ​ລາ​.</p>
+<h3 id="sync"><a id="sync-behavior-notes"></a> Sync ບັນທຶກພຶດຕິກໍາ</h3>
+<ul>
+<li>ຫຼັງ​ຈາກ​ການ​ຍົກ​ລະ​ດັບ app ທ່ານ​ສາ​ມາດ​ເບິ່ງ​ໂດຍ​ຫຍໍ້ <strong>“ການ​ປັບ​ປຸງ​ຖານ​ຂໍ້​ມູນ​ຫຼັງ​ຈາກ​ການ​ຍົກ​ລະ​ດັບ…”</strong> (local sync-id backfill​)​.</li>
+<li>ຖ້າການຊິງຄ໌ຖືກຂັດຈັງຫວະ, ການຊິງຄ໌ <strong>ສຳເລັດ</strong> ຕໍ່ໄປຈະຮວມ ແລະສ້ອມແປງແຖບທາງໄກ.</li>
+<li>ຄວາມລົ້ມເຫຼວ: ສະຫຼຸບສີແດງກ່ຽວກັບການຊິງຄ໌ບັດ + <strong>!</strong> ໃນແຖບ app.</li>
+</ul>
+<hr />
+<h2 id="_16"><a id="fill-up-fuel"></a> ເຕີມ (ນໍ້າມັນ)</h2>
+<p>ນີ້​ແມ່ນ <strong>ໜ້າ​ຈໍ​ຫຼັກ</strong> ເມື່ອ​ທ່ານ​ເປີດ​ແອັບ.</p>
+<h3 id="_17"><a id="vehicle-selection-usually-automatic"></a> ການຄັດເລືອກຍານພາຫະນະ (ປົກກະຕິອັດຕະໂນມັດ)</h3>
+<p>ເຈົ້າບໍ່ ** ບໍ່ ** ຕ້ອງເລືອກລົດກ່ອນ. ເມື່ອຍານພາຫະນະມີຈຸດຫມາຍ ** ຕັ້ງຢູ່ໃນການຄຸ້ມຄອງຍານພາຫະນະ, ຕື່ມ ** ອັດຕະໂນມັດກວດຫາຍານພາຫະນະ ** ຈາກຮູບ dash ຫຼັງຈາກທີ່ທ່ານຈັບ odometer ໄດ້. ເຈົ້າຍັງສາມາດເປີດລາຍການເລື່ອນລົງ <strong>ພາຫະນະ</strong> ເພື່ອ override ຖ້າຈຳເປັນ.</p>
+<h3 id="_18"><a id="aim-at-the-odometer"></a> ແນມໃສ່ເຄື່ອງວັດແທກລະດັບໄກ</h3>
+<p>ຢູ່ໃນໂໝດເຄື່ອງວັດແທກໄລຍະໄກ ແລະຈັດວາງກຸ່ມ. ຄໍາ​ແນະ​ນໍາ​: * ມຸ່ງ​ໄປ​ທີ່ odometer​. ແຕະຊັດເຕີເພື່ອຖ່າຍຮູບ.*</p>
+<p><img alt="ຕື່ມ — ກ້ອງສົດໃນເຄື່ອງວັດແທກລະດັບສຽງ (ຕົວຢ່າງຮູບ dash ໃນຕົວຢ່າງ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_19"><a id="after-the-odometer-shutter"></a> ຫຼັງປິດເຄື່ອງວັດໄກ</h3>
+<p>OCR ຕື່ມຂໍ້ມູນໃສ່ <strong>Odo</strong> ແລະພະຍາຍາມຈັບຄູ່ລົດຈາກຈຸດສຳຄັນຕ່າງໆ (ກວດເບິ່ງທັງສອງຖ້າຕ້ອງການ). ປຸ່ມຫຼັກຈະກາຍເປັນ <strong>ລອງໃໝ່</strong> ເພື່ອຍິງຄືນໃໝ່. ຄໍາແນະນໍາສະຫຼຸບການອ່ານ.</p>
+<p><img alt="ຕື່ມ — odometer OCR ຜົນ" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_20"><a id="pump-mode-cost-and-volume"></a> ໂໝດປ້ຳ (ລາຄາ ແລະ ປະລິມານ)</h3>
+<ol>
+<li>ແຕະ <strong>↕</strong> ເພື່ອສະຫຼັບໄປໂໝດປັ໊ມ: <em>ແນມໃສ່ໜ້າຈໍປ້ຳ (ລາຄາ/ປະລິມານ). ແຕະ shutter.</em></li>
+<li>ຈັບຈຳນວນປ້ຳ. ຊ່ອງຂໍ້ມູນຄ່າໃຊ້ຈ່າຍແລະປະລິມານ; ໃຊ້ <strong>↔</strong> ຖ້າພວກມັນຖືກແລກປ່ຽນ.</li>
+<li>ແຕະສະກຸນເງິນ ຫຼື <strong>G/L</strong> ຖ້າຕ້ອງການ, ຈາກນັ້ນ <strong>ບັນທຶກ</strong> (ແຜ່ນ). ຊ່ອງຫວ່າງເປົ່າເຮັດໃຫ້ <strong>ການຕື່ມບາງສ່ວນ</strong> (ຍັງອະນຸຍາດຢູ່).</li>
+</ol>
+<p><img alt="ຕື່ມ — ຕົວຢ່າງ pump preview / totals (ຕົວຢ່າງຮູບ pump in preview)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>ເຈົ້າຢູ່ Fill ເພື່ອຢຸດຕໍ່ໄປ (ຊ່ອງຂໍ້ມູນຈະແຈ້ງຫຼັງຈາກບັນທຶກ). ເຮັດວຽກຢ່າງເຕັມທີ່ <strong>ອອຟໄລ</strong>; sync ແລ່ນຕໍ່ມາໃນພື້ນຫຼັງເມື່ອຕັ້ງຄ່າ.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a> ຄູ່ມືເຂົ້າ (ບໍ່ມີກ້ອງຖ່າຍຮູບ / OCR ບໍ່ດີ)</h3>
+<ol>
+<li>ແຕະ <strong>Odo</strong>, <strong>ຄ່າໃຊ້ຈ່າຍ</strong>, ຫຼື <strong>ປະລິມານ</strong> ແລະຄ່າພິມ (ຮູບຄົນໃຊ້ແປ້ນພິມລະບົບ; ລວງນອນໃຊ້ປຸ່ມກົດເທິງໜ້າຈໍ).</li>
+<li>ເລືອກ ຫຼືຢືນຢັນ <strong>ຍານພາຫະນະ</strong> ຖ້າກວດພົບອັດຕະໂນມັດບໍ່ໄດ້ແລ່ນ.</li>
+<li>ບັນທຶກຕາມຂ້າງເທິງ.</li>
+</ol>
+<h3 id="_21"><a id="modes-and-borders"></a> ໂໝດ ແລະ ຂອບ</h3>
+<ul>
+<li><strong>ຂອບສີຂຽວ</strong> ຮອບລົດ+odo → ຈັບ/ແກ້ໄຂ odometer.</li>
+<li><strong>ຂອບສີຂຽວ</strong> ປະມານລາຄາ+ປະລິມານ → ໂໝດສູບ.</li>
+<li><strong>Save</strong> ຖືກປິດໄວ້ຈົນກວ່າຈະເລືອກຍານພາຫະນະ ແລະຢ່າງໜ້ອຍໜຶ່ງໃນ odo/cost/volume ມີຂໍ້ມູນ, ແລະ OCR ຍັງບໍ່ແລ່ນຢູ່.</li>
+</ul>
+<p>ປາຍໜ້າຈໍ (ຢູ່ລຸ່ມເສັ້ນຄຳແນະນຳ): <em>Shutter = capture · Disk = save · ↕ = odo/pump mode · ↔ = swap cost/volume.</em></p>
+<hr />
+<h2 id="_22"><a id="expenses"></a> ລາຍຈ່າຍ</h2>
+<h3 id="_23"><a id="new-expense"></a> ລາຍຈ່າຍໃໝ່</h3>
+<p>ເມນູ → <strong>ລາຍຈ່າຍໃໝ່</strong>.</p>
+<p><img alt="ຮູບແບບຄ່າໃຊ້ຈ່າຍໃໝ່ ແລະການຄວບຄຸມກ້ອງຖ່າຍຮູບ (ຕົວຢ່າງຮູບ dash ໃນແຖບກ້ອງຖ່າຍຮູບເມື່ອຫວ່າງ)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>ບັນທຶກ</strong> (ແຜ່ນ), ** shutter<strong> (ຮູບໃບຮັບເງິນ), ຫຼື </strong>ຄັງຮູບ** (ເລືອກຮູບ).</li>
+<li>ຕື່ມຂໍ້ມູນໃສ່ <strong>ວັນທີ</strong>, <strong>ພາຫະນະ</strong>, <strong>ຜູ້ຂາຍ</strong>, <strong>ລາຍລະອຽດ</strong>, <strong>ຈຳນວນເງິນ</strong> (ສັນຍາລັກສະກຸນເງິນສາມາດແຕະໄດ້), <strong>ໝວດໝູ່</strong>, ທາງເລືອກ <strong>ເຄື່ອງວັດແທກຄວາມໄວ</strong>.</li>
+<li>ໃບຮັບເງິນຫຼາຍໜ້າ: ບັນທຶກໜ້າເພີ່ມເຕີມຖ້າ UI ສະເໜີໜ້າທີ່ໃຫ້ (ໜ້າ 0 ແມ່ນໃບຮັບເງິນຫຼັກ).</li>
+<li><strong>ບັນທຶກ</strong> ເພື່ອເກັບຮັກສາ (ທ້ອງຖິ່ນທຳອິດ; ການສຳຮອງຂໍ້ມູນຮູບພາບ ແລະ ການຊິງຄ໌ສະເປຣດຊີດຈະເກີດຂຶ້ນໃນພື້ນຫຼັງເມື່ອມີການກຳນົດຄ່າ).</li>
+</ol>
+<h3 id="_24"><a id="expense-list"></a> ລາຍການລາຍຈ່າຍ</h3>
+<p>ເມນູ → <strong>ບົດລາຍງານ</strong> → <strong>ລາຍການຄ່າໃຊ້ຈ່າຍ</strong> — ເບິ່ງຄ່າໃຊ້ຈ່າຍທີ່ບໍ່ແມ່ນນໍ້າມັນ; ເປີດລາຍການເພື່ອແກ້ໄຂ.</p>
+<p><img alt="ລາຍການຄ່າໃຊ້ຈ່າຍ" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_25"><a id="edit-expense"></a> ແກ້ໄຂຄ່າໃຊ້ຈ່າຍ</h3>
+<p>ເປີດແຖວຈາກລາຍຊື່. ຜູ້ຂາຍທີ່ຖືກຕ້ອງ, ຈໍານວນ, ປະເພດ, ຍານພາຫະນະ, ແລະຄໍາອະທິບາຍ. ຖ້າໃບຮັບເງິນພຽງແຕ່ຢູ່ໃນການສໍາຮອງຮູບ (ບໍ່ມີໄຟລ໌ທ້ອງຖິ່ນທີ່ສາມາດອ່ານໄດ້), ໃຫ້ໃຊ້ ** ດຶງຮູບພາບຈາກແຟ້ມຈັດເກັບ ** ເມື່ອສະແດງ (ໃຊ້ໄດ້ທົ່ວຈຸດຫມາຍປາຍທາງຮູບພາບທີ່ກໍານົດ).</p>
+<p><img alt="ແກ້ໄຂຄ່າໃຊ້ຈ່າຍ" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_26"><a id="start-trip"></a> ເລີ່ມເດີນທາງ</h2>
+<p>ເມນູ → <strong>ເລີ່ມຕົ້ນການເດີນທາງ</strong> (ຫຼັງຈາກຕື່ມໃສ່ໃນລິ້ນຊັກ). ຈັບ​ຫຼື​ໃສ່ odometer​, ເລືອກ​ປະ​ເພດ​ການ​ເດີນ​ທາງ​, ຊ່ວຍ​ປະ​ຢັດ​ດ້ວຍ <strong>disk ** icon​. </strong>Stop<strong> ເປັນ​ທາງ​ລັດ​ສໍາ​ລັບ​ສ່ວນ​ບຸກ​ຄົນ​ໃນ​ປັດ​ຈຸ​ບັນ​ຢູ່​ໃນ​ສະ​ຖານ​ທີ່ GPS ຖື​. ໃຊ້ </strong>ⓘ** ເພື່ອຄວບຄຸມການແຈ້ງເຕືອນ.</p>
+<p><img alt="ເລີ່ມການເດີນທາງ" src="../images/start-trip.jpg" /></p>
+<p>ການ​ເລີ່ມ​ຕົ້ນ​ຂອງ​ການ​ເດີນ​ທາງ​ແມ່ນ​ເກັບ​ໄວ້​ເປັນ​ແຖວ​ເຊື້ອ​ໄຟ​ທີ່​ມີ <strong>Trip Type</strong> (ບໍ່​ແມ່ນ​ການ​ເຕີມ​ປົກ​ກະ​ຕິ​)​. ພວກມັນປາກົດຢູ່ພາຍໃຕ້ <strong>ບົດລາຍງານ → ໄມລ໌ການເດີນທາງ</strong>, ບໍ່ຢູ່ພາຍໃຕ້ປະຫວັດນໍ້າມັນເຊື້ອໄຟ.</p>
+<hr />
+<h2 id="_27"><a id="reports"></a> ລາຍງານ</h2>
+<p>ເມນູ → <strong>ບົດລາຍງານ</strong> ເປີດສູນຜະລິດຕະພັນ (ສະຫຼຸບຕະຫຼອດເວລາ + ບັດລາຍການ). ນີ້ແມ່ນບົດລາຍງານຜະລິດຕະພັນດຽວ - ບໍ່ມີລາຍການ "ບົດລາຍງານແລະຕາຕະລາງ" ແຍກຕ່າງຫາກ.</p>
+<p><img alt="ສູນລາຍງານ" src="../images/06-reports.jpg" /></p>
+<p>ເປີດບັດສຳລັບໂໝດພາຫະນະ (<strong>ທັງໝົດ/ແຕ່ລະອັນ/ດຽວ</strong>), ການກັ່ນຕອງໄລຍະເວລາ, ຕາຕະລາງ, ແລະແບ່ງປັນ (<strong>TEXT / CSV / PDF</strong>). ແຖບເທິງສຸດໃນລາຍງານເດັກນ້ອຍ: <strong>☰ + ←</strong> (ແລະ <strong>ⓘ</strong> ເມື່ອລົງທະບຽນ).</p>
+<h3 id="_28"><a id="time-based-reports"></a> ບົດລາຍງານຕາມເວລາ</h3>
+<p>ບັດຕາຕະລາງຫຼັກ. ຕົວວັດແທກທາງເລືອກ (mpg, ປະລິມານ/ໄລຍະທາງເຊັ່ນ: G/mi, ລາຄາຕໍ່ຫົວໜ່ວຍເຊັ່ນ $/G, ລາຄາ/ໄລຍະທາງ, ປະຈໍາເດືອນ $, ການເດີນທາງໄມລ໌, ການເດີນທາງ % ຕາມປະເພດ) ດ້ວຍຖັງຂີ້ເຫຍື້ອ <strong>Smooth</strong> ແລະ <strong>ເຄື່ອງວັດແທກ Y ເອກະລາດ</strong> (ເສດຖະກິດຊ້າຍ; ເງິນ ແລະຄອບຄົວເດີນທາງຢູ່ເບື້ອງຂວາ).</p>
+<p><img alt="ລາຍງານຕາມເວລາ" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="ການ​ລາຍ​ງານ​ຕາມ​ເວ​ລາ — metrics ເລື່ອນ" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>ລາຍລະອຽດຂອງຄະນິດສາດເສດຖະກິດ: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="vs"><a id="fill-history-vs-fuel-history"></a> ເຕີມປະຫວັດສາດ vs ປະຫວັດນໍ້າມັນເຊື້ອໄຟ</h3>
+<ul>
+<li><strong>ບົດລາຍງານ → ປະຫວັດການຕື່ມ</strong> — ການຕື່ມຂໍ້ມູນຕາມລຳດັບສຳລັບຕົວກອງບົດລາຍງານ (<strong>ຕື່ມຂໍ້ມູນເທົ່ານັ້ນ</strong>; ບໍ່ມີການເດີນທາງເລີ່ມຕົ້ນ).</li>
+</ul>
+<p><img alt="ຕື່ມບົດລາຍງານປະຫວັດ" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>ປະຫວັດນໍ້າມັນເຊື້ອໄຟ</strong> (ຖ້າມີຢູ່ໃນການນໍາທາງຂອງການກໍ່ສ້າງຂອງທ່ານ) — ສິນຄ້າຄົງຄັງເຕີມເຕັມຕໍ່ຍານພາຫະນະ, ຍັງຕື່ມພຽງແຕ່; ແຕະແຖວເພື່ອແກ້ໄຂ.</li>
+</ul>
+<h3 id="_29"><a id="trip-miles"></a> ໄລຍະທາງ</h3>
+<p><strong>ການ​ລາຍ​ງານ → ໄມ​ລ໌​ການ​ເດີນ​ທາງ</strong> — ໄມ​ຕາມ​ປະ​ເພດ​, ຕາ​ຕະ​ລາງ​, ແລະ chronological ** ລາຍ​ການ​ເລີ່ມ​ຕົ້ນ / segment <strong>​. ແຕະຈຸດເລີ່ມຕົ້ນທີ່ແທ້ຈິງເພື່ອເປີດ </strong>ແກ້ໄຂຕື່ມ** ສໍາລັບແຖວນັ້ນ.</p>
+<p><img alt="ການເດີນທາງໄມລ໌" src="../images/trip-miles.jpg" /></p>
+<h3 id="_30"><a id="edit-fill"></a> ແກ້ໄຂຕື່ມ</h3>
+<p>ຈາກປະຫວັດການຕື່ມ, ປະຫວັດນໍ້າມັນເຊື້ອໄຟ, ຫຼືໄມລ໌ການເດີນທາງ, ເປີດການຕື່ມຂໍ້ມູນ. ຮູບ​ແບບ​: ຍານ​ພາ​ຫະ​ນະ​ແລະ odometer​, ** ສະ​ກຸນ​ເງິນ​ກ່ອນ​ຄ່າ​ໃຊ້​ຈ່າຍ <strong>​, ປະ​ລິ​ມານ​ການ​, ຫມາຍ​ເຫດ​. ປະເພດການເດີນທາງຈະປາກົດເມື່ອແຖວເປັນການເດີນທາງເລີ່ມຕົ້ນເທົ່ານັ້ນ. ສະຖານທີ່ມີສະຫຼຸບບວກກັບ </strong>ລາຍລະອຽດສະຖານທີ່<strong>. ບໍ່ມີຮູບພາບທ້ອງຖິ່ນທີ່ມີເອກະລັກຄລາວ: </strong>ເອົາຮູບຈາກແຟ້ມຈັດເກັບ**.</p>
+<p><img alt="ແກ້​ໄຂ​ຕື່ມ — ເອົາ​ຈາກ​ແຟ້ມ​ຈັດ​ເກັບ​ໃນ​ເວ​ລາ​ທີ່​ຮູບ​ພາບ​ທີ່​ຂາດ​ຫາຍ​ໄປ" src="../images/fuel-edit.jpg" /></p>
+<p>​ບັດ​ລາຍ​ການ​ອື່ນໆ​ລວມ​ມີ​ລາຍ​ຈ່າຍ​ຕາມ​ປະ​ເພດ​, ສະ​ຫຼຸບ​ພາ​ຫະ​ນະ​, ແລະ​ບັນ​ຊີ​ລາຍ​ການ​ລາຍ​ຈ່າຍ​.</p>
+<p>ເງິນໃຊ້ສະກຸນເງິນແຕ່ລະແຖວເມື່ອຕັ້ງ. ຈໍານວນລວມສະກຸນເງິນແບບປະສົມສະແດງ <strong>ຜົນລວມຍ່ອຍຕໍ່ສະກຸນເງິນ</strong> (ບໍ່ມີການແປງ FX ງຽບ).</p>
+<hr />
+<h2 id="_31"><a id="syncing"></a>ກຳລັງຊິງຄ໌</h2>
+<p>ເມ​ນູ → <strong>ການ​ຊິງ​ຄ໌</strong> ເປັນ​ສູນ​ກາງ​ສໍາ​ລັບ​ສະ​ເປ​ຣດ​ຊີດ​ແລະ​ຈຸດ​ຫມາຍ​ປາຍ​ທາງ​ຮູບ​ພາບ (ບໍ່​ພຽງ​ແຕ່​ຝັງ​ຢູ່​ໃນ​ການ​ຕັ້ງ​ຄ່າ​)​.</p>
+<p><img alt="ສູນການຊິງຄ໌" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>ບັດ​ສໍາ​ລັບ <strong>Spreadsheet sync</strong> ແລະ <strong>ການ​ສໍາ​ຮອງ​ຮູບ​ພາບ</strong> ທີ່​ມີ​ສະ​ຖາ​ນະ​ພາບ​ສັ້ນ, <strong>Sync</strong> ສໍາ​ລັບ​ການ​ປະ​ເພດ​ນັ້ນ, ແລະ <strong>›</strong> ເຂົ້າ​ໄປ​ໃນ​ບັນ​ຊີ​ລາຍ​ການ​ຈຸດ​ຫມາຍ​ປາຍ​ທາງ.</li>
+<li>ເປີດ​ຈຸດ​ຫມາຍ​ປາຍ​ທາງ​ສໍາ​ລັບ <strong>ການ​ເຊື່ອມ​ຕໍ່​ການ​ທົດ​ສອບ</strong> ແລະ <strong>Sync ໃນ​ປັດ​ຈຸ​ບັນ (ຈຸດ​ຫມາຍ​ປາຍ​ທາງ​ນີ້​)</strong> / ການ​ຕັ້ງ​ຄ່າ​ທັງ​ຫມົດ​.</li>
+<li>ຄວາມລົ້ມເຫຼວ <strong>ລາຍລະອຽດ</strong> ແລະສີແດງ<strong>!</strong> ຢູ່ໃນຫົວຂໍ້ທີ່ດິນ ທີ່ນີ້.</li>
+<li>ການຕັ້ງຄ່າ Google Sheets ແລະ Drive ແບບເທື່ອລະຂັ້ນຕອນ: <a href="#backups-and-multi-device-sync">ການສຳຮອງຂໍ້ມູນ ແລະ ການຊິ້ງຂໍ້ມູນຫຼາຍອຸປະກອນ</a>.</li>
+</ul>
+<hr />
+<h2 id="_32"><a id="settings-local-preferences"></a> ການຕັ້ງຄ່າ (ການຕັ້ງຄ່າທ້ອງຖິ່ນ)</h2>
+<p>ເມນູ → <strong>ການຕັ້ງຄ່າ</strong>.</p>
+<p><img alt="ການຕັ້ງຄ່າ" src="../images/07-settings.jpg" /></p>
+<p><img alt="ການຕັ້ງຄ່າເພີ່ມເຕີມ (ເລື່ອນ)" src="../images/07b-settings-more.jpg" /></p>
+<p>ສຳ​ລັບ​ຈຸດ​ໝາຍ​ປາຍ​ທາງ, ຕ້ອງ​ການ <strong>ເມ​ນູ → ການ​ຊິງ​ຄ໌</strong>. ການຕັ້ງຄ່າອາດຈະຍັງສະແດງແຖວສະຫຼຸບທີ່ເປີດລາຍຊື່ດຽວກັນ.</p>
+<h3 id="_33"><a id="local-preferences-common"></a> ຄວາມມັກທ້ອງຖິ່ນ (ທົ່ວໄປ)</h3>
+<ul>
+<li><strong>ບັນທຶກຮູບໃບຮັບນໍ້າມັນເຊື້ອໄຟ</strong> / <strong>ບັນທຶກຄ່າໃຊ້ຈ່າຍໃນພື້ນທີ່</strong> — ເກັບຮັກສາຮູບພາບໄວ້ໃນອຸປະກອນ (ອາດຈະຂໍອະນຸຍາດຮູບພາບ).</li>
+<li><strong>ຫຼິ້ນສຽງຊັດເຕີ</strong></li>
+<li><strong>ສະກຸນເງິນ</strong> / ** ໜ່ວຍປະລິມານ** — ແອັບເປັນຄ່າເລີ່ມຕົ້ນ (ລະບົບ ຫຼື ຈະແຈ້ງ). ການປ່ຽນຫົວໜ່ວຍປະລິມານກັບຂໍ້ມູນນໍ້າມັນເຊື້ອໄຟທີ່ມີຢູ່ນັ້ນອາດຈະສະເໜີກ່ອງໂຕ້ຕອບການແປງ.</li>
+<li><strong>ໂໝດມືດ</strong></li>
+<li><strong>ເຄັດ​ລັບ​ການ​ຕັ້ງ​ຄ່າ</strong> — ເປີດ​ຄືນ​ໃຫມ່​ການ​ສອນ​ຍານ​ພາ​ຫະ​ນະ / ການ​ຊິ້ງ​ຄັ້ງ​ທໍາ​ອິດ​.</li>
+<li><strong>Debug Fill</strong> / <strong>ສະແດງໜ້າຈໍທົດລອງ (dev)</strong> — ຂັ້ນສູງ; ປະ​ໄວ້​ສໍາ​ລັບ​ການ​ນໍາ​ໃຊ້​ປະ​ຈໍາ​ວັນ​. ໜ້າຈໍການທົດລອງບໍ່ໄດ້ຖືກບັນທຶກຢູ່ທີ່ນີ້.</li>
+</ul>
+<p>CSV <strong>ການສົ່ງອອກ/ນໍາເຂົ້າ</strong> (ZIP ຂອງຍານພາຫະນະ / ຄ່າໃຊ້ຈ່າຍ / ແຖບນໍ້າມັນເຊື້ອໄຟ) ສາມາດໃຊ້ໄດ້ຈາກການຕັ້ງຄ່າເມື່ອສະເຫນີໂດຍການກໍ່ສ້າງໃນປະຈຸບັນ.</p>
+<hr />
+<h2 id="_34"><a id="help--about"></a> ຊ່ວຍແລະກ່ຽວກັບ</h2>
+<p><img alt="ຊ່ວຍກັນ" src="../images/14-help.jpg" /></p>
+<p><img alt="ກ່ຽວກັບ" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>ຊ່ວຍ</strong> — ການ​ເລີ່ມ​ຕົ້ນ​ໄວ​ໃນ​ອຸ​ປະ​ກອນ​, ການ​ສອນ​ການ​ຕັ້ງ​ຄ່າ​, ການ​ເຊື່ອມ​ຕໍ່​ກັບ​ຄູ່​ມື​ນີ້​, ດັດ​ຊະ​ນີ​ການ​ຕັ້ງ​ຄ່າ​ເປັນ​ເຈົ້າ​ພາບ​ຂອງ​ຕົນ​ເອງ​.</li>
+<li><strong>ກ່ຽວກັບ</strong> — ສະບັບ, ໃບອະນຸຍາດ, GitHub, ຄູ່ມືນີ້ (bundled offline + online HTML ເມື່ອຈັດພີມມາ).</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="related-docs"></a> ເອກະສານທີ່ກ່ຽວຂ້ອງ</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — ຄຳແນະນຳປະຈໍາວັນສັ້ນໆ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — ຮູບ​ພາບ/ການ​ຕັ້ງ​ຕາ​ຕະ​ລາງ​ເປັນ​ເຈົ້າ​ພາບ​ດ້ວຍ​ຕົນ​ເອງ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — ຮວມ, ກູ້ຄືນ, ຊໍ້າກັນ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — ລາຍລະອຽດການວັດແທກເສດຖະກິດ</li>
+</ul>
+</body>
+</html>

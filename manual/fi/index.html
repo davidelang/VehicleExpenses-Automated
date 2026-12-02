@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automaattiset ajoneuvokulut — Käyttöopas</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automaattiset-ajoneuvokulut-kayttoopas"><a id="vehicle-expenses-automated--user-manual"></a>Automaattiset ajoneuvokulut — Käyttöopas</h1>
+<blockquote>
+<p><strong>Muokkaa lähdettä (Markdown).</strong> Selaimet ja sovelluksen sisäinen lukija avaavat <strong>renderoidun HTML-koodin</strong>:<br />
+- Verkko: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (luo uudelleen komennolla <code>./scripts/render-user-manual.sh</code>)<br />
+- Sovellus: Ohje / Tietoja → täydellinen käyttöopas (mukana HTML + kuvakaappaukset)</p>
+<p>Älä osoita käyttäjiä raaka-URL-osoitteisiin <code>.md</code> – selaimet näyttävät vain pelkkää tekstiä.</p>
+</blockquote>
+<p>Kameran ensimmäinen seuranta polttoaineen täyttöjä ja ajoneuvokuluja varten valinnaisella usean laitteen synkronoinnilla ja varmuuskopioinnilla <strong>omien</strong> pilvitilien alla.</p>
+<p>Tämä on <strong>koko käsikirja</strong> (kuvakaappaukset + jokainen vaihe). Puhelimessa <strong>Valikko → Ohje</strong> on lyhyempi aloitusopas.</p>
+<p><strong>Ei käsitellä tässä:</strong> Tuo vanhat kuvat, kohdistuskokeilu ja pumppukoe (kehittäjä / lisätyökalut).</p>
+<hr />
+<h2 id="sisallysluettelo"><a id="table-of-contents"></a>Sisällysluettelo</h2>
+<ol>
+<li><a href="#what-you-need">Mitä tarvitset</a></li>
+<li><a href="#icons-at-a-glance">Kuvakkeet yhdellä silmäyksellä</a></li>
+<li><a href="#open-the-menu">Avaa valikko</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Ensimmäinen asennus: Hallitse ajoneuvoja</a></li>
+<li><a href="#backups-and-multi-device-sync">Varmuuskopiot ja usean laitteen synkronointi</a></li>
+<li><a href="#fill-up-fuel">Täytä (polttoaine)</a></li>
+<li><a href="#start-trip">Aloita matka</a></li>
+<li><a href="#expenses">Kulut</a></li>
+<li><a href="#reports">Raportit</a></li>
+<li><a href="#settings-local-preferences">Asetukset (paikalliset asetukset)</a></li>
+<li><a href="#syncing">Synkronointi</a></li>
+<li><a href="#help--about">Ohje ja Tietoja</a></li>
+<li><a href="#related-docs">Aiheeseen liittyvät asiakirjat</a></li>
+</ol>
+<hr />
+<h2 id="mita-tarvitset"><a id="what-you-need"></a>Mitä tarvitset</h2>
+<ul>
+<li>Android-puhelin tai tabletti.<br />
+– Paras tekstintunnistus: selkeä näkymä <strong>kojelaudan matkamittarista</strong> ja <strong>pumpun kokonaisluvuista</strong> (tai kirjoita numerot käsin).<br />
+– Valinnainen: tilit <strong>hallinnassasi</strong> laskentataulukkotietojen ja/tai valokuvien varmuuskopiointia varten (katso <a href="#backups-and-multi-device-sync">Varmuuskopiot ja usean laitteen synkronointi</a>).</li>
+</ul>
+<hr />
+<h2 id="kuvakkeet-yhdella-silmayksella"><a id="icons-at-a-glance"></a>Kuvakkeet yhdellä silmäyksellä</h2>
+<p>Nämä näkyvät päänäytöissä. Niiden tunteminen säästää paljon metsästystä.</p>
+<table>
+<thead>
+<tr>
+<th>Missä</th>
+<th>Kuvake / säädin</th>
+<th>Mitä se tekee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yläpalkki</td>
+<td><strong>☰ Menu</strong> (hampurilainen)</td>
+<td>Avaa navigointilaatikon</td>
+</tr>
+<tr>
+<td>Yläpalkki</td>
+<td><strong>ⓘ</strong> (sivun ohje)</td>
+<td>Lyhyt ohje <strong>nykyiselle</strong>-sivulle (valikon vieressä, kun se on saatavilla)</td>
+</tr>
+<tr>
+<td>Yläpalkki</td>
+<td><strong><code>?N</code></strong> (keltainen)</td>
+<td>Odottavat tuontitarkistuskysymykset — avaa Tuo tarkistus</td>
+</tr>
+<tr>
+<td>Yläpalkki</td>
+<td><strong>!</strong> (punainen)</td>
+<td>Laskentataulukon tai valokuvan kohde epäonnistui äskettäin — avaa <strong>Synkronointi</strong> korjataksesi</td>
+</tr>
+<tr>
+<td>Yläpalkki</td>
+<td><strong>☰ + ←</strong></td>
+<td>Raportti lapset ja kululuettelo näyttää <strong>menun ja takaisin</strong> yhdessä; Raporttikeskus on vain valikko</td>
+</tr>
+<tr>
+<td>Asetukset / polttoaineen muokkaus</td>
+<td><strong>←</strong></td>
+<td>Takaisin (asetukset laskentataulukko/valokuva ja polttoaineen muokkaus pysyvät taaksepäin keskittyneinä)</td>
+</tr>
+<tr>
+<td>Täytä</td>
+<td><strong>Valkoinen ympyrä</strong> (suljin)</td>
+<td>Kaappaa matkamittarin tai pumpun näyttö tekstintunnistusta varten</td>
+</tr>
+<tr>
+<td>Täytä</td>
+<td><strong>Levy / Tallenna</strong></td>
+<td>Tallenna täyttö (vaatii ajoneuvon ja vähintään yhden odo / tilavuus / hinta)</td>
+</tr>
+<tr>
+<td>Täytä</td>
+<td><strong>↕ nuolet</strong> (tilakytkin)</td>
+<td>Vaihda <strong>matkamittarin tila</strong> vs. <strong>pumppu (hinta/tilavuus) -tila</strong>. Vihreä reuna korostaa aktiivisen kenttäryhmän</td>
+</tr>
+<tr>
+<td>Täytä</td>
+<td><strong>↔ nuolet</strong> (kustannusten ja tilavuuden välillä)</td>
+<td>Vaihda kustannukset ja määrä, jos OCR asetti ne vääriin kenttiin</td>
+</tr>
+<tr>
+<td>Täytä</td>
+<td><strong>Zoomaa 1x / …</strong></td>
+<td>Kameran zoomaussuhteet, kun objektiivi tukee niitä</td>
+</tr>
+<tr>
+<td>Täyttö (sieppauksen jälkeen)</td>
+<td><strong>Päivitä</strong> pääpainikkeessa</td>
+<td>Hylkää esikatselu ja palaa live-kameraan</td>
+</tr>
+<tr>
+<td>Täytä (käsittelyn aikana)</td>
+<td><strong>X</strong> pääpainikkeessa</td>
+<td>Peruuta käynnissä oleva kaappaus/OCR</td>
+</tr>
+<tr>
+<td>Kulut</td>
+<td><strong>Tallenna</strong></td>
+<td>Säästä kulut</td>
+</tr>
+<tr>
+<td>Kulut</td>
+<td><strong>Sulkimen ympyrä</strong></td>
+<td>Ota kuittikuva</td>
+</tr>
+<tr>
+<td>Kulut</td>
+<td><strong>Galleria</strong></td>
+<td>Valitse kuittikuva kirjastosta</td>
+</tr>
+<tr>
+<td>Kulut</td>
+<td><strong>Uudelleenotto</strong></td>
+<td>Tyhjennä nykyinen kuittikuva ja kuvaa uudelleen</td>
+</tr>
+<tr>
+<td>Kustannukset / Ajoneuvojen hallinta</td>
+<td><strong>+ / −</strong> FAB:t</td>
+<td>Zoomaa kuvan esikatselu</td>
+</tr>
+<tr>
+<td>Maamerkit-valintaikkuna</td>
+<td><strong>Muokkaa tekstintunnistusta</strong></td>
+<td>Korjaa tai lisää maamerkkiteksti, josta moottorit eivät jääneet</td>
+</tr>
+<tr>
+<td>Laskentataulukko / valokuvalomakkeet</td>
+<td><strong>🔍 Haku</strong></td>
+<td>Selaa Google Drivesta taulukkoa tai kansiota (kirjautumisen jälkeen)</td>
+</tr>
+</tbody>
+</table>
+<p>Kustannuskenttien valuuttasymbolit ja tilavuuskenttien <strong>G/L</strong> ovat napsautettavat: avaa pieni valikko vaihtaaksesi valuuttaa tai gallonaa litraa vastaan.</p>
+<hr />
+<h2 id="avaa-valikko"><a id="open-the-menu"></a>Avaa valikko</h2>
+<ol>
+<li>Napauta <strong>☰</strong> vasemmassa yläkulmassa.</li>
+<li>Valitse sivu.</li>
+</ol>
+<p><img alt="Navigointilaatikko" src="../images/01-drawer.jpg" /></p>
+<p><strong>Päälaatikko:</strong> Täyttö · Aloita matka · Hallinnoi ajoneuvoja · Uusi kulu · <strong>Raportit</strong> · Asetukset · Synkronointi · Ohje · Tietoja.</p>
+<p><strong>Kokeilulaatikko</strong> (Asetukset → Näytä kokeilunäytöt): Kohdistuskoe · Pumppukoe · <strong>Tuo vanhoja kuvia</strong>.</p>
+<p><strong>Raporttikeskuksen kautta (ei päälaatikko):</strong> Kululuettelo · Täytä historia.</p>
+<hr />
+<h2 id="ensimmainen-asennus-hallinnoi-ajoneuvoja"><a id="first-time-setup-manage-vehicles"></a>Ensimmäinen asennus: Hallinnoi ajoneuvoja</h2>
+<p>OCR ja <strong>automaattinen ajoneuvojen täsmäys</strong> toimivat parhaiten, kun olet rekisteröinyt jokaisen ajoneuvon <strong>viitekuvalla kojelautaan</strong>, suoritat <strong>Discoveryn</strong>, määrität matkamittarin sadon melan siemenestä ja tallennat kyseisen kojelaudan maamerkit.</p>
+<h3 id="avaa-hallitse-ajoneuvoja"><a id="open-manage-vehicles"></a>Avaa Hallitse ajoneuvoja</h3>
+<p>Valikko → <strong>Hallinnoi ajoneuvoja</strong>. Valitse ajoneuvo (tai <strong>Lisää uusi ajoneuvo</strong>).</p>
+<p><img alt="Hallinnoi ajoneuvoja viiteviivalla, viljelykasveilla ja löydöillä" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="lisaa-tai-muokkaa-ajoneuvo"><a id="add-or-edit-a-vehicle"></a>Lisää tai muokkaa ajoneuvo</h3>
+<ol>
+<li>Avaa <strong>Ajoneuvo</strong>-pudotusvalikko → valitse ajoneuvo tai <strong>Lisää uusi ajoneuvo</strong>.</li>
+<li>Ota tai valitse selkeä <strong>viiteviivakuva</strong> (täysi mittaristo, hyvin valaistu, puhelin suunnilleen neliömäinen). Käytä <strong>Ota valokuva</strong> tai <strong>Galleria</strong>.</li>
+<li>Napauta <strong>Suorita Discovery</strong> — melan tunnistus sijoittaa keltaisia ​​<strong>siemeniä</strong> valokuvaan (maamerkit käyttävät samaa <code>"ML Kit"</code> JSON-koodia kuin aiemmin).</li>
+<li>Napauta <strong>Valitse Odo</strong>, napauta numeroiden siementä, säädä kahvoja ja sitten <strong>Tallenna</strong>.</li>
+<li><strong>Edit Odo</strong> säätää jo olemassa olevaa laatikkoa. <strong>Clear Odo</strong> poistaa sen, ja painikkeessa lukee <strong>Valitse Odo</strong>.</li>
+<li>Tarkista <strong>Näytä maamerkit</strong> -toiminnolla. Käytä <strong>Muokkaa tekstintunnistusta</strong> korjataksesi virheellisiä lukuja tai <strong>lisääksesi</strong> tekstiä, joka jäi huomaamatta.</li>
+<li>Täytä <strong>Ajoneuvon nimi</strong> (pakollinen) sekä merkki/malli/vuosi/kilpi haluamallasi tavalla.</li>
+<li>Napauta <strong>Luo ajoneuvo</strong> tai <strong>Tallenna muutokset</strong> (vaatii nimen + viitekuvan uudelle ajoneuvolle).</li>
+</ol>
+<p><img alt="Lisää uusia ajoneuvolomakkeen kenttiä" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="maamerkit-korjaa-se-mika-discoverylta-jai-huomaamatta"><a id="landmarks-fix-what-discovery-missed"></a>Maamerkit: korjaa se, mikä Discoveryltä jäi huomaamatta</h3>
+<p>Vieritä luetteloa <strong>Näytä maamerkit</strong> -kohdan jälkeen ja korjaa arvot. Moottorista puuttuu joskus pieniä numeroita (esimerkiksi kello <strong>60</strong> klusterin oikeassa alakulmassa). Käytä <strong>Muokkaa OCR:ää</strong> lisätäksesi tai korjataksesi ne, jotta ajoneuvon identiteetti pysyy luotettavana.</p>
+<p><img alt="Maamerkit-valintaikkuna — tarkista ja muokkaa tekstintunnistusta" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="kirjoittaminen-ilman-taydellista-valokuvaa"><a id="typing-without-a-perfect-photo"></a>Kirjoittaminen ilman täydellistä valokuvaa</h3>
+<p>Voit silti käyttää sovellusta valitsemalla ajoneuvon ja <strong>kirjoittamalla</strong> matkamittarin, äänenvoimakkuuden ja hinnan täyttöön – OCR on valinnainen jokaiselle kenttään. Gallerian tuonti toimii viiteviivakuvassa, kun et halua kuvata sovelluksen sisällä.</p>
+<p><strong>Vinkki:</strong> Laskentataulukon synkronoinnin jälkeen ajoneuvojen määritelmät (viljelmät, maamerkit) säilyvät paikallisessa tietokannassa – sinun ei tarvitse avata uudelleen Täytä ajoneuvojen hallintaa käyttääksesi niitä.</p>
+<hr />
+<h2 id="varmuuskopiot-ja-usean-laitteen-synkronointi"><a id="backups-and-multi-device-sync"></a>Varmuuskopiot ja usean laitteen synkronointi</h2>
+<p>Sovellus on rakennettu niin, että <strong>usat puhelimet tai tabletit voivat jakaa saman kaluston tiedot</strong>, joten voit pitää <strong>kopion tiedoistasi ja valokuvistasi pois laitteeltasi</strong>. Tämä tehdään kohteilla, jotka <strong>sinä</strong> määrität <strong>tileissäsi</strong> tai <strong>omaisännöidyissä</strong> palvelimissa – ei yrityksen ylläpitämä "Vehicle Expenses -pilvi", jonka muut voivat nähdä.</p>
+<h3 id="mika-ajaa-missa"><a id="what-runs-where"></a>Mikä ajaa missä</h3>
+<table>
+<thead>
+<tr>
+<th>Kiltti</th>
+<th>Mitä se varastoi</th>
+<th>Tyypillinen käyttö</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Laskentataulukon/taulukon synkronointi</strong></td>
+<td>Ajoneuvot, polttoaineen täyttömäärät, kulut (rivit ja välilehdet)</td>
+<td>Usean laitteen yhdistäminen + strukturoitu varmuuskopiointi</td>
+</tr>
+<tr>
+<td><strong>Valokuvien varmuuskopiointi</strong></td>
+<td>Binaarikuvat (kojetaulu/pumppu/kuitti/viitekuvat)</td>
+<td>Valokuvien varmuuskopiointi + puuttuvien tiedostojen palauttaminen</td>
+</tr>
+</tbody>
+</table>
+<p>Voit määrittää <strong>useita kohteita</strong> kutakin tyyppiä kohden (pehmeä korkki tyyppiä kohden). Manuaalinen <strong>Synkronoi nyt</strong> ja <strong>tausta</strong> -työntekijät käyttävät käytössä olevia.</p>
+<h3 id="offline-ensin"><a id="offline-first"></a> Offline ensin</h3>
+<ul>
+<li><strong>Verkkoa ei tarvita</strong> täytön, kulujen tai kuitin lisäämiseen. Kaikki tallennetaan <strong>paikallisesti ensin</strong>.<br />
+– Kun verkko on käytettävissä, synkronointi ja valokuvien varmuuskopiointi suoritetaan <strong>taustatehtävinä</strong> (määritetyssä aikataulussa ja napauttamalla <strong>Synkronoi nyt</strong>). Virheet näkyvät punaisena tekstinä Asetukset-riveillä ja <strong>!</strong>-merkillä sovelluksen otsikkorivillä.</li>
+</ul>
+<h3 id="vain-omat-tilit"><a id="your-accounts-only"></a>Vain omat tilit</h3>
+<p>Kirjautuminen ja tunnukset pysyvät laitteessa valitsemillesi palveluntarjoajille (Google, Microsoft, S3-avaimet, itseisännöidyt URL-osoitteet ja niin edelleen). Kohteet ovat <strong>käyttäjän täydessä hallinnassa</strong> – Google-tilisi, OneDrive, MinIO-säilö, EtherCalc-isäntä jne. Mitään ei jaeta muiden ajoneuvokulujen käyttäjien kanssa jaetun taustajärjestelmän kautta.</p>
+<h3 id="tuetut-kohteet-tiedot-laskentataulukko-taulukko"><a id="supported-targets--data-spreadsheet--tabular"></a>Tuetut kohteet — tiedot (laskentataulukko / taulukko)</h3>
+<p>Määritetty kohdassa <strong>Valikko → Synkronointi → Taulukkosynkronointi</strong> (pääsee myös asetusten yhteenvedoriveiltä). Ensiluokkaiset poimintavaihtoehdot:</p>
+<table>
+<thead>
+<tr>
+<th>Kohde</th>
+<th>Huomautuksia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Yhteinen oletusarvo; välilehdet ajoneuvoille, kuluille ja ajoneuvokohtaiselle polttoaineelle</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-työkirja Graph / OneDrive-tyylisellä sidontalla</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Itseisännöidyt yhteiskäyttöiset taulukkolaskentahuoneet</td>
+</tr>
+<tr>
+<td><strong>Muut →</strong> toteutetut taustaohjelmat</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Lykätty / ei vielä päättömänä (lueteltu kohdassa Muut, mutta ei täysin toteutettu): OnlyOffice, Collabora. Katso myös <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>CSV <strong>vienti/tuonti</strong> (saman välilehden asettelun ZIP) on saatavana Asetuksista kannettavana varmuuskopiona, riippumatta live-synkronoinnista.</p>
+<h3 id="tuetut-kohteet-valokuvat-kuvan-varmuuskopio"><a id="supported-targets--photos-image-backup"></a>Tuetut kohteet — valokuvat (kuvan varmuuskopio)</h3>
+<p>Konfiguroitu kohdassa <strong>Valikko → Synkronointi → Valokuvien varmuuskopiointi</strong> (myös asetusten yhteenvetoriveiltä):</p>
+<table>
+<thead>
+<tr>
+<th>Kohde</th>
+<th>Huomautuksia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Valitsemasi kansio (selaa tai liitä URL-osoite)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-tili + polun etuliite</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO ja muut S3-yhteensopivat päätepisteet</td>
+</tr>
+<tr>
+<td><strong>Muu</strong></td>
+<td>rclone-tuettu tallennustila (esim. WebDAV, SFTP ja muut kuratoidut kaukosäätimet, jotka ovat saatavilla sovelluksen sisäisessä poimijassa)</td>
+</tr>
+</tbody>
+</table>
+<p>Luo itseisännöidyt valokuva- ja taulukkokohteet: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="usean-laitteen-toiminta-lyhyt"><a id="multi-device-behavior-short"></a>Usean laitteen toiminta (lyhyt)</h3>
+<p>– Rivit yhdistetään <strong>synkronointitunnuksella</strong> <strong>viimeisen kirjoitusvoiton</strong> kanssa <strong>päivitetyissä</strong> aikaleimoissa.<br />
+- Poistot ovat pehmeitä; uudempi muokkaus toisella laitteella voi palauttaa rivin.<br />
+– <strong>sama täyttö kahdesti</strong> kahdella laitteella luo <strong>kaksi riviä</strong> – poista ylimääräinen, kun huomaat.<br />
+– Lisätietoja: <a href="#sync-behavior-notes">Synkronointikäyttäytymisilmoitukset</a> ja <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="esimerkki-lisaa-google-sheets-data"><a id="example-add-google-sheets-data"></a>Esimerkki: lisää Google Sheets (data)</h3>
+<ol>
+<li><strong>Valikko → Synkronointi → Taulukkosynkronointi</strong> (tai Asetukset → Taulukkosynkronointi).</li>
+</ol>
+<p><img alt="Laskentataulukon synkronointiluettelo" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Napauta <strong>Lisää laskentataulukon kohde</strong>.</li>
+</ol>
+<p><img alt="Provider picker" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Valitse <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets -lomake" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Kirjaudu sisään Googlella</strong> kerran – kirjautumisen avulla voit myös selata. Näyttönimi → liitä <strong>taulukon URL-osoite</strong> (edelleen) tai <strong>🔍</strong> selaa. Selaus avautuu kohdassa <strong>Kaikki ja jaetut</strong>, jotta voit valita olemassa olevan laskentataulukon, jonka omistat tai joka on jaettu kanssasi. Sitten ajoita asetukset → ota käyttöön → tallenna.</li>
+<li><strong>Synkronoi nyt</strong> kerran luodaksesi/päivittääksesi välilehtiä: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="esimerkki-lisaa-google-drive-kuvat"><a id="example-add-google-drive-photos"></a>Esimerkki: lisää Google Drive (kuvat)</h3>
+<ol>
+<li><strong>Valikko → Synkronointi → Valokuvan varmuuskopiointi</strong> (tai Asetukset → Valokuvien varmuuskopiointi).</li>
+</ol>
+<p><img alt="Photo backup list" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Napauta <strong>Lisää valokuvakohde</strong>.</li>
+</ol>
+<p><img alt="Photo provider picker" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Valitse <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive -lomake" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Kirjaudu sisään Googlella (Drive)</strong> → valinnainen kansion URL-osoite/selaa → ota käyttöön → tallenna → <strong>Synkronoi nyt</strong>.</li>
+</ol>
+<p>Manuaalinen <strong>Synkronoi nyt</strong> valokuville on täysi passi; taustavarmuuskopiointi käsittelee yleensä <strong>vain odottavat</strong> lataukset aikataulun mukaisesti.</p>
+<h3 id="synkronointikayttaytymista-koskevat-huomautukset"><a id="sync-behavior-notes"></a>Synkronointikäyttäytymistä koskevat huomautukset</h3>
+<ul>
+<li>Sovelluksen päivityksen jälkeen saatat nähdä hetken <strong>"Päivitetään tietokantaa päivityksen jälkeen..."</strong> (paikallinen synkronointitunnuksen jälkitäyttö).<br />
+– Jos synkronointi keskeytyy, seuraava <strong>onnistunut</strong> synkronointi sulautuu uudelleen ja korjaa etävälilehdet.</li>
+<li>Virheet: punainen yhteenveto korttien synkronoinnissa + <strong>!</strong> sovelluspalkissa.</li>
+</ul>
+<hr />
+<h2 id="tayta-polttoaine"><a id="fill-up-fuel"></a>Täytä (polttoaine)</h2>
+<p>Tämä on <strong>aloitusnäyttö</strong>, kun avaat sovelluksen.</p>
+<h3 id="ajoneuvon-valinta-yleensa-automaattinen"><a id="vehicle-selection-usually-automatic"></a>Ajoneuvon valinta (yleensä automaattinen)</h3>
+<p>Sinun <strong>ei</strong> tarvitse valita ajoneuvoa ensin. When vehicles have <strong>landmarks</strong> set up in Manage Vehicles, Fill <strong>auto-detects which vehicle</strong> from the dash image after you capture the odometer. Voit silti avata avattavan <strong>Ajoneuvo</strong>-valikon ohittaaksesi sen tarvittaessa.</p>
+<h3 id="tahtaa-matkamittariin"><a id="aim-at-the-odometer"></a> Tähtää matkamittariin</h3>
+<p>Pysy matkamittaritilassa ja kehystä klusteri. Ohje: * Tähtää matkamittariin. Napauta suljinta ottaaksesi kuvan.*</p>
+<p><img alt="Täytä — reaaliaikainen kamera matkamittarissa (esimerkiksi viivakuva esikatselussa)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="matkamittarin-sulkimen-jalkeen"><a id="after-the-odometer-shutter"></a>matkamittarin sulkimen jälkeen</h3>
+<p>OCR täyttää <strong>Odon</strong> ja yrittää löytää ajoneuvon maamerkeistä (tarkista molemmat tarvittaessa). Pääpainikkeesta tulee <strong>Uudelleenkuvaus</strong>. Ohje tiivistää lukeman.</p>
+<p><img alt="Täyttö — matkamittarin OCR-tulos" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumpputila-hinta-ja-tilavuus"><a id="pump-mode-cost-and-volume"></a>Pumpputila (hinta ja tilavuus)</h3>
+<ol>
+<li>Napauta <strong>↕</strong> vaihtaaksesi pumpputilaan: * Suuntaa pumpun näyttöön (hinta/tilavuus). Napauta suljinta.*</li>
+<li>Tallenna pumpun kokonaissummat. Kustannus- ja volyymikentät täyttyvät; käytä <strong>↔</strong>, jos ne vaihdetaan.</li>
+<li>Napauta tarvittaessa valuutta tai <strong>G/L</strong> ja sitten <strong>Tallenna</strong> (levy). Tyhjät kentät täyttävät <strong>osittaisen täytön</strong> (vielä sallittu).</li>
+</ol>
+<p><img alt="Täytä — pumpun esikatselu / kokonaissummat (esikatselussa esimerkkipumpun kuva)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Pysyt Täytä seuraavaa pysäkkiä varten (kentät tyhjennetään tallennuksen jälkeen). Työskentele täysin <strong>offline-tilassa</strong>; synkronointi suoritetaan myöhemmin taustalla, kun se on määritetty.</p>
+<h3 id="manuaalinen-syotto-ei-kameraa-huono-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuaalinen syöttö (ei kameraa / huono OCR)</h3>
+<ol>
+<li>Napauta <strong>Odo</strong>, <strong>kustannus</strong> tai <strong>tilavuus</strong> ja kirjoita arvot (pysty käyttää järjestelmän näppäimistöä, vaaka käyttää näytön näppäimistöä).</li>
+<li>Valitse tai vahvista <strong>Ajoneuvo</strong>, jos automaattinen tunnistus ei toiminut.</li>
+<li>Tallenna kuten yllä.</li>
+</ol>
+<h3 id="moodit-ja-reunat"><a id="modes-and-borders"></a>Moodit ja reunat</h3>
+<ul>
+<li><strong>Vihreä reunus</strong> ajoneuvon ympärillä+odo → matkamittarin tallentaminen/muokkaus.</li>
+<li><strong>Vihreä reunus</strong> kustannus+tilavuus → pumpputila.</li>
+<li><strong>Tallenna</strong> pysyy poissa käytöstä, kunnes ajoneuvo on valittu ja ainakin yhdellä odo/cost/volume -tilasta on tietoja, eikä OCR ole vielä käynnissä.</li>
+</ul>
+<p>Näytön vinkki (ohjerivin alapuolella): <em>Suljin = kaappaa · Levy = tallenna · ↕ = odo/pumpputila · ↔ = vaihtohinta / tilavuus.</em></p>
+<hr />
+<h2 id="kulut"><a id="expenses"></a>Kulut</h2>
+<h3 id="uusi-kulu"><a id="new-expense"></a>Uusi kulu</h3>
+<p>Menu → <strong>Uusi kulu</strong>.</p>
+<p><img alt="Uusi kululomake ja kameran säätimet (esimerkiksi viivakuva kamerakaistalla, kun se on tyhjä)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Tallenna</strong> (levy), <strong>suljin</strong> (kuittikuva) tai <strong>galleria</strong> (valitse kuva).</li>
+<li>Täytä <strong>Päivämäärä</strong>, <strong>Ajoneuvo</strong>, <strong>Myyjä</strong>, <strong>Kuvaus</strong>, <strong>Summa</strong> (valuuttasymboli napsautettava), <strong>Luokka</strong>, valinnainen <strong>matkamittari</strong>.</li>
+<li>Monisivuiset kuitit: kaappaa lisäsivuja, jos käyttöliittymä tarjoaa sivun (sivu 0 on ensisijainen kuitti).</li>
+<li><strong>Tallenna</strong> tallentaaksesi (paikallinen ensin; valokuvien varmuuskopiointi ja laskentataulukon synkronointi tapahtuvat taustalla, kun se on määritetty).</li>
+</ol>
+<h3 id="kululuettelo"><a id="expense-list"></a>Kululuettelo</h3>
+<p>Valikko → <strong>Raportit</strong> → <strong>Kululuettelo</strong> — selaa aiempia muita kuin polttoainekuluja; avaa muokattava kohde.</p>
+<p><img alt="Kululuettelo" src="../images/05-expense-list.jpg" /></p>
+<h3 id="muokkaa-kuluja"><a id="edit-expense"></a>Muokkaa kuluja</h3>
+<p>Avaa rivi luettelosta. Oikea myyjä, määrä, luokka, ajoneuvo ja kuvaus. Jos kuitti on vain valokuvan varmuuskopiossa (ei luettavissa olevaa paikallista tiedostoa), käytä <strong>Hae kuva arkistosta</strong>, kun se näkyy (toimii kaikissa määritetyissä valokuvakohteissa).</p>
+<p><img alt="Muokkaa kuluja" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="aloita-matka"><a id="start-trip"></a> Aloita matka</h2>
+<p>Valikko → <strong>Aloita matka</strong> (Täytä laatikko -kohdan jälkeen). Tallenna tai syötä matkamittari, valitse matkatyyppi, tallenna <strong>levy</strong>-kuvakkeella. <strong>Stop</strong> on pikakuvake henkilökohtaiseen nyt pidetyssä GPS-sijainnissa. Käytä <strong>ⓘ</strong> ohjausmuistutuksiin.</p>
+<p><img alt="Aloita matka" src="../images/start-trip.jpg" /></p>
+<p>Matkan aloitukset tallennetaan polttoaineriveinä, joissa on <strong>Trip Type</strong> (ei normaalit täytöt). Ne näkyvät kohdassa <strong>Raportit → Matkamailit</strong>, eivät Polttoainehistoria-kohdassa.</p>
+<hr />
+<h2 id="raportit"><a id="reports"></a>Raportit</h2>
+<p>Valikko → <strong>Raportit</strong> avaa tuotekeskuksen (kaikkien aikojen yhteenveto + luettelokortit). Tämä on ainoa tuoteraporttien pinta - ei ole erillistä "Raportit ja kaaviot" -laatikkoa.</p>
+<p><img alt="Raporttikeskus" src="../images/06-reports.jpg" /></p>
+<p>Avaa kortti ajoneuvotilaa varten (<strong>Kaikki / Jokainen / Yksi</strong>), jaksosuodattimet, kaaviot ja jakaminen (<strong>TEKSTI / CSV / PDF</strong>). Ilmoituslapsien yläpalkki: <strong>☰ + ←</strong> (ja <strong>ⓘ</strong> rekisteröityessä).</p>
+<h3 id="aikaperusteiset-raportit"><a id="time-based-reports"></a>Aikaperusteiset raportit</h3>
+<p>Pääkarttakortti. Valinnaiset mittarit (mpg, tilavuus/etäisyys, kuten G/mi, yksikköhinta, kuten $/G, hinta/etäisyys, kuukausittaiset $, matkamailit, matka-% tyypin mukaan) <strong>Smooth</strong>-astioilla ja <strong>riippumattomilla Y-asteikoilla</strong> (säästö vasen; raha- ja matkaperheet oikealla).</p>
+<p><img alt="Aikaperusteiset raportit" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Aikaperusteiset raportit – vierityt tiedot" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Talousmatematiikan tiedot: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="tayttohistoria-vs-polttoainehistoria"><a id="fill-history-vs-fuel-history"></a>Täyttöhistoria vs. polttoainehistoria</h3>
+<ul>
+<li><strong>Raportit → Täyttöhistoria</strong> — raporttisuodattimien kronologiset täytöt (<strong>vain täytteet</strong>; matkaa ei aloiteta).</li>
+</ul>
+<p><img alt="Täytä historiaraportti" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Fuel History</strong> (jos se on rakennuksesi navigaatiossa) – ajoneuvokohtainen täyttövarasto, myös vain täyttää; napauta riviä muokataksesi.</li>
+</ul>
+<h3 id="matka-mailia"><a id="trip-miles"></a>Matka mailia</h3>
+<p><strong>Raportit → Matkamailit</strong> — mailit tyypin mukaan, kaaviot ja kronologinen <strong>matkan aloitus-/segmenttiluettelo</strong>. Napauta oikeaa alkua avataksesi kyseisen rivin <strong>Muokkaa täyttöä</strong>.</p>
+<p><img alt="Matkamailia" src="../images/trip-miles.jpg" /></p>
+<h3 id="muokkaa-tayttoa"><a id="edit-fill"></a>Muokkaa täyttöä</h3>
+<p>Avaa täyttö kohdassa Täyttöhistoria, Polttoainehistoria tai Matkamailit. Asettelu: ajoneuvo ja matkamittari, <strong>valuutta ennen kustannuksia</strong>, tilavuus, huomautukset. Matkatyyppi näkyy vain, kun rivi on matkan aloitus. Sijainnissa on yhteenveto sekä <strong>Sijaintitiedot</strong>. Puuttuu paikallinen kuva pilvi-identiteetillä: <strong>Hae kuva arkistosta</strong>.</p>
+<p><img alt="Muokkaa täyttöä — Hae arkistosta, kun paikallinen kuva puuttuu" src="../images/fuel-edit.jpg" /></p>
+<p>Muut kuvastokortit sisältävät kulut luokittain, ajoneuvoyhteenvedon ja kululuettelon.</p>
+<p>Money käyttää kunkin rivin valuuttaa, kun se on asetettu. Sekavaluuttasummat näyttävät <strong>valuuttakohtaiset välisummat</strong> (ei hiljaista valuuttamuunnosa).</p>
+<hr />
+<h2 id="synkronoidaan"><a id="syncing"></a> Synkronoidaan</h2>
+<p>-valikko → <strong>Synkronointi</strong> on laskentataulukko- ja valokuvakohteiden keskus (ei vain haudattu asetuksiin).</p>
+<p><img alt="Synkronointikeskus" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kortit <strong>laskentataulukon synkronointiin</strong> ja <strong>valokuvien varmuuskopiointiin</strong>, joissa on lyhyt tila, <strong>synkronointi</strong> tällaisille tyypeille ja <strong>›</strong> kohdeluetteloon.</li>
+<li>Avaa kohde <strong>Testaa yhteys</strong> ja <strong>Synkronoi nyt (tämä kohde)</strong> / kaikki määritetty.</li>
+<li>Virhe <strong>Tiedot</strong> ja punainen <strong>!</strong> otsikkorivillä laskeutuvat tänne.<br />
+– Google Sheetsin ja Driven vaiheittaiset asetukset: <a href="#backups-and-multi-device-sync">Varmuuskopiot ja usean laitteen synkronointi</a>.</li>
+</ul>
+<hr />
+<h2 id="asetukset-paikalliset-asetukset"><a id="settings-local-preferences"></a>Asetukset (paikalliset asetukset)</h2>
+<p>Valikko → <strong>Asetukset</strong>.</p>
+<p><img alt="Asetukset" src="../images/07-settings.jpg" /></p>
+<p><img alt="Lisää asetuksia (vieritetty)" src="../images/07b-settings-more.jpg" /></p>
+<p>Valitse määränpäille <strong>Valikko → Synkronointi</strong>. Asetuksissa voi silti näkyä yhteenvetorivejä, jotka avaavat samat luettelot.</p>
+<h3 id="paikalliset-asetukset-yleinen"><a id="local-preferences-common"></a>Paikalliset asetukset (yleinen)</h3>
+<ul>
+<li><strong>Tallenna polttoainekuittivalokuvat</strong> / <strong>Tallenna kulukuvia paikallisesti</strong> — säilytä kuvat laitteella (voi pyytää valokuvien lupaa).</li>
+<li><strong>Toista suljinääni</strong></li>
+<li><strong>Valuutta</strong> / <strong>Välimäärä</strong> – sovelluksen oletusasetukset (järjestelmä tai eksplisiittiset). Tilavuusyksikön vaihtaminen olemassa olevilla polttoainetiedoilla voi tarjota muunnosikkunan.</li>
+<li><strong>Tumma tila</strong><br />
+– <strong>Asennusvinkkejä</strong> – avaa ajoneuvon ensiajo-/synkronointiohjeet uudelleen.</li>
+<li><strong>Virheenkorjauksen täyttö</strong> / <strong>Näytä kokeilunäytöt (kehittäjä)</strong> – edistynyt; jättää päivittäiseen käyttöön. Kokeilunäytöksiä ei ole dokumentoitu tässä.</li>
+</ul>
+<p>CSV <strong>vienti/tuonti</strong> (ajoneuvojen / kulujen / polttoaineen postinumero) on käytettävissä asetuksista, kun nykyinen kokoonpano tarjoaa sen.</p>
+<hr />
+<h2 id="ohje-ja-tietoja"><a id="help--about"></a>Ohje ja Tietoja</h2>
+<p><img alt="Ohje" src="../images/14-help.jpg" /></p>
+<p><img alt="Tietoja" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Ohje</strong> — laitteen pika-aloitus, asennusohjeet, linkki tähän oppaaseen, itseisännän asennushakemisto.</li>
+<li><strong>Tietoja</strong> — versio, lisenssit, GitHub, tämä käsikirja (mukana offline + online-HTML, kun se julkaistaan).</li>
+</ul>
+<hr />
+<h2 id="aiheeseen-liittyvat-asiakirjat"><a id="related-docs"></a>Aiheeseen liittyvät asiakirjat</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> - lyhyt jokapäiväinen opas</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> – itseisännöity valokuva-/taulukkoasetus</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> - yhdistäminen, palautus, kaksoiskappaleet<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> – taloudellisten mittareiden tiedot</li>
+</ul>
+</body>
+</html>

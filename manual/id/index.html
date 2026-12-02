@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Beban Kendaraan Otomatis — Panduan Pengguna</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="beban-kendaraan-otomatis-panduan-pengguna"><a id="vehicle-expenses-automated--user-manual"></a>Beban Kendaraan Otomatis — Panduan Pengguna</h1>
+<blockquote>
+<p><strong>Edit sumber (Penurunan harga).</strong> Browser dan pembaca dalam aplikasi membuka <strong>HTML yang dirender</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (dibuat ulang dengan <code>./scripts/render-user-manual.sh</code>)<br />
+- Aplikasi: Bantuan / Tentang → manual lengkap (paket tangkapan layar HTML +)</p>
+<p>Jangan arahkan pengguna akhir ke URL mentah <code>.md</code> — browser hanya menampilkan teks biasa.</p>
+</blockquote>
+<p>Pelacakan yang mengutamakan kamera untuk pengisian bahan bakar dan pengeluaran kendaraan, dengan sinkronisasi multi-perangkat opsional dan pencadangan di akun cloud <strong>Anda</strong>.</p>
+<p>Ini adalah <strong>panduan lengkap</strong> (tangkapan layar + setiap langkah). Di telepon, <strong>Menu → Bantuan</strong> adalah panduan singkat untuk memulai.</p>
+<p><strong>Tidak dibahas di sini:</strong> Impor Gambar Lama, Eksperimen Penyelarasan, dan Eksperimen Pompa (pengembang / alat lanjutan).</p>
+<hr />
+<h2 id="daftar-isi"><a id="table-of-contents"></a>Daftar isi</h2>
+<ol>
+<li><a href="#what-you-need">Apa yang Anda butuhkan</a></li>
+<li><a href="#icons-at-a-glance">Sekilas tentang ikon</a></li>
+<li><a href="#open-the-menu">Buka menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Pengaturan pertama kali: Kelola Kendaraan</a></li>
+<li><a href="#backups-and-multi-device-sync">Pencadangan dan sinkronisasi multi-perangkat</a></li>
+<li><a href="#fill-up-fuel">Isi (bahan bakar)</a></li>
+<li><a href="#start-trip">Mulai perjalanan</a></li>
+<li><a href="#expenses">Beban</a></li>
+<li><a href="#reports">Laporan</a></li>
+<li><a href="#settings-local-preferences">Pengaturan (preferensi lokal)</a></li>
+<li><a href="#syncing">Sinkronisasi</a></li>
+<li><a href="#help--about">Bantuan &amp; Tentang</a></li>
+<li><a href="#related-docs">Dokumen terkait</a></li>
+</ol>
+<hr />
+<h2 id="apa-yang-anda-butuhkan"><a id="what-you-need"></a>Apa yang Anda butuhkan</h2>
+<ul>
+<li>Ponsel atau tablet Android.</li>
+<li>Untuk OCR terbaik: tampilan jelas <strong>odometer dasbor</strong> dan <strong>total pompa</strong> Anda (atau ketik angkanya dengan tangan).</li>
+<li>Opsional: akun <strong>yang Anda kendalikan</strong> untuk data spreadsheet dan/atau cadangan foto (lihat <a href="#backups-and-multi-device-sync">Pencadangan dan sinkronisasi multi-perangkat</a>).</li>
+</ul>
+<hr />
+<h2 id="ikon-sekilas"><a id="icons-at-a-glance"></a>Ikon sekilas</h2>
+<p>Ini muncul di layar utama. Mengetahui mereka menghemat banyak perburuan.</p>
+<table>
+<thead>
+<tr>
+<th>Dimana</th>
+<th>Ikon / kontrol</th>
+<th>Apa fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bilah atas</td>
+<td><strong>☰ Menu</strong> (hamburger)</td>
+<td>Membuka panel samping navigasi</td>
+</tr>
+<tr>
+<td>Bilah atas</td>
+<td><strong>ⓘ</strong> (bantuan halaman)</td>
+<td>Bantuan singkat untuk halaman <strong>saat ini</strong> (di sebelah menu bila tersedia)</td>
+</tr>
+<tr>
+<td>Bilah atas</td>
+<td><strong><code>?N</code></strong> (kuning)</td>
+<td>Pertanyaan tinjauan impor yang tertunda — membuka Tinjauan impor</td>
+</tr>
+<tr>
+<td>Bilah atas</td>
+<td><strong>!</strong> (merah)</td>
+<td>Tujuan spreadsheet atau foto baru-baru ini gagal — buka <strong>Sinkronisasi</strong> untuk memperbaiki</td>
+</tr>
+<tr>
+<td>Bilah atas</td>
+<td><strong>☰ + ←</strong></td>
+<td>Laporkan anak-anak dan daftar Pengeluaran menunjukkan <strong>menu dan kembali</strong> secara bersamaan; Hub laporan hanya ada di menu</td>
+</tr>
+<tr>
+<td>Setting / edit bahan bakar</td>
+<td><strong>←</strong></td>
+<td>Kembali (pengaturan spreadsheet/foto dan edit bahan bakar tetap fokus ke belakang)</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Lingkaran putih</strong> (rana)</td>
+<td>Tangkap odometer atau tampilan pompa untuk OCR</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Disk / Simpan</strong></td>
+<td>Hemat pengisian (membutuhkan kendaraan dan minimal satu odo/volume/biaya)</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>↕ panah</strong> (pengalih mode)</td>
+<td>Alihkan <strong>mode odometer</strong> vs <strong>mode pompa (biaya/volume)</strong>. Batas hijau menyorot grup bidang aktif</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>↔ panah</strong> (antara biaya &amp; volume)</td>
+<td>Tukar biaya dan volume jika OCR memasukkannya ke kolom yang salah</td>
+</tr>
+<tr>
+<td>Isi</td>
+<td><strong>Perbesar 1x / …</strong></td>
+<td>Rasio zoom kamera bila lensa mendukungnya</td>
+</tr>
+<tr>
+<td>Isi (setelah pengambilan)</td>
+<td><strong>Segarkan</strong> pada tombol utama</td>
+<td>Buang pratinjau dan kembali ke kamera langsung</td>
+</tr>
+<tr>
+<td>Isi (saat memproses)</td>
+<td><strong>X</strong> pada tombol utama</td>
+<td>Batalkan pengambilan yang sedang berlangsung/OCR</td>
+</tr>
+<tr>
+<td>Biaya</td>
+<td><strong>Simpan</strong></td>
+<td>Hemat biaya</td>
+</tr>
+<tr>
+<td>Biaya</td>
+<td><strong>Lingkaran rana</strong></td>
+<td>Ambil foto tanda terima</td>
+</tr>
+<tr>
+<td>Biaya</td>
+<td><strong>Galeri</strong></td>
+<td>Pilih gambar tanda terima dari perpustakaan</td>
+</tr>
+<tr>
+<td>Biaya</td>
+<td><strong>Mengambil kembali</strong></td>
+<td>Hapus foto tanda terima saat ini dan potret lagi</td>
+</tr>
+<tr>
+<td>Pengeluaran / Kelola Kendaraan</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Perbesar pratinjau foto</td>
+</tr>
+<tr>
+<td>Dialog landmark</td>
+<td><strong>Edit OCR</strong> ​​</td>
+<td>Perbaiki atau tambahkan teks landmark yang terlewatkan oleh mesin</td>
+</tr>
+<tr>
+<td>Formulir Spreadsheet / Foto</td>
+<td><strong>🔍 Telusuri</strong></td>
+<td>Jelajahi Google Drive untuk mencari sheet atau folder (setelah masuk)</td>
+</tr>
+</tbody>
+</table>
+<p>Simbol mata uang pada kolom biaya dan <strong>G/L</strong> pada kolom volume dapat diketuk: buka menu kecil untuk mengubah mata uang atau galon vs liter untuk entri tersebut.</p>
+<hr />
+<h2 id="buka-menunya"><a id="open-the-menu"></a>Buka menunya</h2>
+<ol>
+<li>Ketuk <strong>☰</strong> di kiri atas.</li>
+<li>Pilih halaman.</li>
+</ol>
+<p><img alt="Laci navigasi" src="../images/01-drawer.jpg" /></p>
+<p><strong>Laci utama:</strong> Isi · Mulai perjalanan · Kelola Kendaraan · Pengeluaran baru · <strong>Laporan</strong> · Pengaturan · Sinkronisasi · Bantuan · Tentang.</p>
+<p><strong>Laci eksperimen</strong> (Pengaturan → Tampilkan layar eksperimen): Eksperimen Penyelarasan · Eksperimen Pompa · <strong>Impor Gambar Lama</strong>.</p>
+<p><strong>Melalui hub Laporan (bukan laci utama):</strong> Daftar pengeluaran · Isi riwayat.</p>
+<hr />
+<h2 id="pengaturan-pertama-kali-kelola-kendaraan"><a id="first-time-setup-manage-vehicles"></a>Pengaturan pertama kali: Kelola Kendaraan</h2>
+<p>OCR dan <strong>pencocokan kendaraan otomatis</strong> berfungsi paling baik setelah Anda mendaftarkan setiap kendaraan dengan <strong>foto referensi dasbor</strong>, menjalankan <strong>Discovery</strong>, menyetel potongan odometer dari benih dayung, dan menyimpan landmark untuk dasbor tersebut.</p>
+<h3 id="buka-kelola-kendaraan"><a id="open-manage-vehicles"></a>Buka Kelola Kendaraan</h3>
+<p>Menu → <strong>Kelola Kendaraan</strong>. Pilih kendaraan (atau <strong>Tambahkan Kendaraan Baru</strong>).</p>
+<p><img alt="Kelola Kendaraan dengan dasbor referensi, tanaman, dan penemuan" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="tambahkan-atau-edit-kendaraan"><a id="add-or-edit-a-vehicle"></a>Tambahkan atau edit kendaraan</h3>
+<ol>
+<li>Buka dropdown <strong>Kendaraan</strong> → pilih kendaraan atau <strong>Tambahkan Kendaraan Baru</strong>.</li>
+<li>Ambil atau pilih <strong>foto dasbor referensi</strong> yang jelas (kluster instrumen lengkap, penerangan cukup, ponsel dalam posisi persegi). Gunakan <strong>Ambil Foto</strong> atau <strong>Galeri</strong>.</li>
+<li>Ketuk <strong>Jalankan Penemuan</strong> — deteksi dayung menempatkan <strong>biji</strong> berwarna kuning pada foto (tengara menggunakan <code>"ML Kit"</code> JSON yang sama seperti sebelumnya).</li>
+<li>Ketuk <strong>Pilih Odo</strong>, ketuk benih pada angka, sesuaikan pegangannya, lalu <strong>Simpan</strong>.</li>
+<li><strong>Edit Odo</strong> menyesuaikan kotak yang sudah ada. <strong>Clear Odo</strong> menghapusnya, dan tombol kemudian bertuliskan <strong>Select Odo</strong>.</li>
+<li>Tinjau dengan <strong>Tampilkan Tengara</strong>. Gunakan <strong>Edit OCR</strong> ​​untuk memperbaiki kesalahan membaca atau <strong>menambahkan</strong> teks yang terlewat.</li>
+<li>Isi <strong>Nama Kendaraan</strong> (wajib diisi), ditambah merek/model/tahun/pelat sesuai keinginan.</li>
+<li>Ketuk <strong>Buat Kendaraan</strong> atau <strong>Simpan Perubahan</strong> (membutuhkan nama + foto referensi untuk kendaraan baru).</li>
+</ol>
+<p><img alt="Tambahkan kolom formulir kendaraan baru" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="tanda-perbaiki-apa-yang-terlewatkan-oleh-discovery"><a id="landmarks-fix-what-discovery-missed"></a>Tanda: perbaiki apa yang terlewatkan oleh Discovery</h3>
+<p>Setelah <strong>Tampilkan Tengara</strong>, gulir daftar dan perbaiki nilainya. Mesin terkadang melewatkan angka kecil (misalnya jam <strong>60</strong> di kanan bawah cluster). Gunakan <strong>Edit OCR</strong> ​​untuk menambah atau memperbaikinya sehingga identitas kendaraan tetap dapat diandalkan.</p>
+<p><img alt="Dialog landmark — meninjau dan mengedit OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="mengetik-tanpa-foto-yang-sempurna"><a id="typing-without-a-perfect-photo"></a>Mengetik tanpa foto yang sempurna</h3>
+<p>Anda masih dapat menggunakan aplikasi dengan memilih kendaraan dan <strong>mengetik</strong> odometer, volume, dan biaya pada Isi — OCR bersifat opsional untuk setiap bidang. Impor galeri berfungsi untuk foto dasbor referensi saat Anda memilih untuk tidak memotret dalam aplikasi.</p>
+<p><strong>Kiat:</strong> Setelah sinkronisasi spreadsheet, definisi kendaraan (tanaman, landmark) ada di database lokal — Anda tidak perlu membuka kembali Kelola Kendaraan untuk Diisi untuk menggunakannya.</p>
+<hr />
+<h2 id="cadangan-dan-sinkronisasi-multi-perangkat"><a id="backups-and-multi-device-sync"></a>Cadangan dan sinkronisasi multi-perangkat</h2>
+<p>Aplikasi ini dibuat agar <strong>beberapa ponsel atau tablet dapat berbagi data armada yang sama</strong>, sehingga Anda dapat menyimpan <strong>salinan data dan foto Anda di luar perangkat</strong>. Hal ini dilakukan dengan tujuan yang <strong>Anda</strong> konfigurasikan di bawah akun <strong>Anda</strong> atau server <strong>Anda</strong> yang dihosting sendiri — bukan “cloud Pengeluaran Kendaraan” yang dikelola perusahaan yang dapat dilihat orang lain.</p>
+<h3 id="apa-yang-berjalan-di-mana"><a id="what-runs-where"></a>Apa yang berjalan di mana</h3>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Apa yang disimpannya</th>
+<th>Penggunaan khas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sinkronisasi spreadsheet/tabel</strong></td>
+<td>Kendaraan, pengisian bahan bakar, pengeluaran (baris dan tab)</td>
+<td>Penggabungan multi-perangkat + pencadangan terstruktur</td>
+</tr>
+<tr>
+<td><strong>Cadangan foto</strong></td>
+<td>Gambar biner (dasbor/pompa/kwitansi/foto referensi)</td>
+<td>Cadangan foto + pulihkan file yang hilang</td>
+</tr>
+</tbody>
+</table>
+<p>Anda dapat mengonfigurasi <strong>beberapa tujuan</strong> dari setiap jenis (soft cap per jenis). Pekerja manual <strong>Sinkronkan sekarang</strong> dan <strong>latar belakang</strong> menjalankan pekerja yang diaktifkan.</p>
+<h3 id="offline-dulu"><a id="offline-first"></a>Offline dulu</h3>
+<ul>
+<li><strong>Tidak diperlukan jaringan</strong> untuk menambahkan pengisian, pengeluaran, atau tanda terima. Semuanya disimpan <strong>secara lokal terlebih dahulu</strong>.</li>
+<li>Saat jaringan tersedia, sinkronisasi dan pencadangan foto dijalankan sebagai <strong>tugas latar belakang</strong> (sesuai jadwal yang Anda atur, dan saat Anda mengetuk <strong>Sinkronkan sekarang</strong>). Kegagalan ditampilkan sebagai teks merah di bawah baris Pengaturan dan <strong>!</strong> di bilah judul aplikasi.</li>
+</ul>
+<h3 id="akun-anda-saja"><a id="your-accounts-only"></a>Akun Anda saja</h3>
+<p>Proses masuk dan token tetap ada di perangkat untuk penyedia yang Anda pilih (Google, Microsoft, kunci S3, URL yang dihosting sendiri, dan sebagainya). Tujuan berada di bawah <strong>kontrol penuh pengguna</strong> — akun Google Anda, OneDrive Anda, bucket MinIO Anda, host EtherCalc Anda, dll. Tidak ada yang dibagikan dengan pengguna Pengeluaran Kendaraan lainnya melalui backend bersama.</p>
+<h3 id="target-yang-didukung-data-spreadsheet-tabel"><a id="supported-targets--data-spreadsheet--tabular"></a>Target yang didukung — data (spreadsheet / tabel)</h3>
+<p>Dikonfigurasi dalam <strong>Menu → Sinkronisasi → Sinkronisasi spreadsheet</strong> (juga dapat dijangkau dari baris ringkasan Pengaturan). Opsi pemilih kelas satu:</p>
+<table>
+<thead>
+<tr>
+<th>Sasaran</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Spreadsheet</strong></td>
+<td>Standar umum; tab untuk Kendaraan, Pengeluaran, dan bahan bakar per kendaraan</td>
+</tr>
+<tr>
+<td><strong>Unggul</strong></td>
+<td>Buku kerja Microsoft melalui pengikatan gaya Grafik / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Ruang spreadsheet kolaboratif yang dihosting sendiri</td>
+</tr>
+<tr>
+<td><strong>Lainnya →</strong> mengimplementasikan backend</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ditangguhkan / belum tanpa kepala (tercantum di bawah Lainnya tetapi belum diterapkan sepenuhnya): OnlyOffice, Collabora. Lihat juga <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks host mandiri</a>.</p>
+<p>CSV <strong>ekspor/impor</strong> (ZIP dengan tata letak tab yang sama) tersedia dari Pengaturan sebagai cadangan portabel, tidak bergantung pada sinkronisasi langsung.</p>
+<h3 id="target-yang-didukung-foto-cadangan-gambar"><a id="supported-targets--photos-image-backup"></a>Target yang didukung — foto (cadangan gambar)</h3>
+<p>Dikonfigurasi pada <strong>Menu → Sinkronisasi → Pencadangan foto</strong> (juga dari baris ringkasan Pengaturan):</p>
+<table>
+<thead>
+<tr>
+<th>Sasaran</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Folder yang Anda pilih (jelajahi atau tempel URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Akun Microsoft + awalan jalur</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, dan titik akhir lain yang kompatibel dengan S3</td>
+</tr>
+<tr>
+<td><strong>Lainnya</strong></td>
+<td>penyimpanan yang didukung rclone (misalnya WebDAV, SFTP, dan remote pilihan lainnya yang tersedia di pemilih dalam aplikasi)</td>
+</tr>
+</tbody>
+</table>
+<p>Siapkan lembar contekan untuk foto yang dihosting sendiri dan target tabel: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">indeks host mandiri</a>.</p>
+<h3 id="perilaku-multi-perangkat-pendek"><a id="multi-device-behavior-short"></a>Perilaku multi-perangkat (pendek)</h3>
+<ul>
+<li>Baris digabungkan berdasarkan <strong>Sync ID</strong> dengan <strong>last-write-wins</strong> pada stempel waktu <strong>Diperbarui</strong>.</li>
+<li>Penghapusannya lembut; pengeditan yang lebih baru di perangkat lain dapat memulihkan baris.</li>
+<li>Memasukkan <strong>isian yang sama dua kali</strong> pada dua perangkat akan menghasilkan <strong>dua baris</strong> — hapus baris tambahan saat Anda menyadarinya.</li>
+<li>Lebih detail: <a href="#sync-behavior-notes">Sinkronkan catatan perilaku</a> dan <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="contoh-tambahkan-google-spreadsheet-data"><a id="example-add-google-sheets-data"></a>Contoh: tambahkan Google Spreadsheet (data)</h3>
+<ol>
+<li><strong>Menu → Sinkronisasi → Sinkronisasi spreadsheet</strong> (atau Pengaturan → Sinkronisasi spreadsheet).</li>
+</ol>
+<p><img alt="Daftar sinkronisasi spreadsheet" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Ketuk <strong>Tambahkan tujuan spreadsheet</strong>.</li>
+</ol>
+<p><img alt="Pemilih penyedia" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pilih <strong>Google Spreadsheet</strong>.</li>
+</ol>
+<p><img alt="Formulir Google Spreadsheet" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Masuk dengan Google</strong> sekali — dengan masuk itu juga Anda dapat menjelajah. Nama tampilan → tempel <strong>URL Sheet</strong> (masih valid) atau <strong>🔍</strong> jelajahi. Telusuri terbuka di <strong>Semua &amp; dibagikan</strong> sehingga Anda dapat memilih spreadsheet yang Anda miliki atau yang dibagikan dengan Anda. Kemudian jadwalkan opsi → aktifkan → simpan.</li>
+<li><strong>Sinkronkan sekarang</strong> sekali untuk membuat/memperbarui tab: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="contoh-tambahkan-google-drive-foto"><a id="example-add-google-drive-photos"></a>Contoh: tambahkan Google Drive (foto)</h3>
+<ol>
+<li><strong>Menu → Sinkronisasi → Pencadangan foto</strong> (atau Pengaturan → Pencadangan foto).</li>
+</ol>
+<p><img alt="Daftar cadangan foto" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Ketuk <strong>Tambahkan tujuan foto</strong>.</li>
+</ol>
+<p><img alt="Pemilih penyedia foto" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Pilih <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Formulir Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Masuk dengan Google (Drive)</strong> → URL/jelajah folder opsional → aktifkan → simpan → <strong>Sinkronkan sekarang</strong>.</li>
+</ol>
+<p>Manual <strong>Sinkronisasi sekarang</strong> untuk foto sudah bisa dilakukan; pencadangan latar belakang biasanya memproses unggahan <strong>hanya tertunda</strong> sesuai jadwal.</p>
+<h3 id="sinkronkan-catatan-perilaku"><a id="sync-behavior-notes"></a>Sinkronkan catatan perilaku</h3>
+<ul>
+<li>Setelah pemutakhiran aplikasi, Anda mungkin melihat sekilas <strong>“Memperbarui basis data setelah pemutakhiran…”</strong> (pengisian ulang id sinkronisasi lokal).</li>
+<li>Jika sinkronisasi terganggu, sinkronisasi <strong>berhasil</strong> berikutnya akan digabungkan kembali dan memperbaiki tab jarak jauh.</li>
+<li>Kegagalan: ringkasan merah pada kartu Sinkronisasi + <strong>!</strong> di bilah aplikasi.</li>
+</ul>
+<hr />
+<h2 id="isi-bahan-bakar"><a id="fill-up-fuel"></a>Isi (bahan bakar)</h2>
+<p>Ini adalah <strong>layar utama</strong> saat Anda membuka aplikasi.</p>
+<h3 id="pemilihan-kendaraan-biasanya-otomatis"><a id="vehicle-selection-usually-automatic"></a>Pemilihan kendaraan (biasanya otomatis)</h3>
+<p>Anda <strong>tidak</strong> perlu memilih kendaraan terlebih dahulu. Saat kendaraan telah menyiapkan <strong>tengara</strong> di Kelola Kendaraan, Isi <strong>deteksi otomatis kendaraan mana</strong> dari gambar dasbor setelah Anda mengambil odometer. Anda masih dapat membuka dropdown <strong>Kendaraan</strong> untuk menggantinya jika diperlukan.</p>
+<h3 id="arahkan-ke-odometer"><a id="aim-at-the-odometer"></a>Arahkan ke odometer</h3>
+<p>Tetap dalam mode odometer dan bingkai cluster. Petunjuk: <em>Arahkan ke odometer. Ketuk rana untuk mengambil gambar.</em></p>
+<p><img alt="Isi — kamera langsung di odometer (contoh gambar dasbor di pratinjau)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="setelah-penutup-odometer"><a id="after-the-odometer-shutter"></a>Setelah penutup odometer</h3>
+<p>OCR mengisi <strong>Odo</strong> dan mencoba mencocokkan kendaraan dari landmark (tinjau keduanya jika diperlukan). Tombol utama menjadi <strong>Coba lagi</strong> untuk memotret ulang. Instruksi merangkum bacaan.</p>
+<p><img alt="Isi — hasil OCR odometer" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="mode-pompa-biaya-dan-volume"><a id="pump-mode-cost-and-volume"></a>Mode pompa (biaya dan volume)</h3>
+<ol>
+<li>Ketuk <strong>↕</strong> untuk beralih ke mode pompa: <em>Arahkan ke tampilan pompa (biaya/volume). Ketuk rana.</em></li>
+<li>Tangkap total pompa. Isi kolom biaya dan volume; gunakan <strong>↔</strong> jika ditukar.</li>
+<li>Ketuk mata uang atau <strong>G/L</strong> jika diperlukan, lalu <strong>Simpan</strong> (disk). Bidang yang kosong akan diisi <strong>sebagian</strong> (masih diperbolehkan).</li>
+</ol>
+<p><img alt="Isi — pratinjau pompa / total (contoh gambar pompa dalam pratinjau)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Anda tetap mengisi untuk perhentian berikutnya (bidang kosong setelah disimpan). Bekerja sepenuhnya <strong>offline</strong>; sinkronisasi berjalan nanti di latar belakang saat dikonfigurasi.</p>
+<h3 id="entri-manual-tidak-ada-kamera-ocr-buruk"><a id="manual-entry-no-camera--bad-ocr"></a>Entri manual (tidak ada kamera / OCR buruk)</h3>
+<ol>
+<li>Ketuk <strong>Odo</strong>, <strong>cost</strong>, atau <strong>volume</strong> dan ketik nilainya (potret menggunakan keyboard sistem; lanskap menggunakan keypad di layar).</li>
+<li>Pilih atau konfirmasi <strong>Kendaraan</strong> jika deteksi otomatis tidak berjalan.</li>
+<li>Simpan seperti di atas.</li>
+</ol>
+<h3 id="mode-dan-batas"><a id="modes-and-borders"></a>Mode dan batas</h3>
+<ul>
+<li><strong>Perbatasan hijau</strong> di sekitar kendaraan+odo → menangkap/mengedit odometer.</li>
+<li><strong>Batas hijau</strong> di sekitar biaya+volume → mode pompa.</li>
+<li><strong>Simpan</strong> tetap dinonaktifkan hingga kendaraan dipilih dan setidaknya salah satu odo/biaya/volume memiliki data, dan OCR tidak lagi berjalan.</li>
+</ul>
+<p>Tip di layar (di bawah baris instruksi): <em>Shutter = capture · Disk = save · ↕ = mode odo/pompa · ↔ = biaya/volume swap.</em></p>
+<hr />
+<h2 id="beban"><a id="expenses"></a>Beban</h2>
+<h3 id="pengeluaran-baru"><a id="new-expense"></a>Pengeluaran baru</h3>
+<p>Menu → <strong>Pengeluaran baru</strong>.</p>
+<p><img alt="Formulir pengeluaran baru dan kontrol kamera (contoh gambar dasbor di pita kamera saat kosong)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Simpan</strong> (disk), <strong>rana</strong> (foto tanda terima), atau <strong>galeri</strong> (pilih gambar).</li>
+<li>Isi <strong>Tanggal</strong>, <strong>Kendaraan</strong>, <strong>Vendor</strong>, <strong>Deskripsi</strong>, <strong>Jumlah</strong> (simbol mata uang dapat diketuk), <strong>Kategori</strong>, opsional <strong>Odometer</strong>.</li>
+<li>Tanda terima multi-halaman: ambil halaman tambahan jika UI menawarkan paging (halaman 0 adalah tanda terima utama).</li>
+<li><strong>Simpan</strong> untuk disimpan (lokal terlebih dahulu; pencadangan foto dan sinkronisasi spreadsheet terjadi di latar belakang saat dikonfigurasi).</li>
+</ol>
+<h3 id="daftar-biaya"><a id="expense-list"></a>Daftar biaya</h3>
+<p>Menu → <strong>Laporan</strong> → <strong>Daftar pengeluaran</strong> — menelusuri pengeluaran non-bahan bakar sebelumnya; membuka item untuk diedit.</p>
+<p><img alt="Daftar biaya" src="../images/05-expense-list.jpg" /></p>
+<h3 id="edit-pengeluaran"><a id="edit-expense"></a>Edit pengeluaran</h3>
+<p>Buka baris dari daftar. Vendor, jumlah, kategori, kendaraan, dan deskripsi yang benar. Jika tanda terima hanya ada dalam cadangan foto (tidak ada file lokal yang dapat dibaca), gunakan <strong>Ambil gambar dari arsip</strong> saat ditampilkan (berfungsi di seluruh tujuan foto yang dikonfigurasi).</p>
+<p><img alt="Edit biaya" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="mulai-perjalanan"><a id="start-trip"></a>Mulai perjalanan</h2>
+<p>Menu → <strong>Mulai perjalanan</strong> (setelah Isi laci). Ambil atau masukkan odometer, pilih jenis perjalanan, simpan dengan ikon <strong>disk</strong>. <strong>Berhenti</strong> adalah pintasan untuk Pribadi yang sekarang berada di lokasi GPS yang disimpan. Gunakan <strong>ⓘ</strong> untuk pengingat kontrol.</p>
+<p><img alt="Mulai perjalanan" src="../images/start-trip.jpg" /></p>
+<p>Awal perjalanan disimpan sebagai baris bahan bakar dengan <strong>Jenis Perjalanan</strong> (bukan pengisian normal). Mereka muncul di <strong>Laporan → Jarak perjalanan</strong>, bukan di Riwayat Bahan Bakar.</p>
+<hr />
+<h2 id="laporan"><a id="reports"></a>Laporan</h2>
+<p>Menu → <strong>Laporan</strong> membuka hub produk (ringkasan sepanjang masa + kartu katalog). Ini adalah satu-satunya laporan produk yang muncul — tidak ada item laci “Laporan &amp; Bagan” yang terpisah.</p>
+<p><img alt="Pusat laporan" src="../images/06-reports.jpg" /></p>
+<p>Buka kartu untuk mode kendaraan (<strong>Semua / Masing-masing / Tunggal</strong>), filter periode, bagan, dan bagikan (<strong>TEKS / CSV / PDF</strong>). Bilah atas pada anak laporan: <strong>☰ + ←</strong> (dan <strong>ⓘ</strong> saat terdaftar).</p>
+<h3 id="laporan-berdasarkan-waktu"><a id="time-based-reports"></a>Laporan berdasarkan waktu</h3>
+<p>Kartu grafik utama. Metrik opsional (mpg, volume/jarak seperti G/mi, harga satuan seperti $/G, biaya/jarak, $ bulanan, mil perjalanan, % perjalanan menurut jenis) dengan wadah <strong>Halus</strong> dan <strong>skala Y independen</strong> (sisi kiri ekonomi; uang dan keluarga perjalanan di sebelah kanan).</p>
+<p><img alt="Laporan berdasarkan waktu" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Laporan berbasis waktu — metrik yang digulir" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Detail matematika ekonomi: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="riwayat-pengisian-vs-riwayat-bahan-bakar"><a id="fill-history-vs-fuel-history"></a>Riwayat pengisian vs Riwayat Bahan Bakar</h3>
+<ul>
+<li><strong>Laporan → Isi riwayat</strong> — pengisian kronologis untuk filter laporan (<strong>hanya diisi</strong>; tidak ada perjalanan dimulai).</li>
+</ul>
+<p><img alt="Isi laporan riwayat" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Riwayat Bahan Bakar</strong> (jika ada di navigasi bangunan Anda) — inventaris pengisian per kendaraan, juga hanya diisi; ketuk satu baris untuk mengedit.</li>
+</ul>
+<h3 id="perjalanan-mil"><a id="trip-miles"></a>Perjalanan mil</h3>
+<p><strong>Laporan → Jarak tempuh perjalanan</strong> — jarak tempuh menurut jenis, bagan, dan kronologis <strong>daftar awal perjalanan / segmen</strong>. Ketuk awal yang sebenarnya untuk membuka <strong>Edit isi</strong> untuk baris tersebut.</p>
+<p><img alt="Perjalanan mil" src="../images/trip-miles.jpg" /></p>
+<h3 id="edit-isi"><a id="edit-fill"></a>Edit isi</h3>
+<p>Dari Riwayat pengisian, Riwayat Bahan Bakar, atau Jarak perjalanan, buka pengisian. Tata letak: kendaraan dan odometer, <strong>mata uang sebelum biaya</strong>, volume, catatan. Jenis perjalanan hanya muncul bila baris tersebut merupakan awal perjalanan. Lokasi memiliki ringkasan ditambah <strong>Detail lokasi</strong>. Foto lokal dengan identitas cloud tidak ada: <strong>Ambil gambar dari arsip</strong>.</p>
+<p><img alt="Edit isi — Ambil dari arsip jika foto lokal hilang" src="../images/fuel-edit.jpg" /></p>
+<p>Kartu katalog lainnya mencakup pengeluaran berdasarkan kategori, ringkasan kendaraan, dan daftar pengeluaran.</p>
+<p>Uang menggunakan mata uang setiap baris saat disetel. Total mata uang campuran menunjukkan <strong>subtotal per mata uang</strong> (tidak ada konversi FX senyap).</p>
+<hr />
+<h2 id="sinkronisasi"><a id="syncing"></a>Sinkronisasi</h2>
+<p>Menu → <strong>Sinkronisasi</strong> adalah hub untuk tujuan spreadsheet dan foto (tidak hanya terkubur di bawah Pengaturan).</p>
+<p><img alt="Hub sinkronisasi" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kartu untuk <strong>Sinkronisasi spreadsheet</strong> dan <strong>Cadangan foto</strong> dengan status pendek, <strong>Sinkronisasi</strong> untuk jenis itu, dan <strong>›</strong> ke dalam daftar tujuan.</li>
+<li>Buka tujuan untuk <strong>Uji koneksi</strong> dan <strong>Sinkronkan sekarang (tujuan ini)</strong> / semua dikonfigurasi.</li>
+<li>Kegagalan <strong>Detail</strong> dan tanda merah <strong>!</strong> di bilah judul muncul di sini.</li>
+<li>Penyiapan Google Spreadsheet dan Drive langkah demi langkah: <a href="#backups-and-multi-device-sync">Pencadangan dan sinkronisasi multi-perangkat</a>.</li>
+</ul>
+<hr />
+<h2 id="pengaturan-preferensi-lokal"><a id="settings-local-preferences"></a>Pengaturan (preferensi lokal)</h2>
+<p>Menu → <strong>Pengaturan</strong>.</p>
+<p><img alt="Pengaturan" src="../images/07-settings.jpg" /></p>
+<p><img alt="Pengaturan lainnya (digulir)" src="../images/07b-settings-more.jpg" /></p>
+<p>Untuk tujuan, pilih <strong>Menu → Sinkronisasi</strong>. Pengaturan mungkin masih menampilkan baris ringkasan yang membuka daftar yang sama.</p>
+<h3 id="preferensi-lokal-umum"><a id="local-preferences-common"></a>Preferensi lokal (umum)</h3>
+<ul>
+<li><strong>Simpan Foto Tanda Terima Bahan Bakar</strong> / <strong>Simpan Foto Pengeluaran Secara Lokal</strong> — menyimpan gambar di perangkat (dapat meminta izin Foto).</li>
+<li><strong>Putar Suara Rana</strong></li>
+<li><strong>Mata Uang</strong> / <strong>Satuan volume</strong> — default aplikasi (sistem atau eksplisit). Mengubah satuan volume dengan data bahan bakar yang ada mungkin menawarkan dialog konversi.</li>
+<li><strong>Mode gelap</strong></li>
+<li><strong>Tips pengaturan</strong> — membuka kembali tutorial sinkronisasi/kendaraan yang dijalankan pertama kali.</li>
+<li><strong>Isi Debug</strong> / <strong>Tampilkan layar eksperimen (dev)</strong> — lanjutan; tinggalkan untuk penggunaan sehari-hari. Layar eksperimen tidak didokumentasikan di sini.</li>
+</ul>
+<p>CSV <strong>ekspor/impor</strong> (ZIP Kendaraan / Pengeluaran / Tab Bahan Bakar) tersedia dari Pengaturan ketika ditawarkan oleh versi saat ini.</p>
+<hr />
+<h2 id="bantuan-tentang"><a id="help--about"></a>Bantuan &amp; Tentang</h2>
+<p><img alt="Bantuan" src="../images/14-help.jpg" /></p>
+<p><img alt="Tentang" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Bantuan</strong> — mulai cepat di perangkat, tutorial pengaturan, tautan ke manual ini, indeks pengaturan host mandiri.</li>
+<li><strong>Tentang</strong> — versi, lisensi, GitHub, manual ini (dibundel offline + HTML online saat dipublikasikan).</li>
+</ul>
+<hr />
+<h2 id="dokumen-terkait"><a id="related-docs"></a>Dokumen terkait</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — panduan singkat sehari-hari</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — pengaturan foto/tabel yang dihosting sendiri</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — penggabungan, pemulihan, duplikat</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — detail metrik ekonomi</li>
+</ul>
+</body>
+</html>

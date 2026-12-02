@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Унаа чыгашалары автоматташтырылган — Колдонуучунун колдонмосу</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>Унаа чыгашалары автоматташтырылган — Колдонуучунун колдонмосу</h1>
+<blockquote>
+<p><strong>Бакты түзөтүү (Markdown).</strong> Серепчилер жана колдонмодогу окурман <strong>көрсөтүлгөн HTML</strong> ачат:<br />
+- Веб: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> менен калыбына келтирүү)<br />
+- Колдонмо: Жардам / Жөнүндө → толук колдонмо (кошумча HTML + скриншоттор)</p>
+<p>Акыркы колдонуучуларды чийки <code>.md</code> URL даректерине көрсөтпөңүз — браузерлер жалпак текстти гана көрсөтөт.</p>
+</blockquote>
+<p>Камеранын биринчи жолу күйүүчү майга жана унаага кеткен чыгымдарга көз салуу, кошумча бир нече түзмөктү синхрондоштуруу жана <strong>сиздин</strong> булут эсебиңиздин камдык көчүрмөсү.</p>
+<p>Бул <strong>толук колдонмо</strong> (скриншоттор + ар бир кадам). Телефондо <strong>Меню → Жардам</strong> баштоо үчүн кыскараак колдонмо болуп саналат.</p>
+<p><strong>Бул жерде камтылган эмес:</strong> Эски сүрөттөрдү, тегиздөө экспериментин жана насостук экспериментти импорттоо (иштеп чыгуучу / өркүндөтүлгөн куралдар).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>Мазмуну</h2>
+<ol>
+<li><a href="#what-you-need">Сизге эмне керек</a></li>
+<li><a href="#icons-at-a-glance">Иконалар бир караганда</a></li>
+<li><a href="#open-the-menu">Менюну ачуу</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Биринчи жолу орнотуу: Унааларды башкаруу</a></li>
+<li><a href="#backups-and-multi-device-sync">Камдык көчүрмөлөр жана көп түзмөк синхрондоштуруу</a></li>
+<li><a href="#fill-up-fuel">Толтуруу (күйүүчү май)</a></li>
+<li><a href="#start-trip">Саякат баштоо</a></li>
+<li><a href="#expenses">Чыгымдар</a></li>
+<li><a href="#reports">Отчёттор</a></li>
+<li><a href="#settings-local-preferences">Жөндөөлөр (жергиликтүү тандоолор)</a></li>
+<li><a href="#syncing">Шайкештирүү</a></li>
+<li><a href="#help--about">Жардам жана жөнүндө</a></li>
+<li><a href="#related-docs">Тилтештирилген документтер</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>Сизге эмне керек</h2>
+<ul>
+<li>Android телефону же планшети.</li>
+<li>Эң мыкты OCR үчүн: <strong>башкарма тактаңыздын одометринин</strong> жана <strong>насостун жыйынтыктарынын</strong> так көрүнүшү (же сандарды кол менен териңиз).</li>
+<li>Кошумча: электрондук жадыбал маалыматтары жана/же сүрөттөрдүн камдык көчүрмөсү үчүн <strong>сиз көзөмөлдөгөн</strong> эсептер (караңыз <a href="#backups-and-multi-device-sync">Камдык көчүрмөлөр жана бир нече түзмөктү шайкештирүү</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>Иконалар бир караганда</h2>
+<p>Булар негизги экрандарда пайда болот. Аларды билүү көп аңчылыкты сактап калат.</p>
+<table>
+<thead>
+<tr>
+<th>Кайда</th>
+<th>Белги / башкаруу</th>
+<th>Бул эмне кылат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ Меню</strong> (гамбургер)</td>
+<td>Навигация суурмасын ачат</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>ⓘ</strong> (жардам баракчасы)</td>
+<td><strong>учурдагы</strong> баракчасы үчүн кыскача жардам (болгондо менюнун жанында)</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong><code>?N</code></strong> (сары)</td>
+<td>Импортту карап чыгууну күтүүдө суроолор — Импортту карап чыгуу</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>!</strong> (кызыл)</td>
+<td>Электрондук жадыбал же сүрөт көздөгөн жер жакында ишке ашпай калды — оңдоо үчүн <strong>Шайкештирүүнү</strong> ачыңыз</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Балдарды жана Чыгымдар тизмегин <strong>меню менен кайра</strong> бирге көрсөтүү; Отчеттордун борбору меню гана</td>
+</tr>
+<tr>
+<td>Орнотуулар / күйүүчү май түзөтүү</td>
+<td><strong>←</strong></td>
+<td>Артка (орнотуулар жадыбал/сүрөт жана күйүүчү майдын редакциясы артка багытталган)</td>
+</tr>
+<tr>
+<td>Толтуруу</td>
+<td><strong>Ак тегерек</strong> (жабык)</td>
+<td>OCR үчүн одометрди же насостун дисплейин тартуу</td>
+</tr>
+<tr>
+<td>Толтуруу</td>
+<td><strong>Диск / Сактоо</strong></td>
+<td>Толтурууну сактаңыз (транспорт жана жок дегенде бир odo / көлөм / наркы керек)</td>
+</tr>
+<tr>
+<td>толтуруу</td>
+<td><strong>↕ жебелер</strong> (режим которуу)</td>
+<td><strong>одометр режимин</strong> жана <strong>насос (баасы/көлөм) режимин</strong> которуштуруу. Жашыл чек жигердүү талаа тобун</td>
+</tr>
+<tr>
+<td>Толтуруу</td>
+<td><strong>↔ жебелер</strong> (баасы менен көлөмдүн ортосунда)</td>
+<td>Эгерде OCR аларды туура эмес талааларга койсо, баасын жана көлөмүн алмаштырыңыз</td>
+</tr>
+<tr>
+<td>Толтуруу</td>
+<td><strong>Зом 1x / …</strong></td>
+<td>Объектив аларды колдогондо камеранын масштабдуу катыштары</td>
+</tr>
+<tr>
+<td>Толтуруу (кармалгандан кийин)</td>
+<td><strong>Жаңылоо</strong> негизги баскычтагы</td>
+<td>Алдын ала көрүүнү жокко чыгарып, жандуу камерага кайтуу</td>
+</tr>
+<tr>
+<td>Толтуруу (иштеп чыгууда)</td>
+<td><strong>X</strong> негизги баскычта</td>
+<td>Өтүп жаткан тартууну/OCR</td>
+</tr>
+<tr>
+<td>Чыгымдар</td>
+<td><strong>Сактоо</strong></td>
+<td>Чыгымдарды үнөмдөө</td>
+</tr>
+<tr>
+<td>Чыгымдар</td>
+<td><strong>Жасык тегерек</strong></td>
+<td>Квитанцияны сүрөткө тартуу</td>
+</tr>
+<tr>
+<td>Чыгымдар</td>
+<td><strong>Галерея</strong></td>
+<td>Китепканадан квитанциянын сүрөтүн тандаңыз</td>
+</tr>
+<tr>
+<td>Чыгымдар</td>
+<td><strong>Кайра алуу</strong></td>
+<td>Учурдагы квитанциянын сүрөтүн тазалап, кайра тартыңыз</td>
+</tr>
+<tr>
+<td>Чыгымдар / Унааларды башкаруу</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Сүрөттү алдын ала көрүү</td>
+</tr>
+<tr>
+<td>Белгилердин диалогу</td>
+<td><strong>OCR түзөтүү</strong></td>
+<td>Кыймылдаткычтар өтүп кеткен жерлерди тууралаңыз же кошуңуз</td>
+</tr>
+<tr>
+<td>Электрондук жадыбал / Сүрөт формалары</td>
+<td><strong>🔍 Издөө</strong></td>
+<td>Google Drive'ды барак же папканы карап чыгыңыз (киргенден кийин)</td>
+</tr>
+</tbody>
+</table>
+<p>Наркы талааларында валюта символдорун жана көлөм талаасында <strong>G/L</strong> тапса болот: валютаны же галлон менен литрди алмаштыруу үчүн кичинекей менюну ачыңыз.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>Менюну ачыңыз</h2>
+<ol>
+<li>Жогорку сол жактагы <strong>☰</strong> баскычын таптаңыз.</li>
+<li>Баракты тандаңыз.</li>
+</ol>
+<p><img alt="Багыттоо суурмасы" src="../images/01-drawer.jpg" /></p>
+<p><strong>Негизги тартма:</strong> Толтуруу · Сапарды баштоо · Унааларды башкаруу · Жаңы чыгаша · <strong>Отчёттор</strong> · Орнотуулар · Шайкештештирүү · Жардам · Жөнүндө.</p>
+<p><strong>Эксперимент тартмасы</strong> (Орнотуулар → Эксперимент экрандарын көрсөтүү): Тегиздөө эксперименти · Насос эксперименти · <strong>Эски сүрөттөрдү импорттоо</strong>.</p>
+<p>** Отчеттор борбору аркылуу (негизги тартма эмес):** Чыгымдардын тизмеси · Таржымал толтуруу.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>Биринчи жолу орнотуу: Унааларды башкаруу</h2>
+<p>OCR жана <strong>автоматтык унаа дал келүүсү</strong> ар бир унааны <strong>маалымдама тактасынын сүрөтү</strong> менен каттап, <strong>Discovery</strong> иштетип, калактан алынган одометрдин түшүмүн орноткондон кийин жана ошол сызык үчүн жерлерди сактагандан кийин жакшы иштейт.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>Унааларды башкарууну ачыңыз</h3>
+<p>Меню → <strong>Унааларды башкаруу</strong>. Унааны тандаңыз (же <strong>Жаңы унаа кошуу</strong>).</p>
+<p><img alt="Маалымдама сызыкчалары, түшүмдөрү жана ачылыштары бар унааларды башкарыңыз" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>Унааны кошуу же түзөтүү</h3>
+<ol>
+<li><strong>Унаа</strong> ачылуучу тизмесин ачыңыз → унаа тандаңыз же <strong>Жаңы Унаа кошуу</strong>.</li>
+<li>Таза <strong>маалымдама сызыкча сүрөтүн</strong> тартыңыз же тандаңыз (толук аспаптар кластери, жакшы жарыктанган, телефон болжол менен төрт бурчтуу). <strong>Сүрөткө тартуу</strong> же <strong>Галерея</strong> колдонуңуз.</li>
+<li><strong>Run Discovery</strong> баскычын таптаңыз — калак менен аныктоо сүрөткө сары <strong>уруктарды</strong> коёт (ориентирлер мурункудай эле <code>"ML Kit"</code> JSON колдонот).</li>
+<li><strong>Select Odo</strong> дегенди таптап, сандардагы уруктарды таптап, туткаларды тууралап, андан соң <strong>Сактоо</strong> баскычын басыңыз.</li>
+<li><strong>Одо түзөтүү</strong> мурунтан эле бар кутучаны тууралайт. <strong>Clear Odo</strong> аны жок кылат, анан баскыч <strong>Select Odo</strong> деп окуйт.</li>
+<li><strong>Ориенталдык белгилерди көрсөтүү</strong> менен карап чыгуу. Туура эмес окууларды оңдоо үчүн <strong>OCRди түзөтүү</strong> колдонуңуз же өтүп кеткен текстти <strong>кошуңуз</strong>.</li>
+<li><strong>Унаанын аталышын</strong> (талап кылынат), плюс маркасын/моделин/жылын/номерди каалагандай толтуруңуз.</li>
+<li><strong>Унааны түзүү</strong> же <strong>Өзгөртүүлөрдү сактоо</strong> баскычын таптаңыз (жаңы унаанын аталышы + маалымдама сүрөтү талап кылынат).</li>
+</ol>
+<p><img alt="Жаңы унаа формасынын талааларын кошуу" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>Ориентификация: Discovery өткөрүп жиберген нерселерди оңдоо</h3>
+<p><strong>Ориенталдык белгилерди көрсөтүү</strong> дегенден кийин, тизмени жылдырып, маанилерди тууралаңыз. Кыймылдаткычтар кээде кичинекей сандарды өткөрүп жиберишет (мисалы, кластердин төмөнкү оң жагындагы саат <strong>60</strong>). Унаанын аныктыгы ишенимдүү болушу үчүн, аларды кошуу же оңдоо үчүн <strong>OCRди түзөтүү</strong> колдонуңуз.</p>
+<p><img alt="Ориенттиктер диалогу — OCRди карап чыгуу жана түзөтүү" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>Мыкты сүрөтсүз терүү</h3>
+<p>Сиз дагы эле унааны тандап, <strong>терүү</strong> одометрди, көлөмдү жана толтуруудагы бааны колдонуу менен колдоно аласыз — OCR ар бир талаа үчүн милдеттүү эмес. Галереяны импорттоо колдонмодо тартпоону кааласаңыз, шилтеме сызыкча сүрөтү үчүн иштейт.</p>
+<p><strong>Кеңеш:</strong> Электрондук жадыбалды синхрондоштуруудан кийин, унаа аныктамалары (эгиндер, жерлер) жергиликтүү маалымат базасында жашайт — аларды колдонуу үчүн Унааларды толтуруу үчүн башкарууну кайра ачуунун кереги жок.</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>Камдык көчүрмөлөр жана көп түзмөк синхрондоштуруу</h2>
+<p>Колдонмо <strong>бир нече телефондор же планшеттер бир эле флот дайындарын бөлүшө алышы үчүн</strong> жана сиз <strong>дайындарыңыздын жана сүрөттөрүңүздүн көчүрмөсүн түзмөктөн</strong> сактай тургандай кылып курулган. Бул башка адамдар көрө ала турган компания тарабынан башкарылган "Унаа чыгашалары булуту" эмес, <strong>сиз</strong> каттоо эсебиңиздин же <strong>сиздин</strong> өзүңүздүн** серверлериңиздин астында конфигурациялаган багыттар менен жасалат.</p>
+<h3 id="_11"><a id="what-runs-where"></a>Эмне кайда чуркайт</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Эмне сактайт</th>
+<th>Типтүү колдонуу</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Электрондук жадыбал/таблицалык синхрондоштуруу</strong></td>
+<td>Унаалар, күйүүчү майлар, чыгашалар (катарлар жана таблицалар)</td>
+<td>Көп түзмөктөрдү бириктирүү + структураланган камдык</td>
+</tr>
+<tr>
+<td><strong>Сүрөттүн камдык көчүрмөсү</strong></td>
+<td>Бинардык сүрөттөр (сызыкча/насос/дүмүрчөк/маалымдама сүрөттөр)</td>
+<td>Сүрөттүн камдык көчүрмөсү + жок файлдарды калыбына келтирүү</td>
+</tr>
+</tbody>
+</table>
+<p>Ар бир түрдөгү <strong>бир нече багыттарды</strong> конфигурациялай аласыз (ар бир түргө жумшак капкак). Кол менен <strong>Азыр синхрондоштуруу</strong> жана <strong>фондук</strong> жумушчулар иштетилгендерди иштетет.</p>
+<h3 id="_12"><a id="offline-first"></a>Адегенде оффлайн</h3>
+<ul>
+<li>Толтурууну, чыгашаны же дүмүрчөктү кошуу үчүн <strong>Тармак талап кылынбайт</strong>. Баары сакталат <strong>жергиликтүү биринчи</strong>.</li>
+<li>Тармак жеткиликтүү болгондо, синхрондоштуруу жана фотонун камдык көчүрмөсү <strong>фондук тапшырмалар</strong> (сиз койгон график боюнча жана <strong>Азыр синхрондоштуруу</strong> дегенди таптаганда) иштейт. Каталар Орнотуулар саптарынын астында кызыл текст жана колдонмонун аталыш тилкесинде <strong>!</strong> катары көрсөтүлөт.</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>Сиздин аккаунттарыңыз гана</h3>
+<p>Кирүү жана токендер сиз тандаган провайдерлердин түзмөгүндө кала берет (Google, Microsoft, S3 ачкычтары, өз алдынча жайгаштырылган URL'дер ж.б.у.с.). Бара турган жерлер <strong>колдонуучунун толук көзөмөлүндө</strong> — Google каттоо эсебиңиз, OneDrive, MiniIO чакаңыз, EtherCalc хостуңуз ж.б. Бөлүшүлгөн сервер аркылуу башка Vehicle Expenses колдонуучулары менен эч нерсе бөлүшүлбөйт.</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>Колдоого алынган максаттар — берилиштер (электрондук жадыбал/таблица)</h3>
+<p><strong>Меню → Шайкештештирүү → Электрондук жадыбалды синхрондоштуруу</strong> астында конфигурацияланган (Жөндөөлөрдүн жыйынды саптарынан да жеткиликтүү). Биринчи класстагы тандоо параметрлери:</p>
+<table>
+<thead>
+<tr>
+<th>Максат</th>
+<th>Эскертүүлөр</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Барактары</strong></td>
+<td>Жалпы демейки; Транспорттук каражаттар, чыгашалар жана ар бир унаага күйүүчү май</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>График аркылуу Microsoft жумушчу китеби / OneDrive стилиндеги байланыш</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Өз алдынча жайгаштырылган биргелешкен электрондук жадыбал бөлмөлөрү</td>
+</tr>
+<tr>
+<td><strong>Башка →</strong> ишке ашырылган backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Кийинкиге калтырылган / али башсыз эмес (Башкалардын астында тизмеленген, бирок толук ишке ашырылган эмес): OnlyOffice, Collabora. Ошондой эле караңыз <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">өз алдынча хосттун индекси</a>.</p>
+<p>CSV <strong>экспорт/импорт</strong> (ошол эле өтмөктүн форматындагы ZIP) Жөндөөлөрдөн жандуу синхрондоштуруудан көз карандысыз көчмө камдык көчүрмө катары жеткиликтүү.</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>Колдоого алынган максаттар — сүрөттөр (сүрөттөрдүн камдык көчүрмөсү)</h3>
+<p><strong>Меню → Шайкештештирүү → Сүрөттүн камдык көчүрмөсү</strong> астында конфигурацияланган (ошондой эле Жөндөөлөрдүн корутунду саптарынан):</p>
+<table>
+<thead>
+<tr>
+<th>Максат</th>
+<th>Эскертүүлөр</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Сиз тандаган папка (URL карап чыгуу же чаптоо)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft каттоо эсеби + жол префикси</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MiniIO жана башка S3 шайкеш акыркы чекиттери</td>
+</tr>
+<tr>
+<td><strong>Башка</strong></td>
+<td>rclone тарабынан колдоого алынган сактагыч (мис., WebDAV, SFTP жана колдонмодогу тандагычта жеткиликтүү башка тандалып алынган пульттар)</td>
+</tr>
+</tbody>
+</table>
+<p>Өз алдынча жайгаштырылган сүрөттөр жана таблица максаттары үчүн жалган жадыбалдарды орнотуу: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">өзүн-өзү хосттун индекси</a>.</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>Көптөгөн түзмөк аракети (кыска)</h3>
+<ul>
+<li>Саптар <strong>Жаңыртылган</strong> убакыт белгилериндеги <strong>акыркы жазуудагы утуштар</strong> менен <strong>Sync ID</strong> менен бириктирилет.</li>
+<li>жок кылуу жумшак; башка түзмөктөгү жаңы түзөтүү сапты калыбына келтириши мүмкүн.</li>
+<li>Эки түзмөктө <strong>бир эле толтурууну эки жолу</strong> киргизүү менен <strong>эки катар</strong> пайда болот — байкаганыңызда кошумчаны жок кылыңыз.</li>
+<li>Көбүрөөк маалымат: <a href="#sync-behavior-notes">Шайкештирүү жүрүм-туруму</a> жана <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>Мисалы: Google Барактарды кошуу (маалымат)</h3>
+<ol>
+<li><strong>Меню → Шайкештештирүү → Электрондук жадыбалды шайкештирүү</strong> (же Орнотуулар → Электрондук жадыбалды шайкештирүү).</li>
+</ol>
+<p><img alt="Электрондук жадыбалды шайкештирүү тизмеси" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>Электрондук жадыбалдын көздөгөн жерин кошуу</strong> дегенди таптаңыз.</li>
+</ol>
+<p><img alt="Провайдер тандагыч" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Sheets</strong> тандаңыз.</li>
+</ol>
+<p><img alt="Google Sheets формасы" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google менен</strong> бир жолу кириңиз — бул кирүү сизди карап чыгууга мүмкүнчүлүк берет. Көрсөтүлгөн аталыш → <strong>Барактын URL дарегин</strong> чаптаңыз (дагы эле жарактуу) же <strong>🔍</strong> серептөө. Серептөө <strong>Бардыгы жана бөлүшүлгөн</strong> боюнча ачылат, андыктан сизге таандык же сиз менен бөлүшүлгөн учурдагы электрондук жадыбалды тандай аласыз. Андан кийин пландоо параметрлери → иштетүү → сактоо.</li>
+<li><strong>Азыр синхрондоштуруу</strong> өтмөктөрдү түзүү/жаңыртуу үчүн: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>Мисалы: Google Drive кошуу (сүрөттөр)</h3>
+<ol>
+<li><strong>Меню → Шайкештештирүү → Сүрөттүн камдык көчүрмөсү</strong> (же Орнотуулар → Сүрөттүн камдык көчүрмөсү).</li>
+</ol>
+<p><img alt="Сүрөттөрдүн камдык тизмеси" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>Сүрөткө көздөгөн жерди кошуу</strong> дегенди таптаңыз.</li>
+</ol>
+<p><img alt="Сүрөт камсыздоочу тандагыч" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google Drive</strong> тандаңыз.</li>
+</ol>
+<p><img alt="Google Drive формасы" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google (Drive) менен кириңиз</strong> → кошумча папка URL/серептөө → иштетүү → сактоо → <strong>Азыр синхрондоштуруу</strong>.</li>
+</ol>
+<p>Кол менен <strong>Азыр синхрондоштуруу</strong> сүрөттөр үчүн толук өтүү болуп саналат; Фондук камдык көчүрмө, адатта, график боюнча <strong>күтүүдөгү гана</strong> жүктөөлөрдү иштетет.</p>
+<h3 id="-"><a id="sync-behavior-notes"></a>Шайкештирүү жүрүм-турум эскертүүлөрү</h3>
+<ul>
+<li>Колдонмону жаңырткандан кийин, сиз кыска убакытта <strong>“Жаңыртуудан кийин маалымат базасы жаңыланууда…”</strong> (жергиликтүү синхрондоштуруу идентификаторунун ордун толтуруу) көрө аласыз.</li>
+<li>Эгерде синхрондоштуруу үзгүлтүккө учураса, кийинки <strong>ийгиликтүү</strong> шайкештештирүү алыскы өтмөктөрдү кайра бириктирип, оңдойт.</li>
+<li>Мүчүлүштүктөр: Колдонмонун тилкесиндеги карталарды синхрондоштуруу боюнча кызыл корутунду + <strong>!</strong>.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>Толтуруу (күйүүчү май)</h2>
+<p>Бул колдонмону ачканыңызда <strong>башкы экран</strong>.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>Унааны тандоо (көбүнчө автоматтык)</h3>
+<p>Сизге адегенде унааны тандоонун кереги жок. Унааларды башкарууда <strong>ориентирлер</strong> орнотулганда, сиз одометрди тартып алгандан кийин <strong>кайсы унааны</strong> автоматтык түрдө аныктай турган сызыкчаны толтуруңуз. Керек болсо жокко чыгаруу үчүн <strong>Унаа</strong> ачылуучу ылдый жагын дагы ачсаңыз болот.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>Одометрди максат кылыңыз</h3>
+<p>Одометр режиминде калып, кластерди алкак кылыңыз. Көрсөтмө: <em>Одометрге багыт алыңыз. Тартуу үчүн жапкычты таптаңыз.</em></p>
+<p><img alt="Толтуруу — одометрдеги жандуу камера (алдын ала көрүүдөгү сызыкчанын үлгүсү)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>Одометр жапкычынан кийин</h3>
+<p>OCR <strong>Odo</strong>ну толтуруп, унааны көрүнүктүү жерлерге дал келтирүүгө аракет кылат (зарыл болсо, экөөнү тең карап көрүңүз). Негизги баскыч кайра атуу үчүн <strong>Кайра аракет кылуу</strong> болуп калат. Көрсөтмө окууну жыйынтыктайт.</p>
+<p><img alt="Толтуруу — одометрдин OCR натыйжасы" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>Насос режими (баасы жана көлөмү)</h3>
+<ol>
+<li>Насос режимине өтүү үчүн <strong>↕</strong> таптап коюңуз: <em>Насостун дисплейин (баасы/көлөмү) көздөңүз. Жапкычты таптаңыз.</em></li>
+<li>Насостун жыйынтыгын тартыңыз. Нарк жана көлөм талаалары толтурулат; алар алмаштырылса <strong>↔</strong> колдонуңуз.</li>
+<li>Керек болсо валютаны же <strong>G/L</strong>, андан кийин <strong>Сактоо</strong> (диск) баскычын басыңыз. Бош талаалар <strong>жарым-жартылай толтурууну</strong> түзөт (дагы эле уруксат берилген).</li>
+</ol>
+<p><img alt="Толтуруу — насосту алдын ала көрүү / жыйынтыктар (алдын ала көрүүдөгү насостун үлгүсү)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Кийинки аялдамага толтуруу боюнча каласыз (сакталгандан кийин талаалар тазаланат). Толук <strong>оффлайн</strong> иштеңиз; синхрондоштуруу конфигурацияланганда кийинчерээк фондо иштейт.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Кол менен киргизүү (камера жок / начар OCR)</h3>
+<ol>
+<li><strong>Odo</strong>, <strong>нарк</strong> же <strong>том</strong> дегенди таптап, маанилерди териңиз (портрет системалык баскычтопту, пейзажда экрандагы баскычтопту колдонот).</li>
+<li>Автоматтык аныктоо иштебей калса, <strong>Унааны</strong> тандаңыз же ырастаңыз.</li>
+<li>Жогорудагыдай сактаңыз.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>Ржимдер жана чектер</h3>
+<ul>
+<li><strong>Жашыл чек ара</strong> унаа+одонун тегерегинде → одометрди тартуу/түзөтүү.</li>
+<li>Наркы+көлөм → насос режиминин тегерегинде <strong>Жашыл чек ара</strong>.</li>
+<li><strong>Сактоо</strong> унаа тандалганга чейин жана одо/баа/томдун жок дегенде биринде дайындар болмоюнча, ал эми OCR дагы эле иштебейт.</li>
+</ul>
+<p>Экрандагы кеңеш (нускоо сызыгынын астында): <em>Жапкыч = тартуу · Диск = сактоо · ↕ = одо/насос режими · ↔ = алмаштыруу наркы/көлөмү.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>Чыгымдар</h2>
+<h3 id="_24"><a id="new-expense"></a>Жаңы чыгаша</h3>
+<p>Меню → <strong>Жаңы чыгаша</strong>.</p>
+<p><img alt="Жаңы чыгаша формасы жана камераны башкаруу (бош болгондо камера тилкесиндеги сызыкча сүрөттүн үлгүсү)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Сактоо</strong> (диск), ** жапкыч<strong> (дүмүрчөк сүрөтү) же </strong>галерея** (сүрөттү тандоо).</li>
+<li><strong>Дата</strong>, <strong>Унаа</strong>, <strong>Сатуучу</strong>, <strong>Сүрөттөмө</strong>, <strong>Сумма</strong> (валютанын символу тапса болот), <strong>Категория</strong>, кошумча <strong>Одометр</strong> толтуруңуз.</li>
+<li>Көп барактуу дүмүрчөктөр: UI пейджингди сунуштаса, кошумча барактарды тартыңыз (0-бет негизги дүмүрчөк).</li>
+<li>Сактоо үчүн <strong>Сактоо</strong> (адегенде жергиликтүү; сүрөттөрдүн камдык көчүрмөсү жана электрондук жадыбал синхрондоштуруу конфигурацияланганда фондо болот).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>Чыгымдар тизмеси</h3>
+<p>Меню → <strong>Отчеттор</strong> → <strong>Чыгымдардын тизмеси</strong> — күйүүчү-майлоочу эмес мурунку чыгашаларды карап чыгуу; түзөтүү үчүн нерсени ачуу.</p>
+<p><img alt="Чыгымдар тизмеси" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>Чыгымдарды түзөтүү</h3>
+<p>Тизмеден сапты ачыңыз. Туура сатуучу, сумма, категория, унаа жана сүрөттөмө. Эгер дүмүрчөк фотонун резервдик көчүрмөсүндө гана болсо (окууга мүмкүн болгон жергиликтүү файл жок), көрсөтүлгөндө <strong>Архивден сүрөттү алуу</strong> (конфигурацияланган сүрөт багыттарында иштейт) колдонуңуз.</p>
+<p><img alt="Чыгымдарды түзөтүү" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>Саякат баштоо</h2>
+<p>Меню → <strong>Саякатты баштоо</strong> (Суурманы толтургандан кийин). Тартып алыңыз же одометрди киргизиңиз, сапардын түрүн тандаңыз, <strong>диск</strong> сөлөкөтү менен сактаңыз. <strong>Токто</strong> бул GPS жайгашкан жерде Жеке үчүн жарлык. Башкаруу эстеткичтери үчүн <strong>ⓘ</strong> колдонуңуз.</p>
+<p><img alt="Саякат баштоо" src="../images/start-trip.jpg" /></p>
+<p>Сапардын башталышы <strong>Саякат түрү</strong> (кадимки толтуруу эмес) менен күйүүчү май катарлары катары сакталат. Алар Күйүүчү май тарыхынын астында эмес, <strong>Отчёттор → Сапар миль</strong> астында көрүнөт.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>отчеттор</h2>
+<p>Меню → <strong>Баяндоолор</strong> продукт борборун ачат (баардык убактагы корутунду + каталог карталары). Бул продукт отчетторунун жалгыз бети — өзүнчө "Отчеттор жана Диаграммалар" суурмасынын элементи жок.</p>
+<p><img alt="Баяндоолор борбору" src="../images/06-reports.jpg" /></p>
+<p>Унаа режими (<strong>Бардыгы / Ар бир / Жалгыз</strong>), мезгил чыпкалары, диаграммалар жана бөлүшүү (<strong>TEXT / CSV / PDF</strong>) үчүн картаны ачыңыз. Балдарды кабарлоо боюнча жогорку тилке: <strong>☰ + ←</strong> (жана катталганда <strong>ⓘ</strong>).</p>
+<h3 id="_29"><a id="time-based-reports"></a>Убакыт боюнча отчеттор</h3>
+<p>Негизги диаграмма картасы. Кошумча көрсөткүчтөр (мпг, G/ми сыяктуу көлөм/аралык, $/G сыяктуу бирдик баасы, нарк/аралык, айлык $, жол милясы, түрү боюнча % саякат) <strong>Тиликтүү</strong> урналар жана <strong>көз карандысыз Y таразалары</strong> (экономика солдо; акча жана саякат үй-бүлөлөрү оң жакта).</p>
+<p><img alt="Убакыт боюнча отчеттор" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Убакыт боюнча отчеттор — сыдырма көрсөткүчтөр" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Экономикалык математиканын чоо-жайы: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="_30"><a id="fill-history-vs-fuel-history"></a>Толтуруу таржымалы жана Күйүүчү май тарыхы</h3>
+<ul>
+<li><strong>Отчеттор → Таржымалын толтуруу</strong> — отчет чыпкалары үчүн хронологиялык толтуруулар (<strong>толтурулат гана</strong>; сапар башталбайт).</li>
+</ul>
+<p><img alt="Таржымал отчетун толтуруу" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Күйүүчү майдын тарыхы</strong> (эгерде сиздин курууңуздун навигациясында бар болсо) — ар бир унаанын инвентаризациясы, ошондой эле толтурулат гана; түзөтүү үчүн сапты таптаңыз.</li>
+</ul>
+<h3 id="_31"><a id="trip-miles"></a>Саякат милясы</h3>
+<p><strong>Отчеттор → Сапардын милялары</strong> — түрү, диаграммалары жана хронологиялык <strong>саякаттын башталышы / сегмент тизмеси</strong> боюнча миль. Ошол сап үчүн <strong>Төлөмдү түзөтүү</strong> ачуу үчүн чыныгы баштоону таптаңыз.</p>
+<p><img alt="Саякат миля" src="../images/trip-miles.jpg" /></p>
+<h3 id="_32"><a id="edit-fill"></a>Толтурууну түзөтүү</h3>
+<p>Толтуруунун тарыхынан, Күйүүчү майдын тарыхынан же Сапар милясынан толтурууну ачыңыз. Макет: унаа жана одометр, <strong>баадан мурунку валюта</strong>, көлөм, ноталар. Сапардын түрү сап сапардын башталышы болгондо гана көрүнөт. Жайгашкан жердин корутундусу жана <strong>Жайгашкан жердин маалыматы</strong> бар. Булуттун аныктыгы бар жергиликтүү сүрөт жок: <strong>Сүрөттү архивден алуу</strong>.</p>
+<p><img alt="Толтурууну түзөтүү — Жергиликтүү сүрөт жок болгондо архивден алуу" src="../images/fuel-edit.jpg" /></p>
+<p>Башка каталог карталары категориялар боюнча чыгымдарды, транспорт каражаттарынын корутундусун жана чыгашалардын тизмесин камтыйт.</p>
+<p>Акча коюлганда ар бир саптын валютасын колдонот. Аралаш валютадагы суммалар <strong>бир валютанын ортосундагы суммаларды</strong> көрсөтөт (үнсүз FX конвертациясы жок).</p>
+<hr />
+<h2 id="_33"><a id="syncing"></a>Шайкештирүү</h2>
+<p>Меню → <strong>Шайкештирүү</strong> – бул электрондук жадыбал жана сүрөт багыттары үчүн борбор (Жөндөөлөрдүн астына гана эмес).</p>
+<p><img alt="Шайкештирүү борбору" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Кыска статусу бар <strong>Электрондук жадыбалды шайкештештирүү</strong> жана <strong>Сүрөттөрдүн камдык көчүрмөсү</strong> үчүн карталар, <strong>Шайкештирүү</strong> жана <strong>›</strong> көздөгөн тизмеге.</li>
+<li><strong>Тест байланышы</strong> үчүн көздөгөн жерди ачыңыз жана <strong>Азыр синхрондоңуз (бул көздөгөн жер)</strong> / баары конфигурацияланган.</li>
+<li>Катачылык <strong>Чоо-жайы</strong> жана титул тилкесиндеги кызыл <strong>!</strong> бул жерге келип калат.</li>
+<li>Google Sheets жана Drive'ды этап-этабы менен жөндөө: <a href="#backups-and-multi-device-sync">Камдык көчүрмөлөр жана бир нече түзмөктү шайкештирүү</a>.</li>
+</ul>
+<hr />
+<h2 id="_34"><a id="settings-local-preferences"></a>Жөндөөлөр (жергиликтүү тандоолор)</h2>
+<p>Меню → <strong>Орнотуулар</strong>.</p>
+<p><img alt="Орнотуулар" src="../images/07-settings.jpg" /></p>
+<p><img alt="Дагы орнотуулар (сыдыртылган)" src="../images/07b-settings-more.jpg" /></p>
+<p>Көздөгөн жерлер үчүн <strong>Меню → Шайкештештирүү</strong> тандаңыз. Орнотуулар дагы эле ошол эле тизмелерди ачкан жыйынды саптарды көрсөтө бериши мүмкүн.</p>
+<h3 id="_35"><a id="local-preferences-common"></a>Жергиликтүү тандоолор (жалпы)</h3>
+<ul>
+<li><strong>Күйүүчү майдын дүмүрчөктөрүнүн сүрөттөрүн үнөмдөө</strong> / <strong>Чыгым сүрөттөрүн жергиликтүү үнөмдөө</strong> — сүрөттөрдү түзмөктө сактаңыз (Сүрөттөрдөн уруксат суралышы мүмкүн).</li>
+<li><strong>Жапкычтын үнүн ойнотуу</strong></li>
+<li><strong>Валюта</strong> / <strong>Көлөм бирдиги</strong> — колдонмонун демейки параметрлери (тутум же ачык). Учурдагы күйүүчү май маалыматтары менен көлөм бирдигин өзгөртүү конвертациялоо диалогун сунуш кылышы мүмкүн.</li>
+<li><strong>Кара режим</strong></li>
+<li><strong>Орнотуу кеңештери</strong> — биринчи иштетилген унаа / синхрондоштуруу үйрөткүчтөрүн кайра ачыңыз.</li>
+<li><strong>Debug Fill</strong> / <strong>Эксперимент экрандарын көрсөтүү (дев)</strong> — өркүндөтүлгөн; күнүмдүк колдонуу үчүн таштап. Эксперимент экрандары бул жерде документтештирилбейт.</li>
+</ul>
+<p>CSV <strong>экспорт/импорт</strong> (Унаалардын ZIP почтасы / Чыгымдар / Күйүүчү май өтмөктөрү) учурдагы түзүм сунуштаганда Жөндөөлөрдөн жеткиликтүү.</p>
+<hr />
+<h2 id="_36"><a id="help--about"></a>Жардам жана жөнүндө</h2>
+<p><img alt="Жардам" src="../images/14-help.jpg" /></p>
+<p><img alt="Жөнүндө" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Жардам</strong> — түзмөктө тез баштоо, орнотуу окуу куралдары, бул колдонмого шилтеме, өз алдынча хосттун орнотуу индекси.</li>
+<li><strong>Жөнүндө</strong> — версия, лицензиялар, GitHub, бул окуу куралы (оффлайн + онлайн HTML жарыяланып келгенде).</li>
+</ul>
+<hr />
+<h2 id="_37"><a id="related-docs"></a>Телештүү документтер</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — кыска күнүмдүк жол</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — өз алдынча жайгаштырылган сүрөт/таблица орнотуу</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — бириктирүү, калыбына келтирүү, кайталоо</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — экономика көрсөткүчтөрүнүн чоо-жайы</li>
+</ul>
+</body>
+</html>

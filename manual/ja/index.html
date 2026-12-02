@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>車両経費自動化 — ユーザーマニュアル</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>車両経費自動化 — ユーザーマニュアル</h1>
+<blockquote>
+<p><strong>ソースを編集 (Markdown)。</strong> ブラウザとアプリ内リーダーは <strong>レンダリングされた HTML</strong> を開きます。<br />
+- ウェブ: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (<code>./scripts/render-user-manual.sh</code> で再生成)<br />
+- アプリ: ヘルプ / 概要 → 完全なマニュアル (HTML + スクリーンショットが同梱されています)</p>
+<p>エンドユーザーに生の <code>.md</code> URL を指定しないでください。ブラウザにはプレーンテキストのみが表示されます。</p>
+</blockquote>
+<p>燃料補給と車両費用をカメラファーストで追跡し、**クラウド アカウントでのマルチデバイス同期とバックアップをオプションで利用できます。</p>
+<p>これは <strong>完全なマニュアル</strong> (スクリーンショット + 各ステップ) です。 電話では、<strong>メニュー → ヘルプ</strong> という短いスタート ガイドが表示されます。</p>
+<p><strong>ここでは説明しません:</strong> 古い画像、位置合わせ実験、およびポンプ実験をインポートします (開発者/高度なツール)。</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>目次</h2>
+<ol>
+<li><a href="#what-you-need">必要なもの</a></li>
+<li><a href="#icons-at-a-glance">アイコンの概要</a></li>
+<li><a href="#open-the-menu">メニューを開く</a></li>
+<li><a href="#first-time-setup-manage-vehicles">初回セットアップ: 車両の管理</a></li>
+<li><a href="#backups-and-multi-device-sync">バックアップとマルチデバイス同期</a></li>
+<li><a href="#fill-up-fuel">給油(燃料)</a></li>
+<li><a href="#start-trip">旅行開始</a></li>
+<li><a href="#expenses">経費</a></li>
+<li><a href="#reports">レポート</a></li>
+<li><a href="#settings-local-preferences">設定(ローカル設定)</a></li>
+<li><a href="#syncing">同期中</a></li>
+<li><a href="#help--about">ヘルプと概要</a></li>
+<li><a href="#related-docs">関連ドキュメント</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>必要なもの</h2>
+<ul>
+<li>Android スマートフォンまたはタブレット。</li>
+<li>最適な OCR を実現するには: <strong>ダッシュボードの走行距離計</strong>と<strong>ポンプの合計</strong>を明確に表示します (または数字を手で入力します)。</li>
+<li>オプション: スプレッドシート データや写真のバックアップ用に <strong>あなたが管理する</strong>アカウント (<a href="#backups-and-multi-device-sync">バックアップとマルチデバイス同期</a> を参照)。</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a> アイコンの概要</h2>
+<p>これらはメイン画面に表示されます。 それらを知っていれば、狩猟の手間が大幅に節約できます。</p>
+<table>
+<thead>
+<tr>
+<th>どこ</th>
+<th>アイコン/コントロール</th>
+<th>何をするのか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>トップバー</td>
+<td><strong>☰ メニュー</strong> (ハンバーガー)</td>
+<td>ナビゲーションドロワーを開きます</td>
+</tr>
+<tr>
+<td>トップバー</td>
+<td><strong>ⓘ</strong> (ページヘルプ)</td>
+<td><strong>現在の</strong>ページの簡単なヘルプ (利用可能な場合はメニューの隣)</td>
+</tr>
+<tr>
+<td>トップバー</td>
+<td><strong><code>?N</code></strong> (黄色)</td>
+<td>保留中のインポート レビューの質問 — インポート レビューが開きます</td>
+</tr>
+<tr>
+<td>トップバー</td>
+<td><strong>!</strong> (赤)</td>
+<td>スプレッドシートまたは写真の保存先が最近失敗しました — <strong>同期中</strong>を開いて修正してください</td>
+</tr>
+<tr>
+<td>トップバー</td>
+<td><strong>☰ + ←</strong></td>
+<td>お子様のレポートと経費リストには、<strong>メニューと戻る</strong>が一緒に表示されます。 レポートハブはメニューのみです</td>
+</tr>
+<tr>
+<td>設定 / 燃料編集</td>
+<td><strong>←</strong></td>
+<td>戻る (設定スプレッドシート/写真と燃料の編集は背面に集中したままになります)</td>
+</tr>
+<tr>
+<td>塗りつぶし</td>
+<td><strong>白丸</strong> (シャッター)</td>
+<td>OCR 用に走行距離計またはポンプ表示をキャプチャ</td>
+</tr>
+<tr>
+<td>塗りつぶし</td>
+<td><strong>ディスク / 保存</strong></td>
+<td>充填を保存します (車両と、走行距離/量/コストの少なくとも 1 つが必要です)</td>
+</tr>
+<tr>
+<td>塗りつぶし</td>
+<td><strong>↕ 矢印</strong> (モード切り替え)</td>
+<td><strong>走行距離計モード</strong>と<strong>ポンプ (コスト/音量) モード</strong>を切り替えます。 緑色の境界線はアクティブなフィールド グループを強調表示します。</td>
+</tr>
+<tr>
+<td>塗りつぶし</td>
+<td><strong>↔ 矢印</strong> (コストとボリュームの間)</td>
+<td>OCR が間違ったフィールドにコストとボリュームを入力した場合にコストとボリュームを交換する</td>
+</tr>
+<tr>
+<td>塗りつぶし</td>
+<td><strong>1 倍ズーム / …</strong></td>
+<td>レンズがサポートしている場合のカメラのズーム比</td>
+</tr>
+<tr>
+<td>フィル (キャプチャ後)</td>
+<td>メイン ボタンの <strong>更新</strong></td>
+<td>プレビューを破棄してライブカメラに戻る</td>
+</tr>
+<tr>
+<td>塗りつぶし（処理中）</td>
+<td>メインボタンの <strong>X</strong></td>
+<td>進行中のキャプチャ/OCR をキャンセル</td>
+</tr>
+<tr>
+<td>経費</td>
+<td><strong>保存</strong></td>
+<td>経費を節約する</td>
+</tr>
+<tr>
+<td>経費</td>
+<td><strong>シャッターサークル</strong></td>
+<td>領収書の写真を撮る</td>
+</tr>
+<tr>
+<td>経費</td>
+<td><strong>ギャラリー</strong></td>
+<td>ライブラリからレシート画像を選択</td>
+</tr>
+<tr>
+<td>経費</td>
+<td><strong>再取得</strong></td>
+<td>現在のレシートの写真をクリアして再度撮影</td>
+</tr>
+<tr>
+<td>経費 / 車両の管理</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>写真のプレビューをズームする</td>
+</tr>
+<tr>
+<td>ランドマークダイアログ</td>
+<td><strong>OCR を編集</strong></td>
+<td>エンジンが見逃したランドマーク テキストを修正または追加します。</td>
+</tr>
+<tr>
+<td>スプレッドシート / 写真フォーム</td>
+<td><strong>🔍 検索</strong></td>
+<td>Google ドライブでシートまたはフォルダーを参照します (サインイン後)</td>
+</tr>
+</tbody>
+</table>
+<p>コスト フィールドの通貨記号と体積フィールドの <strong>G/L</strong> はタップ可能です。小さなメニューを開いて、そのエントリの通貨またはガロン対リットルを変更します。</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>メニューを開く</h2>
+<ol>
+<li>左上の<strong>☰</strong>をタップします。</li>
+<li>ページを選択します。</li>
+</ol>
+<p><img alt="ナビゲーションドロワー" src="../images/01-drawer.jpg" /></p>
+<p><strong>メインドロワー:</strong> 入力、旅行の開始、車両の管理、新しい経費、<strong>レポート</strong>、設定、同期、ヘルプ、概要。</p>
+<p><strong>実験ドロワー</strong> (設定 → 実験画面の表示): アライメント実験 · ポンプ実験 · <strong>古い画像のインポート</strong>。</p>
+<p><strong>レポートハブ経由 (メインドロワーではない):</strong> 経費リスト · 履歴を入力します。</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>初回セットアップ: 車両の管理</h2>
+<p>OCR と <strong>自動車両マッチング</strong>は、各車両を <strong>参考ダッシュボード写真</strong>で登録し、<strong>ディスカバリー</strong>を実行し、パドル シードから走行距離計のクロップを設定し、そのダッシュボードのランドマークを保存した後に最も効果的に機能します。</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>車両の管理を開く</h3>
+<p>メニュー → <strong>車両の管理</strong>。 車両を選択します (または <strong>新しい車両を追加</strong>)。</p>
+<p><img alt="リファレンスダッシュ、作物、発見で車両を管理" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>車両を追加または編集する</h3>
+<ol>
+<li><strong>車両</strong>ドロップダウンを開き、車両を選択するか、<strong>新しい車両を追加</strong>します。</li>
+<li>鮮明な<strong>参考ダッシュボード写真</strong>をキャプチャまたは選択します（計器盤全体、明るい照明、電話機がほぼ真正面にあるもの）。 <strong>写真を撮る</strong> または <strong>ギャラリー</strong> を使用します。</li>
+<li>[<strong>ディスカバリーの実行</strong>] をタップします。パドル検出により、写真上に黄色の <strong>シード</strong>が配置されます (ランドマークは以前と同じ <code>"ML Kit"</code> JSON を使用します)。</li>
+<li>[<strong>Odo を選択</strong>] をタップし、数字のシードをタップしてハンドルを調整し、<strong>保存</strong>します。</li>
+<li><strong>Odo の編集</strong> は、すでに存在するボックスを調整します。 <strong>Odo をクリア</strong>すると削除され、ボタンには <strong>Odo を選択</strong>と表示されます。</li>
+<li><strong>ランドマークを表示</strong> で確認します。 <strong>OCR の編集</strong>を使用して誤読を修正するか、欠落したテキストを<strong>追加</strong>してください。</li>
+<li><strong>車名</strong> (必須) に加えて、必要に応じてメーカー/モデル/年式/プレートを入力します。</li>
+<li><strong>車両の作成</strong> または <strong>変更の保存</strong> をタップします (新しい車両には名前と参考写真が必要です)。</li>
+</ol>
+<p><img alt="新しい車両フォームフィールドを追加" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>ランドマーク: Discovery が見逃したものを修正します</h3>
+<p><strong>ランドマークの表示</strong> の後、リストをスクロールして値を修正します。 エンジンは時々小さな数字を見逃すことがあります (たとえば、クラスターの右下の時計 <strong>60</strong>)。 <strong>OCR の編集</strong> を使用して追加または修正し、車両 ID の信頼性を維持します。</p>
+<p><img alt="ランドマークダイアログ — OCRの確認と編集" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>完璧な写真なしで入力しています</h3>
+<p>車両を選択し、[Fill] に走行距離計、走行量、コストを <strong>入力</strong>することでアプリを使用できます。OCR はすべてのフィールドでオプションです。 ギャラリーのインポートは、アプリ内で撮影したくない場合の参照ダッシュ写真に機能します。</p>
+<p><strong>ヒント:</strong> スプレッドシートの同期後、車両定義 (作物、ランドマーク) はローカル データベースに保存されます。これらを使用するために [塗りつぶし用車両の管理] を再度開く必要はありません。</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>バックアップとマルチデバイス同期</h2>
+<p>このアプリは、<strong>複数の携帯電話またはタブレットで同じフリート データを共有できる</strong>ように構築されており、<strong>データや写真のコピーをデバイスから外した状態に保つことができます</strong>。 これは、他の人が見ることができる会社運営の「車両経費クラウド」ではなく、<strong>アカウントまたは</strong>セルフホスト型サーバーの下で<strong>あなた</strong>が設定した宛先を使用して行われます。</p>
+<h3 id="_11"><a id="what-runs-where"></a>何がどこで走るのか</h3>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>保存するもの</th>
+<th>一般的な使用方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スプレッドシート/表形式の同期</strong></td>
+<td>車両、給油、経費 (行とタブ)</td>
+<td>マルチデバイスのマージ + 構造化バックアップ</td>
+</tr>
+<tr>
+<td><strong>写真のバックアップ</strong></td>
+<td>バイナリ画像 (ダッシュ/ポンプ/レシート/参考写真)</td>
+<td>写真のバックアップ + 失われたファイルを復元</td>
+</tr>
+</tbody>
+</table>
+<p>種類ごとに <strong>複数の宛先</strong> を設定できます (タイプごとにソフト キャップ)。 手動 <strong>今すぐ同期</strong> ワーカーと <strong>バックグラウンド</strong> ワーカーは、有効になっているワーカーを実行します。</p>
+<h3 id="_12"><a id="offline-first"></a> まずはオフライン</h3>
+<ul>
+<li><strong>補充、経費、または領収書を追加するためにネットワークは必要ありません</strong>。 すべては <strong>最初にローカル</strong> に保存されます。</li>
+<li>ネットワークが利用可能な場合、同期と写真のバックアップは <strong>バックグラウンド タスク</strong>として実行されます (設定したスケジュールに従って、[<strong>今すぐ同期</strong>] をタップすると)。 失敗すると、設定行の下に赤いテキストが表示され、アプリのタイトル バーに <strong>!</strong> が表示されます。</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>あなたのアカウントのみ</h3>
+<p>選択したプロバイダー (Google、Microsoft、S3 キー、セルフホスト URL など) のサインインとトークンはデバイス上に残ります。 宛先は <strong>ユーザーの完全な制御</strong> (Google アカウント、OneDrive、MinIO バケット、EtherCalc ホストなど) にあります。共有バックエンドを通じて他の Vehicle Expenses ユーザーと共有されるものは何もありません。</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>サポートされるターゲット — データ (スプレッドシート/表形式)</h3>
+<p><strong>メニュー → 同期 → スプレッドシート同期</strong> で設定します (設定の概要行からもアクセスできます)。 ファーストクラスのピッカーのオプション:</p>
+<table>
+<thead>
+<tr>
+<th>ターゲット</th>
+<th>メモ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google スプレッドシート</strong></td>
+<td>一般的なデフォルト。 車両、経費、車両ごとの燃料のタブ</td>
+</tr>
+<tr>
+<td><strong>エクセル</strong></td>
+<td>Graph / OneDrive スタイルのバインドによる Microsoft ワークブック</td>
+</tr>
+<tr>
+<td><strong>イーサ計算</strong></td>
+<td>自己ホスト型の共同スプレッドシート ルーム</td>
+</tr>
+<tr>
+<td><strong>その他 →</strong> 実装されたバックエンド</td>
+<td><strong>Baserow</strong>、<strong>NocoDB</strong>、<strong>Airtable</strong>、<strong>PocketBase</strong>、<strong>Supabase</strong>、<strong>Firebase</strong>、<strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>延期/まだヘッドレスではない (「その他」にリストされているが完全には実装されていない): OnlyOffice、Collabora。 <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">セルフホストインデックス</a>も参照してください。</p>
+<p>CSV <strong>エクスポート/インポート</strong> (同じタブ レイアウトの ZIP) は、ライブ同期とは独立して、ポータブル バックアップとして [設定] から利用できます。</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>サポートされるターゲット — 写真 (イメージバックアップ)</h3>
+<p><strong>メニュー → 同期 → 写真バックアップ</strong> で設定します (設定の概要行からも):</p>
+<table>
+<thead>
+<tr>
+<th>ターゲット</th>
+<th>メモ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google ドライブ</strong></td>
+<td>選択したフォルダー (URL を参照または貼り付け)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft アカウント + パスのプレフィックス</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS、Wasabi、Cloudflare R2、MinIO、およびその他の S3 互換エンドポイント</td>
+</tr>
+<tr>
+<td><strong>その他</strong></td>
+<td>rclone-backed ストレージ (例: WebDAV、SFTP、アプリ内ピッカーで利用可能なその他の厳選されたリモート)</td>
+</tr>
+</tbody>
+</table>
+<p>セルフホストの写真と表形式のターゲットのチートシートをセットアップします: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">セルフホスト インデックス</a>。</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a> マルチデバイスの動作 (短い)</h3>
+<ul>
+<li><strong>Updated</strong> タイムスタンプで <strong>last-write-wins</strong> を使用して <strong>同期 ID</strong> によって行がマージされます。</li>
+<li>削除はソフトです。 別のデバイスで新しい編集を行うと、行を復元できます。</li>
+<li>2 つのデバイスで <strong>同じ塗りつぶしを 2 回</strong>入力すると、<strong>2 行</strong>が作成されます。気づいたときに余分な行を削除します。</li>
+<li>詳細: <a href="#sync-behavior-notes">同期動作メモ</a> および <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>。</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>例: Google スプレッドシート (データ) を追加</h3>
+<ol>
+<li><strong>メニュー → 同期 → スプレッドシート同期</strong> (または設定 → スプレッドシート同期)。</li>
+</ol>
+<p><img alt="スプレッドシート同期リスト" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li><strong>スプレッドシートの宛先を追加</strong> をタップします。</li>
+</ol>
+<p><img alt="プロバイダーピッカー" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google スプレッドシート</strong>を選択します。</li>
+</ol>
+<p><img alt="Google スプレッドシート フォーム" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google でサインイン</strong> します。このサインインにより、閲覧することもできます。 表示名 → <strong>シート URL</strong> (まだ有効) を貼り付けるか、<strong>🔍</strong> を参照します。 [<strong>すべてと共有</strong>] で [参照] が開くので、所有している、または共有されている既存のスプレッドシートを選択できます。 次に、オプションをスケジュール→有効→保存します。</li>
+<li><strong>今すぐ同期</strong>してタブを作成/更新します: <code>Vehicles</code>、<code>Expenses</code>、<code>Fuel - {vehicle name}</code>。</li>
+</ol>
+<h3 id="google_1"><a id="example-add-google-drive-photos"></a>例: Google ドライブを追加 (写真)</h3>
+<ol>
+<li><strong>メニュー → 同期 → 写真バックアップ</strong> (または設定 → 写真バックアップ)。</li>
+</ol>
+<p><img alt="写真バックアップリスト" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li><strong>写真の宛先を追加</strong> をタップします。</li>
+</ol>
+<p><img alt="写真プロバイダーピッカー" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li><strong>Google ドライブ</strong>を選択します。</li>
+</ol>
+<p><img alt="Google ドライブフォーム" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Google でサインイン (ドライブ)</strong> → オプションのフォルダー URL/参照 → 有効化 → 保存 → <strong>今すぐ同期</strong>。</li>
+</ol>
+<p>写真の手動 <strong>今すぐ同期</strong> は完全なパスです。 バックグラウンド バックアップは通常、<strong>保留中のみ</strong> のアップロードをスケジュールに従って処理します。</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a>同期動作のメモ</h3>
+<ul>
+<li>アプリのアップグレード後、<strong>「アップグレード後にデータベースを更新しています…」</strong> (ローカル同期 ID バックフィル) が一時的に表示される場合があります。</li>
+<li>同期が中断された場合、次の <strong>成功した</strong> 同期ではリモート タブが再マージされ、修復されます。</li>
+<li>失敗: カードの同期に赤い概要 + <strong>!</strong> (アプリバー)。</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>給油（燃料）</h2>
+<p>これは、アプリを開いたときの<strong>ホーム画面</strong>です。</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a>車両選択 (通常は自動)</h3>
+<p>最初に車両を選択する必要は<strong>ありません</strong>。 [車両の管理] で車両に <strong>ランドマーク</strong> が設定されている場合、走行距離計をキャプチャした後、Fill はダッシュボードの画像から<strong>どの車両</strong>を自動検出します。 必要に応じて、[<strong>車両</strong>] ドロップダウンを開いて上書きすることができます。</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a> オドメーターを目指してください</h3>
+<p>オドメーターモードを維持し、クラスターをフレームに収めます。 指示: <em>走行距離計を目指してください。 シャッターをタップして撮影します。</em></p>
+<p><img alt="塗りつぶし — オドメーター上のライブカメラ (プレビューのダッシュ画像の例)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>オドメーターシャッター後</h3>
+<p>OCR は <strong>Odo</strong> を入力し、ランドマークから車両を照合しようとします (必要に応じて両方を確認します)。 メインボタンが<strong>Retry</strong>となり、再撮影します。 説明書は読んだ内容を要約したものです。</p>
+<p><img alt="フィル - オドメーター OCR 結果" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>ポンプモード（コストと容量）</h3>
+<ol>
+<li><strong>↕</strong> をタップしてポンプモードに切り替えます: <em>ポンプ表示 (コスト/容量) を目指します。 シャッターをタップします</em>。</li>
+<li>ポンプの合計を取得します。 コストとボリュームのフィールドが入力されます。 入れ替える場合は <strong>↔</strong> を使用してください。</li>
+<li>必要に応じて通貨または <strong>G/L</strong> をタップし、<strong>保存</strong> (ディスク) をタップします。 空のフィールドは <strong>部分的な塗りつぶし</strong>を作成します (引き続き許可されます)。</li>
+</ol>
+<p><img alt="塗りつぶし — ポンプ プレビュー / 合計 (プレビュー内のポンプ画像の例)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>次のストップまでフィルを続けます (フィールドは保存後にクリアされます)。 完全に<strong>オフライン</strong>で作業します。 同期は、構成されている場合はバックグラウンドで後で実行されます。</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>手動入力 (カメラなし / OCR 不良)</h3>
+<ol>
+<li><strong>Odo</strong>、<strong>cost</strong>、または <strong>volume</strong> をタップし、値を入力します (縦向きの場合はシステム キーボードを使用し、横向きの場合はオンスクリーン キーパッドを使用します)。</li>
+<li>自動検出が実行されなかった場合は、<strong>車両</strong>を選択または確認します。</li>
+<li>上記のように保存します。</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>モードとボーダー</h3>
+<ul>
+<li>車両 + odo の周囲の <strong>緑色の境界線</strong> → 走行距離計をキャプチャ/編集します。</li>
+<li><strong>コスト+ボリューム→ポンプモードの周りの</strong>緑色の境界線**。</li>
+<li><strong>保存</strong>は、車両が選択され、odo/コスト/ボリュームの少なくとも 1 つにデータがあり、OCR がまだ実行されていないまで無効のままです。</li>
+</ul>
+<p>画面上のヒント (指示行の下): <em>シャッター = キャプチャ · ディスク = 保存 · ↕ = odo/ポンプ モード · ↔ = スワップ コスト/ボリューム。</em></p>
+<hr />
+<h2 id="_24"><a id="expenses"></a>経費</h2>
+<h3 id="_25"><a id="new-expense"></a>新たな出費</h3>
+<p>メニュー → <strong>新しい経費</strong>。</p>
+<p><img alt="新しい経費フォームとカメラ コントロール (空の場合のカメラ バンド内のダッシュ画像の例)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>保存</strong> (ディスク)、<strong>シャッター</strong> (領収書の写真)、または <strong>ギャラリー</strong> (画像を選択)。</li>
+<li><strong>日付</strong>、<strong>車両</strong>、<strong>ベンダー</strong>、<strong>説明</strong>、<strong>金額</strong> (通貨記号をタップ可能)、<strong>カテゴリー</strong>、オプションの<strong>走行距離</strong>を入力します。</li>
+<li>複数ページのレシート: UI がページングを提供する場合は、追加のページをキャプチャします (ページ 0 がプライマリ レシートです)。</li>
+<li><strong>保存</strong> して保存します (最初にローカル。設定されている場合、写真のバックアップとスプレッドシートの同期はバックグラウンドで行われます)。</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a>経費リスト</h3>
+<p>メニュー → <strong>レポート</strong> → <strong>経費リスト</strong> — 過去の燃料以外の経費を参照します。 編集する項目を開きます。</p>
+<p><img alt="経費リスト" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a>経費を編集</h3>
+<p>リストから行を開きます。 ベンダー、金額、カテゴリ、車両、説明を修正します。 レシートが写真バックアップのみにある場合 (読み取り可能なローカル ファイルがない場合)、表示されている場合は <strong>アーカイブから画像を取得</strong> を使用します (設定された写真の保存先全体で機能します)。</p>
+<p><img alt="経費編集" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a>旅行の開始</h2>
+<p>メニュー → <strong>旅行開始</strong> (引き出しに記入した後)。 オドメーターをキャプチャまたは入力し、走行タイプを選択し、<strong>ディスク</strong> アイコンで保存します。 <strong>Stop</strong> は、保持されている GPS 位置にある Personal Now のショートカットです。 コントロールリマインダーには<strong>ⓘ</strong>を使用してください。</p>
+<p><img alt="旅行開始" src="../images/start-trip.jpg" /></p>
+<p>トリップの開始は、<strong>トリップ タイプ</strong> の燃料行として保存されます (通常の充填ではありません)。 これらは、燃料履歴ではなく、<strong>レポート → 走行マイル</strong> に表示されます。</p>
+<hr />
+<h2 id="_29"><a id="reports"></a>レポート</h2>
+<p>メニュー → <strong>レポート</strong> により、製品ハブ (全期間の概要 + カタログ カード) が開きます。 これは唯一の製品レポート画面です。個別の「レポートとチャート」ドロワー項目はありません。</p>
+<p><img alt="レポートハブ" src="../images/06-reports.jpg" /></p>
+<p>車両モード (<strong>すべて / 各 / シングル</strong>)、期間フィルター、チャート、および共有 (<strong>TEXT / CSV / PDF</strong>) のカードを開きます。 レポートの子の上部バー: <strong>☰ + ←</strong> (登録時は <strong>ⓘ</strong>)。</p>
+<h3 id="_30"><a id="time-based-reports"></a>時間ベースのレポート</h3>
+<p>メインチャートカード。 <strong>スムーズ</strong> ビンと <strong>独立した Y スケール</strong>を備えたオプションの指標 (mpg、G/mi などの量/距離、$/G などの単価、コスト/距離、月額 $、旅行マイル、タイプ別の旅行 %) (左側が経済、右側がお金と旅行ファミリー)。</p>
+<p><img alt="時間ベースのレポート" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="時間ベースのレポート — スクロールされたメトリクス" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>経済数学の詳細: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>。</p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>充填履歴と燃料履歴</h3>
+<ul>
+<li><strong>レポート → 履歴の入力</strong> — レポート フィルターの時系列の入力 (<strong>入力のみ</strong>、旅行は開始されません)。</li>
+</ul>
+<p><img alt="記入履歴レポート" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>燃料履歴</strong> (ビルドのナビゲーションに存在する場合) — 車両ごとの充填インベントリ、充填のみも可能。 編集する行をタップします。</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a>旅行マイル</h3>
+<p><strong>レポート → 旅行マイル</strong> — 種類別のマイル、グラフ、時系列の <strong>旅行開始/区間リスト</strong>。 実際の開始をタップして、その行の <strong>塗りつぶしの編集</strong> を開きます。</p>
+<p><img alt="旅行マイル" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>編集塗りつぶし</h3>
+<p>充填履歴、燃料履歴、または旅行マイルから充填を開きます。 レイアウト: 車両と走行距離計、<strong>価格前の通貨</strong>、音量、メモ。 旅行タイプは、その行が旅行開始の場合にのみ表示されます。 場所には概要と <strong>場所の詳細</strong>が含まれています。 クラウド ID を持つローカル写真がありません: <strong>アーカイブから画像を取得</strong>。</p>
+<p><img alt="編集フィル — ローカル写真が見つからない場合はアーカイブから取得" src="../images/fuel-edit.jpg" /></p>
+<p>その他のカタログ カードには、カテゴリ別の経費、車両概要、経費リストが含まれています。</p>
+<p>お金は、設定されている場合、各行の通貨を使用します。 混合通貨の合計には <strong>通貨ごとの小計</strong>が表示されます (サイレント FX 換算はありません)。</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a>同期中</h2>
+<p>メニュー → <strong>同期</strong> は、スプレッドシートと写真の保存先のハブです ([設定] に埋め込まれているだけではありません)。</p>
+<p><img alt="同期ハブ" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>短いステータスの <strong>スプレッドシート同期</strong> および <strong>写真バックアップ</strong>、その種類の <strong>同期</strong>、および宛先リストへの <strong>›</strong> 用のカード。</li>
+<li><strong>接続のテスト</strong>と<strong>今すぐ同期 (この宛先)</strong> の宛先を開きます / すべて構成されています。</li>
+<li>失敗 <strong>詳細</strong> とタイトル バーの赤い <strong>!</strong> がここに表示されます。</li>
+<li>Google スプレッドシートとドライブのステップバイステップのセットアップ: <a href="#backups-and-multi-device-sync">バックアップとマルチデバイス同期</a>。</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>設定 (ローカル設定)</h2>
+<p>メニュー → <strong>設定</strong>。</p>
+<p><img alt="設定" src="../images/07-settings.jpg" /></p>
+<p><img alt="その他の設定(スクロール)" src="../images/07b-settings-more.jpg" /></p>
+<p>宛先については、<strong>メニュー → 同期</strong> を選択してください。 設定では、同じリストを開く概要行が引き続き表示される場合があります。</p>
+<h3 id="_36"><a id="local-preferences-common"></a>ローカル設定 (共通)</h3>
+<ul>
+<li><strong>燃料領収書の写真を保存</strong> / <strong>経費の写真をローカルに保存</strong> — 画像をデバイス上に保存します (写真の許可を要求する場合があります)。</li>
+<li><strong>シャッター音を再生</strong></li>
+<li><strong>通貨</strong> / <strong>ボリューム単位</strong> — アプリのデフォルト (システムまたは明示的)。 既存の燃料データで体積単位を変更すると、変換ダイアログが表示される場合があります。</li>
+<li><strong>ダークモード</strong></li>
+<li><strong>セットアップのヒント</strong> — 最初に実行される車両/同期チュートリアルを再度開きます。</li>
+<li><strong>デバッグフィル</strong> / <strong>実験画面の表示 (開発)</strong> — 高度な機能。 毎日の使用のために外してください。 実験画面についてはここでは説明しません。</li>
+</ul>
+<p>CSV <strong>エクスポート/インポート</strong> (車両/経費/燃料タブの ZIP) は、現在のビルドで提供されている場合、設定から利用できます。</p>
+<hr />
+<h2 id="_37"><a id="help--about"></a>ヘルプと概要</h2>
+<p><img alt="ヘルプ" src="../images/14-help.jpg" /></p>
+<p><img alt="概要" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>ヘルプ</strong> — デバイス上のクイック スタート、セットアップ チュートリアル、このマニュアルへのリンク、セルフホスト セットアップのインデックス。</li>
+<li><strong>概要</strong> — バージョン、ライセンス、GitHub、このマニュアル (公開時にはオフライン + オンライン HTML がバンドルされます)。</li>
+</ul>
+<hr />
+<h2 id="_38"><a id="related-docs"></a>関連ドキュメント</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — 短い日常ガイド</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — 自己ホスト型の写真/表形式のセットアップ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — マージ、リカバリ、重複</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — 経済指標の詳細</li>
+</ul>
+</body>
+</html>

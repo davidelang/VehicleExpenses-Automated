@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Аўтаматызаваныя выдаткі на транспартныя сродкі — Кіраўніцтва карыстальніка</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>Аўтаматызаваныя выдаткі на транспартныя сродкі — Кіраўніцтва карыстальніка</h1>
+<blockquote>
+<p><strong>Рэдагаваць зыходны код (Markdown).</strong> Браўзеры і ўбудаваная праграма для чытання адкрываюць <strong>адпрацаваны HTML</strong>:<br />
+- Вэб: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (аднаўленне з дапамогай <code>./scripts/render-user-manual.sh</code>)<br />
+- Прыкладанне: Даведка / Пра → поўнае кіраўніцтва (у камплекце HTML + скрыншоты)</p>
+<p>Не накіроўвайце канчатковых карыстальнікаў на неапрацаваныя <code>.md</code> URL-адрасы — браўзеры паказваюць толькі звычайны тэкст.</p>
+</blockquote>
+<p>Адсочванне запраўкі паліва і выдаткаў на транспартныя сродкі з дапамогай камеры з дадатковай сінхранізацыяй на некалькіх прыладах і рэзервовым капіраваннем у <strong>вашых</strong> воблачных уліковых запісах.</p>
+<p>Гэта <strong>поўнае кіраўніцтва</strong> (скрыншоты + кожны крок). На тэлефоне <strong>Меню → Даведка</strong> - гэта карацейшае кіраўніцтва па пачатку працы.</p>
+<p><strong>Тут не разглядаецца:</strong> Імпарт старых малюнкаў, Эксперымент выраўноўвання і Эксперымент накачкі (інструменты распрацоўшчыка/прасунутыя).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>Змест</h2>
+<ol>
+<li>[Што вам трэба] (#what-you-need)</li>
+<li>[Кароткі агляд значкоў] (#icons-at-a-glance)</li>
+<li>[Адкрыць меню] (#open-the-menu)</li>
+<li>[Першае ўсталяванне: кіраванне транспартнымі сродкамі] (#first-time-setup-manage-vehicles)</li>
+<li>[Рэзервовыя копіі і сінхранізацыя некалькіх прылад] (#backups-and-multi-device-sync)</li>
+<li>[Заправіць (палівам)] (#fill-up-fuel)</li>
+<li>[Пачатак паездкі] (#start-trip)</li>
+<li>[Выдаткі] (#expenses)</li>
+<li><a href="#reports">Справаздачы</a></li>
+<li><a href="#settings-local-preferences">Настройкі (лакальныя перавагі)</a></li>
+<li><a href="#syncing">Сінхранізацыя</a></li>
+<li>[Даведка і пра] (#help--about)</li>
+<li><a href="#related-docs">Звязаныя дакументы</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>Што вам трэба</h2>
+<ul>
+<li>тэлефон або планшэт Android.</li>
+<li>Для найлепшага распазнавання: дакладнае прагляд вашага <strong>адометра на прыборнай панэлі</strong> і <strong>агульных паказчыкаў помпы</strong> (або ўвядзіце лічбы ўручную).</li>
+<li>Неабавязкова: уліковыя запісы, якія <strong>вы кіруеце</strong> для рэзервовага капіравання даных электронных табліц і/або фатаграфій (гл. <a href="#backups-and-multi-device-sync">Рэзервовыя копіі і сінхранізацыя некалькіх прылад</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>Кароткі агляд значкоў</h2>
+<p>Яны з'яўляюцца на галоўных экранах. Іх веданне зэканоміць шмат палявання.</p>
+<table>
+<thead>
+<tr>
+<th>Дзе</th>
+<th>Значок / элемент кіравання</th>
+<th>Што ён робіць</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верхняя панэль</td>
+<td><strong>☰ Меню</strong> (гамбургер)</td>
+<td>Адкрывае панэль навігацыі</td>
+</tr>
+<tr>
+<td>Верхняя панэль</td>
+<td><strong>ⓘ</strong> (даведка па старонцы)</td>
+<td>Кароткая даведка для <strong>бягучай</strong> старонкі (побач з меню, калі даступна)</td>
+</tr>
+<tr>
+<td>Верхняя панэль</td>
+<td><strong><code>?N</code></strong> (жоўты)</td>
+<td>Чакаючыя пытанні прагляду імпарту — адкрывае агляд імпарту</td>
+</tr>
+<tr>
+<td>Верхняя панэль</td>
+<td><strong>!</strong> (чырвоны)</td>
+<td>Нядаўна памылялася электронная табліца ці фота — адкрыйце <strong>Сінхранізацыю</strong>, каб выправіць</td>
+</tr>
+<tr>
+<td>Верхняя панэль</td>
+<td><strong>☰ + ←</strong></td>
+<td>Справаздача пра дзяцей і спіс выдаткаў паказваюць <strong>меню і назад</strong> разам; Цэнтр справаздач толькі ў меню</td>
+</tr>
+<tr>
+<td>Налады / рэдагаванне паліва</td>
+<td>** ←**</td>
+<td>Назад (электронная табліца налад/рэдагаванне фатаграфій і паліва застаецца ў цэнтры ўвагі)</td>
+</tr>
+<tr>
+<td>Запоўніць</td>
+<td><strong>Белы круг</strong> (аканіца)</td>
+<td>Захоп одометра або дысплея помпы для OCR</td>
+</tr>
+<tr>
+<td>Запоўніць</td>
+<td><strong>Дыск / Захаваць</strong></td>
+<td>Захавайце папаўненне (патрабуецца транспартны сродак і хаця б адзін з параметраў: odo / аб'ём / кошт)</td>
+</tr>
+<tr>
+<td>Запоўніць</td>
+<td><strong>↕ стрэлкі</strong> (пераключальнік рэжымаў)</td>
+<td>Пераключыць <strong>рэжым одометра</strong> супраць <strong>рэжыму помпы (кошт/аб'ём)</strong>. Зялёная рамка вылучае актыўную групу палёў</td>
+</tr>
+<tr>
+<td>Запоўніць</td>
+<td><strong>↔ стрэлкі</strong> (паміж коштам і аб'ёмам)</td>
+<td>Памяняць кошт і аб'ём, калі OCR змясціў іх у няправільныя палі</td>
+</tr>
+<tr>
+<td>Запоўніць</td>
+<td><strong>Маштабаванне 1x / …</strong></td>
+<td>Каэфіцыенты маштабавання камеры, калі іх падтрымлівае аб'ектыў</td>
+</tr>
+<tr>
+<td>Запоўніць (пасля захопу)</td>
+<td><strong>Абнавіць</strong> на галоўнай кнопцы</td>
+<td>Адмяніць папярэдні прагляд і вярнуцца да камеры ў прамым эфіры</td>
+</tr>
+<tr>
+<td>Запоўніць (пры апрацоўцы)</td>
+<td><strong>X</strong> на галоўнай кнопцы</td>
+<td>Адмяніць незавершаны захоп/OCR</td>
+</tr>
+<tr>
+<td>Выдаткі</td>
+<td><strong>Захаваць</strong></td>
+<td>Эканомія выдаткаў</td>
+</tr>
+<tr>
+<td>Выдаткі</td>
+<td><strong>Затворны круг</strong></td>
+<td>Сфатаграфаваць квітанцыю</td>
+</tr>
+<tr>
+<td>Выдаткі</td>
+<td><strong>Галерэя</strong></td>
+<td>Абярыце выяву квітанцыі з бібліятэкі</td>
+</tr>
+<tr>
+<td>Выдаткі</td>
+<td><strong>Паўтарыць</strong></td>
+<td>Ачысціце бягучае фота квітанцыі і зрабіце здымак яшчэ раз</td>
+</tr>
+<tr>
+<td>Выдаткі / Кіраванне транспартнымі сродкамі</td>
+<td><strong>+ / −</strong> FAB</td>
+<td>Павялічыць папярэдні прагляд фота</td>
+</tr>
+<tr>
+<td>Дыялог арыенціраў</td>
+<td><strong>Рэдагаваць OCR</strong> ​​</td>
+<td>Выпраўце або дадайце арыенцірны тэкст, які рухавікі прапусцілі</td>
+</tr>
+<tr>
+<td>Табліца / Фота формы</td>
+<td><strong>🔍 Пошук</strong></td>
+<td>Шукайце ў Google Drive аркуш або папку (пасля ўваходу)</td>
+</tr>
+</tbody>
+</table>
+<p>Сімвалы валют у палях кошту і <strong>G/L</strong> у палях аб'ёму можна націскаць: адкрыйце невялікае меню, каб змяніць валюту або галоны супраць літраў для гэтага запісу.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>Адкрыйце меню</h2>
+<ol>
+<li>Націсніце <strong>☰</strong> уверсе злева.</li>
+<li>Выберыце старонку.</li>
+</ol>
+<p><img alt="Скрыня навігацыі" src="../images/01-drawer.jpg" /></p>
+<p><strong>Галоўная скрыня:</strong> Запоўніць · Пачаць паездку · Кіраваць транспартнымі сродкамі · Новыя выдаткі · <strong>Справаздачы</strong> · Налады · Сінхранізацыя · Даведка · Пра.</p>
+<p><strong>Эксперыментальная скрыня</strong> (Настройкі → Паказаць экраны эксперыментаў): Эксперымент выраўноўвання · Эксперымент накачкі · <strong>Імпартаваць старыя выявы</strong>.</p>
+<p><strong>Праз цэнтр справаздач (не ў галоўную скрыню):</strong> Спіс выдаткаў · Гісторыя запаўнення.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>Першае ўсталяванне: кіраванне транспартнымі сродкамі</h2>
+<p>OCR і <strong>аўтаматычнае супастаўленне транспартных сродкаў</strong> працуюць лепш за ўсё пасля таго, як вы зарэгіструеце кожны транспартны сродак з дапамогай <strong>эталоннага фота прыборнай панэлі</strong>, запусціце <strong>Discovery</strong>, задасце ўраджай на одометре з пасяўнога насення і захаваеце арыенціры для гэтай рысачкі.</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>Адкрыйце Кіраванне транспартнымі сродкамі</h3>
+<p>Меню → <strong>Кіраванне транспартнымі сродкамі</strong>. Выберыце транспартны сродак (або <strong>Дадаць новы транспартны сродак</strong>).</p>
+<p>![Кіраванне транспартнымі сродкамі з эталоннай панэллю, пасевамі і адкрыццём] (https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/r1-manage-vehicles-crops.jpg)</p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>Дадайце або адрэдагуйце транспартны сродак</h3>
+<ol>
+<li>Адкрыйце выпадальнае меню <strong>Транспартны сродак</strong> → абярыце транспартны сродак або <strong>Дадаць новы транспартны сродак</strong>.</li>
+<li>Зрабіце або абярыце выразнае <strong>эталоннае фота з рысачкай</strong> (поўная прыборная панэль, добрае асвятленне, тэлефон прыкладна квадратны). Выкарыстоўвайце <strong>Зрабіць фота</strong> або <strong>Галерэю</strong>.</li>
+<li>Націсніце <strong>Выканаць выяўленне</strong> — выяўленне вяслоў змяшчае жоўтыя <strong>насенне</strong> на фота (арыенціры выкарыстоўваюць той жа <code>"ML Kit"</code> JSON, што і раней).</li>
+<li>Націсніце <strong>Выбраць Odo</strong>, націсніце пачатковы код на лічбах, адрэгулюйце ручкі, затым <strong>Захаваць</strong>.</li>
+<li><strong>Edit Odo</strong> наладжвае поле, якое ўжо ёсць. <strong>Ачысціць Odo</strong> выдаляе яго, і кнопка затым чытае <strong>Выбраць Odo</strong>.</li>
+<li>Агляд з дапамогай <strong>Паказаць арыенціры</strong>. Выкарыстоўвайце <strong>Рэдагаваць OCR</strong>, каб выправіць няправільнае чытанне або <strong>дадаць</strong> тэкст, які быў прапушчаны.</li>
+<li>Запоўніце <strong>Назва транспартнага сродку</strong> (абавязкова), а таксама марку/мадэль/год/нумарны знак, як хочаце.</li>
+<li>Націсніце <strong>Стварыць транспартны сродак</strong> або <strong>Захаваць змены</strong> (патрабуецца імя + даведачнае фота для новага аўтамабіля).</li>
+</ol>
+<p><img alt="Дадаць новыя палі формы аўтамабіля" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>Адметнасці: выпраўце тое, што прапусціла Discovery</h3>
+<p>Пасля <strong>Паказаць арыенціры</strong> пракруціце спіс і выпраўце значэнні. Механізмы часам прапускаюць невялікія лічбы (напрыклад, гадзіннік <strong>60</strong> у правым ніжнім куце кластара). Выкарыстоўвайце <strong>Рэдагаваць OCR</strong>, каб дадаць або выправіць іх, каб ідэнтыфікатар аўтамабіля заставаўся надзейным.</p>
+<p><img alt="Дыялогавае акно арыенціраў — агляд і рэдагаванне OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a>Набіранне без ідэальнага фота</h3>
+<p>Вы па-ранейшаму можаце выкарыстоўваць прыкладанне, выбраўшы транспартны сродак і <strong>набраўшы</strong> одометр, аб'ём і кошт у поле Fill — OCR не з'яўляецца абавязковым для кожнага поля. Імпарт з галерэі працуе для эталоннага фота, калі вы аддаеце перавагу не здымаць у праграме.</p>
+<p><strong>Парада:</strong> Пасля сінхранізацыі табліц азначэнні транспартных сродкаў (культуры, арыенціры) захоўваюцца ў лакальнай базе даных — вам не трэба паўторна адкрываць Кіраванне транспартнымі сродкамі для запаўнення, каб выкарыстоўваць іх.</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>Рэзервовыя копіі і сінхранізацыя некалькіх прылад</h2>
+<p>Дадатак створана такім чынам, што <strong>некалькі тэлефонаў або планшэтаў могуць абагульваць адны і тыя ж даныя парку</strong>, і вы можаце захоўваць <strong>копію сваіх даных і фатаграфій з прылады</strong>. Гэта робіцца з пунктамі прызначэння, якія <strong>вы</strong> наладжваеце пад <strong>вашымі</strong> ўліковымі запісамі або <strong>вашымі</strong> серверамі, размешчанымі на ўласным серверы, а не ў «воблаку выдаткаў на транспартныя сродкі», якое кіруецца кампаніяй, якое могуць бачыць іншыя людзі.</p>
+<h3 id="_11"><a id="what-runs-where"></a>Што куды бяжыць</h3>
+<table>
+<thead>
+<tr>
+<th>Выгляд</th>
+<th>Што ён захоўвае</th>
+<th>Звычайнае выкарыстанне</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Электронная табліца / таблічная сінхранізацыя</strong></td>
+<td>Транспартныя сродкі, запраўкі паліва, выдаткі (радкі і ўкладкі)</td>
+<td>Аб'яднанне некалькіх прылад + структураванае рэзервовае капіраванне</td>
+</tr>
+<tr>
+<td><strong>Рэзервовае капіраванне фота</strong></td>
+<td>Бінарныя выявы (прыборная машына/помпа/квітанцыя/даведачныя фота)</td>
+<td>Рэзервовае капіраванне фатаграфій + аднаўленне адсутных файлаў</td>
+</tr>
+</tbody>
+</table>
+<p>Вы можаце наладзіць <strong>некалькі пунктаў прызначэння</strong> кожнага віду (мяккая шапка для кожнага тыпу). Ручная <strong>Сінхранізаваць зараз</strong> і <strong>фонавая</strong> працаўнікі запускаюць уключаныя.</p>
+<h3 id="-"><a id="offline-first"></a>Спачатку па-за сеткай</h3>
+<ul>
+<li><strong>Не патрабуецца сетка</strong>, каб дадаць папаўненне, выдаткі або квітанцыю. Усё захоўваецца <strong>спачатку лакальна</strong>.</li>
+<li>Калі сетка даступная, сінхранізацыя і рэзервовае капіраванне фатаграфій выконваюцца як <strong>фонавыя задачы</strong> (па зададзеным вамі раскладзе і пры націсканні <strong>Сінхранізаваць зараз</strong>). Памылкі паказваюцца чырвоным тэкстам пад радкамі налад і <strong>!</strong> у радку загалоўка праграмы.</li>
+</ul>
+<h3 id="_12"><a id="your-accounts-only"></a>Толькі вашы ўліковыя запісы</h3>
+<p>Уваход і токены застаюцца на прыладзе для выбраных вамі пастаўшчыкоў (Google, Microsoft, ключы S3, URL-адрасы, якія размяшчаюцца самастойна і г.д.). Пункты прызначэння знаходзяцца пад <strong>поўным кантролем карыстальніка</strong> — ваш уліковы запіс Google, ваш OneDrive, ваша вядро MinIO, ваш хост EtherCalc і г. д. Нішто не перадаецца іншым карыстальнікам Vehicle Expenses праз агульны бэкэнд.</p>
+<h3 id="_13"><a id="supported-targets--data-spreadsheet--tabular"></a>Падтрымоўваныя мэты — даныя (табліца / табліца)</h3>
+<p>Наладжваецца ў <strong>Меню → Сінхранізацыя → Сінхранізацыя электронных табліц</strong> (таксама даступна з радкоў зводкі налад). Варыянты выбару першага класа:</p>
+<table>
+<thead>
+<tr>
+<th>Мэта</th>
+<th>Заўвагі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Табліцы Google</strong></td>
+<td>Агульныя змаўчанні; ўкладкі для транспартных сродкаў, выдаткаў і паліва на транспартны сродак</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Рабочая кніга Microsoft праз прывязку ў стылі Graph / OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Аўтаномныя пакоі для сумеснай працы з электроннымі табліцамі</td>
+</tr>
+<tr>
+<td><strong>Іншыя →</strong> рэалізаваныя бэкэнды</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Адкладзена / яшчэ не пазбаўлена галавы (пералічана ў Іншым, але не цалкам рэалізавана): OnlyOffice, Collabora. Глядзіце таксама [індэкс самастойнага размяшчэння] (reference/self-host/INDEX.md).</p>
+<p>CSV <strong>экспарт/імпарт</strong> (ZIP таго ж макета ўкладкі) даступны ў наладах у якасці партатыўнай рэзервовай копіі, незалежна ад жывой сінхранізацыі.</p>
+<h3 id="_14"><a id="supported-targets--photos-image-backup"></a>Падтрымоўваныя мэты — фатаграфіі (рэзервовая копія выявы)</h3>
+<p>Наладжваецца ў <strong>Меню → Сінхранізацыя → Рэзервовае капіраванне фота</strong> (таксама ў радках зводкі налад):</p>
+<table>
+<thead>
+<tr>
+<th>Мэта</th>
+<th>Заўвагі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Тэчка, якую вы выбіраеце (праглядзіце або ўстаўце URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Уліковы запіс Microsoft + прэфікс шляху</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO і іншыя S3-сумяшчальныя канчатковыя кропкі</td>
+</tr>
+<tr>
+<td><strong>Іншае</strong></td>
+<td>сховішча з падтрымкай rclone (напрыклад, WebDAV, SFTP і іншыя выбраныя пульты, даступныя ў сродку выбару ў праграме)</td>
+</tr>
+</tbody>
+</table>
+<p>Наладзьце шпаргалкі для фота і таблічных мэт, якія размяшчаюцца самастойна: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">індэкс самастойнага размяшчэння</a>.</p>
+<h3 id="_15"><a id="multi-device-behavior-short"></a>Паводзіны на некалькіх прыладах (кароткі)</h3>
+<ul>
+<li>Радкі аб'ядноўваюцца па <strong>Ідэнтыфікатары сінхранізацыі</strong> з <strong>выйгрышамі апошняй запісу</strong> на <strong>Абноўленых</strong> пазнаках часу.</li>
+<li>Выдаленні мяккія; больш новая праўка на іншай прыладзе можа аднавіць радок.</li>
+<li>Увод <strong>аднаго і таго ж запаўнення двойчы</strong> на дзвюх прыладах стварае <strong>два радкі</strong> — выдаліце ​​лішняе, калі заўважыце.</li>
+<li>Больш падрабязна: <a href="#sync-behavior-notes">Нататкі аб паводзінах сінхранізацыі</a> і <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>Прыклад: дадаць Табліцы Google (дадзеныя)</h3>
+<ol>
+<li><strong>Меню → Сінхранізацыя → Сінхранізацыя табліц</strong> (або Налады → Сінхранізацыя табліц).</li>
+</ol>
+<p><img alt="Спіс сінхранізацыі электронных табліц" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Націсніце <strong>Дадаць адрас электроннай табліцы</strong>.</li>
+</ol>
+<p><img alt="Выбар пастаўшчыка" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Выберыце <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Форма Табліц Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Увайдзіце ў Google</strong> адзін раз — гэты ўваход таксама дазваляе вам праглядаць. Адлюстраванае імя → устаўце <strong>URL-адрас аркуша</strong> (па-ранейшаму дзейнічае) або <strong>🔍</strong> праглядзіце. Агляд адкрываецца ў раздзеле <strong>Усе і агульныя</strong>, каб вы маглі выбраць існуючую электронную табліцу, якой вы валодаеце або якой з вамі абагулены. Затым параметры раскладу → уключыць → захаваць.</li>
+<li><strong>Сінхранізуйце зараз</strong> адзін раз, каб стварыць/абнавіць укладкі: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>Прыклад: дадаць Google Drive (фатаграфіі)</h3>
+<ol>
+<li><strong>Меню → Сінхранізацыя → Рэзервовае капіраванне фота</strong> (або Налады → Рэзервовае капіраванне фота).</li>
+</ol>
+<p><img alt="Спіс рэзервовых копій фота" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Націсніце <strong>Дадаць пункт прызначэння фота</strong>.</li>
+</ol>
+<p><img alt="Сродак выбару пастаўшчыка фота" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Выберыце <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Форма Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Увайдзіце праз Google (Дыск)</strong> → дадатковы URL папкі/прагляд → уключыць → захаваць → <strong>Сінхранізаваць зараз</strong>.</li>
+</ol>
+<p>Ручная <strong>Сінхранізацыя</strong> для фатаграфій - гэта поўны пропуск; фонавае рэзервовае капіраванне звычайна апрацоўвае загрузкі <strong>толькі ў чаканні</strong> па раскладзе.</p>
+<h3 id="_16"><a id="sync-behavior-notes"></a>Сінхранізаваць нататкі аб паводзінах</h3>
+<ul>
+<li>Пасля абнаўлення праграмы вы можаце ненадоўга ўбачыць <strong>«Абнаўленне базы дадзеных пасля абнаўлення…»</strong> (запаўненне лакальнага ідэнтыфікатара сінхранізацыі).</li>
+<li>Калі сінхранізацыя перапынена, наступная <strong>паспяховая</strong> сінхранізацыя паўторна аб'ядноўвае і аднаўляе аддаленыя ўкладкі.</li>
+<li>Памылкі: чырвоная зводка на картах сінхранізацыі + <strong>!</strong> на панэлі праграмы.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>Запраўка (паліва)</h2>
+<p>Гэта <strong>галоўны экран</strong>, калі вы адкрываеце праграму.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>Выбар транспартнага сродку (звычайна аўтаматычны)</h3>
+<p>Вам <strong>не</strong> трэба спачатку выбіраць транспартны сродак. Калі транспартныя сродкі маюць <strong>арыенціры</strong>, устаноўленыя ў «Кіраванні транспартнымі сродкамі», Fill <strong>аўтаматычна вызначае, які транспартны сродак</strong> з відарыса прыборнай панэлі пасля таго, як вы захопіце одометр. Вы ўсё яшчэ можаце адкрыць выпадальнае меню <strong>Транспартны сродак</strong>, каб пры неабходнасці перавызначыць.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>Навядзіце на одометр</h3>
+<p>Заставайцеся ў рэжыме одометра і апраўляйце кластар. Інструкцыя: <em>Навядзіце на одометр. Націсніце затвор, каб зрабіць здымак.</em></p>
+<p><img alt="Запоўніць — жывая камера на одометре (прыклад відарыса рысачкі ў папярэднім праглядзе)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>Пасля засаўкі одометра</h3>
+<p>OCR запаўняе <strong>Odo</strong> і спрабуе супаставіць транспартны сродак з арыенціраў (пры неабходнасці праглядзіце абодва). Галоўная кнопка становіцца <strong>Паўтарыць</strong>, каб зрабіць паўторны здымак. Інструкцыя падагульняе прачытанае.</p>
+<p><img alt="Запоўніць — вынік OCR одометра" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>Рэжым помпы (кошт і аб'ём)</h3>
+<ol>
+<li>Націсніце <strong>↕</strong>, каб пераключыцца ў рэжым помпы: <em>Нацэліцеся на дысплей помпы (кошт/аб'ём). Націсніце затвор.</em></li>
+<li>Зафіксуйце вынікі помпаў. Запаўненне палёў кошту і аб'ёму; выкарыстоўвайце <strong>↔</strong>, калі яны памяняліся месцамі.</li>
+<li>Пры неабходнасці націсніце валюту або <strong>G/L</strong>, затым <strong>Захаваць</strong> (дыск). Пустыя палі ствараюць <strong>частковае запаўненне</strong> (па-ранейшаму дазваляецца).</li>
+</ol>
+<p><img alt="Запаўненне — папярэдні прагляд помпаў / вынікі (прыклад выявы помпаў у папярэднім праглядзе)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Вы застаяцеся на Запаўненні для наступнага прыпынку (палі ачышчаюцца пасля захавання). Працуйце цалкам <strong>у аўтаномным рэжыме</strong>; сінхранізацыя запускаецца пазней у фонавым рэжыме, калі яна настроена.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Ручны ўвод (няма камеры / дрэннае OCR)</h3>
+<ol>
+<li>Націсніце <strong>Odo</strong>, <strong>кошт</strong> або <strong>аб'ём</strong> і ўвядзіце значэнні (у партрэтнай арыентацыі выкарыстоўваецца сістэмная клавіятура; у альбомнай арыентацыі выкарыстоўваецца экранная клавіятура).</li>
+<li>Выберыце або пацвердзіце <strong>Транспартны сродак</strong>, калі аўтаматычнае вызначэнне не запусцілася.</li>
+<li>Захаваць, як паказана вышэй.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>Рэжымы і межы</h3>
+<ul>
+<li><strong>Зялёная рамка</strong> вакол транспартнага сродку+odo → запіс/рэдагаванне одометра.</li>
+<li><strong>Зялёная мяжа</strong> вакол кошту+аб'ёму → рэжым накачкі.</li>
+<li><strong>Захаваць</strong> застаецца адключаным, пакуль не будзе абраны транспартны сродак і па меншай меры адзін з параметраў адо/кошт/аб'ём не мае даных, а OCR не працуе.</li>
+</ul>
+<p>Экранная падказка (пад радком інструкцый): <em>Затвор = захоп · Дыск = захаванне · ↕ = рэжым адо/пампы · ↔ = памяняць кошт/аб'ём.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>Выдаткі</h2>
+<h3 id="_24"><a id="new-expense"></a>Новыя выдаткі</h3>
+<p>Меню → <strong>Новы кошт</strong>.</p>
+<p><img alt="Новая форма выдаткаў і элементы кіравання камерай (прыклад выявы рыскі на раменьчыку камеры, калі яна пустая)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Захаваць</strong> (дыск), <strong>затвор</strong> (фота квітанцыі) або <strong>галерэя</strong> (выбраць малюнак).</li>
+<li>Запоўніце <strong>Дата</strong>, <strong>Транспартны сродак</strong>, <strong>Пастаўшчык</strong>, <strong>Апісанне</strong>, <strong>Сума</strong> (сімвал валюты можна націснуць), <strong>Катэгорыя</strong>, дадатковы <strong>Адометр</strong>.</li>
+<li>Шматстаронкавыя квітанцыі: захоп дадатковых старонак, калі карыстальніцкі інтэрфейс прапануе пэйджынг (старонка 0 з'яўляецца асноўнай квітанцыяй).</li>
+<li><strong>Захаваць</strong> для захавання (спачатку лакальна; рэзервовае капіраванне фатаграфій і сінхранізацыя табліц адбываюцца ў фонавым рэжыме, калі наладжаны).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>Спіс выдаткаў</h3>
+<p>Меню → <strong>Справаздачы</strong> → <strong>Спіс выдаткаў</strong> — праглядаць мінулыя непаліўныя выдаткі; адкрыць элемент для рэдагавання.</p>
+<p><img alt="Спіс выдаткаў" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>Рэдагаваць выдаткі</h3>
+<p>Адкрыйце радок са спісу. Правільны пастаўшчык, сума, катэгорыя, транспартны сродак і апісанне. Калі квітанцыя знаходзіцца толькі ў рэзервовай копіі фота (няма чытальнага лакальнага файла), выкарыстоўвайце <strong>Атрымаць відарыс з архіва</strong>, калі ён паказаны (працуе ў наладжаных месцах прызначэння фота).</p>
+<p><img alt="Рэдагаваць выдаткі" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>Пачаць падарожжа</h2>
+<p>Меню → <strong>Пачаць паездку</strong> (пасля Запоўніць скрыню). Захапіце або ўвядзіце одометр, абярыце тып паездкі, захавайце з дапамогай значка <strong>дыска</strong>. <strong>Спыніцца</strong> - гэта ярлык для Асабістага зараз у вызначаным месцы GPS. Выкарыстоўвайце <strong>ⓘ</strong> для кіравання напамінкамі.</p>
+<p><img alt="Пачатак паездкі" src="../images/start-trip.jpg" /></p>
+<p>Пачаткі паездкі захоўваюцца як паліўныя радкі з <strong>Тыпам паездкі</strong> (не звычайнае запаўненне). Яны з'яўляюцца ў раздзеле <strong>Справаздачы → Мілі паездкі</strong>, а не ў гісторыі паліва.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>Справаздачы</h2>
+<p>Меню → <strong>Справаздачы</strong> адкрывае цэнтр прадукту (зводка за ўвесь час + карткі каталога). Гэта адзіная паверхня для справаздач аб прадуктах — асобнага пункта «Справаздачы і дыяграмы» няма.</p>
+<p><img alt="Цэнтар справаздач" src="../images/06-reports.jpg" /></p>
+<p>Адкрыйце картку для рэжыму транспартнага сродку (<strong>Усе / Кожны / Адзін</strong>), фільтраў перыядаў, дыяграм і абагульвання (<strong>ТЭКСТ / CSV / PDF</strong>). Верхняя панэль справаздач аб дзецях: <strong>☰ + ←</strong> (і <strong>ⓘ</strong> пры рэгістрацыі).</p>
+<h3 id="_29"><a id="time-based-reports"></a>Справаздачы на аснове часу</h3>
+<p>Асноўная карта карты. Дадатковыя паказчыкі (міль на галон, аб'ём/адлегласць, напрыклад, г/мі, цана за адзінку, напрыклад $/г, кошт/адлегласць, $ у месяц, мілі ў паездцы, % у паездцы па тыпу) з <strong>Гладкімі</strong> бункерамі і <strong>незалежнымі шкаламі Y</strong> (эканомія злева; грошы і сямейныя паездкі справа).</p>
+<p><img alt="Справаздачы па часе" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Справаздачы на аснове часу — пракручаныя паказчыкі" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Дэталі эканамічнай матэматыкі: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="_30"><a id="fill-history-vs-fuel-history"></a>Гісторыя залівання супраць гісторыі паліва</h3>
+<ul>
+<li><strong>Справаздачы → Запоўніць гісторыю</strong> — храналагічныя запаўненні для фільтраў справаздач (<strong>толькі запаўненні</strong>; паездка не пачынаецца).</li>
+</ul>
+<p><img alt="Запоўніць справаздачу гісторыі" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Гісторыя паліва</strong> (калі ёсць у навігацыі вашай зборкі) — спіс запраўкі для кожнага аўтамабіля, а таксама толькі запраўкі; націсніце радок для рэдагавання.</li>
+</ul>
+<h3 id="_31"><a id="trip-miles"></a>Падарожныя мілі</h3>
+<p><strong>Справаздачы → Мілі паездак</strong> — мілі па тыпах, дыяграмы і храналагічны <strong>спіс пачатку паездкі / сегментаў</strong>. Націсніце сапраўдны пачатак, каб адкрыць <strong>Праўка запаўнення</strong> для гэтага радка.</p>
+<p><img alt="Мілі паездкі" src="../images/trip-miles.jpg" /></p>
+<h3 id="_32"><a id="edit-fill"></a>Праўка запаўнення</h3>
+<p>У «Гісторыі залівання», «Гісторыі паліва» або «Мілях паездкі» адкрыйце заліванне. Макет: транспартны сродак і одометр, <strong>валюта да выдаткаў</strong>, аб'ём, заўвагі. Тып паездкі з'яўляецца толькі тады, калі радок з'яўляецца пачаткам паездкі. Размяшчэнне мае зводку плюс <strong>Падрабязныя звесткі аб месцы</strong>. Адсутнічае лакальнае фота з воблачнай ідэнтыфікацыяй: <strong>Атрымаць малюнак з архіва</strong>.</p>
+<p><img alt="Рэдагаваць заліўку — атрымаць з архіва, калі лакальнае фота адсутнічае" src="../images/fuel-edit.jpg" /></p>
+<p>Іншыя карткі каталога ўключаюць выдаткі па катэгорыях, зводку транспартных сродкаў і спіс выдаткаў.</p>
+<p>Money выкарыстоўвае валюту кожнага радка, калі ўстаноўлена. Выніковыя сумы ў змешаных валютах паказваюць <strong>прамежкавыя сумы для кожнай валюты</strong> (няма бесперапыннай канверсіі валют).</p>
+<hr />
+<h2 id="_33"><a id="syncing"></a>Сінхранізацыя</h2>
+<p>Меню → <strong>Сінхранізацыя</strong> з'яўляецца цэнтрам для электронных табліц і фатаграфій (не толькі пахаваных у Наладах).</p>
+<p>![Сінхранізацыя] (https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/syncing-hub.jpg)</p>
+<ul>
+<li>Карткі для <strong>Сінхранізацыі электронных табліц</strong> і <strong>Рэзервовага капіравання фатаграфій</strong> з кароткім статусам, <strong>Сінхранізацыя</strong> для гэтага тыпу і <strong>›</strong> у спіс прызначэння.</li>
+<li>Адкрыйце пункт прызначэння для <strong>Праверыць злучэнне</strong> і <strong>Сінхранізаваць зараз (гэты пункт прызначэння)</strong> / усё наладжана.</li>
+<li>Памылка <strong>Падрабязнасці</strong> і чырвоны <strong>!</strong> у радку загалоўка трапляюць тут.</li>
+<li>Пакрокавая налада Табліц Google і Дыска: [Рэзервовыя копіі і сінхранізацыя на некалькіх прыладах] (#backups-and-multi-device-sync).</li>
+</ul>
+<hr />
+<h2 id="_34"><a id="settings-local-preferences"></a>Настройкі (мясцовыя налады)</h2>
+<p>Меню → <strong>Настройкі</strong>.</p>
+<p><img alt="Настройкі" src="../images/07-settings.jpg" /></p>
+<p><img alt="Больш налад (пракручана)" src="../images/07b-settings-more.jpg" /></p>
+<p>Для пунктаў прызначэння аддавайце перавагу <strong>Меню → Сінхранізацыя</strong>. Налады ўсё яшчэ могуць паказваць зводныя радкі, якія адкрываюць тыя ж спісы.</p>
+<h3 id="_35"><a id="local-preferences-common"></a>Мясцовыя перавагі (агульныя)</h3>
+<ul>
+<li><strong>Захоўвайце фота чэкаў на паліва</strong> / <strong>Захоўвайце фота выдаткаў лакальна</strong> — захоўвайце выявы на прыладзе (можа запытваць дазвол на фота).</li>
+<li><strong>Прайграць гук засаўкі</strong></li>
+<li><strong>Валюта</strong> / <strong>Адзінка аб'ёму</strong> — налады праграмы па змаўчанні (сістэмныя або відавочныя). Пры змене адзінак аб'ёму з існуючымі дадзенымі аб паліве можа з'явіцца дыялогавае акно пераўтварэння.</li>
+<li><strong>Цёмны рэжым</strong></li>
+<li><strong>Парады па наладцы</strong> — паўторнае адкрыццё першага запуску транспартнага сродку / падручнікі па сінхранізацыі.</li>
+<li><strong>Запаўненне адладкі</strong> / <strong>Паказаць экраны эксперыменту (распрацоўшчык)</strong> — прасунуты; пакінуць для штодзённага выкарыстання. Эксперыментальныя экраны тут не дакументаваны.</li>
+</ul>
+<p>CSV <strong>экспарт/імпарт</strong> (паштовы індэкс транспартных сродкаў / выдаткаў / ўкладак паліва) даступны ў наладах, калі гэта прапануецца бягучай зборкай.</p>
+<hr />
+<h2 id="_36"><a id="help--about"></a>Даведка і аб</h2>
+<p><img alt="Даведка" src="../images/14-help.jpg" /></p>
+<p><img alt="Пра" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Даведка</strong> — хуткі старт на прыладзе, інструкцыі па наладжванні, спасылка на гэты дапаможнік, індэкс наладкі самастойнага хоста.</li>
+<li><strong>Пра</strong> — версія, ліцэнзіі, GitHub, гэтае кіраўніцтва (у камплекце па-за сеткай + HTML у сетцы пасля публікацыі).</li>
+</ul>
+<hr />
+<h2 id="_37"><a id="related-docs"></a>Звязаныя дакументы</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — кароткі штодзённы дапаможнік</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — фота/таблічная ўстаноўка на ўласным хостынгу</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — зліццё, аднаўленне, дублікаты</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — дэталь эканамічных паказчыкаў</li>
+</ul>
+</body>
+</html>

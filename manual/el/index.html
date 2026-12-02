@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Αυτοματοποιημένα Έξοδα Οχήματος — Εγχειρίδιο χρήστη</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a> Αυτοματοποιημένα Έξοδα Οχήματος — Εγχειρίδιο χρήστη</h1>
+<blockquote>
+<p><strong>Επεξεργασία πηγής (Markdown).</strong> Τα προγράμματα περιήγησης και το πρόγραμμα ανάγνωσης εντός εφαρμογής ανοίγουν το <strong>αποδοθέν HTML</strong>:<br />
+- Ιστός: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (αναδημιουργία με <code>./scripts/render-user-manual.sh</code>)<br />
+- Εφαρμογή: Βοήθεια / Σχετικά → πλήρες εγχειρίδιο (ομαδικό HTML + στιγμιότυπα οθόνης)</p>
+<p>Μην κατευθύνετε τους τελικούς χρήστες σε ακατέργαστες διευθύνσεις URL <code>.md</code> — τα προγράμματα περιήγησης εμφανίζουν μόνο απλό κείμενο.</p>
+</blockquote>
+<p>Παρακολούθηση πρώτα από την κάμερα για πλήρωση καυσίμου και έξοδα οχήματος, με προαιρετικό συγχρονισμό πολλών συσκευών και δημιουργία αντιγράφων ασφαλείας στους <strong>τους</strong> λογαριασμούς σας στο cloud.</p>
+<p>Αυτό είναι το <strong>πλήρες εγχειρίδιο</strong> (στιγμιότυπα οθόνης + κάθε βήμα). Στο τηλέφωνο, το <strong>Μενού → Βοήθεια</strong> είναι ένας συντομότερος οδηγός έναρξης.</p>
+<p><strong>Δεν καλύπτεται εδώ:</strong> Εισαγωγή παλαιών εικόνων, πειράματος ευθυγράμμισης και πειράματος αντλίας (προγραμματιστής / προηγμένα εργαλεία).</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>Πίνακας περιεχομένων</h2>
+<ol>
+<li><a href="#what-you-need">Τι χρειάζεστε</a></li>
+<li><a href="#icons-at-a-glance">Εικονίδια με μια ματιά</a></li>
+<li><a href="#open-the-menu">Ανοίξτε το μενού</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Πρώτη ρύθμιση: Διαχείριση οχημάτων</a></li>
+<li><a href="#backups-and-multi-device-sync">Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός πολλών συσκευών</a></li>
+<li><a href="#fill-up-fuel">Γέμισμα (καύσιμο)</a></li>
+<li><a href="#start-trip">Έναρξη ταξιδιού</a></li>
+<li><a href="#expenses">Έξοδα</a></li>
+<li><a href="#reports">Αναφορές</a></li>
+<li><a href="#settings-local-preferences">Ρυθμίσεις (τοπικές προτιμήσεις)</a></li>
+<li><a href="#syncing">Συγχρονισμός</a></li>
+<li><a href="#help--about">Βοήθεια &amp; Σχετικά</a></li>
+<li><a href="#related-docs">Σχετικά έγγραφα</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>Τι χρειάζεστε</h2>
+<ul>
+<li>τηλέφωνο ή tablet Android.</li>
+<li>Για καλύτερη OCR: μια καθαρή προβολή του <strong>οδόμετρου του ταμπλό</strong> και των <strong>συνολικών αντλιών</strong> (ή πληκτρολογήστε τους αριθμούς με το χέρι).</li>
+<li>Προαιρετικά: λογαριασμοί <strong>ελέγχετε</strong> για δεδομένα υπολογιστικού φύλλου ή/και δημιουργία αντιγράφων ασφαλείας φωτογραφιών (δείτε <a href="#backups-and-multi-device-sync">Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός πολλών συσκευών</a>).</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>Εικονίδια με μια ματιά</h2>
+<p>Εμφανίζονται στις κύριες οθόνες. Η γνώση τους σώζει πολύ το κυνήγι.</p>
+<table>
+<thead>
+<tr>
+<th>Πού</th>
+<th>Εικονίδιο / έλεγχος</th>
+<th>Τι κάνει</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Κορυφαία μπάρα</td>
+<td><strong>☰ Μενού</strong> (χάμπουργκερ)</td>
+<td>Ανοίγει το συρτάρι πλοήγησης</td>
+</tr>
+<tr>
+<td>Κορυφαία μπάρα</td>
+<td><strong>ⓘ</strong> (βοήθεια σελίδας)</td>
+<td>Σύντομη βοήθεια για την <strong>τρέχουσα</strong> σελίδα (δίπλα στο μενού όταν είναι διαθέσιμη)</td>
+</tr>
+<tr>
+<td>Κορυφαία μπάρα</td>
+<td><strong><code>?N</code></strong> (κίτρινο)</td>
+<td>Ερωτήσεις ελέγχου εισαγωγής σε εκκρεμότητα — ανοίγει Έλεγχος εισαγωγής</td>
+</tr>
+<tr>
+<td>Κορυφαία μπάρα</td>
+<td><strong>*!</strong> (κόκκινο)</td>
+<td>Ένα υπολογιστικό φύλλο ή ένας προορισμός φωτογραφίας απέτυχε πρόσφατα — ανοίξτε το <strong>Συγχρονισμός</strong> για να διορθώσετε</td>
+</tr>
+<tr>
+<td>Κορυφαία μπάρα</td>
+<td><strong>☰ + ←</strong></td>
+<td>Η αναφορά παιδιών και η λίστα Εξόδων εμφανίζουν το <strong>μενού και πίσω</strong> μαζί. Ο κόμβος αναφορών είναι μόνο μενού</td>
+</tr>
+<tr>
+<td>Ρυθμίσεις / επεξεργασία καυσίμου</td>
+<td><strong>←</strong></td>
+<td>Πίσω (υπολογιστικό φύλλο ρυθμίσεων/φωτογραφία και η επεξεργασία καυσίμου παραμένουν επικεντρωμένα)</td>
+</tr>
+<tr>
+<td>Γέμισμα</td>
+<td><strong>Λευκός κύκλος</strong> (παντζούρι)</td>
+<td>Λήψη χιλιομετρητή ή ένδειξης αντλίας για OCR</td>
+</tr>
+<tr>
+<td>Γέμισμα</td>
+<td><strong>Δίσκος / Αποθήκευση</strong></td>
+<td>Αποθηκεύστε το γέμισμα (χρειάζεται ένα όχημα και τουλάχιστον ένα από odo / όγκο / κόστος)</td>
+</tr>
+<tr>
+<td>Γέμισμα</td>
+<td><strong>↕ βέλη</strong> (διακόπτης λειτουργίας)</td>
+<td>Εναλλαγή λειτουργίας <strong>οδόμετρου</strong> έναντι λειτουργίας <strong>αντλίας (κόστος/όγκος)</strong>. Το πράσινο περίγραμμα επισημαίνει την ομάδα ενεργών πεδίων</td>
+</tr>
+<tr>
+<td>Γέμισμα</td>
+<td><strong>↔ βέλη</strong> (μεταξύ κόστους και όγκου)</td>
+<td>Ανταλλάξτε το κόστος και τον όγκο εάν το OCR τα βάλει σε λάθος πεδία</td>
+</tr>
+<tr>
+<td>Γέμισμα</td>
+<td><strong>Ζουμ 1x / …</strong></td>
+<td>Αναλογίες ζουμ κάμερας όταν ο φακός τις υποστηρίζει</td>
+</tr>
+<tr>
+<td>Γέμισμα (μετά τη σύλληψη)</td>
+<td><strong>Ανανέωση</strong> στο κύριο κουμπί</td>
+<td>Απορρίψτε την προεπισκόπηση και επιστρέψτε στη ζωντανή κάμερα</td>
+</tr>
+<tr>
+<td>Συμπλήρωση (κατά την επεξεργασία)</td>
+<td><strong>X</strong> στο κύριο κουμπί</td>
+<td>Ακύρωση λήψης σε εξέλιξη/OCR</td>
+</tr>
+<tr>
+<td>Δαπάνες</td>
+<td><strong>Αποθήκευση</strong></td>
+<td>Εξοικονομήστε τα έξοδα</td>
+</tr>
+<tr>
+<td>Δαπάνες</td>
+<td><strong>Κύκλος κλείστρου</strong></td>
+<td>Λήψη φωτογραφίας απόδειξης</td>
+</tr>
+<tr>
+<td>Δαπάνες</td>
+<td><strong>Γκαλερί</strong></td>
+<td>Επιλέξτε μια εικόνα απόδειξης από τη βιβλιοθήκη</td>
+</tr>
+<tr>
+<td>Δαπάνες</td>
+<td><strong>Επανάληψη</strong></td>
+<td>Διαγράψτε τη φωτογραφία της τρέχουσας απόδειξης και τραβήξτε ξανά</td>
+</tr>
+<tr>
+<td>Έξοδα / Διαχείριση Οχημάτων</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Μεγέθυνση της προεπισκόπησης φωτογραφίας</td>
+</tr>
+<tr>
+<td>Διάλογος ορόσημα</td>
+<td><strong>Επεξεργασία OCR</strong> ​​</td>
+<td>Διορθώστε ή προσθέστε κείμενο ορόσημο που έχασαν οι μηχανές</td>
+</tr>
+<tr>
+<td>Υπολογιστικό φύλλο / Φόρμες φωτογραφιών</td>
+<td>**🔍 Αναζήτηση **</td>
+<td>Περιηγηθείτε στο Google Drive για ένα φύλλο ή φάκελο (μετά την είσοδο)</td>
+</tr>
+</tbody>
+</table>
+<p>Τα σύμβολα νομισμάτων στα πεδία κόστους και <strong>G/L</strong> στα πεδία όγκου μπορούν να πατηθούν: ανοίξτε ένα μικρό μενού για να αλλάξετε νόμισμα ή γαλόνια έναντι λίτρων για αυτήν την καταχώρηση.</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>Ανοίξτε το μενού</h2>
+<ol>
+<li>Πατήστε <strong>☰</strong> επάνω αριστερά.</li>
+<li>Επιλέξτε μια σελίδα.</li>
+</ol>
+<p><img alt="Συρτάρι πλοήγησης" src="../images/01-drawer.jpg" /></p>
+<p><strong>Κύριο συρτάρι:</strong> Γέμισμα · Έναρξη ταξιδιού · Διαχείριση οχημάτων · Νέα έξοδα · <strong>Αναφορές</strong> · Ρυθμίσεις · Συγχρονισμός · Βοήθεια · Πληροφορίες.</p>
+<p><strong>Συρτάρι πειράματος</strong> (Ρυθμίσεις → Εμφάνιση οθονών πειράματος): Πείραμα ευθυγράμμισης · ​​Πείραμα αντλίας · <strong>Εισαγωγή παλαιών εικόνων</strong>.</p>
+<p><strong>Μέσω κόμβου αναφορών (όχι κύριο συρτάρι):</strong> Λίστα εξόδων · Συμπλήρωση ιστορικού.</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>Ρύθμιση για πρώτη φορά: Διαχείριση οχημάτων</h2>
+<p>OCR and <strong>automatic vehicle matching</strong> work best after you register each vehicle with a <strong>reference dashboard photo</strong>, run <strong>Discovery</strong>, set the odometer crop from a paddle seed, and save landmarks for that dash.</p>
+<h3 id="open-manage-vehicles"><a id="open-manage-vehicles"></a>Open Manage Vehicles</h3>
+<p>Μενού → <strong>Διαχείριση οχημάτων</strong>. Επιλέξτε ένα όχημα (ή <strong>Προσθήκη νέου οχήματος</strong>).</p>
+<p><img alt="Διαχείριση οχημάτων με παύλα αναφοράς, καλλιέργειες και ανακάλυψη" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="_7"><a id="add-or-edit-a-vehicle"></a>Προσθέστε ή επεξεργαστείτε ένα όχημα</h3>
+<ol>
+<li>Ανοίξτε το αναπτυσσόμενο μενού <strong>Όχημα</strong> → επιλέξτε ένα όχημα ή <strong>Προσθήκη νέου οχήματος</strong>.</li>
+<li>Τραβήξτε ή επιλέξτε μια καθαρή <strong>φωτογραφία παύλα αναφοράς</strong> (πλήρες ταμπλό οργάνων, καλά φωτισμένο, τηλέφωνο σχεδόν τετράγωνο). Χρησιμοποιήστε το <strong>Take Photo</strong> ή το <strong>Gallery</strong>.</li>
+<li>Πατήστε <strong>Εκτέλεση Discovery</strong> — η ανίχνευση κουπιών τοποθετεί κίτρινους <strong>σπόρους</strong> στη φωτογραφία (τα ορόσημα χρησιμοποιούν το ίδιο <code>"ML Kit"</code> JSON όπως πριν).</li>
+<li>Πατήστε <strong>Επιλέξτε Odo</strong>, αγγίξτε τον σπόρο στα ψηφία, προσαρμόστε τις λαβές και μετά <strong>Αποθήκευση</strong>.</li>
+<li>Η <strong>Επεξεργασία Odo</strong> προσαρμόζει ένα πλαίσιο που υπάρχει ήδη. Το <strong>Clear Odo</strong> το αφαιρεί και το κουμπί διαβάζει στη συνέχεια <strong>Select Odo</strong>.</li>
+<li>Κριτική με <strong>Εμφάνιση ορόσημων</strong>. Χρησιμοποιήστε την <strong>Επεξεργασία OCR</strong> ​​για να διορθώσετε τις εσφαλμένες αναγνώσεις ή <strong>να προσθέσετε</strong> κείμενο που χάσατε.</li>
+<li>Συμπληρώστε <strong>Όνομα οχήματος</strong> (απαιτείται), συν μάρκα/μοντέλο/έτος/πινακίδα όπως θέλετε.</li>
+<li>Πατήστε <strong>Δημιουργία οχήματος</strong> ή <strong>Αποθήκευση αλλαγών</strong> (απαιτείται όνομα + φωτογραφία αναφοράς για νέο όχημα).</li>
+</ol>
+<p><img alt="Προσθήκη πεδίων φόρμας νέου οχήματος" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery"><a id="landmarks-fix-what-discovery-missed"></a>Ορόσημα: διορθώστε τι έχασε το Discovery</h3>
+<p>Μετά την <strong>Εμφάνιση ορόσημων</strong>, κάντε κύλιση στη λίστα και διορθώστε τις τιμές. Οι κινητήρες μερικές φορές χάνουν μικρά ψηφία (για παράδειγμα ένα ρολόι <strong>60</strong> κάτω δεξιά στο σύμπλεγμα). Χρησιμοποιήστε το <strong>Επεξεργασία OCR</strong> ​​για να τα προσθέσετε ή να τα διορθώσετε, ώστε η ταυτότητα του οχήματος να παραμένει αξιόπιστη.</p>
+<p><img alt="Διάλογος Landmarks — έλεγχος και επεξεργασία OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_8"><a id="typing-without-a-perfect-photo"></a>Πληκτρολόγηση χωρίς τέλεια φωτογραφία</h3>
+<p>Μπορείτε ακόμα να χρησιμοποιήσετε την εφαρμογή επιλέγοντας ένα όχημα και <strong>πληκτρολογώντας</strong> χιλιομετρητή, ένταση και κόστος στο Fill — Το OCR είναι προαιρετικό για κάθε πεδίο. Η εισαγωγή συλλογής λειτουργεί για τη φωτογραφία αναφοράς παύλας όταν προτιμάτε να μην κάνετε λήψη εντός εφαρμογής.</p>
+<p><strong>Συμβουλή:</strong> Μετά τον συγχρονισμό υπολογιστικών φύλλων, οι ορισμοί των οχημάτων (καλλιέργειες, ορόσημα) βρίσκονται στην τοπική βάση δεδομένων — δεν χρειάζεται να ανοίξετε ξανά το Manage Vehicles for Fill για να τους χρησιμοποιήσετε.</p>
+<hr />
+<h2 id="_9"><a id="backups-and-multi-device-sync"></a>Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός πολλών συσκευών</h2>
+<p>Η εφαρμογή έχει κατασκευαστεί έτσι ώστε <strong>πολλά τηλέφωνα ή tablet να μπορούν να μοιράζονται τα ίδια δεδομένα στόλου</strong> και έτσι να μπορείτε να κρατάτε ένα <strong>αντίγραφο των δεδομένων και των φωτογραφιών σας εκτός συσκευής</strong>. Αυτό γίνεται με προορισμούς <strong>που</strong> διαμορφώνετε κάτω από τους <strong>τους</strong> λογαριασμούς σας ή <strong>τους</strong> διακομιστές σας που φιλοξενούνται μόνοι σας — όχι ένα "σύννεφο δαπανών οχήματος" που διαχειρίζεται η εταιρεία και το οποίο μπορούν να δουν άλλα άτομα.</p>
+<h3 id="_10"><a id="what-runs-where"></a>Τι τρέχει πού</h3>
+<table>
+<thead>
+<tr>
+<th>Είδος</th>
+<th>Τι αποθηκεύει</th>
+<th>Τυπική χρήση</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Υπολογιστικό φύλλο / συγχρονισμός πίνακα</strong></td>
+<td>Οχήματα, γεμίσματα καυσίμων, έξοδα (σειρές και καρτέλες)</td>
+<td>Συγχώνευση πολλών συσκευών + δομημένο αντίγραφο ασφαλείας</td>
+</tr>
+<tr>
+<td><strong>Δημιουργία αντιγράφων ασφαλείας φωτογραφιών</strong></td>
+<td>Δυαδικές εικόνες (παύλα/αντλία/απόδειξη/φωτογραφίες αναφοράς)</td>
+<td>Δημιουργία αντιγράφων ασφαλείας φωτογραφιών + επαναφορά αρχείων που λείπουν</td>
+</tr>
+</tbody>
+</table>
+<p>Μπορείτε να διαμορφώσετε <strong>πολλαπλούς προορισμούς</strong> κάθε είδους (soft cap ανά τύπο). Χειροκίνητα <strong>Συγχρονισμός τώρα</strong> και <strong>παρασκήνιο</strong> οι εργαζόμενοι εκτελούν τα ενεργοποιημένα.</p>
+<h3 id="_11"><a id="offline-first"></a>Πρώτα εκτός σύνδεσης</h3>
+<ul>
+<li><strong>Δεν απαιτείται δίκτυο</strong> για την προσθήκη συμπλήρωσης, δαπάνης ή απόδειξης. Όλα αποθηκεύονται <strong>πρώτα τοπικά</strong>.</li>
+<li>Όταν το δίκτυο είναι διαθέσιμο, ο συγχρονισμός και η δημιουργία αντιγράφων ασφαλείας φωτογραφιών εκτελούνται ως <strong>εργασίες στο παρασκήνιο</strong> (σε ένα χρονοδιάγραμμα που έχετε ορίσει και όταν πατάτε <strong>Συγχρονισμός τώρα</strong>). Οι αποτυχίες εμφανίζονται ως κόκκινο κείμενο κάτω από τις σειρές Ρυθμίσεις και ένα <strong>!</strong> στη γραμμή τίτλου της εφαρμογής.</li>
+</ul>
+<h3 id="_12"><a id="your-accounts-only"></a>Μόνο οι λογαριασμοί σας</h3>
+<p>Η είσοδος και τα διακριτικά παραμένουν στη συσκευή για τους παρόχους που επιλέγετε (Google, Microsoft, κλειδιά S3, αυτο-φιλοξενούμενες διευθύνσεις URL κ.λπ.). Οι προορισμοί βρίσκονται υπό <strong>τον πλήρη έλεγχο του χρήστη</strong> — ο Λογαριασμός σας Google, το OneDrive, ο κάδος MinIO, ο κεντρικός υπολογιστής EtherCalc κ.λπ. Τίποτα δεν κοινοποιείται με άλλους χρήστες του Vehicle Expenses μέσω ενός κοινόχρηστου backend.</p>
+<h3 id="_13"><a id="supported-targets--data-spreadsheet--tabular"></a>Υποστηριζόμενοι στόχοι — δεδομένα (υπολογιστικό φύλλο / πίνακας)</h3>
+<p>Διαμορφώθηκε στο <strong>Μενού → Συγχρονισμός → Συγχρονισμός υπολογιστικού φύλλου</strong> (επίσης προσβάσιμο από τις σειρές σύνοψης Ρυθμίσεις). Επιλογές επιλογής πρώτης κατηγορίας:</p>
+<table>
+<thead>
+<tr>
+<th>Στόχος</th>
+<th>Σημειώσεις</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Φύλλα Google</strong></td>
+<td>Κοινή προεπιλογή. καρτέλες για Οχήματα, Έξοδα και καύσιμα ανά όχημα</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Βιβλίο εργασίας της Microsoft μέσω Γράφημα / Σύνδεση σε στυλ OneDrive</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Αίθουσες λογιστικών φύλλων συνεργασίας που φιλοξενούνται μόνοι σας</td>
+</tr>
+<tr>
+<td><strong>Άλλα →</strong> υλοποιημένα backend</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Αναβλήθηκε / δεν είναι ακόμα χωρίς κεφάλι (αναφέρεται στην ενότητα Άλλο αλλά δεν έχει εφαρμοστεί πλήρως): OnlyOffice, Collabora. Δείτε επίσης <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ευρετήριο self-host</a>.</p>
+<p>CSV <strong>export/import</strong> (ZIP of the same tab layout) is available from Settings as a portable backup, independent of live sync.</p>
+<h3 id="_14"><a id="supported-targets--photos-image-backup"></a>Υποστηριζόμενοι στόχοι — φωτογραφίες (αντίγραφο ασφαλείας εικόνας)</h3>
+<p>Διαμορφώθηκε στο <strong>Μενού → Συγχρονισμός → Δημιουργία αντιγράφων ασφαλείας φωτογραφιών</strong> (επίσης από τις σειρές σύνοψης Ρυθμίσεις):</p>
+<table>
+<thead>
+<tr>
+<th>Στόχος</th>
+<th>Σημειώσεις</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Φάκελος που επιλέγετε (περιήγηση ή επικόλληση διεύθυνσης URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Λογαριασμός Microsoft + πρόθεμα διαδρομής</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO και άλλα τελικά σημεία συμβατά με το S3</td>
+</tr>
+<tr>
+<td><strong>Άλλα</strong></td>
+<td>Αποθηκευτικός χώρος με υποστήριξη rclone (π.χ. WebDAV, SFTP και άλλα επιλεγμένα τηλεχειριστήρια διαθέσιμα στο εργαλείο επιλογής εντός εφαρμογής)</td>
+</tr>
+</tbody>
+</table>
+<p>Ρύθμιση cheatsheets για αυτο-φιλοξενούμενους στόχους φωτογραφιών και πινάκων: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">ευρετήριο self-host</a>.</p>
+<h3 id="_15"><a id="multi-device-behavior-short"></a>Συμπεριφορά πολλών συσκευών (σύντομη)</h3>
+<ul>
+<li>Οι σειρές συγχωνεύονται με <strong>Sync ID</strong> με <strong>last-write-wins</strong> σε <strong>Updated</strong> timestamps.</li>
+<li>Οι διαγραφές είναι απαλές. μια νεότερη τροποποίηση σε άλλη συσκευή μπορεί να επαναφέρει μια σειρά.</li>
+<li>Η εισαγωγή του <strong>ίδιου γεμίσματος δύο φορές</strong> σε δύο συσκευές δημιουργεί <strong>δύο σειρές</strong> — διαγράψτε το επιπλέον όταν το παρατηρήσετε.</li>
+<li>Περισσότερες λεπτομέρειες: <a href="#sync-behavior-notes">Συγχρονισμός σημειώσεων συμπεριφοράς</a> και <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="google"><a id="example-add-google-sheets-data"></a>Παράδειγμα: προσθήκη Φύλλων Google (δεδομένα)</h3>
+<ol>
+<li><strong>Μενού → Συγχρονισμός → Συγχρονισμός υπολογιστικού φύλλου</strong> (ή Ρυθμίσεις → Συγχρονισμός υπολογιστικού φύλλου).</li>
+</ol>
+<p><img alt="Λίστα συγχρονισμού υπολογιστικών φύλλων" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Πατήστε <strong>Προσθήκη προορισμού υπολογιστικού φύλλου</strong>.</li>
+</ol>
+<p><img alt="Επιλογέας παρόχου" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Επιλέξτε <strong>Φύλλα Google</strong>.</li>
+</ol>
+<p><img alt="Φόρμα Φύλλων Google" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Συνδεθείτε με το Google</strong> μία φορά — αυτή η σύνδεση σάς επιτρέπει επίσης να περιηγηθείτε. Εμφανιζόμενο όνομα → επικολλήστε μια <strong>Διεύθυνση URL φύλλου</strong> (ακόμα ισχύει) ή <strong>🔍</strong> περιηγηθείτε. Το Browse ανοίγει στο <strong>Όλα &amp; κοινόχρηστα</strong> ώστε να μπορείτε να επιλέξετε ένα υπάρχον υπολογιστικό φύλλο που σας ανήκει ή που είναι κοινόχρηστο μαζί σας. Στη συνέχεια, προγραμματίστε επιλογές → ενεργοποίηση → αποθήκευση.</li>
+<li><strong>Συγχρονισμός τώρα</strong> μία φορά για δημιουργία/ενημέρωση καρτελών: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>Παράδειγμα: προσθήκη Google Drive (φωτογραφίες)</h3>
+<ol>
+<li><strong>Μενού → Συγχρονισμός → Δημιουργία αντιγράφων ασφαλείας φωτογραφιών</strong> (ή Ρυθμίσεις → Δημιουργία αντιγράφων ασφαλείας φωτογραφιών).</li>
+</ol>
+<p><img alt="Λίστα αντιγράφων ασφαλείας φωτογραφιών" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Πατήστε <strong>Προσθήκη προορισμού φωτογραφίας</strong>.</li>
+</ol>
+<p><img alt="Επιλογέας παρόχου φωτογραφιών" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Επιλέξτε <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Φόρμα Google Drive" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Συνδεθείτε με το Google (Drive)</strong> → URL προαιρετικού φακέλου/περιήγηση → ενεργοποίηση → αποθήκευση → <strong>Συγχρονισμός τώρα</strong>.</li>
+</ol>
+<p>Εγχειρίδιο <strong>Ο συγχρονισμός τώρα</strong> για φωτογραφίες είναι ένα πλήρες πάσο. Η δημιουργία αντιγράφων ασφαλείας στο παρασκήνιο επεξεργάζεται συνήθως μεταφορτώσεις <strong>μόνο σε εκκρεμότητα</strong> βάσει χρονοδιαγράμματος.</p>
+<h3 id="_16"><a id="sync-behavior-notes"></a>Συγχρονισμός σημειώσεων συμπεριφοράς</h3>
+<ul>
+<li>Μετά την αναβάθμιση της εφαρμογής, ενδέχεται να δείτε για λίγο <strong>"Ενημέρωση βάσης δεδομένων μετά την αναβάθμιση..."</strong> (τοπική συμπλήρωση αναγνωριστικού συγχρονισμού).</li>
+<li>Εάν ένας συγχρονισμός διακοπεί, ο επόμενος <strong>επιτυχής</strong> συγχρονισμός συγχωνεύεται ξανά και επιδιορθώνει τις απομακρυσμένες καρτέλες.</li>
+<li>Αποτυχίες: κόκκινη σύνοψη στις κάρτες Συγχρονισμός + <strong>!</strong> στη γραμμή εφαρμογών.</li>
+</ul>
+<hr />
+<h2 id="_17"><a id="fill-up-fuel"></a>Γέμισμα (καύσιμο)</h2>
+<p>Αυτή είναι η <strong>αρχική οθόνη</strong> όταν ανοίγετε την εφαρμογή.</p>
+<h3 id="_18"><a id="vehicle-selection-usually-automatic"></a>Επιλογή οχήματος (συνήθως αυτόματη)</h3>
+<p><strong>Δεν</strong> χρειάζεται να επιλέξετε πρώτα το όχημα. Όταν τα οχήματα έχουν <strong>ορόσημα</strong> ρυθμισμένα στο Manage Vehicles, το Fill <strong>εντοπίζει αυτόματα ποιο όχημα</strong> από την εικόνα ταμπλό αφού καταγράψετε το χιλιομετρητή. Μπορείτε ακόμα να ανοίξετε το αναπτυσσόμενο μενού <strong>Όχημα</strong> για παράκαμψη, εάν χρειάζεται.</p>
+<h3 id="_19"><a id="aim-at-the-odometer"></a>Στόχευσε το χιλιομετρητή</h3>
+<p>Μείνετε σε λειτουργία χιλιομετρητή και πλαισιώστε το σύμπλεγμα. Οδηγία: <em>Στόχευση στο χιλιομετρητή. Πατήστε το κλείστρο για λήψη.</em></p>
+<p><img alt="Γέμισμα — ζωντανή κάμερα στο χιλιομετρητή (παράδειγμα εικόνας παύλα σε προεπισκόπηση)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_20"><a id="after-the-odometer-shutter"></a>Μετά το κλείστρο του χιλιομετρητή</h3>
+<p>OCR γεμίζει το <strong>Odo</strong> και προσπαθεί να ταιριάξει το όχημα από ορόσημα (ελέγξτε και τα δύο εάν χρειάζεται). Το κύριο κουμπί γίνεται <strong>Επανάληψη</strong> για επανάληψη λήψης. Η οδηγία συνοψίζει την ανάγνωση.</p>
+<p><img alt="Γέμισμα — αποτέλεσμα OCR χιλιομετρητή" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_21"><a id="pump-mode-cost-and-volume"></a>Λειτουργία αντλίας (κόστος και όγκος)</h3>
+<ol>
+<li>Πατήστε <strong>↕</strong> για εναλλαγή στη λειτουργία αντλίας: <em>Στόχευση στην οθόνη αντλίας (κόστος/όγκος). Πατήστε κλείστρο.</em></li>
+<li>Καταγράψτε τα σύνολα της αντλίας. Συμπληρώνονται τα πεδία κόστους και όγκου. χρησιμοποιήστε <strong>↔</strong> εάν ανταλλάσσονται.</li>
+<li>Πατήστε νόμισμα ή <strong>G/L</strong> εάν χρειάζεται και μετά <strong>Αποθήκευση</strong> (δίσκος). Τα κενά πεδία κάνουν <strong>μερική συμπλήρωση</strong> (ακόμα επιτρέπεται).</li>
+</ol>
+<p><img alt="Γέμισμα — προεπισκόπηση αντλίας / σύνολα (παράδειγμα εικόνας αντλίας σε προεπισκόπηση)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Παραμένετε στο Fill για την επόμενη στάση (τα πεδία διαγράφονται μετά την αποθήκευση). Εργαστείτε πλήρως <strong>εκτός σύνδεσης</strong>. ο συγχρονισμός εκτελείται αργότερα στο παρασκήνιο όταν ρυθμιστεί.</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Χειροκίνητη καταχώρηση (χωρίς κάμερα / κακή OCR)</h3>
+<ol>
+<li>Πατήστε <strong>Odo</strong>, <strong>cost</strong> ή <strong>volume</strong> και πληκτρολογήστε τιμές (το πορτραίτο χρησιμοποιεί το πληκτρολόγιο συστήματος, το οριζόντιο πληκτρολόγιο στην οθόνη).</li>
+<li>Επιλέξτε ή επιβεβαιώστε το <strong>Όχημα</strong> εάν δεν εκτελέστηκε η αυτόματη ανίχνευση.</li>
+<li>Αποθηκεύστε όπως παραπάνω.</li>
+</ol>
+<h3 id="_22"><a id="modes-and-borders"></a>Λειτουργίες και περιγράμματα</h3>
+<ul>
+<li><strong>Πράσινο περίγραμμα</strong> γύρω από το όχημα+odo → λήψη/επεξεργασία χιλιομετρητή.</li>
+<li><strong>Πράσινο περίγραμμα</strong> γύρω από το κόστος+όγκος → λειτουργία αντλίας.</li>
+<li>Η <strong>Αποθήκευση</strong> παραμένει απενεργοποιημένη έως ότου επιλεγεί ένα όχημα και τουλάχιστον ένα από τα odo/cost/volume έχει δεδομένα και το OCR δεν λειτουργεί ακόμα.</li>
+</ul>
+<p>Συμβουλή επί της οθόνης (κάτω από τη γραμμή οδηγιών): <em>Κλείστρο = λήψη · Δίσκος = αποθήκευση · ↕ = λειτουργία odo/άντλησης · ↔ = εναλλαγή κόστους/όγκου.</em></p>
+<hr />
+<h2 id="_23"><a id="expenses"></a>Έξοδα</h2>
+<h3 id="_24"><a id="new-expense"></a>Νέο έξοδο</h3>
+<p>Μενού → <strong>Νέο έξοδο</strong>.</p>
+<p><img alt="Νέα φόρμα εξόδων και στοιχεία ελέγχου κάμερας (παράδειγμα εικόνας παύλας στη ζώνη κάμερας όταν είναι κενή)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Αποθήκευση</strong> (δίσκος), <strong>κλείστρο</strong> (φωτογραφία απόδειξης) ή <strong>γκαλερί</strong> (επιλογή εικόνας).</li>
+<li>Συμπληρώστε <strong>Ημερομηνία</strong>, <strong>Όχημα</strong>, <strong>Πωλητής</strong>, <strong>Περιγραφή</strong>, <strong>Ποσό</strong> (το σύμβολο νομίσματος μπορεί να πατηθεί), <strong>Κατηγορία</strong>, προαιρετικό <strong>Χιλιόμετρο</strong>.</li>
+<li>Αποδείξεις πολλών σελίδων: καταγράψτε επιπλέον σελίδες εάν το περιβάλλον χρήστη προσφέρει σελιδοποίηση (η σελίδα 0 είναι η κύρια απόδειξη).</li>
+<li><strong>Αποθήκευση</strong> για αποθήκευση (τοπικά πρώτα. Η δημιουργία αντιγράφων ασφαλείας φωτογραφιών και ο συγχρονισμός υπολογιστικού φύλλου γίνονται στο παρασκήνιο όταν διαμορφώνονται).</li>
+</ol>
+<h3 id="_25"><a id="expense-list"></a>Λίστα εξόδων</h3>
+<p>Μενού → <strong>Αναφορές</strong> → <strong>Λίστα εξόδων</strong> — περιηγηθείτε σε προηγούμενα έξοδα μη καυσίμων. ανοίξτε ένα στοιχείο για επεξεργασία.</p>
+<p><img alt="Λίστα εξόδων" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_26"><a id="edit-expense"></a>Επεξεργασία εξόδων</h3>
+<p>Ανοίξτε μια σειρά από τη λίστα. Σωστός προμηθευτής, ποσό, κατηγορία, όχημα και περιγραφή. Εάν η απόδειξη είναι μόνο σε αντίγραφο ασφαλείας φωτογραφιών (δεν υπάρχει αναγνώσιμο τοπικό αρχείο), χρησιμοποιήστε τη <strong>Λήψη εικόνας από το αρχείο</strong> όταν εμφανίζεται (λειτουργεί σε διαμορφωμένους προορισμούς φωτογραφιών).</p>
+<p><img alt="Επεξεργασία εξόδων" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_27"><a id="start-trip"></a>Έναρξη ταξιδιού</h2>
+<p>Μενού → <strong>Έναρξη ταξιδιού</strong> (αφού Συμπληρώσετε το συρτάρι). Καταγράψτε ή εισαγάγετε χιλιομετρητή, επιλέξτε τον τύπο ταξιδιού, αποθηκεύστε με το εικονίδιο <strong>δίσκος</strong>. Το <strong>Stop</strong> είναι μια συντόμευση για το Personal τώρα στην κρατημένη θέση GPS. Χρησιμοποιήστε το <strong>ⓘ</strong> για υπενθυμίσεις ελέγχου.</p>
+<p><img alt="Έναρξη ταξιδιού" src="../images/start-trip.jpg" /></p>
+<p>Οι εκκινήσεις ταξιδιού αποθηκεύονται ως σειρές καυσίμων με <strong>Τύπος Ταξιδίου</strong> (όχι κανονικές γεμίσεις). Εμφανίζονται κάτω από <strong>Αναφορές → Μίλια ταξιδιού</strong>, όχι στο Ιστορικό καυσίμου.</p>
+<hr />
+<h2 id="_28"><a id="reports"></a>Αναφορές</h2>
+<p>Μενού → <strong>Αναφορές</strong> ανοίγει το κέντρο προϊόντος (σύνοψη όλων των εποχών + κάρτες καταλόγου). Αυτή είναι η μόνη επιφάνεια αναφορών προϊόντων — δεν υπάρχει ξεχωριστό στοιχείο συρταριού "Αναφορές και γραφήματα".</p>
+<p><img alt="Κόμβος αναφορών" src="../images/06-reports.jpg" /></p>
+<p>Ανοίξτε μια κάρτα για τη λειτουργία οχήματος (<strong>Όλα / Κάθε / Μονό</strong>), φίλτρα περιόδου, γραφήματα και κοινή χρήση (<strong>TEXT / CSV / PDF</strong>). Επάνω γραμμή στα παιδιά αναφοράς: <strong>☰ + ←</strong> (και <strong>ⓘ</strong> όταν είναι εγγεγραμμένοι).</p>
+<h3 id="_29"><a id="time-based-reports"></a>Αναφορές βάσει χρόνου</h3>
+<p>Η κύρια κάρτα γραφήματος. Προαιρετικές μετρήσεις (mpg, όγκος/απόσταση όπως G/mi, τιμή μονάδας όπως $/G, κόστος/απόσταση, μηνιαία $, μίλια ταξιδιού, % διαδρομής ανά τύπο) με <strong>Smooth</strong> δοχεία και <strong>ανεξάρτητες κλίμακες Y</strong> (οικονομία αριστερά, χρήματα και οικογένειες ταξιδιών στα δεξιά).</p>
+<p><img alt="Αναφορές βάσει χρόνου" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Αναφορές βάσει χρόνου — μετρήσεις με κύλιση" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Λεπτομέρειες μαθηματικών οικονομίας: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="_30"><a id="fill-history-vs-fuel-history"></a>Ιστορικό πλήρωσης έναντι Ιστορικού καυσίμου</h3>
+<ul>
+<li><strong>Αναφορές → Ιστορικό πλήρωσης</strong> — χρονολογικά συμπληρώματα για τα φίλτρα αναφοράς (<strong>γεμίζει μόνο</strong>, δεν ξεκινά κανένα ταξίδι).</li>
+</ul>
+<p><img alt="Συμπλήρωση αναφοράς ιστορικού" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Ιστορικό καυσίμου</strong> (εάν υπάρχει στην πλοήγηση της κατασκευής σας) — το απόθεμα πλήρωσης ανά όχημα, επίσης γεμίζει μόνο. πατήστε μια σειρά για επεξεργασία.</li>
+</ul>
+<h3 id="_31"><a id="trip-miles"></a>Μίλια ταξιδιού</h3>
+<p><strong>Αναφορές → Μίλια ταξιδιού</strong> — μίλια ανά τύπο, γραφήματα και μια χρονολογική <strong>Λίστα έναρξης/τμήματος ταξιδιού</strong>. Πατήστε μια πραγματική αρχή για να ανοίξετε την <strong>Επεξεργασία γεμίσματος</strong> για αυτήν τη σειρά.</p>
+<p><img alt="Trip miles" src="../images/trip-miles.jpg" /></p>
+<h3 id="_32"><a id="edit-fill"></a>Επεξεργασία συμπλήρωσης</h3>
+<p>Από το ιστορικό πλήρωσης, το Ιστορικό καυσίμου ή τα μίλια ταξιδιού, ανοίξτε ένα γέμισμα. Διάταξη: όχημα και χιλιομετρητής, <strong>νόμισμα πριν από το κόστος</strong>, όγκος, σημειώσεις. Ο τύπος ταξιδιού εμφανίζεται μόνο όταν η σειρά είναι έναρξη ταξιδιού. Η τοποθεσία έχει μια σύνοψη συν <strong>Λεπτομέρειες τοποθεσίας</strong>. Λείπει τοπική φωτογραφία με ταυτότητα cloud: <strong>Λήψη εικόνας από το αρχείο</strong>.</p>
+<p><img alt="Επεξεργασία συμπλήρωσης — Λήψη από το αρχείο όταν λείπει η τοπική φωτογραφία" src="../images/fuel-edit.jpg" /></p>
+<p>Άλλες κάρτες καταλόγου περιλαμβάνουν έξοδα ανά κατηγορία, περίληψη οχήματος και λίστα εξόδων.</p>
+<p>Το Money χρησιμοποιεί το νόμισμα κάθε σειράς όταν ορίζεται. Τα σύνολα μικτών νομισμάτων εμφανίζουν <strong>υποσύνολα ανά νόμισμα</strong> (χωρίς σιωπηρή μετατροπή FX).</p>
+<hr />
+<h2 id="_33"><a id="syncing"></a>Συγχρονισμός</h2>
+<p>Μενού → <strong>Συγχρονισμός</strong> είναι ο κόμβος για προορισμούς υπολογιστικών φύλλων και φωτογραφιών (όχι μόνο θαφτεί στις Ρυθμίσεις).</p>
+<p><img alt="Συγχρονισμός κόμβου" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Κάρτες για <strong>συγχρονισμό υπολογιστικών φύλλων</strong> και <strong>Δημιουργία αντιγράφων ασφαλείας φωτογραφιών</strong> με σύντομη κατάσταση, <strong>Συγχρονισμός</strong> για αυτό το είδος και <strong>›</strong> στη λίστα προορισμών.</li>
+<li>Ανοίξτε έναν προορισμό για <strong>Δοκιμή σύνδεσης</strong> και <strong>Συγχρονισμός τώρα (αυτός ο προορισμός)</strong> / όλα έχουν διαμορφωθεί.</li>
+<li>Αποτυχία <strong>Λεπτομέρειες</strong> και το κόκκινο <strong>!</strong> στη γραμμή τίτλου εμφανίζονται εδώ.</li>
+<li>Βήμα προς βήμα Ρύθμιση Φύλλων Google και Drive: <a href="#backups-and-multi-device-sync">Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός πολλών συσκευών</a>.</li>
+</ul>
+<hr />
+<h2 id="_34"><a id="settings-local-preferences"></a>Ρυθμίσεις (τοπικές προτιμήσεις)</h2>
+<p>Μενού → <strong>Ρυθμίσεις</strong>.</p>
+<p><img alt="Ρυθμίσεις" src="../images/07-settings.jpg" /></p>
+<p><img alt="Περισσότερες ρυθμίσεις (με κύλιση)" src="../images/07b-settings-more.jpg" /></p>
+<p>Για προορισμούς, προτιμήστε <strong>Μενού → Συγχρονισμός</strong>. Οι ρυθμίσεις ενδέχεται να εξακολουθούν να εμφανίζουν σειρές σύνοψης που ανοίγουν τις ίδιες λίστες.</p>
+<h3 id="_35"><a id="local-preferences-common"></a>Τοπικές προτιμήσεις (κοινές)</h3>
+<ul>
+<li><strong>Αποθήκευση φωτογραφιών απόδειξης καυσίμου</strong> / <strong>Αποθήκευση φωτογραφιών δαπανών τοπικά</strong> — διατηρήστε τις εικόνες στη συσκευή (μπορεί να ζητήσετε άδεια φωτογραφιών).</li>
+<li><strong>Αναπαραγωγή ήχου κλείστρου</strong></li>
+<li><strong>Νόμισμα</strong> / <strong>Μονάδα έντασης</strong> — προεπιλογές εφαρμογής (σύστημα ή ρητά). Η αλλαγή της μονάδας όγκου με τα υπάρχοντα δεδομένα καυσίμου μπορεί να προσφέρει ένα παράθυρο διαλόγου μετατροπής.</li>
+<li><strong>Σκοτεινή λειτουργία</strong></li>
+<li><strong>Συμβουλές ρύθμισης</strong> — ανοίξτε ξανά τα εκπαιδευτικά προγράμματα πρώτης κυκλοφορίας οχήματος/συγχρονισμού.</li>
+<li><strong>Γέμισμα εντοπισμού σφαλμάτων</strong> / <strong>Εμφάνιση οθονών πειράματος (dev)</strong> — προηγμένες. αφήστε το για καθημερινή χρήση. Οι οθόνες πειράματος δεν τεκμηριώνονται εδώ.</li>
+</ul>
+<p>CSV <strong>εξαγωγή/εισαγωγή</strong> (ZIP καρτέλες οχημάτων / εξόδων / καυσίμων) είναι διαθέσιμο από τις Ρυθμίσεις όταν προσφέρεται από την τρέχουσα έκδοση.</p>
+<hr />
+<h2 id="_36"><a id="help--about"></a>Βοήθεια &amp; Σχετικά</h2>
+<p><img alt="Βοήθεια" src="../images/14-help.jpg" /></p>
+<p><img alt="Περί" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Βοήθεια</strong> — γρήγορη εκκίνηση στη συσκευή, εκμάθηση εγκατάστασης, σύνδεσμος σε αυτό το εγχειρίδιο, ευρετήριο ρύθμισης αυτο-κεντρικού υπολογιστή.</li>
+<li><strong>Σχετικά</strong> — έκδοση, άδειες, GitHub, αυτό το εγχειρίδιο (ομαδοποιείται εκτός σύνδεσης + HTML στο διαδίκτυο όταν δημοσιεύεται).</li>
+</ul>
+<hr />
+<h2 id="_37"><a id="related-docs"></a>Σχετικά έγγραφα</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — σύντομος καθημερινός οδηγός</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — αυτο-φιλοξενούμενη φωτογραφία/ρύθμιση πίνακα</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — συγχώνευση, ανάκτηση, διπλότυπα</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — λεπτομέρεια μετρήσεων οικονομίας</li>
+</ul>
+</body>
+</html>

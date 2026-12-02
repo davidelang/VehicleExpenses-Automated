@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Fahrzeugkosten automatisiert – Benutzerhandbuch</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="fahrzeugkosten-automatisiert-benutzerhandbuch"><a id="vehicle-expenses-automated--user-manual"></a>Fahrzeugkosten automatisiert – Benutzerhandbuch</h1>
+<blockquote>
+<p><strong>Quelle bearbeiten (Markdown).</strong> Browser und der In-App-Reader öffnen den <strong>gerenderten HTML</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (neu generieren mit <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Hilfe / Info → vollständiges Handbuch (gebündeltes HTML + Screenshots)</p>
+<p>Weisen Sie Endbenutzer nicht auf rohe <code>.md</code> URLs hin – Browser zeigen nur einfachen Text an.</p>
+</blockquote>
+<p>Kamerabasierte Verfolgung von Tankfüllungen und Fahrzeugkosten, mit optionaler Synchronisierung und Sicherung mehrerer Geräte unter <strong>Ihren</strong> Cloud-Konten.</p>
+<p>Dies ist das <strong>vollständige Handbuch</strong> (Screenshots + jeder Schritt). Auf dem Telefon ist <strong>Menü → Hilfe</strong> eine kürzere Kurzanleitung.</p>
+<p><strong>Hier nicht behandelt:</strong> Alte Bilder importieren, Ausrichtungsexperiment und Pumpexperiment (Entwickler-/erweiterte Tools).</p>
+<hr />
+<h2 id="inhaltsverzeichnis"><a id="table-of-contents"></a>Inhaltsverzeichnis</h2>
+<ol>
+<li><a href="#what-you-need">Was Sie brauchen</a></li>
+<li><a href="#icons-at-a-glance">Symbole auf einen Blick</a></li>
+<li><a href="#open-the-menu">Menü öffnen</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Ersteinrichtung: Fahrzeuge verwalten</a></li>
+<li><a href="#backups-and-multi-device-sync">Backups und Synchronisierung mehrerer Geräte</a></li>
+<li><a href="#fill-up-fuel">Füllen (Kraftstoff)</a></li>
+<li><a href="#start-trip">Fahrt starten</a></li>
+<li><a href="#expenses">Ausgaben</a></li>
+<li><a href="#reports">Berichte</a></li>
+<li><a href="#settings-local-preferences">Einstellungen (lokale Präferenzen)</a></li>
+<li><a href="#syncing">Synchronisierung</a></li>
+<li><a href="#help--about">Hilfe und Info</a></li>
+<li><a href="#related-docs">Verwandte Dokumente</a></li>
+</ol>
+<hr />
+<h2 id="was-sie-brauchen"><a id="what-you-need"></a>Was Sie brauchen</h2>
+<p>– Android-Telefon oder -Tablet.<br />
+– Für beste OCR: eine klare Sicht auf Ihren <strong>Armaturenbrett-Kilometerzähler</strong> und <strong>Pumpengesamtwerte</strong> (oder geben Sie die Zahlen von Hand ein).<br />
+– Optional: Konten <strong>von Ihnen kontrolliert</strong> für Tabellenkalkulationsdaten und/oder Fotosicherung (siehe <a href="#backups-and-multi-device-sync">Sicherungen und Synchronisierung mehrerer Geräte</a>).</p>
+<hr />
+<h2 id="icons-auf-einen-blick"><a id="icons-at-a-glance"></a>Icons auf einen Blick</h2>
+<p>Diese erscheinen auf den Hauptbildschirmen. Wenn man sie kennt, erspart man sich viel Jagd.</p>
+<table>
+<thead>
+<tr>
+<th>Wo</th>
+<th>Symbol / Steuerung</th>
+<th>Was es tut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obere Leiste</td>
+<td><strong>☰ Menü</strong> (Hamburger)</td>
+<td>Öffnet die Navigationsleiste</td>
+</tr>
+<tr>
+<td>Obere Leiste</td>
+<td><strong>ⓘ</strong> (Seitenhilfe)</td>
+<td>Kurzhilfe zur <strong>aktuellen</strong> Seite (neben dem Menü, sofern verfügbar)</td>
+</tr>
+<tr>
+<td>Obere Leiste</td>
+<td><strong><code>?N</code></strong> (gelb)</td>
+<td>Ausstehende Importüberprüfungsfragen – öffnet Importüberprüfung</td>
+</tr>
+<tr>
+<td>Obere Leiste</td>
+<td><strong>!</strong> (rot)</td>
+<td>Eine Tabellenkalkulation oder ein Fotoziel ist kürzlich fehlgeschlagen. Öffnen Sie <strong>Synchronisierung</strong>, um das Problem zu beheben</td>
+</tr>
+<tr>
+<td>Obere Leiste</td>
+<td><strong>☰ + ←</strong></td>
+<td>Kinder melden und Spesenliste zeigen <strong>Menü und zurück</strong> zusammen an; Der Berichts-Hub ist nur im Menü verfügbar</td>
+</tr>
+<tr>
+<td>Einstellungen / Kraftstoff bearbeiten</td>
+<td><strong>←</strong></td>
+<td>Zurück (Einstellungen, Tabellenkalkulation/Foto und Kraftstoffbearbeitung bleiben im Fokus)</td>
+</tr>
+<tr>
+<td>Füllen</td>
+<td><strong>Weißer Kreis</strong> (Verschluss)</td>
+<td>Erfassen Sie die Kilometerzähler- oder Pumpenanzeige für OCR</td>
+</tr>
+<tr>
+<td>Füllen</td>
+<td><strong>Datenträger / Speichern</strong></td>
+<td>Sparen Sie das Tanken (benötigt ein Fahrzeug und mindestens eines von odo / Volumen / Kosten)</td>
+</tr>
+<tr>
+<td>Füllen</td>
+<td><strong>↕ Pfeile</strong> (Modusschalter)</td>
+<td>Schalten Sie zwischen <strong>Kilometerzählermodus</strong> und <strong>Pumpenmodus (Kosten/Volumen)</strong> um. Der grüne Rand markiert die aktive Feldgruppe</td>
+</tr>
+<tr>
+<td>Füllen</td>
+<td><strong>↔ Pfeile</strong> (zwischen Kosten und Volumen)</td>
+<td>Kosten und Volumen vertauschen, wenn OCR sie in die falschen Felder einfügt</td>
+</tr>
+<tr>
+<td>Füllen</td>
+<td><strong>Zoom 1x / …</strong></td>
+<td>Zoomverhältnisse der Kamera, wenn das Objektiv sie unterstützt</td>
+</tr>
+<tr>
+<td>Füllen (nach der Erfassung)</td>
+<td><strong>Aktualisieren</strong> auf der Hauptschaltfläche</td>
+<td>Vorschau verwerfen und zur Live-Kamera zurückkehren</td>
+</tr>
+<tr>
+<td>Füllen (während der Verarbeitung)</td>
+<td><strong>X</strong> auf der Hauptschaltfläche</td>
+<td>Laufende Erfassung/OCR abbrechen</td>
+</tr>
+<tr>
+<td>Aufwand</td>
+<td><strong>Speichern</strong></td>
+<td>Sparen Sie die Kosten</td>
+</tr>
+<tr>
+<td>Aufwand</td>
+<td><strong>Verschlusskreis</strong></td>
+<td>Machen Sie ein Quittungsfoto</td>
+</tr>
+<tr>
+<td>Aufwand</td>
+<td><strong>Galerie</strong></td>
+<td>Wählen Sie ein Belegbild aus der Bibliothek aus</td>
+</tr>
+<tr>
+<td>Aufwand</td>
+<td><strong>Wiederholung</strong></td>
+<td>Aktuelles Belegfoto löschen und erneut aufnehmen</td>
+</tr>
+<tr>
+<td>Kosten / Fahrzeuge verwalten</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zoomen Sie die Fotovorschau</td>
+</tr>
+<tr>
+<td>Dialogfeld „Sehenswürdigkeiten“</td>
+<td><strong>OCR bearbeiten</strong></td>
+<td>Korrigieren oder fügen Sie wegweisenden Text hinzu, den die Engines übersehen haben</td>
+</tr>
+<tr>
+<td>Tabellenkalkulation / Fotoformulare</td>
+<td><strong>🔍Suche</strong></td>
+<td>Durchsuchen Sie Google Drive nach einem Blatt oder Ordner (nach der Anmeldung)</td>
+</tr>
+</tbody>
+</table>
+<p>Währungssymbole auf Kostenfeldern und <strong>G/L</strong> auf Volumenfeldern können angetippt werden: Öffnen Sie ein kleines Menü, um die Währung oder Gallonen vs. Liter für diesen Eintrag zu ändern.</p>
+<hr />
+<h2 id="offnen-sie-das-menu"><a id="open-the-menu"></a>Öffnen Sie das Menü</h2>
+<ol>
+<li>Tippen Sie oben links auf <strong>☰</strong>.</li>
+<li>Wählen Sie eine Seite.</li>
+</ol>
+<p><img alt="Navigationsleiste" src="../images/01-drawer.jpg" /></p>
+<p><strong>Hauptschublade:</strong> Ausfüllen · Fahrt starten · Fahrzeuge verwalten · Neue Ausgaben · <strong>Berichte</strong> · Einstellungen · Synchronisierung · Hilfe · Info.</p>
+<p><strong>Experimentschublade</strong> (Einstellungen → Experimentbildschirme anzeigen): Ausrichtungsexperiment · Pumpenexperiment · <strong>Alte Bilder importieren</strong>.</p>
+<p><strong>Über den Berichts-Hub (nicht in der Hauptschublade):</strong> Ausgabenliste · Verlauf ausfüllen.</p>
+<hr />
+<h2 id="ersteinrichtung-fahrzeuge-verwalten"><a id="first-time-setup-manage-vehicles"></a>Ersteinrichtung: Fahrzeuge verwalten</h2>
+<p>OCR und <strong>automatischer Fahrzeugabgleich</strong> funktionieren am besten, nachdem Sie jedes Fahrzeug mit einem <strong>Referenz-Dashboard-Foto</strong> registriert haben, <strong>Discovery</strong> ausgeführt haben, den Kilometerzähler-Ausschnitt anhand eines Paddel-Seeds festgelegt und Orientierungspunkte für diesen Armaturenbrett gespeichert haben.</p>
+<h3 id="offnen-sie-fahrzeuge-verwalten"><a id="open-manage-vehicles"></a>Öffnen Sie „Fahrzeuge verwalten“.</h3>
+<p>Menü → <strong>Fahrzeuge verwalten</strong>. Wählen Sie ein Fahrzeug (oder <strong>Neues Fahrzeug hinzufügen</strong>).</p>
+<p><img alt="Fahrzeuge mit Referenzstrich, Ernten und Entdeckung verwalten" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="ein-fahrzeug-hinzufugen-oder-bearbeiten"><a id="add-or-edit-a-vehicle"></a>Ein Fahrzeug hinzufügen oder bearbeiten</h3>
+<ol>
+<li>Öffnen Sie das Dropdown-Menü <strong>Fahrzeug</strong> → wählen Sie ein Fahrzeug aus oder <strong>Neues Fahrzeug hinzufügen</strong>.</li>
+<li>Nehmen Sie ein klares <strong>Referenz-Armaturenbrettfoto</strong> auf oder wählen Sie es aus (komplettes Kombiinstrument, gut beleuchtet, Telefon ungefähr im rechten Winkel). Verwenden Sie <strong>Foto aufnehmen</strong> oder <strong>Galerie</strong>.</li>
+<li>Tippen Sie auf <strong>Erkennung ausführen</strong> – die Paddelerkennung platziert gelbe <strong>Samen</strong> auf dem Foto (Sehenswürdigkeiten verwenden dasselbe <code>"ML Kit"</code> JSON wie zuvor).</li>
+<li>Tippen Sie auf <strong>Odo auswählen</strong>, tippen Sie auf den Startwert auf den Ziffern, passen Sie die Ziehpunkte an und klicken Sie dann auf <strong>Speichern</strong>.</li>
+<li><strong>Edit Odo</strong> passt eine Box an, die bereits vorhanden ist. <strong>Clear Odo</strong> entfernt es und die Schaltfläche lautet dann <strong>Select Odo</strong>.</li>
+<li>Überprüfen Sie mit <strong>Sehenswürdigkeiten anzeigen</strong>. Verwenden Sie <strong>OCR bearbeiten</strong>, um Lesefehler zu korrigieren oder übersehenen Text hinzuzufügen.</li>
+<li>Geben Sie <strong>Fahrzeugname</strong> (erforderlich) sowie Marke/Modell/Jahr/Kennzeichen nach Wunsch ein.</li>
+<li>Tippen Sie auf <strong>Fahrzeug erstellen</strong> oder <strong>Änderungen speichern</strong> (für ein neues Fahrzeug sind Name und Referenzfoto erforderlich).</li>
+</ol>
+<p><img alt="Neue Fahrzeugformularfelder hinzufügen" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="sehenswurdigkeiten-korrigieren-sie-was-discovery-ubersehen-hat"><a id="landmarks-fix-what-discovery-missed"></a>Sehenswürdigkeiten: Korrigieren Sie, was Discovery übersehen hat</h3>
+<p>Scrollen Sie nach <strong>Sehenswürdigkeiten anzeigen</strong> durch die Liste und korrigieren Sie die Werte. Bei Motoren fehlen manchmal kleine Ziffern (z. B. eine Uhr <strong>60</strong> unten rechts im Cluster). Verwenden Sie <strong>OCR bearbeiten</strong>, um sie hinzuzufügen oder zu korrigieren, damit die Fahrzeugidentität zuverlässig bleibt.</p>
+<p><img alt="Orientierungsdialog – OCR überprüfen und bearbeiten" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tippen-ohne-ein-perfektes-foto"><a id="typing-without-a-perfect-photo"></a>Tippen ohne ein perfektes Foto</h3>
+<p>Sie können die App weiterhin verwenden, indem Sie ein Fahrzeug auswählen und beim Füllen Kilometerzähler, Volumen und Kosten <strong>eingeben</strong> – OCR ist für jedes Feld optional. Der Galerieimport funktioniert für das Referenz-Dash-Foto, wenn Sie nicht in der App fotografieren möchten.</p>
+<p><strong>Tipp:</strong> Nach der Tabellensynchronisierung bleiben die Fahrzeugdefinitionen (Kulturpflanzen, Orientierungspunkte) in der lokalen Datenbank gespeichert – Sie müssen „Fahrzeuge für Befüllung verwalten“ nicht erneut öffnen, um sie zu verwenden.</p>
+<hr />
+<h2 id="backups-und-synchronisierung-mehrerer-gerate"><a id="backups-and-multi-device-sync"></a>Backups und Synchronisierung mehrerer Geräte</h2>
+<p>Die App ist so konzipiert, dass <strong>mehrere Telefone oder Tablets dieselben Flottendaten teilen können</strong> und dass Sie eine <strong>Kopie Ihrer Daten und Fotos vom Gerät fernhalten können</strong>. Dies erfolgt über Ziele, die Sie unter <strong>Ihren</strong> Konten oder <strong>Ihren</strong> selbst gehosteten Servern konfigurieren – und nicht über eine vom Unternehmen betriebene „Fahrzeugkosten-Cloud“, die andere Personen sehen können.</p>
+<h3 id="was-lauft-wo"><a id="what-runs-where"></a>Was läuft wo</h3>
+<table>
+<thead>
+<tr>
+<th>Freundlich</th>
+<th>Was es speichert</th>
+<th>Typische Verwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tabellenkalkulation/Tabellensynchronisierung</strong></td>
+<td>Fahrzeuge, Tankfüllungen, Ausgaben (Zeilen und Registerkarten)</td>
+<td>Zusammenführung mehrerer Geräte + strukturiertes Backup</td>
+</tr>
+<tr>
+<td><strong>Fotosicherung</strong></td>
+<td>Binärbilder (Armaturenbrett/Pumpe/Quittung/Referenzfotos)</td>
+<td>Fotosicherung + fehlende Dateien wiederherstellen</td>
+</tr>
+</tbody>
+</table>
+<p>Sie können <strong>mehrere Ziele</strong> jeder Art konfigurieren (Soft-Cap pro Typ). Manuelle <strong>Jetzt synchronisieren</strong>- und <strong>Hintergrund</strong>-Worker führen die aktivierten Worker aus.</p>
+<h3 id="zuerst-offline"><a id="offline-first"></a>Zuerst offline</h3>
+<p>– <strong>Es ist kein Netzwerk erforderlich</strong>, um eine Tankfüllung, eine Ausgabe oder einen Beleg hinzuzufügen. Alles wird <strong>zuerst lokal</strong> gespeichert.<br />
+– Wenn das Netzwerk verfügbar ist, werden Synchronisierung und Fotosicherung als <strong>Hintergrundaufgaben</strong> ausgeführt (nach einem von Ihnen festgelegten Zeitplan und wenn Sie auf <strong>Jetzt synchronisieren</strong> tippen). Fehler werden als roter Text unter den Einstellungszeilen und als <strong>!</strong> in der Titelleiste der App angezeigt.</p>
+<h3 id="nur-ihre-konten"><a id="your-accounts-only"></a>Nur Ihre Konten</h3>
+<p>Anmeldung und Token bleiben für die von Ihnen ausgewählten Anbieter (Google, Microsoft, S3-Schlüssel, selbst gehostete URLs usw.) auf dem Gerät. Die Ziele unterliegen der <strong>vollständigen Kontrolle des Benutzers</strong> – Ihrem Google-Konto, Ihrem OneDrive, Ihrem MinIO-Bucket, Ihrem EtherCalc-Host usw. Über ein gemeinsames Backend wird nichts mit anderen Vehicle Expenses-Benutzern geteilt.</p>
+<h3 id="unterstutzte-ziele-daten-tabellenkalkulationtabelle"><a id="supported-targets--data-spreadsheet--tabular"></a>Unterstützte Ziele – Daten (Tabellenkalkulation/Tabelle)</h3>
+<p>Konfiguriert unter <strong>Menü → Synchronisierung → Tabellensynchronisierung</strong> (auch über die Zusammenfassungszeilen der Einstellungen erreichbar). Erstklassige Picker-Optionen:</p>
+<table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Notizen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Gemeinsamer Standard; Registerkarten für Fahrzeuge, Ausgaben und Kraftstoff pro Fahrzeug</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-Arbeitsmappe über Graph-/OneDrive-Bindung</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Selbstgehostete kollaborative Tabellenkalkulationsräume</td>
+</tr>
+<tr>
+<td><strong>Andere →</strong> implementierte Backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Zurückgestellt/noch nicht Headless (unter Andere aufgeführt, aber nicht vollständig implementiert): OnlyOffice, Collabora. Siehe auch <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">Selbsthost-Index</a>.</p>
+<p>CSV <strong>Export/Import</strong> (ZIP mit demselben Tab-Layout) ist in den Einstellungen als tragbares Backup verfügbar, unabhängig von der Live-Synchronisierung.</p>
+<h3 id="unterstutzte-ziele-fotos-bildsicherung"><a id="supported-targets--photos-image-backup"></a>Unterstützte Ziele – Fotos (Bildsicherung)</h3>
+<p>Konfiguriert unter <strong>Menü → Synchronisierung → Fotosicherung</strong> (auch aus den Zusammenfassungszeilen der Einstellungen):</p>
+<table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Notizen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Von Ihnen ausgewählter Ordner (URL durchsuchen oder einfügen)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-Konto + Pfadpräfix</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO und andere S3-kompatible Endpunkte</td>
+</tr>
+<tr>
+<td><strong>Andere</strong></td>
+<td>rclone-gestützter Speicher (z. B. WebDAV, SFTP und andere kuratierte Remotes, die in der In-App-Auswahl verfügbar sind)</td>
+</tr>
+</tbody>
+</table>
+<p>Richten Sie Cheatsheets für selbst gehostete Foto- und Tabellenziele ein: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">Selbsthost-Index</a>.</p>
+<h3 id="multi-device-verhalten-kurz"><a id="multi-device-behavior-short"></a>Multi-Device-Verhalten (kurz)</h3>
+<p>– Zeilen werden nach <strong>Sync-ID</strong> mit <strong>Last-Write-Wins</strong> auf <strong>Aktualisierten</strong> Zeitstempeln zusammengeführt.<br />
+– Löschvorgänge sind weich; Eine neuere Bearbeitung auf einem anderen Gerät kann eine Zeile wiederherstellen.<br />
+– Wenn Sie auf zwei Geräten die <strong>gleiche Füllung zweimal</strong> eingeben, entstehen <strong>zwei Zeilen</strong> – löschen Sie die zusätzlichen Zeilen, wenn Sie es bemerken.<br />
+– Weitere Details: <a href="#sync-behavior-notes">Hinweise zum Synchronisierungsverhalten</a> und <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="beispiel-google-sheets-daten-hinzufugen"><a id="example-add-google-sheets-data"></a>Beispiel: Google Sheets (Daten) hinzufügen</h3>
+<ol>
+<li><strong>Menü → Synchronisierung → Tabellenkalkulationssynchronisierung</strong> (oder Einstellungen → Tabellenkalkulationssynchronisierung).</li>
+</ol>
+<p><img alt="Tabellen-Synchronisierungsliste" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Tippen Sie auf <strong>Tabellenziel hinzufügen</strong>.</li>
+</ol>
+<p><img alt="Anbieterauswahl" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Wählen Sie <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets-Formular" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Einmal mit Google anmelden</strong> – mit dieser Anmeldung können Sie auch surfen. Anzeigename → Fügen Sie eine <strong>Tabellen-URL</strong> ein (noch gültig) oder <strong>🔍</strong> durchsuchen. Durchsuchen wird unter <strong>Alle &amp; geteilt</strong> geöffnet, sodass Sie eine vorhandene Tabelle auswählen können, die Ihnen gehört oder die mit Ihnen geteilt wurde. Dann Zeitplanoptionen → Aktivieren → Speichern.</li>
+<li><strong>Jetzt synchronisieren</strong> einmal, um Tabs zu erstellen/aktualisieren: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="beispiel-google-drive-hinzufugen-fotos"><a id="example-add-google-drive-photos"></a>Beispiel: Google Drive hinzufügen (Fotos)</h3>
+<ol>
+<li><strong>Menü → Synchronisierung → Fotosicherung</strong> (oder Einstellungen → Fotosicherung).</li>
+</ol>
+<p><img alt="Foto-Backup-Liste" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Tippen Sie auf <strong>Fotoziel hinzufügen</strong>.</li>
+</ol>
+<p><img alt="Fotoanbieter-Auswahl" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Wählen Sie <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive-Formular" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Mit Google (Drive) anmelden</strong> → optionale Ordner-URL/Durchsuchen → Aktivieren → Speichern → <strong>Jetzt synchronisieren</strong>.</li>
+</ol>
+<p>Manuell <strong>Jetzt synchronisieren</strong> für Fotos ist ein vollständiger Durchgang; Die Hintergrundsicherung verarbeitet normalerweise <strong>nur ausstehende</strong> Uploads nach einem Zeitplan.</p>
+<h3 id="verhaltensnotizen-synchronisieren"><a id="sync-behavior-notes"></a>Verhaltensnotizen synchronisieren</h3>
+<p>– Nach dem App-Upgrade wird möglicherweise kurz <strong>„Datenbank wird nach Upgrade aktualisiert…“</strong> (lokales Synchronisierungs-ID-Backfill) angezeigt.<br />
+– Wenn eine Synchronisierung unterbrochen wird, werden bei der nächsten <strong>erfolgreichen</strong> Synchronisierung Remote-Tabs erneut zusammengeführt und repariert.<br />
+– Fehler: rote Zusammenfassung beim Synchronisieren von Karten + <strong>!</strong> in der App-Leiste.</p>
+<hr />
+<h2 id="fullen-kraftstoff"><a id="fill-up-fuel"></a>Füllen (Kraftstoff)</h2>
+<p>Dies ist der <strong>Startbildschirm</strong>, wenn Sie die App öffnen.</p>
+<h3 id="fahrzeugauswahl-normalerweise-automatisch"><a id="vehicle-selection-usually-automatic"></a>Fahrzeugauswahl (normalerweise automatisch)</h3>
+<p>Sie müssen <strong>nicht</strong> zuerst das Fahrzeug auswählen. Wenn für Fahrzeuge in „Fahrzeuge verwalten“ <strong>Orientierungspunkte</strong> eingerichtet sind, erkennt Fill <strong>automatisch, welches Fahrzeug</strong> anhand des Armaturenbrettbilds vorliegt, nachdem Sie den Kilometerzähler erfasst haben. Sie können weiterhin das Dropdown-Menü <strong>Fahrzeug</strong> öffnen, um es bei Bedarf zu überschreiben.</p>
+<h3 id="zielen-sie-auf-den-kilometerzahler"><a id="aim-at-the-odometer"></a>Zielen Sie auf den Kilometerzähler</h3>
+<p>Bleiben Sie im Kilometerzählermodus und rahmen Sie den Cluster ein. Anleitung: <em>Zielen Sie auf den Kilometerzähler. Tippen Sie zum Aufnehmen auf den Auslöser.</em></p>
+<p><img alt="Füllen – Live-Kamera auf Kilometerzähler (Beispiel-Dash-Bild in der Vorschau)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="nach-dem-kilometerzahlerverschluss"><a id="after-the-odometer-shutter"></a>Nach dem Kilometerzählerverschluss</h3>
+<p>OCR füllt <strong>Odo</strong> aus und versucht, das Fahrzeug anhand von Orientierungspunkten abzugleichen (überprüfen Sie bei Bedarf beide). Die Hauptschaltfläche wird zu <strong>Wiederholen</strong>, um erneut zu schießen. Die Anleitung fasst die Lektüre zusammen.</p>
+<p><img alt="Füllen – OCR-Ergebnis des Kilometerzählers" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumpmodus-kosten-und-volumen"><a id="pump-mode-cost-and-volume"></a>Pumpmodus (Kosten und Volumen)</h3>
+<ol>
+<li>Tippen Sie auf <strong>↕</strong>, um in den Pumpenmodus zu wechseln: <em>Zielen Sie auf die Pumpenanzeige (Kosten/Volumen). Tippen Sie auf den Auslöser.</em></li>
+<li>Erfassen Sie die Pumpensummen. Kosten- und Volumenfelder ausfüllen; Verwenden Sie <strong>↔</strong>, wenn sie vertauscht sind.</li>
+<li>Tippen Sie bei Bedarf auf Währung oder <strong>Sachbuch</strong> und dann auf <strong>Speichern</strong> (Datenträger). Leere Felder führen zu einer <strong>teilweisen Füllung</strong> (immer noch zulässig).</li>
+</ol>
+<p><img alt="Füllen – Pumpenvorschau/Summen (Beispielpumpenbild in der Vorschau)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Sie bleiben beim Füllen für den nächsten Stopp (Felder werden nach dem Speichern gelöscht). Vollständig <strong>offline</strong> arbeiten; Die Synchronisierung wird bei entsprechender Konfiguration später im Hintergrund ausgeführt.</p>
+<h3 id="manuelle-eingabe-keine-kamera-schlechte-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuelle Eingabe (keine Kamera / schlechte OCR)</h3>
+<ol>
+<li>Tippen Sie auf <strong>Odo</strong>, <strong>Kosten</strong> oder <strong>Volume</strong> und geben Sie Werte ein (Hochformat verwendet die Systemtastatur, Querformat verwendet eine Bildschirmtastatur).</li>
+<li>Wählen oder bestätigen Sie das <strong>Fahrzeug</strong>, wenn die automatische Erkennung nicht ausgeführt wurde.</li>
+<li>Speichern Sie wie oben.</li>
+</ol>
+<h3 id="modi-und-grenzen"><a id="modes-and-borders"></a>Modi und Grenzen</h3>
+<ul>
+<li><strong>Grüner Rand</strong> um Fahrzeug+odo → Kilometerzähler erfassen/bearbeiten.<br />
+– <strong>Grüner Rand</strong> um Kosten+Volumen → Pumpmodus.<br />
+– <strong>Speichern</strong> bleibt deaktiviert, bis ein Fahrzeug ausgewählt wird und mindestens eines von Kilometer/Kosten/Volumen Daten hat und OCR nicht noch läuft.</li>
+</ul>
+<p>Tipp auf dem Bildschirm (unter der Anweisungszeile): <em>Auslöser = Aufnahme · Festplatte = Speichern · ↕ = Odo-/Pumpmodus · ↔ = Kosten/Volumen tauschen.</em></p>
+<hr />
+<h2 id="kosten"><a id="expenses"></a>Kosten</h2>
+<h3 id="neue-ausgabe"><a id="new-expense"></a>Neue Ausgabe</h3>
+<p>Menü → <strong>Neue Ausgabe</strong>.</p>
+<p><img alt="Neues Spesenformular und Kamerasteuerung (Beispiel: Strichbild im Kameraband, wenn es leer ist)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Speichern</strong> (Datenträger), <strong>Auslöser</strong> (Quittungsfoto) oder <strong>Galerie</strong> (Bild auswählen).</li>
+<li>Geben Sie <strong>Datum</strong>, <strong>Fahrzeug</strong>, <strong>Anbieter</strong>, <strong>Beschreibung</strong>, <strong>Betrag</strong> (Währungssymbol antippbar), <strong>Kategorie</strong>, optional <strong>Kilometerzähler</strong> ein.</li>
+<li>Mehrseitige Belege: Erfassen Sie zusätzliche Seiten, wenn die Benutzeroberfläche Paging anbietet (Seite 0 ist der primäre Beleg).</li>
+<li><strong>Speichern</strong> zum Speichern (zuerst lokal; Fotosicherung und Tabellensynchronisierung erfolgen bei Konfiguration im Hintergrund).</li>
+</ol>
+<h3 id="kostenliste"><a id="expense-list"></a>Kostenliste</h3>
+<p>Menü → <strong>Berichte</strong> → <strong>Ausgabenliste</strong> – durchsuchen Sie vergangene Ausgaben, die nicht mit Treibstoff zusammenhängen; Öffnen Sie ein Element zum Bearbeiten.</p>
+<p><img alt="Kostenliste" src="../images/05-expense-list.jpg" /></p>
+<h3 id="ausgabe-bearbeiten"><a id="edit-expense"></a>Ausgabe bearbeiten</h3>
+<p>Öffne eine Zeile aus der Liste. Korrigieren Sie Anbieter, Menge, Kategorie, Fahrzeug und Beschreibung. Wenn sich die Quittung nur in der Fotosicherung befindet (keine lesbare lokale Datei), verwenden Sie <strong>Bild aus Archiv abrufen</strong>, wenn angezeigt (funktioniert für alle konfigurierten Fotoziele).</p>
+<p><img alt="Ausgabe bearbeiten" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="reise-starten"><a id="start-trip"></a>Reise starten</h2>
+<p>Menü → <strong>Fahrt starten</strong> (nachdem Sie die Schublade ausfüllen). Erfassen oder geben Sie den Kilometerzähler ein, wählen Sie die Fahrtart und speichern Sie sie mit dem <strong>Diskettensymbol</strong>. <strong>Stop</strong> ist eine Abkürzung für „Persönlich jetzt“ am gehaltenen GPS-Standort. Verwenden Sie <strong>ⓘ</strong> für Kontrollerinnerungen.</p>
+<p><img alt="Reise starten" src="../images/start-trip.jpg" /></p>
+<p>Fahrtstarts werden als Kraftstoffzeilen mit einem <strong>Fahrttyp</strong> gespeichert (keine normalen Füllungen). Sie erscheinen unter <strong>Berichte → Fahrtmeilen</strong>, nicht unter Kraftstoffverlauf.</p>
+<hr />
+<h2 id="berichte"><a id="reports"></a>Berichte</h2>
+<p>Menü → <strong>Berichte</strong> öffnet den Produkt-Hub (allzeitige Zusammenfassung + Katalogkarten). Dies ist die einzige Produktberichtsoberfläche – es gibt kein separates Schubladenelement „Berichte und Diagramme“.</p>
+<p><img alt="Berichts-Hub" src="../images/06-reports.jpg" /></p>
+<p>Öffnen Sie eine Karte für den Fahrzeugmodus (<strong>Alle / Jeder / Einzeln</strong>), Zeitraumfilter, Diagramme und Teilen (<strong>TEXT / CSV / PDF</strong>). Obere Leiste bei Berichtskindern: <strong>☰ + ←</strong> (und <strong>ⓘ</strong> bei Registrierung).</p>
+<h3 id="zeitbasierte-berichte"><a id="time-based-reports"></a>Zeitbasierte Berichte</h3>
+<p>Die Hauptkartenkarte. Optionale Metriken (mpg, Volumen/Entfernung wie G/mi, Stückpreis wie $/G, Kosten/Entfernung, monatliche $, Reisemeilen, Reise % nach Typ) mit <strong>glatten</strong> Bins und <strong>unabhängigen Y-Skalen</strong> (Economy links; Geld- und Reisefamilien rechts).</p>
+<p><img alt="Zeitbasierte Berichte" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Zeitbasierte Berichte – gescrollte Metriken" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Details zur Wirtschaftsmathematik: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fullverlauf-vs-kraftstoffverlauf"><a id="fill-history-vs-fuel-history"></a>Füllverlauf vs. Kraftstoffverlauf</h3>
+<p>– <strong>Berichte → Ausfüllverlauf</strong> – chronologische Ausfüllungen für die Berichtsfilter (<strong>nur Ausfüllungen</strong>; keine Reisestarts).</p>
+<p><img alt="Verlaufsbericht ausfüllen" src="../images/fill-history.jpg" /></p>
+<p>– <strong>Kraftstoffhistorie</strong> (falls in der Navigation Ihres Builds vorhanden) – Füllungsinventar pro Fahrzeug, auch nur Füllungen; Tippen Sie auf eine Zeile, um sie zu bearbeiten.</p>
+<h3 id="reisemeilen"><a id="trip-miles"></a>Reisemeilen</h3>
+<p><strong>Berichte → Reisemeilen</strong> – Meilen nach Typ, Diagramme und eine chronologische <strong>Reisestart-/Segmentliste</strong>. Tippen Sie auf einen echten Anfang, um <strong>Füllung bearbeiten</strong> für diese Zeile zu öffnen.</p>
+<p><img alt="Reisemeilen" src="../images/trip-miles.jpg" /></p>
+<h3 id="fullung-bearbeiten"><a id="edit-fill"></a>Füllung bearbeiten</h3>
+<p>Öffnen Sie unter Füllhistorie, Kraftstoffhistorie oder Fahrtmeilen eine Füllung. Layout: Fahrzeug und Kilometerzähler, <strong>Währung vor Kosten</strong>, Volumen, Notizen. Der Reisetyp wird nur angezeigt, wenn es sich bei der Zeile um einen Reisebeginn handelt. Der Standort verfügt über eine Zusammenfassung sowie <strong>Standortdetails</strong>. Fehlendes lokales Foto mit Cloud-Identität: <strong>Bild aus Archiv abrufen</strong>.</p>
+<p><img alt="Füllung bearbeiten – Aus Archiv abrufen, wenn lokales Foto fehlt" src="../images/fuel-edit.jpg" /></p>
+<p>Andere Katalogkarten enthalten Ausgaben nach Kategorie, eine Fahrzeugübersicht und eine Ausgabenliste.</p>
+<p>Money verwendet die Währung jeder Zeile, wenn diese festgelegt ist. Gesamtsummen in gemischten Währungen zeigen <strong>Zwischensummen pro Währung</strong> (keine stille Devisenumrechnung).</p>
+<hr />
+<h2 id="synchronisierung"><a id="syncing"></a>Synchronisierung</h2>
+<p>Menü → <strong>Synchronisierung</strong> ist die Zentrale für Tabellenkalkulations- und Fotoziele (nicht nur unter „Einstellungen“ vergraben).</p>
+<p><img alt="Synchronisierungs-Hub" src="../images/syncing-hub.jpg" /></p>
+<p>– Karten für <strong>Tabellenkalkulation</strong> und <strong>Fotosicherung</strong> mit Kurzstatus, <strong>Synchronisierung</strong> für diese Art und <strong>›</strong> in die Zielliste.<br />
+– Öffnen Sie ein Ziel für <strong>Verbindung testen</strong> und <strong>Jetzt synchronisieren (dieses Ziel)</strong> / alles konfiguriert.<br />
+– Fehler <strong>Details</strong> und das rote <strong>!</strong> in der Titelleiste landen hier.<br />
+– Schritt-für-Schritt-Einrichtung von Google Sheets und Drive: [Backups und Synchronisierung mehrerer Geräte] (#backups-and-multi-device-sync).</p>
+<hr />
+<h2 id="einstellungen-lokale-praferenzen"><a id="settings-local-preferences"></a>Einstellungen (lokale Präferenzen)</h2>
+<p>Menü → <strong>Einstellungen</strong>.</p>
+<p><img alt="Einstellungen" src="../images/07-settings.jpg" /></p>
+<p><img alt="Weitere Einstellungen (gescrollt)" src="../images/07b-settings-more.jpg" /></p>
+<p>Für Ziele bevorzugen Sie <strong>Menü → Synchronisierung</strong>. In den Einstellungen werden möglicherweise weiterhin Zusammenfassungszeilen angezeigt, die dieselben Listen öffnen.</p>
+<h3 id="lokale-vorlieben-haufig"><a id="local-preferences-common"></a>Lokale Vorlieben (häufig)</h3>
+<p>– <strong>Fotos von Kraftstoffbelegen speichern</strong> / <strong>Fotos von Spesen lokal speichern</strong> – Bilder auf dem Gerät behalten (möglicherweise wird eine Fotoerlaubnis angefordert).<br />
+– <strong>Auslöserton abspielen</strong><br />
+– <strong>Währung</strong> / <strong>Volumeneinheit</strong> – App-Standardeinstellungen (System oder explizit). Beim Ändern der Volumeneinheit mit vorhandenen Kraftstoffdaten wird möglicherweise ein Konvertierungsdialog angezeigt.<br />
+– <strong>Dunkler Modus</strong><br />
+– <strong>Setup-Tipps</strong> – Öffnen Sie die Tutorials zum ersten Fahrzeug/Synchronisierung erneut.<br />
+– <strong>Debug Fill</strong> / <strong>Show experiment screens (dev)</strong> – erweitert; Für den täglichen Gebrauch weglassen. Experimentierbildschirme werden hier nicht dokumentiert.</p>
+<p>CSV <strong>Export/Import</strong> (Postleitzahl der Registerkarten „Fahrzeuge/Ausgaben/Kraftstoff“) ist in den Einstellungen verfügbar, sofern dies vom aktuellen Build angeboten wird.</p>
+<hr />
+<h2 id="hilfe-und-info"><a id="help--about"></a>Hilfe und Info</h2>
+<p><img alt="Hilfe" src="../images/14-help.jpg" /></p>
+<p><img alt="Über" src="../images/15-about.jpg" /></p>
+<p>– <strong>Hilfe</strong> – Schnellstart auf dem Gerät, Setup-Tutorials, Link zu diesem Handbuch, Self-Host-Setup-Index.<br />
+– <strong>Info</strong> – Version, Lizenzen, GitHub, dieses Handbuch (offline gebündelt + Online-HTML bei Veröffentlichung).</p>
+<hr />
+<h2 id="verwandte-dokumente"><a id="related-docs"></a>Verwandte Dokumente</h2>
+<p>– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> – kurzer Leitfaden für den Alltag<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> – selbstgehostetes Foto-/Tabellen-Setup<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> – Zusammenführung, Wiederherstellung, Duplikate<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> – Detail der Wirtschaftskennzahlen</p>
+</body>
+</html>

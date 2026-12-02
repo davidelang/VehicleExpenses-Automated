@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automaatsed sõidukikulud – kasutusjuhend</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automaatsed-soidukikulud-kasutusjuhend"><a id="vehicle-expenses-automated--user-manual"></a>Automaatsed sõidukikulud – kasutusjuhend</h1>
+<blockquote>
+<p><strong>Muuda allikat (märgistus).</strong> Brauserid ja rakendusesisene lugeja avavad <strong>renderdatud HTML-i</strong>:<br />
+– Veeb: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (regenereerige <code>./scripts/render-user-manual.sh</code>-ga)<br />
+- Rakendus: Abi / Teave → täielik kasutusjuhend (komplektis HTML + ekraanipildid)</p>
+<p>Ärge suunake lõppkasutajaid töötlemata <code>.md</code> URL-idele – brauserid näitavad ainult lihtteksti.</p>
+</blockquote>
+<p>Kaamerapõhine kütusetankide ja sõidukikulude jälgimine koos valikulise mitme seadme sünkroonimise ja varundamisega <strong>teie</strong> pilvekontode all.</p>
+<p>See on <strong>täisjuhend</strong> (ekraanipildid + iga samm). Telefonis on <strong>Menüü → Abi</strong> lühem alustamisjuhend.</p>
+<p><strong>Siin ei käsitleta:</strong> importige vanu pilte, joonduskatset ja pumbakatset (arendaja / täiustatud tööriistad).</p>
+<hr />
+<h2 id="sisukord"><a id="table-of-contents"></a>Sisukord</h2>
+<ol>
+<li><a href="#what-you-need">Mida te vajate</a></li>
+<li><a href="#icons-at-a-glance">Ikoonid lühidalt</a></li>
+<li><a href="#open-the-menu">Avage menüü</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Esmakordne seadistamine: sõidukite haldamine</a></li>
+<li><a href="#backups-and-multi-device-sync">Varundamine ja mitme seadmega sünkroonimine</a></li>
+<li><a href="#fill-up-fuel">Täitke (kütus)</a></li>
+<li><a href="#start-trip">Alusta reisi</a></li>
+<li><a href="#expenses">Kulud</a></li>
+<li><a href="#reports">Aruanded</a></li>
+<li><a href="#settings-local-preferences">Seaded (kohalikud eelistused)</a></li>
+<li><a href="#syncing">Sünkroonimine</a></li>
+<li><a href="#help--about">Abi ja teave</a></li>
+<li><a href="#related-docs">Seotud dokumendid</a></li>
+</ol>
+<hr />
+<h2 id="mida-vajate"><a id="what-you-need"></a>Mida vajate</h2>
+<p>– Androidi telefon või tahvelarvuti.<br />
+– parima OCR-i jaoks: selge vaade <strong>armatuurlaua läbisõidumõõdikule</strong> ja <strong>pumba kogusummadele</strong> (või sisestage numbrid käsitsi).<br />
+– valikuline: kontod <strong>teie juhitavad</strong> arvutustabeliandmete ja/või fotode varundamiseks (vt <a href="#backups-and-multi-device-sync">Varundamine ja mitme seadmega sünkroonimine</a>).</p>
+<hr />
+<h2 id="ikoonid-luhidalt"><a id="icons-at-a-glance"></a>Ikoonid lühidalt</h2>
+<p>Need kuvatakse põhiekraanidel. Nende tundmine säästab palju jahti.</p>
+<table>
+<thead>
+<tr>
+<th>Kus</th>
+<th>Ikoon / juhtelement</th>
+<th>Mida see teeb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ülemine riba</td>
+<td><strong>☰ Menüü</strong> (hamburger)</td>
+<td>Avab navigeerimissahtli</td>
+</tr>
+<tr>
+<td>Ülemine riba</td>
+<td><strong>ⓘ</strong> (lehe abi)</td>
+<td>Lühiabi <strong>praeguse</strong> lehe jaoks (menüü kõrval, kui see on saadaval)</td>
+</tr>
+<tr>
+<td>Ülemine riba</td>
+<td><strong><code>?N</code></strong> (kollane)</td>
+<td>Ootel impordi ülevaatuse küsimused — avab Impordi ülevaatuse</td>
+</tr>
+<tr>
+<td>Ülemine riba</td>
+<td><strong>!</strong> (punane)</td>
+<td>Arvutustabeli või foto sihtkoht ebaõnnestus hiljuti — parandamiseks avage <strong>Sünkroonimine</strong></td>
+</tr>
+<tr>
+<td>Ülemine riba</td>
+<td><strong>☰ + ←</strong></td>
+<td>Aruande lapsed ja Kulude loend näitavad <strong>menüüd ja tagasi</strong> koos; Reports Hub on ainult menüü</td>
+</tr>
+<tr>
+<td>Seadistused / kütuse muutmine</td>
+<td><strong>←</strong></td>
+<td>Tagasi (seadete arvutustabel/foto ja kütuse redigeerimine jäävad tahaplaanile)</td>
+</tr>
+<tr>
+<td>Täida</td>
+<td><strong>Valge ring</strong> (katik)</td>
+<td>Jäädvustage läbisõidumõõdiku või pumba kuva OCR jaoks</td>
+</tr>
+<tr>
+<td>Täida</td>
+<td><strong>Ketta / Salvesta</strong></td>
+<td>Salvestage täitmine (vajab sõidukit ja vähemalt üht odo / maht / maksumus)</td>
+</tr>
+<tr>
+<td>Täida</td>
+<td><strong>↕ nooled</strong> (režiimilüliti)</td>
+<td>Lülitage <strong>odomeetri režiim</strong> vs <strong>pumba (kulu/maht) režiim</strong>. Roheline ääris tõstab esile aktiivse väljarühma</td>
+</tr>
+<tr>
+<td>Täida</td>
+<td><strong>↔ nooled</strong> (maksumuse ja mahu vahel)</td>
+<td>Vahetage kulu ja maht, kui OCR asetab need valedesse väljadesse</td>
+</tr>
+<tr>
+<td>Täida</td>
+<td><strong>Suum 1x / …</strong></td>
+<td>Kaamera suumisuhted, kui objektiiv neid toetab</td>
+</tr>
+<tr>
+<td>Täida (pärast püüdmist)</td>
+<td><strong>Värskenda</strong> põhinupul</td>
+<td>Loobu eelvaatest ja naaske reaalajas kaamerasse</td>
+</tr>
+<tr>
+<td>Täida (töötlemise ajal)</td>
+<td><strong>X</strong> põhinupul</td>
+<td>Tühista pooleliolev jäädvustamine/OCR</td>
+</tr>
+<tr>
+<td>Kulu</td>
+<td><strong>Salvesta</strong></td>
+<td>Säästke kulusid</td>
+</tr>
+<tr>
+<td>Kulu</td>
+<td><strong>Katiku ring</strong></td>
+<td>Tehke kviitungi foto</td>
+</tr>
+<tr>
+<td>Kulu</td>
+<td><strong>Galerii</strong></td>
+<td>Valige teegist kviitungi pilt</td>
+</tr>
+<tr>
+<td>Kulu</td>
+<td><strong>Kordusvõte</strong></td>
+<td>Kustutage praegune kviitungi foto ja pildistage uuesti</td>
+</tr>
+<tr>
+<td>Kulutused / sõidukite haldamine</td>
+<td><strong>+ / −</strong> FAB-d</td>
+<td>Suumi foto eelvaadet</td>
+</tr>
+<tr>
+<td>Maamärkide dialoog</td>
+<td><strong>OCR-i muutmine</strong></td>
+<td>Parandage või lisage orientiiritekst, millest mootorid märkamata jäid</td>
+</tr>
+<tr>
+<td>Arvutustabel / Fotovormid</td>
+<td><strong>🔍 Otsi</strong></td>
+<td>Sirvige Google Drive'is lehte või kausta (pärast sisselogimist)</td>
+</tr>
+</tbody>
+</table>
+<p>Valuuta sümbolid kuluväljadel ja <strong>G/L</strong> mahuväljadel on puudutatavad: avage väike menüü, et muuta selle kirje valuuta või gallonite ja liitrite vahel.</p>
+<hr />
+<h2 id="avage-menuu"><a id="open-the-menu"></a>Avage menüü</h2>
+<ol>
+<li>Puudutage vasakus ülanurgas <strong>☰</strong>.</li>
+<li>Valige leht.</li>
+</ol>
+<p><img alt="Navigeerimissahtel" src="../images/01-drawer.jpg" /></p>
+<p><strong>Peasahtel:</strong> Täida · Alusta reisi · Halda sõidukeid · Uus kulu · <strong>Aruanded</strong> · Seaded · Sünkroonimine · Abi · Teave.</p>
+<p><strong>Katsesahtel</strong> (Seaded → Näita katsekuvasid): joonduskatse · Pumbakatse · <strong>Impordi vanad pildid</strong>.</p>
+<p><strong>Aruandekeskuse kaudu (mitte peasahtel):</strong> Kulude loend · Täida ajalugu.</p>
+<hr />
+<h2 id="esmakordne-seadistamine-soidukite-haldamine"><a id="first-time-setup-manage-vehicles"></a>Esmakordne seadistamine: sõidukite haldamine</h2>
+<p>OCR ja <strong>automaatne sõidukite sobitamine</strong> töötavad kõige paremini pärast seda, kui registreerite iga sõiduki <strong>armatuurlaual oleva fotoga</strong>, käivitate <strong>Discovery</strong>, määrate odomeetri saagi mõla seemnest ja salvestate selle armatuurlaua jaoks orientiirid.</p>
+<h3 id="avage-soidukite-haldamine"><a id="open-manage-vehicles"></a>Avage Sõidukite haldamine</h3>
+<p>Menüü → <strong>Halda sõidukeid</strong>. Valige sõiduk (või <strong>Lisa uus sõiduk</strong>).</p>
+<p><img alt="Hallake sõidukeid võrdluskriipsu, põllukultuuride ja avastustega" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="lisage-voi-muutke-soidukit"><a id="add-or-edit-a-vehicle"></a>Lisage või muutke sõidukit</h3>
+<ol>
+<li>Avage rippmenüü <strong>Sõiduk</strong> → valige sõiduk või <strong>Lisa uus sõiduk</strong>.</li>
+<li>Jäädvustage või valige selge <strong>viitekriipsu foto</strong> (täielik näidikuplokk, hästi valgustatud, telefon ligikaudu ruudukujuline). Kasutage <strong>Tee foto</strong> või <strong>Galerii</strong>.</li>
+<li>Puudutage valikut <strong>Käivita Discovery</strong> – mõla tuvastamine asetab fotole kollased <strong>seemned</strong> (maamärgid kasutavad sama <code>"ML Kit"</code> JSON-i nagu varem).</li>
+<li>Puudutage valikut <strong>Vali Odo</strong>, puudutage numbrite seemet, reguleerige käepidemeid ja seejärel nuppu <strong>Salvesta</strong>.</li>
+<li><strong>Muuda Odot</strong> kohandab juba olemasolevat kasti. <strong>Clear Odo</strong> eemaldab selle ja seejärel on nupul <strong>Vali Odo</strong>.</li>
+<li>Vaadake üle <strong>Näita maamärke</strong>. Kasutage <strong>Muuda OCR-i</strong> valelugemiste parandamiseks või <strong>lisage</strong> vastamata jäänud tekst.</li>
+<li>Täitke <strong>Sõiduki nimi</strong> (nõutav) ja mark/mudel/aasta/plaat vastavalt oma soovile.</li>
+<li>Puudutage <strong>Loo sõiduk</strong> või <strong>Salvesta muudatused</strong> (uue sõiduki jaoks on vajalik nimi + võrdlusfoto).</li>
+</ol>
+<p><img alt="Lisa uued sõiduki vormi väljad" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="maamargid-parandage-see-mis-discoveryl-kahe-silma-vahele-jai"><a id="landmarks-fix-what-discovery-missed"></a> Maamärgid: parandage see, mis Discoveryl kahe silma vahele jäi</h3>
+<p>Pärast <strong>Kuva maamärgid</strong> kerige loendit ja parandage väärtused. Mootorid jätavad mõnikord vahele väikesed numbrid (nt kell <strong>60</strong> klastri allosas paremal). Kasutage nende lisamiseks või parandamiseks nuppu <strong>OCR-i muutmine</strong>, et sõiduki identiteet jääks usaldusväärseks.</p>
+<p><img alt="Maamärkide dialoog — OCR-i ülevaatamine ja muutmine" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="tippimine-ilma-taiusliku-fotota"><a id="typing-without-a-perfect-photo"></a>Tippimine ilma täiusliku fotota</h3>
+<p>Saate siiski rakendust kasutada, valides sõiduki ja <strong>sisestades</strong> läbisõidumõõdiku, mahu ja maksumuse väljale Täitmine – OCR on igal väljal valikuline. Galerii importimine töötab viitekriipsu foto puhul, kui te ei soovi rakendusesisest pildistada.</p>
+<p><strong>Nõuanne.</strong> Pärast arvutustabeli sünkroonimist asuvad sõidukite määratlused (kultuurid, maamärgid) kohalikus andmebaasis – nende kasutamiseks ei pea te uuesti avama funktsiooni Manage Vehicles for Fill.</p>
+<hr />
+<h2 id="varundamine-ja-mitme-seadmega-sunkroonimine"><a id="backups-and-multi-device-sync"></a>Varundamine ja mitme seadmega sünkroonimine</h2>
+<p>Rakendus on loodud nii, et <strong>mitmed telefonid või tahvelarvutid saavad jagada samu seadmepargi andmeid</strong> ja nii saate hoida <strong>oma andmete ja fotode koopiaid seadmest eemal</strong>. Seda tehakse sihtkohtadega, mille <strong>teie</strong> seadistate <strong>oma</strong> kontode all või <strong>teie</strong> isehostitavate serveritega – mitte ettevõtte hallatava sõidukikulude pilvega, mida teised inimesed näevad.</p>
+<h3 id="mis-kus-jookseb"><a id="what-runs-where"></a>Mis kus jookseb</h3>
+<table>
+<thead>
+<tr>
+<th>Lahke</th>
+<th>Mida see salvestab</th>
+<th>Tüüpiline kasutus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arvutustabeli/tabeli sünkroonimine</strong></td>
+<td>Sõidukid, kütusetäidised, kulud (read ja vahelehed)</td>
+<td>Mitme seadme ühendamine + struktureeritud varundamine</td>
+</tr>
+<tr>
+<td><strong>Foto varukoopia</strong></td>
+<td>Binaarsed pildid (kriips/pump/kviitung/viitefotod)</td>
+<td>Fotode varundamine + puuduvate failide taastamine</td>
+</tr>
+</tbody>
+</table>
+<p>Saate konfigureerida igat tüüpi <strong>mitu sihtkohta</strong> (pehme kork tüübi kohta). Käsitsi <strong>Sünkrooni kohe</strong> ja <strong>taustal</strong> töötavad töötajad käitavad lubatud töötajaid.</p>
+<h3 id="esmalt-vorguuhenduseta"><a id="offline-first"></a>Esmalt võrguühenduseta</h3>
+<p>– <strong>Täitmise, kulu või kviitungi lisamiseks pole võrku vaja</strong>. Kõik salvestatakse <strong>kõigepealt kohapeal</strong>.<br />
+– kui võrk on saadaval, käivitatakse sünkroonimine ja fotode varundamine <strong>taustaülesannetena</strong> (teie määratud ajakava järgi ja kui puudutate valikut <strong>Sünkrooni kohe</strong>). Rikked kuvatakse punase tekstina seadete ridade all ja <strong>!</strong> rakenduse tiitliribal.</p>
+<h3 id="ainult-teie-kontod"><a id="your-accounts-only"></a>Ainult teie kontod</h3>
+<p>Sisselogimine ja märgid jäävad teie valitud pakkujate jaoks seadmesse (Google, Microsoft, S3 võtmed, isehostitud URL-id jne). Sihtkohad on <strong>kasutaja täieliku kontrolli</strong> all – teie Google'i konto, teie OneDrive, teie MinIO-salv, teie EtherCalci host jne. Ühise taustaprogrammi kaudu ei jagata midagi teiste sõidukikulude kasutajatega.</p>
+<h3 id="toetatud-sihtmargid-andmed-arvutustabel-tabel"><a id="supported-targets--data-spreadsheet--tabular"></a>Toetatud sihtmärgid – andmed (arvutustabel / tabel)</h3>
+<p>Seadistatud jaotises <strong>Menüü → Sünkroonimine → Arvutustabeli sünkroonimine</strong> (saadaval ka seadete kokkuvõtte ridadelt). Esimese klassi valija valikud:</p>
+<table>
+<thead>
+<tr>
+<th>Sihtmärk</th>
+<th>Märkmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google'i arvutustabelid</strong></td>
+<td>Tavaline vaikimisi; Sõidukite, kulude ja sõidukipõhise kütuse vahekaardid</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsofti töövihik Graph / OneDrive-stiilis köitmise kaudu</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Ise hostitud arvutustabelite koostööruumid</td>
+</tr>
+<tr>
+<td><strong>Muud →</strong> juurutatud taustaprogrammid</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Edasilükatud / pole veel peata (loetletud jaotises Muu, kuid pole täielikult rakendatud): OnlyOffice, Collabora. Vaadake ka <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>CSV <strong>eksport/import</strong> (sama vahekaardi paigutusega ZIP) on seadetes saadaval kaasaskantava varukoopiana, sõltumata reaalajas sünkroonimisest.</p>
+<h3 id="toetatud-sihtmargid-fotod-pildi-varukoopia"><a id="supported-targets--photos-image-backup"></a>Toetatud sihtmärgid – fotod (pildi varukoopia)</h3>
+<p>Seadistatud jaotises <strong>Menüü → Sünkroonimine → Fotode varundamine</strong> (ka seadete kokkuvõtte ridadelt):</p>
+<table>
+<thead>
+<tr>
+<th>Sihtmärk</th>
+<th>Märkmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Teie valitud kaust (sirvige või kleepige URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsofti konto + tee eesliide</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO ja muud S3-ga ühilduvad lõpp-punktid</td>
+</tr>
+<tr>
+<td><strong>Muu</strong></td>
+<td>rclone-toega salvestusruum (nt WebDAV, SFTP ja muud kureeritud kaugjuhtimispuldid, mis on saadaval rakendusesiseses valijas)</td>
+</tr>
+</tbody>
+</table>
+<p>Petulehtede seadistamine isehostitud fotode ja tabelite sihtmärkide jaoks: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="mitme-seadme-kaitumine-luhike"><a id="multi-device-behavior-short"></a>Mitme seadme käitumine (lühike)</h3>
+<p>– read liidetakse <strong>Sünkroonimise ID</strong> abil <strong>Viimati kirjutamise võidud</strong> <strong>Värskendatud</strong> ajatemplitel.<br />
+– kustutamised on pehmed; uuem muudatus teises seadmes võib rea taastada.<br />
+– <strong>sama täidise kaks korda</strong> sisestamine kahes seadmes loob <strong>kaks rida</strong> – kustutage lisa, kui märkate.<br />
+– üksikasjalikum teave: <a href="#sync-behavior-notes">Märkused sünkroonimise käitumisest</a> ja <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="naide-lisage-googlei-arvutustabelid-andmed"><a id="example-add-google-sheets-data"></a>Näide: lisage Google'i arvutustabelid (andmed)</h3>
+<ol>
+<li><strong>Menüü → Sünkroonimine → Arvutustabeli sünkroonimine</strong> (või Seaded → Arvutustabeli sünkroonimine).</li>
+</ol>
+<p><img alt="Arvutustabeli sünkroonimisloend" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Puudutage valikut <strong>Lisa arvutustabeli sihtkoht</strong>.</li>
+</ol>
+<p><img alt="Pakkuja valija" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Valige <strong>Google'i arvutustabelid</strong>.</li>
+</ol>
+<p><img alt="Google'i arvutustabelite vorm" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logige Google'iga sisse</strong> üks kord – see sisselogimine võimaldab teil ka sirvida. Kuvatav nimi → kleepige <strong>lehe URL</strong> (veel kehtiv) või <strong>🔍</strong> sirvige. Sirvimine avaneb jaotises <strong>Kõik ja jagatud</strong>, et saaksite valida olemasoleva või teiega jagatud arvutustabeli. Seejärel ajastage valikud → luba → salvesta.</li>
+<li><strong>Sünkroonige kohe</strong> üks kord vahekaartide loomiseks/värskendamiseks: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="naide-lisage-google-drive-fotod"><a id="example-add-google-drive-photos"></a>Näide: lisage Google Drive (fotod)</h3>
+<ol>
+<li><strong>Menüü → Sünkroonimine → Fotode varundamine</strong> (või Seaded → Foto varundamine).</li>
+</ol>
+<p><img alt="Photo backup list" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Puudutage <strong>Lisa foto sihtkoht</strong>.</li>
+</ol>
+<p><img alt="Fotopakkuja valija" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Valige <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive'i vorm" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Logige sisse Google'iga (Drive)</strong> → valikuline kausta URL/sirvi → luba → salvesta → <strong>Sünkrooni kohe</strong>.</li>
+</ol>
+<p>Manuaalne <strong>Sünkrooni kohe</strong> fotode jaoks on täispass; taustal varundamine töötleb tavaliselt <strong>ainult ootel</strong> üleslaadimisi ajakava alusel.</p>
+<h3 id="sunkroonimiskaitumise-markmed"><a id="sync-behavior-notes"></a>Sünkroonimiskäitumise märkmed</h3>
+<p>– pärast rakenduse täiendamist võite korraks näha teadet <strong>„Andmebaasi värskendamine pärast täiendamist…”</strong> (kohalik sünkroonimis-id-tagatäide).<br />
+– kui sünkroonimine katkeb, liidetakse järgmine <strong>edukas</strong> sünkroonimine uuesti ja parandatakse kaugvahekaardid.<br />
+– tõrked: punane kokkuvõte kaartide sünkroonimisel + <strong>!</strong> rakenduse ribal.</p>
+<hr />
+<h2 id="taitke-kutus"><a id="fill-up-fuel"></a> Täitke (kütus)</h2>
+<p>See on rakenduse avamisel <strong>avakuva</strong>.</p>
+<h3 id="soiduki-valik-tavaliselt-automaatne"><a id="vehicle-selection-usually-automatic"></a>Sõiduki valik (tavaliselt automaatne)</h3>
+<p>Te <strong>ei</strong> pea esmalt sõidukit valima. Kui sõidukitel on jaotises Manage Vehicles seadistatud <strong>orientiirid</strong>, tuvastab Täitmine <strong>armatuurlaua pildilt automaatselt, millise sõiduki</strong> pärast läbisõidumõõdiku jäädvustamist. Vajadusel alistamise jaoks saate siiski avada rippmenüü <strong>Sõiduk</strong>.</p>
+<h3 id="sihtige-odomeetrile"><a id="aim-at-the-odometer"></a>Sihtige odomeetrile</h3>
+<p>Jääge läbisõidumõõdiku režiimile ja raamistage kobar. Juhend: <em>Sihtige odomeetrile. Jäädvustamiseks puudutage katikut.</em></p>
+<p><img alt="Täida — reaalajas kaamera läbisõidumõõdikul (näide kriipsupilt eelvaates)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="parast-labisoidumoodiku-katikut"><a id="after-the-odometer-shutter"></a>Pärast läbisõidumõõdiku katikut</h3>
+<p>OCR täidab <strong>Odo</strong> ja proovib sõidukit orientiiride järgi sobitada (vajadusel vaadake mõlemad üle). Peanupp muutub uuesti pildistamiseks <strong>Proovi uuesti</strong>. Juhend võtab lugemise kokku.</p>
+<p><img alt="Täida — odomeetri OCR-i tulemus" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pumba-reziim-kulu-ja-maht"><a id="pump-mode-cost-and-volume"></a>Pumba režiim (kulu ja maht)</h3>
+<ol>
+<li>Puudutage <strong>↕</strong> pumbarežiimile lülitumiseks: <em>Sihtige pumba kuvale (kulu/maht). Puudutage katikut.</em></li>
+<li>Jäädvustage pumba kogusummad. Täidetakse kulu ja mahu väljad; kasutage <strong>↔</strong>, kui need on vahetatud.</li>
+<li>Vajadusel puudutage valuutat või <strong>G/L</strong> ja seejärel <strong>Salvesta</strong> (ketas). Tühjad väljad täidavad <strong>osalise täitmise</strong> (ikka on lubatud).</li>
+</ol>
+<p><img alt="Täida — pumba eelvaade / kogusummad (eelvaates pumba pildi näide)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Jääte järgmise peatuseni täitma (väljad kustutatakse pärast salvestamist). Töötage täielikult <strong>võrguühenduseta</strong>; sünkroonimine töötab hiljem taustal, kui see on seadistatud.</p>
+<h3 id="kasitsi-sisestamine-kaamera-puudub-halb-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Käsitsi sisestamine (kaamera puudub / halb OCR)</h3>
+<ol>
+<li>Puudutage <strong>Odo</strong>, <strong>kulu</strong> või <strong>helitugevus</strong> ja sisestage väärtused (portree kasutab süsteemi klaviatuuri; horisontaalpaigutus kasutab ekraanil kuvatavat klahvistikku).</li>
+<li>Valige või kinnitage <strong>Sõiduk</strong>, kui automaatne tuvastamine ei käivitunud.</li>
+<li>Salvestage nagu ülal.</li>
+</ol>
+<h3 id="reziimid-ja-aarised"><a id="modes-and-borders"></a>Režiimid ja äärised</h3>
+<p>– <strong>Roheline ääris</strong> sõiduki ümber + odo → odomeetri jäädvustamine/muutmine.<br />
+– <strong>Roheline ääris</strong> kulu + maht → pumbarežiim.<br />
+– <strong>Salvesta</strong> jääb keelatuks, kuni valitakse sõiduk ja vähemalt üks parameetritest odo/cost/volume sisaldab andmeid ning optiline tekstituvastus ei tööta.</p>
+<p>Ekraanil kuvatav näpunäide (juhiste rea all): <em>Katik = jäädvustamine · Ketas = salvesta · ↕ = odo/pumbarežiim · ↔ = vahetuskulu/maht.</em></p>
+<hr />
+<h2 id="kulud"><a id="expenses"></a>Kulud</h2>
+<h3 id="uus-kulu"><a id="new-expense"></a>Uus kulu</h3>
+<p>Menüü → <strong>Uus kulu</strong>.</p>
+<p><img alt="Uus kuluvorm ja kaamera juhtnupud (näide kriipsu kujutis kaameraribal, kui see on tühi)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Salvesta</strong> (ketas), <strong>katik</strong> (kviitungi foto) või <strong>galerii</strong> (vali pilt).</li>
+<li>Täitke <strong>Kuupäev</strong>, <strong>Sõiduk</strong>, <strong>Teenusepakkuja</strong>, <strong>Kirjeldus</strong>, <strong>Summa</strong> (valuuta sümbol, koputatav), <strong>Kategooria</strong>, valikuline <strong>Odomeeter</strong>.</li>
+<li>Mitmeleheküljelised kviitungid: jäädvustage täiendavaid lehti, kui kasutajaliides pakub lehitsemist (lehekülg 0 on esmane kviitung).</li>
+<li><strong>Salvesta</strong> salvestamiseks (kõigepealt kohalik; fotode varundamine ja arvutustabeli sünkroonimine toimub seadistamisel taustal).</li>
+</ol>
+<h3 id="kulude-nimekiri"><a id="expense-list"></a>Kulude nimekiri</h3>
+<p>Menüü → <strong>Aruanded</strong> → <strong>Kulude loend</strong> — varasemate kütusega mitteseotud kulude sirvimine; avage redigeerimiseks üksus.</p>
+<p><img alt="Kululoend" src="../images/05-expense-list.jpg" /></p>
+<h3 id="muutke-kulusid"><a id="edit-expense"></a>Muutke kulusid</h3>
+<p>Avage loendist rida. Õige müüja, summa, kategooria, sõiduk ja kirjeldus. Kui kviitung on ainult fotovarukoopias (loetav kohalik fail puudub), kasutage kuvamisel käsku <strong>Too pilt arhiivist</strong> (toimib konfigureeritud fotosihtkohtades).</p>
+<p><img alt="Muuda kulusid" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="alusta-reisi"><a id="start-trip"></a>Alusta reisi</h2>
+<p>Menüü → <strong>Alusta reisi</strong> (pärast Sahtli täitmist). Jäädvustage või sisestage läbisõidumõõdik, valige reisi tüüp, salvestage <strong>ketta</strong> ikooniga. <strong>Stopp</strong> on otsetee Isiklikule nüüd peetavas GPS-asukohas. Kasutage <strong>ⓘ</strong> juhtmeeldetuletuste jaoks.</p>
+<p><img alt="Alusta reisi" src="../images/start-trip.jpg" /></p>
+<p>Reisi stardid salvestatakse kütuseridadena <strong>Trip Type</strong>-ga (mitte tavalised täitmised). Need kuvatakse jaotises <strong>Aruanded → Sõidumiilid</strong>, mitte jaotises Kütuse ajalugu.</p>
+<hr />
+<h2 id="aruanded"><a id="reports"></a>Aruanded</h2>
+<p>Menüü → <strong>Aruanded</strong> avab tootekeskuse (kogu aegade kokkuvõte + kataloogikaardid). See on ainus tootearuannete pind – eraldi sahtli üksust "Aruanded ja diagrammid" pole.</p>
+<p><img alt="Aruannete keskus" src="../images/06-reports.jpg" /></p>
+<p>Avage kaart sõidukirežiimi (<strong>Kõik / Iga / Üksik</strong>), perioodifiltrite, diagrammide ja jagamise (<strong>TEXT / CSV / PDF</strong>) jaoks. Ülemine riba teatatavatest lastest: <strong>☰ + ←</strong> (ja <strong>ⓘ</strong> registreerimisel).</p>
+<h3 id="ajapohised-aruanded"><a id="time-based-reports"></a>Ajapõhised aruanded</h3>
+<p>Peamine kaardikaart. Valikulised mõõdikud (mpg, maht/kaugus, nt G/miil, ühikuhind, nt $/G, kulu/vahemaa, kuu $, reisi miilid, reisi % tüübi järgi) koos <strong>Smooth</strong> prügikastide ja <strong>sõltumatute Y-kaaludega</strong> (säästlikkus vasakul; raha ja reiside perekonnad paremal).</p>
+<p><img alt="Ajapõhised aruanded" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Ajapõhised aruanded – keritud mõõdikud" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Majandusmatemaatika üksikasjad: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="taitmise-ajalugu-vs-kutuseajalugu"><a id="fill-history-vs-fuel-history"></a>Täitmise ajalugu vs kütuseajalugu</h3>
+<ul>
+<li><strong>Aruanded → Täiteajalugu</strong> — aruandefiltrite kronoloogilised täidised (<strong>ainult täitmised</strong>; reisi ei alga).</li>
+</ul>
+<p><img alt="Täida ajaloo aruanne" src="../images/fill-history.jpg" /></p>
+<p>– <strong>Kütuse ajalugu</strong> (kui see on teie konstruktsiooni navigeerimismenüüs olemas) – sõidukipõhine täitevaru, samuti ainult täidetakse; puudutage redigeerimiseks rida.</p>
+<h3 id="reisimiili"><a id="trip-miles"></a>Reisimiili</h3>
+<p><strong>Aruanded → Reisimiilid</strong> – miilid tüübi, graafikute ja kronoloogilise <strong>reisi alguse/lõigu loendi</strong> järgi. Puudutage tõelist algust, et avada selle rea valik <strong>Muuda täitmist</strong>.</p>
+<p><img alt="Reisimiili" src="../images/trip-miles.jpg" /></p>
+<h3 id="muuda-taitmist"><a id="edit-fill"></a>Muuda täitmist</h3>
+<p>Avage täitmine jaotises Täiteajalugu, Kütuseajalugu või Sõidumiilid. Paigutus: sõiduk ja odomeeter, <strong>valuuta enne maksumust</strong>, maht, märkmed. Reisi tüüp kuvatakse ainult siis, kui rida on reisi algus. Asukohal on kokkuvõte pluss <strong>Asukoha üksikasjad</strong>. Pilveidentiteediga kohalik foto puudub: <strong>Tooge pilt arhiivist</strong>.</p>
+<p><img alt="Muuda täitmist – tooge arhiivist, kui kohalik foto puudub" src="../images/fuel-edit.jpg" /></p>
+<p>Muud kataloogikaardid sisaldavad kulusid kategooriate kaupa, sõiduki kokkuvõtet ja kulude nimekirja.</p>
+<p>Raha kasutab iga rea ​​valuutat, kui see on määratud. Segavaluuta kogusummad näitavad <strong>valuutade vahesummasid</strong> (vaikset valuutavahetust ei toimu).</p>
+<hr />
+<h2 id="sunkroonimine"><a id="syncing"></a>Sünkroonimine</h2>
+<p>Menüü → <strong>Sünkroonimine</strong> on arvutustabelite ja fotode sihtkohtade keskus (mitte ainult seadete alla maetud).</p>
+<p><img alt="Sünkroonimisjaotur" src="../images/syncing-hub.jpg" /></p>
+<p>– kaardid <strong>arvutustabeli sünkroonimiseks</strong> ja <strong>fotode varundamiseks</strong> lühikese olekuga, <strong>sünkroonimiseks</strong> selle liigi jaoks ja <strong>›</strong> sihtkohtade loendisse.<br />
+– avage sihtkoht <strong>Testi ühendust</strong> ja <strong>Sünkrooni kohe (see sihtkoht)</strong> / kõik on konfigureeritud.<br />
+– tõrge <strong>Üksikasjad</strong> ja punane <strong>!</strong> tiitliribal maanduvad siia.<br />
+– Google'i arvutustabelite ja Drive'i samm-sammuline seadistamine: <a href="#backups-and-multi-device-sync">Varundamine ja mitme seadmega sünkroonimine</a>.</p>
+<hr />
+<h2 id="seaded-kohalikud-eelistused"><a id="settings-local-preferences"></a>Seaded (kohalikud eelistused)</h2>
+<p>Menüü → <strong>Seaded</strong>.</p>
+<p><img alt="Seaded" src="../images/07-settings.jpg" /></p>
+<p><img alt="Rohkem seadeid (keritud)" src="../images/07b-settings-more.jpg" /></p>
+<p>Sihtkohtade jaoks eelistage <strong>Menüü → Sünkroonimine</strong>. Seaded võivad siiski kuvada kokkuvõtte ridu, mis avavad samu loendeid.</p>
+<h3 id="kohalikud-eelistused-tavalised"><a id="local-preferences-common"></a>Kohalikud eelistused (tavalised)</h3>
+<p>– <strong>Säästa kütusekviitungi fotod</strong> / <strong>Salvesta kulufotosid kohapeal</strong> – hoia pilte seadmes (võib taotleda Photos luba).<br />
+– <strong>Esita katiku heli</strong><br />
+– <strong>Valuuta</strong> / <strong>Mahuühik</strong> – rakenduse vaikeseaded (süsteemne või selgesõnaline). Mahuühiku muutmine olemasolevate kütuseandmetega võib avada teisendusdialoogi.<br />
+– <strong>Tume režiim</strong><br />
+– <strong>Seadistusnõuanded</strong> – sõiduki esmakordse käitamise / sünkroonimise õpetused uuesti avamiseks.<br />
+– <strong>Silumise täitmine</strong> / <strong>Kuva katsekuvad (dev)</strong> – täiustatud; jäta igapäevaseks kasutamiseks maha. Siin ei dokumenteerita katseekraane.</p>
+<p>CSV <strong>eksport/import</strong> (sõidukite / kulude / kütuse vahekaardid) on saadaval seadetes, kui seda pakub praegune versioon.</p>
+<hr />
+<h2 id="abi-ja-teave"><a id="help--about"></a>Abi ja teave</h2>
+<p><img alt="Abi" src="../images/14-help.jpg" /></p>
+<p><img alt="About" src="../images/15-about.jpg" /></p>
+<p>– <strong>Abi</strong> – seadmesisene kiirkäivitus, häälestusõpetused, link käesolevale juhendile, isehosti seadistamise register.<br />
+– <strong>Teave</strong> – versioon, litsentsid, GitHub, käesolev juhend (võrguühenduseta komplektis + võrgus HTML avaldamisel).</p>
+<hr />
+<h2 id="seotud-dokumendid"><a id="related-docs"></a>Seotud dokumendid</h2>
+<p>– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> – lühike igapäevane juhend<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> – isehostitud fotode/tabelite seadistus<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> – liitmine, taastamine, duplikaadid<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> – majandusmõõdikute üksikasjad</p>
+</body>
+</html>

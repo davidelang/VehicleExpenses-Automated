@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Vehicle Expenses Automated — User Manual</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="index.html">en</a> &middot; <a href="af/index.html">af</a> &middot; <a href="am/index.html">am</a> &middot; <a href="az/index.html">az</a> &middot; <a href="be/index.html">be</a> &middot; <a href="bg/index.html">bg</a> &middot; <a href="bn/index.html">bn</a> &middot; <a href="ca/index.html">ca</a> &middot; <a href="cs/index.html">cs</a> &middot; <a href="da/index.html">da</a> &middot; <a href="de/index.html">de</a> &middot; <a href="el/index.html">el</a> &middot; <a href="es/index.html">es</a> &middot; <a href="es-419/index.html">es-419</a> &middot; <a href="es-US/index.html">es-US</a> &middot; <a href="et/index.html">et</a> &middot; <a href="eu/index.html">eu</a> &middot; <a href="fi/index.html">fi</a> &middot; <a href="fr/index.html">fr</a> &middot; <a href="fr-CA/index.html">fr-CA</a> &middot; <a href="gl/index.html">gl</a> &middot; <a href="gu/index.html">gu</a> &middot; <a href="hi/index.html">hi</a> &middot; <a href="hr/index.html">hr</a> &middot; <a href="hu/index.html">hu</a> &middot; <a href="hy/index.html">hy</a> &middot; <a href="id/index.html">id</a> &middot; <a href="is/index.html">is</a> &middot; <a href="it/index.html">it</a> &middot; <a href="ja/index.html">ja</a> &middot; <a href="ka/index.html">ka</a> &middot; <a href="kk/index.html">kk</a> &middot; <a href="km/index.html">km</a> &middot; <a href="kn/index.html">kn</a> &middot; <a href="ko/index.html">ko</a> &middot; <a href="ky/index.html">ky</a> &middot; <a href="lo/index.html">lo</a> &middot; <a href="lt/index.html">lt</a> &middot; <a href="lv/index.html">lv</a> &middot; <a href="mk/index.html">mk</a> &middot; <a href="ml/index.html">ml</a> &middot; <a href="mn/index.html">mn</a> &middot; <a href="mr/index.html">mr</a> &middot; <a href="ms/index.html">ms</a> &middot; <a href="ms-MY/index.html">ms-MY</a> &middot; <a href="my/index.html">my</a> &middot; <a href="nb/index.html">nb</a> &middot; <a href="ne/index.html">ne</a> &middot; <a href="nl/index.html">nl</a> &middot; <a href="pa/index.html">pa</a> &middot; <a href="pl/index.html">pl</a> &middot; <a href="pt-BR/index.html">pt-BR</a> &middot; <a href="pt-PT/index.html">pt-PT</a> &middot; <a href="rm/index.html">rm</a> &middot; <a href="ro/index.html">ro</a> &middot; <a href="ru/index.html">ru</a> &middot; <a href="si/index.html">si</a> &middot; <a href="sk/index.html">sk</a> &middot; <a href="sl/index.html">sl</a> &middot; <a href="sq/index.html">sq</a> &middot; <a href="sr/index.html">sr</a> &middot; <a href="sv/index.html">sv</a> &middot; <a href="sw/index.html">sw</a> &middot; <a href="ta/index.html">ta</a> &middot; <a href="te/index.html">te</a> &middot; <a href="th/index.html">th</a> &middot; <a href="tl/index.html">tl</a> &middot; <a href="tr/index.html">tr</a> &middot; <a href="uk/index.html">uk</a> &middot; <a href="vi/index.html">vi</a> &middot; <a href="zh-CN/index.html">zh-CN</a> &middot; <a href="zh-HK/index.html">zh-HK</a> &middot; <a href="zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="vehicle-expenses-automated-user-manual">Vehicle Expenses Automated — User Manual</h1>
+<blockquote>
+<p><strong>Edit source (Markdown).</strong> Browsers and the in-app reader open the <strong>rendered HTML</strong>:<br />
+- Web: <a href="index.html"><code>docs/user-manual/index.html</code></a> (regenerate with <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Help / About → full manual (bundled HTML + screenshots)</p>
+<p>Do not point end users at raw <code>.md</code> URLs — browsers show plain text only.</p>
+</blockquote>
+<p>Camera-first tracking for fuel fill-ups and vehicle expenses, with optional multi-device sync and backup under <strong>your</strong> cloud accounts.</p>
+<p>This is the <strong>full manual</strong> (screenshots + every step). On the phone, <strong>Menu → Help</strong> is a shorter getting-started guide.</p>
+<p><strong>Not covered here:</strong> Alignment Experiment, Pump Experiment, Heatmap stage, Dash paddle long-edge det/rec, and Import Old Pictures. Those screens are not documented in this manual.</p>
+<hr />
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#icons-at-a-glance">Icons at a glance</a></li>
+<li><a href="#open-the-menu">Open the menu</a></li>
+<li><a href="#first-time-setup-manage-vehicles">First-time setup: Manage Vehicles</a></li>
+<li><a href="#backups-and-multi-device-sync">Backups and multi-device sync</a></li>
+<li><a href="#fill-fuel">Fill (fuel)</a></li>
+<li><a href="#start-trip">Start trip</a></li>
+<li><a href="#expenses">Expenses</a></li>
+<li><a href="#reports">Reports</a></li>
+<li><a href="#settings-local-preferences">Settings (local preferences)</a></li>
+<li><a href="#syncing">Syncing</a></li>
+<li><a href="#help-about">Help &amp; About</a></li>
+<li><a href="#related-docs">Related docs</a></li>
+</ol>
+<hr />
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Android phone or tablet.</li>
+<li>For best OCR: a clear view of your <strong>dashboard odometer</strong> and <strong>pump totals</strong> (or type the numbers by hand).</li>
+<li>Optional: accounts <strong>you control</strong> for spreadsheet data and/or photo backup (see <a href="#backups-and-multi-device-sync">Backups and multi-device sync</a>).</li>
+</ul>
+<hr />
+<h2 id="icons-at-a-glance">Icons at a glance</h2>
+<p>These appear on the main screens. Knowing them saves a lot of hunting.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Icon / control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ Menu</strong> (hamburger)</td>
+<td>Opens the navigation drawer</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>ⓘ</strong> (page help)</td>
+<td>Short help for the <strong>current</strong> page (next to menu when available)</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong><code>?N</code></strong> (yellow)</td>
+<td>Pending import review questions — opens Import review</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>!</strong> (red)</td>
+<td>A spreadsheet or photo destination failed recently — open <strong>Syncing</strong> to fix</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Report children and Expenses list show <strong>menu and back</strong> together; Reports hub is menu only</td>
+</tr>
+<tr>
+<td>Settings / fuel edit</td>
+<td><strong>←</strong></td>
+<td>Back (settings spreadsheet/photo and fuel edit stay back-focused)</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><strong>White circle</strong> (shutter)</td>
+<td>Capture odometer or pump display for OCR</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><strong>Disk / Save</strong></td>
+<td>Save the fill-up (needs a vehicle and at least one of odo / volume / cost)</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><strong>↕ arrows</strong> (mode switch)</td>
+<td>Toggle <strong>odometer mode</strong> vs <strong>pump (cost/volume) mode</strong>. Green border highlights the active field group</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><strong>↔ arrows</strong> (between cost &amp; volume)</td>
+<td>Swap cost and volume if OCR put them in the wrong fields</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><strong>Zoom 1x / …</strong></td>
+<td>Camera zoom ratios when the lens supports them</td>
+</tr>
+<tr>
+<td>Fill (after capture)</td>
+<td><strong>Refresh</strong> on main button</td>
+<td>Discard preview and return to live camera</td>
+</tr>
+<tr>
+<td>Fill (while processing)</td>
+<td><strong>X</strong> on main button</td>
+<td>Cancel in-progress capture/OCR</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td><strong>Save</strong></td>
+<td>Save the expense</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td><strong>Shutter circle</strong></td>
+<td>Take a receipt photo</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td><strong>Gallery</strong></td>
+<td>Pick a receipt image from the library</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td><strong>Retake</strong></td>
+<td>Clear current receipt photo and shoot again</td>
+</tr>
+<tr>
+<td>Expense / Manage Vehicles</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Zoom the photo preview</td>
+</tr>
+<tr>
+<td>Landmarks dialog</td>
+<td><strong>Edit OCR</strong></td>
+<td>Correct or add landmark text the engines missed</td>
+</tr>
+<tr>
+<td>Spreadsheet / Photo forms</td>
+<td><strong>🔍 Search</strong></td>
+<td>Browse Google Drive for a sheet or folder (after sign-in)</td>
+</tr>
+</tbody>
+</table>
+<p>Currency symbols on cost fields and <strong>G/L</strong> on volume fields are tappable: open a small menu to change currency or gallons vs liters for that entry.</p>
+<hr />
+<h2 id="open-the-menu">Open the menu</h2>
+<ol>
+<li>Tap <strong>☰</strong> at the top left.</li>
+<li>Choose a page.</li>
+</ol>
+<p><img alt="Navigation drawer (phone)" src="images/phone/01-drawer.jpg" /></p>
+<p><img alt="Navigation drawer (tablet)" src="images/tablet/01-drawer.jpg" /></p>
+<p><strong>Main drawer:</strong> Fill · Start trip · Manage Vehicles · New expense · <strong>Reports</strong> · Settings · Syncing · Help · About.</p>
+<p><strong>Experiment drawer</strong> (Settings → Show experiment screens): Alignment Experiment · Pump Experiment · Heatmap stage · Dash paddle long-edge det/rec · Import Old Pictures. Those screens are not documented in this manual.</p>
+<p><strong>Via Reports hub (not main drawer):</strong> Expenses list · Fill history.</p>
+<hr />
+<h2 id="first-time-setup-manage-vehicles">First-time setup: Manage Vehicles</h2>
+<p>OCR and <strong>automatic vehicle matching</strong> work best after you register each vehicle with a <strong>reference dashboard photo</strong>, run <strong>Discovery</strong>, set the odometer crop from a paddle seed, and save landmarks for that dash.</p>
+<h3 id="open-manage-vehicles">Open Manage Vehicles</h3>
+<p>Menu → <strong>Manage Vehicles</strong>. Choose a vehicle (or <strong>Add New Vehicle</strong>).</p>
+<p><img alt="Manage Vehicles with reference dash, crops, and discovery (phone)" src="images/phone/r1-manage-vehicles-crops.jpg" /></p>
+<p><img alt="Manage Vehicles with reference dash, crops, and discovery (tablet)" src="images/tablet/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="add-or-edit-a-vehicle">Add or edit a vehicle</h3>
+<ol>
+<li>Open the <strong>Vehicle</strong> dropdown → pick a vehicle or <strong>Add New Vehicle</strong>.</li>
+<li>Capture or pick a clear <strong>reference dash photo</strong> (full instrument cluster, well lit, phone roughly square-on). Use <strong>Take Photo</strong> or <strong>Gallery</strong>.</li>
+<li>Tap <strong>Run Discovery</strong> — paddle detection places yellow <strong>seeds</strong> on the photo (landmarks use the same <code>"ML Kit"</code> JSON as before).</li>
+<li>Tap <strong>Select Odo</strong>, tap the seed on the digits, adjust the handles, then <strong>Save</strong>.</li>
+<li><strong>Edit Odo</strong> adjusts a box that is already there. <strong>Clear Odo</strong> removes it, and the button then reads <strong>Select Odo</strong>.</li>
+<li>Review with <strong>Show Landmarks</strong>. Use <strong>Edit OCR</strong> to fix misreads or <strong>add</strong> text that was missed.</li>
+<li>Fill <strong>Vehicle Name</strong> (required), plus make/model/year/plate as you like.</li>
+<li>Tap <strong>Create Vehicle</strong> or <strong>Save Changes</strong> (requires name + reference photo for a new vehicle).</li>
+</ol>
+<p><img alt="Add new vehicle form fields (phone)" src="images/phone/03b-manage-vehicles-new.jpg" /></p>
+<p><img alt="Add new vehicle form fields (tablet)" src="images/tablet/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="landmarks-fix-what-discovery-missed">Landmarks: fix what Discovery missed</h3>
+<p>After <strong>Show Landmarks</strong>, scroll the list and correct values. Engines sometimes miss small digits (for example a clock <strong>60</strong> on the bottom right of the cluster). Use <strong>Edit OCR</strong> to add or fix them so vehicle identity stays reliable.</p>
+<p><img alt="Landmarks dialog — review and edit OCR (phone)" src="images/phone/r2-manage-vehicles-landmarks.jpg" /></p>
+<p><img alt="Landmarks dialog — review and edit OCR (tablet)" src="images/tablet/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="typing-without-a-perfect-photo">Typing without a perfect photo</h3>
+<p>You can still use the app by selecting a vehicle and <strong>typing</strong> odometer, volume, and cost on Fill — OCR is optional for every field. Gallery import works for the reference dash photo when you prefer not to shoot in-app.</p>
+<p><strong>Tip:</strong> After spreadsheet sync, vehicle definitions (crops, landmarks) live in the local database — you do not need to re-open Manage Vehicles for Fill to use them.</p>
+<hr />
+<h2 id="backups-and-multi-device-sync">Backups and multi-device sync</h2>
+<p>The app is built so <strong>several phones or tablets can share the same fleet data</strong>, and so you can keep a <strong>copy of your data and photos off the device</strong>. That is done with destinations <strong>you</strong> configure under <strong>your</strong> accounts or <strong>your</strong> self-hosted servers — not a company-run “Vehicle Expenses cloud” that other people can see.</p>
+<h3 id="what-runs-where">What runs where</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it stores</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spreadsheet / tabular sync</strong></td>
+<td>Vehicles, fuel fills, expenses (rows and tabs)</td>
+<td>Multi-device merge + structured backup</td>
+</tr>
+<tr>
+<td><strong>Photo backup</strong></td>
+<td>Binary images (dash/pump/receipt/reference photos)</td>
+<td>Photo backup + restore missing files</td>
+</tr>
+</tbody>
+</table>
+<p>You can configure <strong>multiple destinations</strong> of each kind (soft cap per type). Manual <strong>Sync now</strong> and <strong>background</strong> workers run the enabled ones.</p>
+<h3 id="offline-first">Offline first</h3>
+<ul>
+<li><strong>No network is required</strong> to add a fill-up, expense, or receipt. Everything is saved <strong>locally first</strong>.</li>
+<li>When the network is available, sync and photo backup run as <strong>background tasks</strong> (on a schedule you set, and when you tap <strong>Sync now</strong>). Failures show as red text under the Settings rows and a <strong>!</strong> in the app title bar.</li>
+</ul>
+<h3 id="your-accounts-only">Your accounts only</h3>
+<p>Sign-in and tokens stay on the device for the providers you choose (Google, Microsoft, S3 keys, self-hosted URLs, and so on). Destinations are under <strong>full control of the user</strong> — your Google account, your OneDrive, your MinIO bucket, your EtherCalc host, etc. Nothing is shared with other Vehicle Expenses users through a shared backend.</p>
+<h3 id="supported-targets-data-spreadsheet-tabular">Supported targets — data (spreadsheet / tabular)</h3>
+<p>Configured under <strong>Menu → Syncing → Spreadsheet sync</strong> (also reachable from Settings summary rows). First-class picker options:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Common default; tabs for Vehicles, Expenses, and per-vehicle fuel</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft workbook via Graph / OneDrive-style binding</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Self-hosted collaborative spreadsheet rooms</td>
+</tr>
+<tr>
+<td><strong>Other →</strong> implemented backends</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Deferred / not headless yet (listed under Other but not fully implemented): OnlyOffice, Collabora. See also <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>CSV <strong>export/import</strong> (ZIP of the same tab layout) is available from Settings as a portable backup, independent of live sync.</p>
+<h3 id="supported-targets-photos-image-backup">Supported targets — photos (image backup)</h3>
+<p>Configured under <strong>Menu → Syncing → Photo backup</strong> (also from Settings summary rows):</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Folder you choose (browse or paste URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft account + path prefix</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO, and other S3-compatible endpoints</td>
+</tr>
+<tr>
+<td><strong>Other</strong></td>
+<td>rclone-backed storage (e.g. WebDAV, SFTP, and other curated remotes available in the in-app picker)</td>
+</tr>
+</tbody>
+</table>
+<p>Setup cheatsheets for self-hosted photo and tabular targets: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<h3 id="multi-device-behavior-short">Multi-device behavior (short)</h3>
+<ul>
+<li>Rows merge by <strong>Sync ID</strong> with <strong>last-write-wins</strong> on <strong>Updated</strong> timestamps.</li>
+<li>Deletes are soft; a newer edit on another device can restore a row.</li>
+<li>Entering the <strong>same fill twice</strong> on two devices creates <strong>two rows</strong> — delete the extra when you notice.</li>
+<li>More detail: <a href="#sync-behavior-notes">Sync behavior notes</a> and <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="example-add-google-sheets-data">Example: add Google Sheets (data)</h3>
+<ol>
+<li><strong>Menu → Syncing → Spreadsheet sync</strong> (or Settings → Spreadsheet sync).</li>
+</ol>
+<p><img alt="Spreadsheet sync list (phone)" src="images/phone/08-spreadsheet-sync.jpg" /></p>
+<p><img alt="Spreadsheet sync list (tablet)" src="images/tablet/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Tap <strong>Add spreadsheet destination</strong>.</li>
+</ol>
+<p><img alt="Provider picker (phone)" src="images/phone/09-spreadsheet-provider-picker.jpg" /></p>
+<p><img alt="Provider picker (tablet)" src="images/tablet/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Choose <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets form (phone)" src="images/phone/10-spreadsheet-google-form.jpg" /></p>
+<p><img alt="Google Sheets form (tablet)" src="images/tablet/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Sign in with Google</strong> once — that sign-in also lets you browse. Display name → paste a <strong>Sheet URL</strong> (still valid) or <strong>🔍</strong> browse. Browse opens on <strong>All &amp; shared</strong> so you can pick an existing spreadsheet you own or that is shared with you. Then schedule options → enable → save.</li>
+<li><strong>Sync now</strong> once to create/update tabs: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="example-add-google-drive-photos">Example: add Google Drive (photos)</h3>
+<ol>
+<li><strong>Menu → Syncing → Photo backup</strong> (or Settings → Photo backup).</li>
+</ol>
+<p><img alt="Photo backup list (phone)" src="images/phone/11-photo-backup.jpg" /></p>
+<p><img alt="Photo backup list (tablet)" src="images/tablet/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Tap <strong>Add photo destination</strong>.</li>
+</ol>
+<p><img alt="Photo provider picker (phone)" src="images/phone/12-photo-provider-picker.jpg" /></p>
+<p><img alt="Photo provider picker (tablet)" src="images/tablet/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Choose <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive form (phone)" src="images/phone/13-photo-google-form.jpg" /></p>
+<p><img alt="Google Drive form (tablet)" src="images/tablet/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Sign in with Google (Drive)</strong> → optional folder URL/browse → enable → save → <strong>Sync now</strong>.</li>
+</ol>
+<p>Manual <strong>Sync now</strong> for photos is a full pass; background backup typically processes <strong>pending-only</strong> uploads on a schedule.</p>
+<h3 id="sync-behavior-notes">Sync behavior notes</h3>
+<ul>
+<li>After app upgrade you may briefly see <strong>“Updating database after upgrade…”</strong> (local sync-id backfill).</li>
+<li>If a sync is interrupted, the next <strong>successful</strong> sync re-merges and repairs remote tabs.</li>
+<li>Failures: red summary on Syncing cards + <strong>!</strong> in the app bar.</li>
+</ul>
+<hr />
+<h2 id="fill-fuel">Fill (fuel)</h2>
+<p>This is the <strong>home screen</strong> when you open the app.</p>
+<h3 id="vehicle-selection">Vehicle selection</h3>
+<p>You do <strong>not</strong> need to pick the vehicle first. When the dash photo names one vehicle from landmarks set up in Manage Vehicles, Fill selects that vehicle. When the dash photo does not name one vehicle, <strong>Vehicle not identified</strong> stays up until a name is tapped or the dialog is dismissed. <strong>Show all vehicles</strong> appears when the list is a subset.</p>
+<h3 id="aim-at-the-odometer">Aim at the odometer</h3>
+<p>Stay in odometer mode and frame the cluster. The on-screen instruction is <em>Aim at odometer. Tap shutter to capture.</em></p>
+<p>Portrait capture row, left to right: <strong>Save</strong> (disk), <strong>Shutter</strong>, <strong>Pick an existing image</strong>, <strong>↕</strong>.<br />
+Landscape capture column, top to bottom: <strong>↕</strong>, <strong>Shutter</strong>, <strong>Pick an existing image</strong>, <strong>Save</strong>.</p>
+<p><img alt="Fill — live camera on odometer (example dash image in preview) (phone)" src="images/phone/r3-fill-odo-live.jpg" /></p>
+<p><img alt="Fill — live camera on odometer (example dash image in preview) (tablet)" src="images/tablet/r3-fill-odo-live.jpg" /></p>
+<h3 id="after-the-odometer-shutter">After the odometer shutter</h3>
+<p>OCR fills <strong>Odo</strong>. If the dash photo names one vehicle, that vehicle is selected. If it does not, <strong>Vehicle not identified</strong> stays up until a name is tapped or the dialog is dismissed, and <strong>Show all vehicles</strong> appears when the list is a subset. The main button becomes <strong>Retry</strong> to re-shoot. The instruction line summarizes the reading.</p>
+<p><img alt="Fill — odometer OCR result (phone)" src="images/r4-fill-odo-result.jpg" /></p>
+<h3 id="pump-mode-cost-and-volume">Pump mode (cost and volume)</h3>
+<ol>
+<li>Tap <strong>↕</strong> to switch to pump mode: <em>Aim at pump display (cost/volume). Tap shutter.</em></li>
+<li>Capture the pump totals. Cost and volume fields fill; use <strong>↔</strong> if they are swapped.</li>
+<li>Tap currency or <strong>G/L</strong> if needed, then <strong>Save</strong> (disk). Empty fields make a <strong>partial fill</strong> (still allowed).</li>
+</ol>
+<p><img alt="Fill — pump preview / totals (example pump image in preview) (phone)" src="images/r5-fill-pump-result.jpg" /></p>
+<p>You stay on Fill for the next stop (fields clear after save). Work fully <strong>offline</strong>; sync runs later in the background when configured.</p>
+<h3 id="place-name-address-and-wrong-station">Place name, address, and Wrong station</h3>
+<p>Under <strong>Notes</strong>, when the fill has coordinates: <strong>Place name</strong> and <strong>Address</strong> share one row. <strong>Wrong station</strong> is the full-width button under that row.</p>
+<h3 id="manual-entry-no-camera-bad-ocr">Manual entry (no camera / bad OCR)</h3>
+<ol>
+<li>Tap <strong>Odo</strong>, <strong>cost</strong>, or <strong>volume</strong> and type values (portrait uses the system keyboard; landscape uses an on-screen keypad).</li>
+<li>If the dash photo did not name one vehicle, <strong>Vehicle not identified</strong> stays up until a name is tapped or the dialog is dismissed. <strong>Show all vehicles</strong> appears when the list is a subset.</li>
+<li>Save as above.</li>
+</ol>
+<h3 id="modes-and-borders">Modes and borders</h3>
+<ul>
+<li><strong>Green border</strong> around vehicle+odo → capturing/editing odometer.</li>
+<li><strong>Green border</strong> around cost+volume → pump mode.</li>
+<li><strong>Save</strong> stays disabled until a vehicle is selected and at least one of odo/cost/volume has data, and OCR is not still running.</li>
+</ul>
+<p>Page help (<strong>ⓘ</strong>, title <strong>Fill controls</strong>):</p>
+<ul>
+<li>White circle — shutter (capture dash or pump).</li>
+<li>Disk — save the fill when fields are ready.</li>
+<li>↕ — switch odometer mode ↔ pump (cost/volume) mode.</li>
+<li>↔ — swap cost and volume fields.</li>
+<li>Type odo/cost/volume anytime (custom keypad). Menu → Help for the full walkthrough.</li>
+</ul>
+<hr />
+<h2 id="expenses">Expenses</h2>
+<h3 id="new-expense">New expense</h3>
+<p>Menu → <strong>New expense</strong>.</p>
+<p><img alt="New expense form and camera controls (example dash image in camera band when empty) (phone)" src="images/phone/r6-new-expense.jpg" /></p>
+<p><img alt="New expense form and camera controls (example dash image in camera band when empty) (tablet)" src="images/tablet/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Save</strong> (disk), <strong>shutter</strong> (receipt photo), or <strong>gallery</strong> (pick image).</li>
+<li>Fill <strong>Date</strong>, <strong>Vehicle</strong>, <strong>Vendor</strong>, <strong>Description</strong>, <strong>Amount</strong> (currency symbol tappable), <strong>Category</strong>, optional <strong>Odometer</strong>.</li>
+<li>Multi-page receipts: capture additional pages if the UI offers paging (page 0 is the primary receipt).</li>
+<li><strong>Save</strong> to store (local first; photo backup and spreadsheet sync happen in the background when configured).</li>
+</ol>
+<h3 id="expense-list">Expense list</h3>
+<p>Menu → <strong>Reports</strong> → <strong>Expenses list</strong> — browse past non-fuel expenses; open an item to edit.</p>
+<p><img alt="Expense list (phone)" src="images/phone/05-expense-list.jpg" /></p>
+<p><img alt="Expense list (tablet)" src="images/tablet/05-expense-list.jpg" /></p>
+<h3 id="edit-expense">Edit expense</h3>
+<p>Open a row from the list. Correct vendor, amount, category, vehicle, and description. If the receipt is only in photo backup (no readable local file), use <strong>Fetch image from archive</strong> when shown (works across configured photo destinations).</p>
+<p><img alt="Edit expense (phone)" src="images/phone/expense-edit.jpg" /></p>
+<p><img alt="Edit expense (tablet)" src="images/tablet/expense-edit.jpg" /></p>
+<hr />
+<h2 id="start-trip">Start trip</h2>
+<p>Menu → <strong>Start trip</strong> (after Fill in the drawer). Capture or enter the odometer, choose the trip type, and start with the <strong>disk</strong> icon. <strong>Stop</strong> is Personal now at the held GPS location. Use <strong>ⓘ</strong> for control reminders.</p>
+<p>A dash photo which does not name one vehicle leaves <strong>Vehicle not identified</strong> up until a name is tapped or the dialog is dismissed. <strong>Show all vehicles</strong> appears when the list is a subset.</p>
+<p><img alt="Start trip (phone)" src="images/phone/start-trip.jpg" /></p>
+<p><img alt="Start trip (tablet)" src="images/tablet/start-trip.jpg" /></p>
+<p>Trip starts are stored as fuel rows with a <strong>Trip Type</strong> (not normal fills). They appear under <strong>Reports → Trip miles</strong>, not under Fuel History.</p>
+<hr />
+<h2 id="reports">Reports</h2>
+<p>Menu → <strong>Reports</strong> opens the product hub (all-time summary + catalog cards). This is the only product reports surface — there is no separate “Reports &amp; Charts” drawer item.</p>
+<p><img alt="Reports hub (phone)" src="images/phone/06-reports.jpg" /></p>
+<p><img alt="Reports hub (tablet)" src="images/tablet/06-reports.jpg" /></p>
+<p>Open a card for vehicle mode (<strong>All / Each / Single</strong>), period filters, charts, and share (<strong>TEXT / CSV / PDF</strong>). Top bar on report children: <strong>☰ + ←</strong> (and <strong>ⓘ</strong> when registered).</p>
+<h3 id="time-based-reports">Time based reports</h3>
+<p>The main chart card. Optional metrics (mpg, volume/distance such as G/mi, unit price such as $/G, cost/distance, monthly $, trip miles, trip % by type) with <strong>Smooth</strong> bins and <strong>independent Y scales</strong> (economy left; money and trip families on the right).</p>
+<p><img alt="Time based reports (phone)" src="images/phone/time-based-reports.jpg" /></p>
+<p><img alt="Time based reports (tablet)" src="images/tablet/time-based-reports.jpg" /></p>
+<p><img alt="Time based reports — scrolled metrics (phone)" src="images/phone/time-based-reports-scrolled.jpg" /></p>
+<p><img alt="Time based reports — scrolled metrics (tablet)" src="images/tablet/time-based-reports-scrolled.jpg" /></p>
+<p>Details of economy math: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fill-history-vs-fuel-history">Fill history vs Fuel History</h3>
+<ul>
+<li><strong>Reports → Fill history</strong> — chronological fills for the report filters (<strong>fills only</strong>; no trip starts).</li>
+</ul>
+<p><img alt="Fill history report (phone)" src="images/phone/fill-history.jpg" /></p>
+<p><img alt="Fill history report (tablet)" src="images/tablet/fill-history.jpg" /></p>
+<ul>
+<li><strong>Fuel History</strong> (if present in your build’s navigation) — per-vehicle fill inventory, also fills only; tap a row to edit.</li>
+</ul>
+<h3 id="trip-miles">Trip miles</h3>
+<p><strong>Reports → Trip miles</strong> — miles by type, charts, and a chronological <strong>trip start / segment list</strong>. Tap a real start to open <strong>Edit fill</strong> for that row.</p>
+<p><img alt="Trip miles (phone)" src="images/phone/trip-miles.jpg" /></p>
+<p><img alt="Trip miles (tablet)" src="images/tablet/trip-miles.jpg" /></p>
+<h3 id="edit-fill">Edit fill</h3>
+<p>From Fill history, Fuel History, or Trip miles, open a fill. Layout: vehicle and odometer, <strong>currency before cost</strong>, volume, notes. Trip type appears only when the row is a trip start. Location has a summary plus <strong>Location details</strong>. Missing local photo with cloud identity: <strong>Fetch image from archive</strong>.</p>
+<p><img alt="Edit fill — Fetch from archive when local photo missing (phone)" src="images/phone/fuel-edit.jpg" /></p>
+<p><img alt="Edit fill — Fetch from archive when local photo missing (tablet)" src="images/tablet/fuel-edit.jpg" /></p>
+<p>Other catalog cards include expenses by category, vehicle summary, and expenses list.</p>
+<p>Money uses each row’s currency when set. Mixed-currency totals show <strong>per-currency subtotals</strong> (no silent FX conversion).</p>
+<hr />
+<h2 id="syncing">Syncing</h2>
+<p>Menu → <strong>Syncing</strong> is the hub for spreadsheet and photo destinations (not only buried under Settings).</p>
+<p><img alt="Syncing hub (phone)" src="images/phone/syncing-hub.jpg" /></p>
+<p><img alt="Syncing hub (tablet)" src="images/tablet/syncing-hub.jpg" /></p>
+<ul>
+<li>Cards for <strong>Spreadsheet sync</strong> and <strong>Photo backup</strong> with short status, <strong>Sync</strong> for that kind, and <strong>›</strong> into the destination list.</li>
+<li>Open a destination for <strong>Test connection</strong> and <strong>Sync now (this destination)</strong> / all configured.</li>
+<li>Failure <strong>Details</strong> and the red <strong>!</strong> in the title bar land here.</li>
+<li>Step-by-step Google Sheets and Drive setup: <a href="#backups-and-multi-device-sync">Backups and multi-device sync</a>.</li>
+</ul>
+<hr />
+<h2 id="settings-local-preferences">Settings (local preferences)</h2>
+<p>Menu → <strong>Settings</strong>.</p>
+<p><img alt="Settings (phone)" src="images/phone/07-settings.jpg" /></p>
+<p><img alt="Settings (tablet)" src="images/tablet/07-settings.jpg" /></p>
+<p><img alt="More settings (scrolled) (phone)" src="images/phone/07b-settings-more.jpg" /></p>
+<p><img alt="More settings (scrolled) (tablet)" src="images/tablet/07b-settings-more.jpg" /></p>
+<p>For destinations, prefer <strong>Menu → Syncing</strong>. Settings may still show summary rows that open the same lists.</p>
+<h3 id="local-preferences-common">Local preferences (common)</h3>
+<ul>
+<li><strong>Save Fuel Receipt Photos</strong> / <strong>Save Expense Photos Locally</strong> — keep images on the device (may request Photos permission).</li>
+<li><strong>Play Shutter Sound</strong></li>
+<li><strong>Currency</strong> / <strong>Volume unit</strong> — app defaults (system or explicit). Changing volume unit with existing fuel data may offer a convert dialog.</li>
+<li><strong>Dark mode</strong></li>
+<li><strong>Setup tips</strong> — re-open first-run vehicle / sync tutorials.</li>
+<li><strong>Debug Fill</strong> / <strong>Show experiment screens (dev)</strong> — advanced; leave off for daily use. Alignment Experiment, Pump Experiment, Heatmap stage, Dash paddle long-edge det/rec, and Import Old Pictures are not documented here.</li>
+</ul>
+<p>CSV <strong>export/import</strong> (ZIP of Vehicles / Expenses / Fuel tabs) is available from Settings when offered by the current build.</p>
+<hr />
+<h2 id="help-about">Help &amp; About</h2>
+<p><img alt="Help (phone)" src="images/phone/14-help.jpg" /></p>
+<p><img alt="Help (tablet)" src="images/tablet/14-help.jpg" /></p>
+<p><img alt="About (phone)" src="images/phone/15-about.jpg" /></p>
+<p><img alt="About (tablet)" src="images/tablet/15-about.jpg" /></p>
+<ul>
+<li><strong>Help</strong> — on-device quick start, setup tutorials, link to this manual, self-host setup index.</li>
+<li><strong>About</strong> — version, licenses, GitHub, this manual (bundled offline + online HTML when published).</li>
+</ul>
+<hr />
+<h2 id="related-docs">Related docs</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — short everyday guide</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — self-hosted photo/tabular setup</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — merge, recovery, duplicates</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — economy metrics detail</li>
+</ul>
+</body>
+</html>

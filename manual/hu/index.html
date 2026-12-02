@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Automatizált járműköltségek — Felhasználói kézikönyv</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="automatizalt-jarmukoltsegek-felhasznaloi-kezikonyv"><a id="vehicle-expenses-automated--user-manual"></a>Automatizált járműköltségek — Felhasználói kézikönyv</h1>
+<blockquote>
+<p><strong>Forrás szerkesztése (Markdown).</strong> A böngészők és az alkalmazáson belüli olvasó megnyitják a <strong>megjelenített HTML-t</strong>:<br />
+- Web: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (újragenerálás a <code>./scripts/render-user-manual.sh</code>-vel)<br />
+- Alkalmazás: Súgó / Névjegy → teljes kézikönyv (csomagolt HTML + képernyőképek)</p>
+<p>Ne irányítsa a végfelhasználókat nyers <code>.md</code> URL-ekre – a böngészők csak egyszerű szöveget jelenítenek meg.</p>
+</blockquote>
+<p>Első kamerakövetés az üzemanyag-feltöltések és a járműköltségek tekintetében, opcionális többeszköz-szinkronizálással és biztonsági mentéssel a <strong>saját</strong> felhőfiókok alatt.</p>
+<p>Ez a <strong>teljes kézikönyv</strong> (képernyőképek + minden lépés). A telefonon a <strong>Menü → Súgó</strong> egy rövidebb útmutató az első lépésekhez.</p>
+<p><strong>Itt nem szerepel:</strong> Régi képek importálása, igazítási kísérlet és szivattyúkísérlet (fejlesztői / speciális eszközök).</p>
+<hr />
+<h2 id="tartalomjegyzek"><a id="table-of-contents"></a>Tartalomjegyzék</h2>
+<ol>
+<li><a href="#what-you-need">Mire van szüksége</a></li>
+<li><a href="#icons-at-a-glance">Ikonok egy pillantásra</a></li>
+<li><a href="#open-the-menu">Nyissa meg a menüt</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Első beállítás: Járművek kezelése</a></li>
+<li><a href="#backups-and-multi-device-sync">Biztonsági mentések és több eszköz szinkronizálása</a></li>
+<li><a href="#fill-up-fuel">Töltés (üzemanyag)</a></li>
+<li><a href="#start-trip">Utazás indítása</a></li>
+<li><a href="#expenses">Kiadások</a></li>
+<li><a href="#reports">Jelentések</a></li>
+<li><a href="#settings-local-preferences">Beállítások (helyi beállítások)</a></li>
+<li><a href="#syncing">Szinkronizálás</a></li>
+<li><a href="#help--about">Súgó és névjegy</a></li>
+<li><a href="#related-docs">Kapcsolódó dokumentumok</a></li>
+</ol>
+<hr />
+<h2 id="mire-van-szuksege"><a id="what-you-need"></a>Mire van szüksége</h2>
+<p>– Android telefon vagy táblagép.<br />
+– A legjobb OCR érdekében: tiszta nézet a <strong>műszerfali kilométer-számlálóról</strong> és a <strong>szivattyú összesített értékéről</strong> (vagy írja be kézzel a számokat).<br />
+– Nem kötelező: a <strong>Ön által szabályozott fiókok</strong> a táblázatadatokhoz és/vagy a fényképek biztonsági mentéséhez (lásd: <a href="#backups-and-multi-device-sync">Biztonsági mentések és több eszközzel történő szinkronizálás</a>).</p>
+<hr />
+<h2 id="ikonok-egy-pillantasra"><a id="icons-at-a-glance"></a>Ikonok egy pillantásra</h2>
+<p>Ezek a fő képernyőkön jelennek meg. Ezek ismerete sok vadászatot takarít meg.</p>
+<table>
+<thead>
+<tr>
+<th>Hol</th>
+<th>Ikon / vezérlő</th>
+<th>Mit csinál</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Felső sáv</td>
+<td><strong>☰ Menü</strong> (hamburger)</td>
+<td>Megnyitja a navigációs fiókot</td>
+</tr>
+<tr>
+<td>Felső sáv</td>
+<td><strong>ⓘ</strong> (oldal súgó)</td>
+<td>Rövid súgó az <strong>aktuális</strong> oldalhoz (a menü mellett, ha elérhető)</td>
+</tr>
+<tr>
+<td>Felső sáv</td>
+<td><strong><code>?N</code></strong> (sárga)</td>
+<td>Függőben lévő import-ellenőrzési kérdések — megnyitja az importálási ellenőrzést</td>
+</tr>
+<tr>
+<td>Felső sáv</td>
+<td><strong>!</strong> (piros)</td>
+<td>A közelmúltban meghiúsult egy táblázat vagy fénykép célhelye – nyissa meg a <strong>Szinkronizálás</strong> lehetőséget a javításhoz</td>
+</tr>
+<tr>
+<td>Felső sáv</td>
+<td><strong>☰ + ←</strong></td>
+<td>A gyerekek jelentése és a költséglista együtt mutatja a <strong>menüt és vissza</strong>; A Reports hub csak a menüben működik</td>
+</tr>
+<tr>
+<td>Beállítások / üzemanyag szerkesztés</td>
+<td><strong>←</strong></td>
+<td>Vissza (a beállítások táblázata/fényképe és az üzemanyag szerkesztése hátrafelé fókuszálva marad)</td>
+</tr>
+<tr>
+<td>Kitöltés</td>
+<td><strong>Fehér kör</strong> (redőny)</td>
+<td>A kilométer-számláló vagy a szivattyú kijelzőjének rögzítése az OCR-hez</td>
+</tr>
+<tr>
+<td>Kitöltés</td>
+<td><strong>Lemez / Mentés</strong></td>
+<td>Mentse el a tankolást (járműre van szüksége, és legalább egy odo / térfogat / költség)</td>
+</tr>
+<tr>
+<td>Kitöltés</td>
+<td><strong>↕ nyilak</strong> (üzemmód kapcsoló)</td>
+<td>Váltás a <strong>kilométerszámláló üzemmód</strong> és a <strong>szivattyú (költség/térfogat) üzemmód</strong> között. A zöld szegély kiemeli az aktív mezőcsoportot</td>
+</tr>
+<tr>
+<td>Kitöltés</td>
+<td><strong>↔ nyilak</strong> (költség és mennyiség között)</td>
+<td>A csereköltség és a mennyiség, ha az OCR rossz mezőkbe helyezte őket</td>
+</tr>
+<tr>
+<td>Kitöltés</td>
+<td><strong>Zoom 1x / …</strong></td>
+<td>A fényképezőgép zoom-arányai, ha az objektív támogatja azokat</td>
+</tr>
+<tr>
+<td>Kitöltés (rögzítés után)</td>
+<td><strong>Frissítés</strong> a fő gombon</td>
+<td>Az előnézet elvetése, és visszatérés az élő kamerához</td>
+</tr>
+<tr>
+<td>Töltés (feldolgozás közben)</td>
+<td><strong>X</strong> a főgombon</td>
+<td>A folyamatban lévő rögzítés/OCR megszakítása</td>
+</tr>
+<tr>
+<td>Költség</td>
+<td><strong>Mentés</strong></td>
+<td>Mentse el a kiadást</td>
+</tr>
+<tr>
+<td>Költség</td>
+<td><strong>Zárókör</strong></td>
+<td>Készítsen nyugtát</td>
+</tr>
+<tr>
+<td>Költség</td>
+<td><strong>Galéria</strong></td>
+<td>Válasszon egy nyugta képet a könyvtárból</td>
+</tr>
+<tr>
+<td>Költség</td>
+<td><strong>Újrafelvétel</strong></td>
+<td>Törölje az aktuális nyugta fényképét, és készítse újra</td>
+</tr>
+<tr>
+<td>Költségek / Járművek kezelése</td>
+<td><strong>+ / −</strong> FAB-ok</td>
+<td>A fénykép előnézetének nagyítása</td>
+</tr>
+<tr>
+<td>Tereptárgyak párbeszédpanel</td>
+<td><strong>OCR szerkesztése</strong></td>
+<td>Javítsa ki vagy adjon hozzá iránypont szöveget, amelyet a motorok kihagytak</td>
+</tr>
+<tr>
+<td>Táblázat / Fénykép űrlapok</td>
+<td><strong>🔍 Keresés</strong></td>
+<td>Tallózzon a Google Drive-ban egy lapot vagy mappát keresve (bejelentkezés után)</td>
+</tr>
+</tbody>
+</table>
+<p>A költségmezőkön lévő pénznemszimbólumok és a mennyiségmezőkben a <strong>G/L</strong> megérinthetők: nyisson meg egy kis menüt a pénznem vagy gallon/liter közötti módosításhoz az adott bejegyzéshez.</p>
+<hr />
+<h2 id="nyissa-meg-a-menut"><a id="open-the-menu"></a>Nyissa meg a menüt</h2>
+<ol>
+<li>Érintse meg a <strong>☰</strong> elemet a bal felső sarokban.</li>
+<li>Válasszon egy oldalt.</li>
+</ol>
+<p><img alt="Navigációs fiók" src="../images/01-drawer.jpg" /></p>
+<p><strong>Fő fiók:</strong> Töltés · Utazás indítása · Járművek kezelése · Új kiadás · <strong>Jelentések</strong> · Beállítások · Szinkronizálás · Súgó · Névjegy.</p>
+<p><strong>Kísérleti fiók</strong> (Beállítások → Kísérleti képernyők megjelenítése): Igazítási kísérlet · Szivattyús kísérlet · <strong>Régi képek importálása</strong>.</p>
+<p><strong>A Reports hubon keresztül (nem a fő fiókon):</strong> Költséglista · Kitöltési előzmények.</p>
+<hr />
+<h2 id="elso-beallitas-jarmuvek-kezelese"><a id="first-time-setup-manage-vehicles"></a>Első beállítás: Járművek kezelése</h2>
+<p>Az OCR és az <strong>automatikus járműegyeztetés</strong> akkor működik a legjobban, ha minden járművet regisztrál egy <strong>referencia-műszerfali fotóval</strong>, futtatja a <strong>Discovery</strong> programot, beállítja a kilométer-számláló termését egy lapátmagból, és elmenti az adott műszerfal tereptárgyait.</p>
+<h3 id="nyissa-meg-a-jarmuvek-kezelese-lehetoseget"><a id="open-manage-vehicles"></a>Nyissa meg a Járművek kezelése lehetőséget</h3>
+<p>Menü → <strong>Járművek kezelése</strong>. Válasszon járművet (vagy <strong>Új jármű hozzáadása</strong>).</p>
+<p><img alt="Járművek kezelése referencia kötőjellel, termésekkel és felfedezéssel" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="jarmu-hozzaadasa-vagy-szerkesztese"><a id="add-or-edit-a-vehicle"></a>Jármű hozzáadása vagy szerkesztése</h3>
+<ol>
+<li>Nyissa meg a <strong>Jármű</strong> legördülő menüt → válasszon járművet vagy <strong>Új jármű hozzáadása</strong> lehetőséget.</li>
+<li>Készítsen vagy válasszon egy tiszta <strong>referencia-fényképet</strong> (teljes műszercsoport, jól megvilágított, nagyjából négyzet alakú telefon). Használja a <strong>Fénykép készítése</strong> vagy a <strong>Galéria</strong> lehetőséget.</li>
+<li>Érintse meg a <strong>Futtassa a Discovery</strong> elemet – a lapátérzékelés sárga <strong>magokat</strong> helyez el a fényképen (a tereptárgyak ugyanazt a <code>"ML Kit"</code> JSON-t használják, mint korábban).</li>
+<li>Koppintson a <strong>Select Odo</strong> elemre, koppintson a számjegyek magjára, állítsa be a fogantyúkat, majd a <strong>Mentés</strong> lehetőséget.</li>
+<li>Az <strong>Odo szerkesztése</strong> beállít egy már ott lévő mezőt. A <strong>Clear Odo</strong> eltávolítja, és a gombon a <strong>Select Odo</strong> felirat olvasható.</li>
+<li>Tekintse át a <strong>Termékpontok megjelenítése</strong> segítségével. Használja az <strong>OCR szerkesztése</strong> lehetőséget a félreolvasások kijavításához vagy a kihagyott szöveg **hozzáadásához.</li>
+<li>Töltse ki a <strong>Jármű neve</strong> mezőt (kötelező), valamint adja meg a márkát/modell/év/számtáblát tetszés szerint.</li>
+<li>Érintse meg a <strong>Jármű létrehozása</strong> vagy a <strong>Módosítások mentése</strong> lehetőséget (új járműhöz név + referenciafotó szükséges).</li>
+</ol>
+<p><img alt="Új járműűrlapmezők hozzáadása" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="termekek-javitsd-ki-amit-a-discovery-kihagyott"><a id="landmarks-fix-what-discovery-missed"></a>Termékek: javítsd ki, amit a Discovery kihagyott</h3>
+<p>A <strong>Termékpontok megjelenítése</strong> után görgessen a listán, és javítsa ki az értékeket. A motorokból néha hiányoznak a kis számjegyek (például egy óra <strong>60</strong> a klaszter jobb alsó sarkában). Az <strong>OCR szerkesztése</strong> segítségével hozzáadhatja vagy javíthatja őket, hogy a jármű azonossága megbízható maradjon.</p>
+<p><img alt="Landmarks párbeszédpanel – az OCR áttekintése és szerkesztése" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="gepeles-tokeletes-fenykep-nelkul"><a id="typing-without-a-perfect-photo"></a>Gépelés tökéletes fénykép nélkül</h3>
+<p>Továbbra is használhatja az alkalmazást, ha kiválaszt egy járművet, és <strong>beírja</strong> a kilométer-számlálót, a mennyiséget és a költségeket a kitöltéshez – az OCR minden mezőben nem kötelező. A galéria importálása működik a referencia-kötőjel-fotónál, ha nem szeretne az alkalmazáson belül fényképezni.</p>
+<p><strong>Tipp:</strong> A táblázat szinkronizálása után a járműdefiníciók (termények, tereptárgyak) a helyi adatbázisban jelennek meg – használatukhoz nem kell újra megnyitnia a Járművek kezelése a kitöltéshez.</p>
+<hr />
+<h2 id="biztonsagi-mentesek-es-tobb-eszkoz-szinkronizalasa"><a id="backups-and-multi-device-sync"></a>Biztonsági mentések és több eszköz szinkronizálása</h2>
+<p>Az alkalmazás úgy készült, hogy <strong>több telefon vagy táblagép megoszthassa ugyanazokat a flottaadatokat</strong>, így Ön megtarthatja <strong>adatainak és fényképeinek másolatát az eszközről</strong>. Ez a <strong>Ön</strong> a <strong>saját</strong> fiókokban vagy a <strong>saját</strong> saját üzemeltetésű kiszolgálókkal konfigurálható úti célokkal történik – nem egy vállalati üzemeltetésű „Járműköltségek felhő”, amelyet mások láthatnak.</p>
+<h3 id="mi-hol-fut"><a id="what-runs-where"></a>Mi hol fut</h3>
+<table>
+<thead>
+<tr>
+<th>Kedves</th>
+<th>Mit tárol</th>
+<th>Tipikus felhasználás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Táblázat/táblázat szinkronizálás</strong></td>
+<td>Járművek, üzemanyag-feltöltések, kiadások (sorok és fülek)</td>
+<td>Több eszköz egyesítése + strukturált biztonsági mentés</td>
+</tr>
+<tr>
+<td><strong>Fénykép biztonsági mentése</strong></td>
+<td>Bináris képek (műszerfal/szivattyú/nyugta/referenciafotók)</td>
+<td>Fotó biztonsági mentése + hiányzó fájlok visszaállítása</td>
+</tr>
+</tbody>
+</table>
+<p>Minden fajtából <strong>több célt</strong> konfigurálhat (típusonként lágy sapka). A kézi <strong>Szinkronizálás most</strong> és a <strong>háttérben</strong> dolgozók futtatják az engedélyezetteket.</p>
+<h3 id="eloszor-offline"><a id="offline-first"></a> Először offline</h3>
+<p>– <strong>Nincs szükség hálózatra</strong> a feltöltési, költség- vagy nyugta hozzáadásához. Minden mentésre kerül <strong>előbb helyben</strong>.<br />
+– Ha a hálózat elérhető, a szinkronizálás és a fényképek biztonsági mentése <strong>háttérfeladatokként</strong> fut (az Ön által beállított ütemezés szerint, és amikor megérinti a <strong>Szinkronizálás most</strong> lehetőséget). A hibák piros szövegként jelennek meg a Beállítások sorok alatt és <strong>!</strong> az alkalmazás címsorában.</p>
+<h3 id="csak-az-on-fiokjai"><a id="your-accounts-only"></a>Csak az Ön fiókjai</h3>
+<p>A bejelentkezés és a tokenek az eszközön maradnak az Ön által választott szolgáltatóknál (Google, Microsoft, S3 kulcsok, saját hosztolt URL-ek stb.). A célállomások <strong>teljesen a felhasználó irányítása alatt állnak</strong> – az Ön Google-fiókja, OneDrive-ja, MinIO-tárhelye, EtherCalc-gazdagépe stb. Semmi sincs megosztva más Vehicle Expenses-felhasználókkal egy megosztott háttérrendszeren keresztül.</p>
+<h3 id="tamogatott-celok-adatok-tablazattablazat"><a id="supported-targets--data-spreadsheet--tabular"></a>Támogatott célok — adatok (táblázat/táblázat)</h3>
+<p>A <strong>Menü → Szinkronizálás → Táblázatszinkronizálás</strong> alatt konfigurálható (a Beállítások összesítő soraiból is elérhető). Első osztályú választási lehetőségek:</p>
+<table>
+<thead>
+<tr>
+<th>Cél</th>
+<th>Megjegyzések</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Táblázatok</strong></td>
+<td>Általános alapértelmezett; fülek a járművekhez, a költségekhez és a járművenkénti üzemanyaghoz</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-munkafüzet Graph / OneDrive-stílusú kötésen keresztül</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Saját üzemeltetésű együttműködési táblázatkezelő szobák</td>
+</tr>
+<tr>
+<td><strong>Egyéb →</strong> implementált háttérprogramok</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Elhalasztott / még nem fej nélküli (az Egyéb alatt van felsorolva, de nincs teljesen megvalósítva): OnlyOffice, Collabora. Lásd még: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>A CSV <strong>exportálás/importálás</strong> (ugyanolyan lapelrendezésű ZIP-fájl) a Beállításokban érhető el hordozható biztonsági másolatként, az élő szinkronizálástól függetlenül.</p>
+<h3 id="tamogatott-celpontok-fotok-kepmasolat"><a id="supported-targets--photos-image-backup"></a>Támogatott célpontok — fotók (képmásolat)</h3>
+<p>A <strong>Menü → Szinkronizálás → Fotó biztonsági mentése</strong> alatt konfigurálva (a Beállítások összefoglaló soraiból is):</p>
+<table>
+<thead>
+<tr>
+<th>Cél</th>
+<th>Megjegyzések</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>A választott mappa (böngészés vagy URL beillesztése)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft-fiók + elérési út előtag</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO és más S3-kompatibilis végpontok</td>
+</tr>
+<tr>
+<td><strong>Egyéb</strong></td>
+<td>rclone-alapú tárhely (pl. WebDAV, SFTP és más, az alkalmazáson belüli választóban elérhető kurált távvezérlők)</td>
+</tr>
+</tbody>
+</table>
+<p>Csallólapok beállítása saját tárolt fénykép- és táblázatcélokhoz: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">saját gazdagép indexe</a>.</p>
+<h3 id="tobb-eszkoz-viselkedese-rovid"><a id="multi-device-behavior-short"></a>Több eszköz viselkedése (rövid)</h3>
+<p>– A sorok egyesítése a <strong>szinkronizálási azonosító</strong> és az <strong>utolsó írási nyeremények</strong> által a <strong>frissített</strong> időbélyegeken.<br />
+– A törlések lágyak; egy másik eszközön végzett újabb szerkesztés visszaállíthatja a sort.<br />
+– Ha két eszközön beírja <strong>ugyanazt a kitöltést</strong>, akkor <strong>két sor</strong> jön létre – ha észreveszi, törölje a pluszt.<br />
+– További részletek: <a href="#sync-behavior-notes">Szinkronizálási viselkedés megjegyzései</a> és <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</p>
+<h3 id="pelda-google-tablazatok-hozzaadasa-adatok"><a id="example-add-google-sheets-data"></a>Példa: Google Táblázatok hozzáadása (adatok)</h3>
+<ol>
+<li><strong>Menü → Szinkronizálás → Táblázatszinkronizálás</strong> (vagy Beállítások → Táblázatszinkronizálás).</li>
+</ol>
+<p><img alt="Táblázatszinkronizálási lista" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Érintse meg a <strong>Táblázat célhelyének hozzáadása</strong> elemet.</li>
+</ol>
+<p><img alt="Szolgáltatóválasztó" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Válassza a <strong>Google Táblázatok</strong> lehetőséget.</li>
+</ol>
+<p><img alt="Google Táblázatok űrlap" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Jelentkezzen be a Google-lal</strong> egyszer – ez a bejelentkezés lehetővé teszi a böngészést is. Megjelenített név → illesszen be egy <strong>Munkalap URL-t</strong> (még mindig érvényes), vagy <strong>🔍</strong> böngésszen. A Böngészés a <strong>Minden és megosztott</strong> oldalon nyílik meg, így kiválaszthat egy meglévő vagy Önnel megosztott táblázatot. Ezután ütemezési lehetőségek → engedélyezés → mentés.</li>
+<li><strong>Szinkronizálás most</strong> egyszer a lapok létrehozásához/frissítéséhez: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="pelda-google-drive-hozzaadasa-fotok"><a id="example-add-google-drive-photos"></a>Példa: Google Drive hozzáadása (fotók)</h3>
+<ol>
+<li><strong>Menü → Szinkronizálás → Fotó biztonsági mentése</strong> (vagy Beállítások → Fotó biztonsági mentése).</li>
+</ol>
+<p><img alt="Fényképek biztonsági mentési listája" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Érintse meg a <strong>Fotó hozzáadása</strong> lehetőséget.</li>
+</ol>
+<p><img alt="Fotószolgáltató választó" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Válassza a <strong>Google Drive</strong> lehetőséget.</li>
+</ol>
+<p><img alt="Google Drive űrlap" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Jelentkezzen be a Google-lal (Drive)</strong> → opcionális mappa URL-címe/böngészés → engedélyezése → mentése → <strong>Szinkronizálás most</strong>.</li>
+</ol>
+<p>Manuális <strong>Szinkronizálás most</strong> a fényképekhez teljes értékű; A háttérben készült biztonsági mentés általában ütemezetten dolgozza fel a <strong>csak függőben lévő</strong> feltöltéseket.</p>
+<h3 id="szinkronizalasi-viselkedesi-megjegyzesek"><a id="sync-behavior-notes"></a>Szinkronizálási viselkedési megjegyzések</h3>
+<p>– Az alkalmazásfrissítés után röviden láthatja a <strong>„Adatbázis frissítése frissítés után…”</strong> (helyi szinkronizálási azonosítójú háttérkitöltés).<br />
+– Ha a szinkronizálás megszakad, a következő <strong>sikeres</strong> szinkronizálás újra egyesül, és kijavítja a távoli lapokat.<br />
+– Hibák: piros összefoglaló a kártyák szinkronizálásánál + <strong>!</strong> az alkalmazássávon.</p>
+<hr />
+<h2 id="toltes-uzemanyag"><a id="fill-up-fuel"></a>Töltés (üzemanyag)</h2>
+<p>Ez a <strong>kezdőképernyő</strong>, amikor megnyitja az alkalmazást.</p>
+<h3 id="jarmuvalasztas-altalaban-automatikus"><a id="vehicle-selection-usually-automatic"></a>Járműválasztás (általában automatikus)</h3>
+<p><strong>nem</strong> kell először kiválasztania a járművet. Ha a járműveken <strong>tereptárgyak</strong> vannak beállítva a Járművek kezelése részben, a Kitöltés <strong>automatikusan felismeri, hogy melyik jármű</strong> a műszerfalról, miután elkészítette a kilométer-számlálót. Szükség esetén továbbra is megnyithatja a <strong>Jármű</strong> legördülő menüt a felülbíráláshoz.</p>
+<h3 id="celozzon-a-kilometer-szamlalora"><a id="aim-at-the-odometer"></a> Célozzon a kilométer-számlálóra</h3>
+<p>Maradjon kilométerszámláló módban, és keretezze be a klasztert. Utasítás: * Célozzon a kilométer-számlálóra. Érintse meg az exponálót a rögzítéshez.*</p>
+<p><img alt="Kitöltés – élő kamera a kilométer-számlálón (példa kötőjel kép az előnézetben)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="a-kilometerszamlalo-redony-utan"><a id="after-the-odometer-shutter"></a>A kilométerszámláló redőny után</h3>
+<p>Az OCR kitölti az <strong>Odo</strong>-t, és megpróbálja a járműhöz igazítani a tereptárgyak alapján (szükség esetén mindkettőt ellenőrizni kell). A fő gomb a <strong>Újra</strong> lesz az újrafelvételhez. Az utasítás összefoglalja az olvasmányt.</p>
+<p><img alt="Kitöltés — kilométer-számláló OCR eredménye" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="szivattyu-uzemmod-koltseg-es-mennyiseg"><a id="pump-mode-cost-and-volume"></a>Szivattyú üzemmód (költség és mennyiség)</h3>
+<ol>
+<li>Érintse meg a <strong>↕</strong> elemet a szivattyú üzemmódra váltáshoz: <em>Célozzon a szivattyú kijelzőjére (költség/térfogat). Koppintson a redőnyre.</em></li>
+<li>Rögzítse a szivattyú összesített értékét. Költség és mennyiség mezők kitöltése; használja a <strong>↔</strong>-t, ha felcserélik őket.</li>
+<li>Érintse meg a pénznemet vagy a <strong>G/L</strong> elemet, ha szükséges, majd a <strong>Mentés</strong> (lemez). Az üres mezők <strong>részleges kitöltést eredményeznek</strong> (még mindig megengedett).</li>
+</ol>
+<p><img alt="Kitöltés — szivattyú előnézete / összegek (például pumpakép az előnézetben)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>A következő megállóig a Kitöltésen marad (a mezők mentés után törlődnek). Teljesen <strong>offline</strong> munkavégzés; a szinkronizálás később fut a háttérben, ha be van állítva.</p>
+<h3 id="manualis-bevitel-nincs-kamera-rossz-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Manuális bevitel (nincs kamera / rossz OCR)</h3>
+<ol>
+<li>Érintse meg a <strong>Odo</strong>, <strong>költség</strong> vagy <strong>hangerő</strong> elemet, és írja be az értékeket (az álló a rendszer billentyűzetét használja, a fekvő a képernyőn megjelenő billentyűzetet).</li>
+<li>Válassza vagy erősítse meg a <strong>Jármű</strong> lehetőséget, ha az automatikus felismerés nem futott.</li>
+<li>Mentse el a fentiek szerint.</li>
+</ol>
+<h3 id="modok-es-szegelyek"><a id="modes-and-borders"></a>Módok és szegélyek</h3>
+<ul>
+<li><strong>Zöld szegély</strong> a jármű körül+odo → kilométer-számláló rögzítése/szerkesztése.</li>
+<li><strong>Zöld keret</strong> a költség+térfogat körül → szivattyú üzemmód.<br />
+– A <strong>Mentés</strong> letiltva marad mindaddig, amíg ki nem választanak egy járművet, és az odo/cost/volume legalább egy nem rendelkezik adatokkal, és az OCR még nem fut.</li>
+</ul>
+<p>Tipp a képernyőn (az utasítássor alatt): <em>Zár = rögzítés · Lemez = mentés · ↕ = odo/pump mód · ↔ = csereköltség/kötet.</em></p>
+<hr />
+<h2 id="koltsegek"><a id="expenses"></a>Költségek</h2>
+<h3 id="uj-kiadas"><a id="new-expense"></a>Új kiadás</h3>
+<p>Menü → <strong>Új költség</strong>.</p>
+<p><img alt="Új kiadási űrlap és kameravezérlők (például kötőjel kép a kamerasávban, ha üres)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Mentés</strong> (lemez), <strong>rekesz</strong> (nyugta fotó) vagy <strong>galéria</strong> (kép kiválasztása).</li>
+<li>Töltse ki a következőt: <strong>Dátum</strong>, <strong>Jármű</strong>, <strong>Szállító</strong>, <strong>Leírás</strong>, <strong>Összeg</strong> (koppintható pénznemszimbólum), <strong>Kategória</strong>, opcionális <strong>Kilométerszámláló</strong>.</li>
+<li>Többoldalas nyugták: további oldalak rögzítése, ha a felhasználói felület lapozást kínál (a 0. oldal az elsődleges nyugta).</li>
+<li><strong>Mentés</strong> a tároláshoz (első a helyi; a fényképek biztonsági mentése és a táblázatok szinkronizálása a háttérben történik, ha konfigurálva van).</li>
+</ol>
+<h3 id="koltseglista"><a id="expense-list"></a>Költséglista</h3>
+<p>Menü → <strong>Jelentések</strong> → <strong>Költséglista</strong> — böngészhet a múltbeli, nem üzemanyag-kiadások között; nyissa meg a szerkeszteni kívánt elemet.</p>
+<p><img alt="Költséglista" src="../images/05-expense-list.jpg" /></p>
+<h3 id="koltseg-szerkesztese"><a id="edit-expense"></a>Költség szerkesztése</h3>
+<p>Nyisson meg egy sort a listából. Helyes szállító, mennyiség, kategória, jármű és leírás. Ha a nyugta csak fényképes biztonsági másolatban van (nincs olvasható helyi fájl), használja a <strong>Kép lekérése az archívumból</strong> lehetőséget, amikor megjelenik (a konfigurált fotócélhelyeken működik).</p>
+<p><img alt="Költség szerkesztése" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="utazas-inditasa"><a id="start-trip"></a>Utazás indítása</h2>
+<p>Menü → <strong>Utazás indítása</strong> (a fiók kitöltése után). Rögzítse vagy írja be a kilométer-számlálót, válassza ki az utazás típusát, és mentse el a <strong>lemez</strong> ikonnal. A <strong>Stop</strong> a Személyes most parancsikon a tartott GPS-helyen. Használja a <strong>ⓘ</strong> vezérlő emlékeztetőket.</p>
+<p><img alt="Utazás indítása" src="../images/start-trip.jpg" /></p>
+<p>Az útindítások üzemanyagsorokként vannak tárolva, <strong>Kifutás típussal</strong> (nem normál feltöltések). A <strong>Jelentések → Utazási mérföldek</strong> alatt jelennek meg, nem az Üzemanyagelőzmények alatt.</p>
+<hr />
+<h2 id="jelentesek"><a id="reports"></a>Jelentések</h2>
+<p>Menü → <strong>Jelentések</strong> megnyitja a termékközpontot (minden idők összefoglalója + katalóguskártyák). Ez az egyetlen termékjelentési felület – nincs külön „Jelentések és diagramok” fiókelem.</p>
+<p><img alt="Jelentések központja" src="../images/06-reports.jpg" /></p>
+<p>Nyisson meg egy kártyát a jármű módhoz (<strong>Összes / Mindegyik / Egyetlen</strong>), időszakszűrőkhöz, diagramokhoz és megosztáshoz (<strong>TEXT / CSV / PDF</strong>). A jelentési gyermekek felső sávja: <strong>☰ + ←</strong> (és <strong>ⓘ</strong> regisztráció esetén).</p>
+<h3 id="idoalapu-jelentesek"><a id="time-based-reports"></a>Időalapú jelentések</h3>
+<p>A fő diagramkártya. Opcionális mérőszámok (mpg, térfogat/távolság, például G/mi, egységár, például $/G, költség/távolság, havi $, utazási mérföld, utazás % típus szerint) <strong>Smooth</strong> tárolókkal és <strong>független Y mérleggel</strong> (gazdaságosság balra; pénz és utazás családok a jobb oldalon).</p>
+<p><img alt="Időalapú jelentések" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Időalapú jelentések – görgetett mutatók" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>A gazdaságos matematikai adatok: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="kitoltesi-elozmenyek-es-uzemanyag-elozmenyek"><a id="fill-history-vs-fuel-history"></a>Kitöltési előzmények és üzemanyag-előzmények</h3>
+<ul>
+<li><strong>Jelentések → Kitöltési előzmények</strong> — a jelentésszűrők időrendi kitöltése (<strong>csak kitöltések</strong>; nem indul út).</li>
+</ul>
+<p><img alt="Kitöltési előzmények jelentés" src="../images/fill-history.jpg" /></p>
+<p>– <strong>Üzemanyag-előzmények</strong> (ha megtalálható az építmény navigációjában) – járműnkénti feltöltési készlet, szintén csak kitöltések; koppintson egy sorra a szerkesztéshez.</p>
+<h3 id="utazas-merfold"><a id="trip-miles"></a>Utazás mérföld</h3>
+<p><strong>Jelentések → Útmérföldek</strong> – mérföldek típusonként, diagramok és időrendi <strong>útkezdési/szegmenslista</strong>. Koppintson egy igazi kezdetre az adott sor <strong>Kitöltés szerkesztése</strong> megnyitásához.</p>
+<p><img alt="Utazás mérföld" src="../images/trip-miles.jpg" /></p>
+<h3 id="kitoltes-szerkesztese"><a id="edit-fill"></a>Kitöltés szerkesztése</h3>
+<p>A Kitöltési előzmények, Üzemanyagelőzmények vagy Utazási mérföldek területen nyisson meg egy kitöltést. Elrendezés: jármű és kilométerszámláló, <strong>költség előtti pénznem</strong>, mennyiség, megjegyzések. Az utazás típusa csak akkor jelenik meg, ha a sor egy utazás kezdete. A helyhez egy összefoglaló tartozik, plusz <strong>Helyadatok</strong>. Hiányzó helyi fotó felhőazonossággal: <strong>Kép lekérése az archívumból</strong>.</p>
+<p><img alt="Kitöltés szerkesztése — Lehívás az archívumból, ha hiányzik a helyi fotó" src="../images/fuel-edit.jpg" /></p>
+<p>Az egyéb katalóguskártyák kategóriánkénti kiadásokat, járműösszefoglalót és költséglistát tartalmaznak.</p>
+<p>A pénz az egyes sorok pénznemét használja, amikor be van állítva. A vegyes devizaösszegek <strong>pénznemenkénti részösszegeket</strong> mutatnak (nincs csendes devizakonverzió).</p>
+<hr />
+<h2 id="szinkronizalas"><a id="syncing"></a>Szinkronizálás</h2>
+<p>Menü → <strong>Szinkronizálás</strong> a táblázatkezelő és fotócélok központja (nem csak a Beállítások alatt található).</p>
+<p><img alt="Szinkronizálási központ" src="../images/syncing-hub.jpg" /></p>
+<p>– Kártyák a <strong>Táblázatszinkronizálás</strong> és a <strong>Fotók biztonsági mentése</strong> funkcióhoz rövid állapottal, <strong>Szinkronizálás</strong> az ilyen típusokhoz, és <strong>›</strong> a céllistához.<br />
+- Nyissa meg a <strong>Kapcsolat tesztelése</strong> és <strong>Szinkronizálás most (ez a cél)</strong> célhelyet / minden konfigurálva.<br />
+– A hiba <strong>Részletek</strong> és a piros <strong>!</strong> a címsorban itt landol.<br />
+– A Google Táblázatok és a Drive lépésről lépésre történő beállítása: <a href="#backups-and-multi-device-sync">Biztonsági mentések és több eszköz szinkronizálása</a>.</p>
+<hr />
+<h2 id="beallitasok-helyi-beallitasok"><a id="settings-local-preferences"></a>Beállítások (helyi beállítások)</h2>
+<p>Menü → <strong>Beállítások</strong>.</p>
+<p><img alt="Beállítások" src="../images/07-settings.jpg" /></p>
+<p><img alt="További beállítások (görgetve)" src="../images/07b-settings-more.jpg" /></p>
+<p>Célállomások esetén előnyben részesítse a <strong>Menü → Szinkronizálás</strong> lehetőséget. A beállítások továbbra is megjeleníthetnek összefoglaló sorokat, amelyek ugyanazokat a listákat nyitják meg.</p>
+<h3 id="helyi-beallitasok-gyakori"><a id="local-preferences-common"></a>Helyi beállítások (gyakori)</h3>
+<p>– <strong>Üzemanyag-visszavételi fényképek mentése</strong> / <strong>Költségfotók mentése helyben</strong> – a képek megtartása az eszközön (kérhet Photos engedélyt).<br />
+– <strong>Zárhang lejátszása</strong><br />
+– <strong>Pénznem</strong> / <strong>Térfogat mértékegysége</strong> – az alkalmazás alapértelmezett beállításai (rendszer vagy explicit). A térfogat mértékegységének megváltoztatása a meglévő üzemanyagadatokkal konverziós párbeszédablakot eredményezhet.<br />
+- <strong>Sötét mód</strong><br />
+– <strong>Beállítási tippek</strong> – az első futási jármű/szinkronizálási oktatóanyagok újbóli megnyitása.<br />
+– <strong>Hibakeresési kitöltés</strong> / <strong>Kísérleti képernyők megjelenítése (fejlesztő)</strong> – haladó; hagyja ki a napi használatra. A kísérleti képernyők itt nincsenek dokumentálva.</p>
+<p>A CSV <strong>export/import</strong> (Járművek ZIP-kódja / Költségek / Üzemanyag lapok) a Beállításokban érhető el, ha az aktuális build kínálja.</p>
+<hr />
+<h2 id="sugo-es-nevjegy"><a id="help--about"></a>Súgó és névjegy</h2>
+<p><img alt="Súgó" src="../images/14-help.jpg" /></p>
+<p><img alt="Névjegy" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Súgó</strong> – gyorsindítás az eszközön, beállítási útmutatók, hivatkozás a kézikönyvre, saját gazdagép beállítási indexe.<br />
+– <strong>Névjegy</strong> – verzió, licencek, GitHub, ez a kézikönyv (offline csomagban + online HTML közzétételkor).</li>
+</ul>
+<hr />
+<h2 id="kapcsolodo-dokumentumok"><a id="related-docs"></a>Kapcsolódó dokumentumok</h2>
+<p>– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> – rövid mindennapi útmutató<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> – saját tárolású fénykép/táblázatos beállítás<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> – egyesítés, helyreállítás, ismétlődések<br />
+– <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> – a gazdaságossági mutatók részletei</p>
+</body>
+</html>

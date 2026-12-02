@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bifreiðakostnaður sjálfvirkur — notendahandbók</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="../hy/index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="bifreiakostnaur-sjalfvirkur-notendahandbok"><a id="vehicle-expenses-automated--user-manual"></a>Bifreiðakostnaður sjálfvirkur — notendahandbók</h1>
+<blockquote>
+<p><strong>Breyta uppruna (Markdown).</strong> Vafrar og lesandi í forriti opna <strong>útgefna HTML</strong>:<br />
+- Vefur: <a href="../index.html"><code>docs/user-manual/index.html</code></a> (endurnýjaðu með <code>./scripts/render-user-manual.sh</code>)<br />
+- App: Hjálp / Um → full handbók (búnt HTML + skjámyndir)</p>
+<p>Ekki benda notendum á óunnar <code>.md</code> vefslóðir — vafrar sýna aðeins venjulegan texta.</p>
+</blockquote>
+<p>Myndavéla-fyrsta mælingar fyrir eldsneytisáfyllingu og ökutækiskostnað, með valfrjálsu samstillingu og öryggisafriti með mörgum tækjum undir <strong>þínum</strong> skýjareikningum.</p>
+<p>Þetta er <strong>heildarhandbókin</strong> (skjáskot + hvert skref). Í símanum er <strong>Valmynd → Hjálp</strong> styttri leiðbeiningar um að byrja.</p>
+<p><strong>Ekki fjallað um hér:</strong> Flytja inn gamlar myndir, jöfnunartilraun og dælutilraun (hönnuði / háþróuð verkfæri).</p>
+<hr />
+<h2 id="efnisyfirlit"><a id="table-of-contents"></a> Efnisyfirlit</h2>
+<ol>
+<li><a href="#what-you-need">Það sem þú þarft</a></li>
+<li><a href="#icons-at-a-glance">Tákn í fljótu bragði</a></li>
+<li><a href="#open-the-menu">Opna valmyndina</a></li>
+<li><a href="#first-time-setup-manage-vehicles">Fyrstu uppsetning: Stjórna ökutækjum</a></li>
+<li><a href="#backups-and-multi-device-sync">Öryggisafrit og samstilling margra tækja</a></li>
+<li><a href="#fill-up-fuel">Fylla (eldsneyti)</a></li>
+<li><a href="#start-trip">Start ferð</a></li>
+<li><a href="#expenses">Útgjöld</a></li>
+<li><a href="#reports">Skýrslur</a></li>
+<li><a href="#settings-local-preferences">Stillingar (staðbundnar óskir)</a></li>
+<li><a href="#syncing">Samstilling</a></li>
+<li><a href="#help--about">Hjálp og um</a></li>
+<li><a href="#related-docs">Tengd skjöl</a></li>
+</ol>
+<hr />
+<h2 id="a-sem-u-arft"><a id="what-you-need"></a> Það sem þú þarft</h2>
+<ul>
+<li>Android sími eða spjaldtölva.</li>
+<li>Fyrir besta OCR: skýr sýn á <strong>kílómetramælir í mælaborði</strong> og <strong>dælutölur</strong> (eða sláðu inn tölurnar í höndunum).</li>
+<li>Valfrjálst: reikningar <strong>þú stjórnar</strong> fyrir töflureiknisgögn og/eða öryggisafrit af myndum (sjá <a href="#backups-and-multi-device-sync">Öryggisafrit og samstilling margra tækja</a>).</li>
+</ul>
+<hr />
+<h2 id="takn-i-fljotu-bragi"><a id="icons-at-a-glance"></a>Tákn í fljótu bragði</h2>
+<p>Þetta birtast á aðalskjánum. Að þekkja þá sparar mikla veiði.</p>
+<table>
+<thead>
+<tr>
+<th>Hvar</th>
+<th>Tákn / stjórn</th>
+<th>Hvað það gerir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efsti bar</td>
+<td><strong>☰ Matseðill</strong> (hamborgari)</td>
+<td>Opnar leiðsöguskúffuna</td>
+</tr>
+<tr>
+<td>Efsti bar</td>
+<td><strong>ⓘ</strong> (síðuhjálp)</td>
+<td>Stutt hjálp fyrir <strong>núverandi</strong> síðu (við hliðina á valmyndinni þegar hún er tiltæk)</td>
+</tr>
+<tr>
+<td>Efsti bar</td>
+<td><strong><code>?N</code></strong> (gult)</td>
+<td>Spurningar um innflutningsskoðun í bið — opnar Innflutningsskoðun</td>
+</tr>
+<tr>
+<td>Efsti bar</td>
+<td><strong>!</strong> (rautt)</td>
+<td>Áfangastaður fyrir töflureikni eða mynd mistókst nýlega — opnaðu <strong>Samstilling</strong> til að laga</td>
+</tr>
+<tr>
+<td>Efsti bar</td>
+<td><strong>☰ + ←</strong></td>
+<td>Tilkynna börn og kostnaðarlisti sýna <strong>valmynd og aftur</strong> saman; Skýrslumiðstöð er aðeins valmynd</td>
+</tr>
+<tr>
+<td>Stillingar / eldsneytisbreyting</td>
+<td><strong>←</strong></td>
+<td>Til baka (stillingartöflureikni/mynd og eldsneytisbreytingar halda afturfókus)</td>
+</tr>
+<tr>
+<td>Fylltu</td>
+<td><strong>Hvítur hringur</strong> (lokari)</td>
+<td>Taktu kílómetramæli eða dæluskjá fyrir OCR</td>
+</tr>
+<tr>
+<td>Fylltu</td>
+<td><strong>Diskur / Vista</strong></td>
+<td>Vistaðu áfyllinguna (þarf ökutæki og að minnsta kosti einn af odo / rúmmál / kostnaði)</td>
+</tr>
+<tr>
+<td>Fylltu</td>
+<td><strong>↕ örvar</strong> (hamskipta)</td>
+<td>Skiptu um <strong>kílómetramælastillingu</strong> á móti <strong>dælustillingu (kostnaður/rúmmál)</strong>. Grænn rammi undirstrikar virka svæðishópinn</td>
+</tr>
+<tr>
+<td>Fylltu</td>
+<td><strong>↔ örvar</strong> (milli kostnaðar og rúmmáls)</td>
+<td>Skiptu um kostnað og magn ef OCR setur þau í ranga reiti</td>
+</tr>
+<tr>
+<td>Fylltu</td>
+<td><strong>Aðdráttur 1x / …</strong></td>
+<td>Aðdráttarhlutföll myndavélar þegar linsan styður þau</td>
+</tr>
+<tr>
+<td>Fylla (eftir töku)</td>
+<td><strong>Refresh</strong> á aðalhnappi</td>
+<td>Fleygðu forskoðun og farðu aftur í myndavél í beinni</td>
+</tr>
+<tr>
+<td>Fylla (meðan í vinnslu)</td>
+<td><strong>X</strong> á aðalhnappi</td>
+<td>Hætta við töku/OCR í vinnslu</td>
+</tr>
+<tr>
+<td>Kostnaður</td>
+<td><strong>Vista</strong></td>
+<td>Sparaðu kostnaðinn</td>
+</tr>
+<tr>
+<td>Kostnaður</td>
+<td><strong>Lokahringur</strong></td>
+<td>Taktu kvittunarmynd</td>
+</tr>
+<tr>
+<td>Kostnaður</td>
+<td><strong>Gallerí</strong></td>
+<td>Veldu kvittunarmynd úr bókasafninu</td>
+</tr>
+<tr>
+<td>Kostnaður</td>
+<td><strong>Endurtaka</strong></td>
+<td>Hreinsaðu núverandi kvittunarmynd og taktu aftur</td>
+</tr>
+<tr>
+<td>Kostnaður / Stjórna ökutækjum</td>
+<td><strong>+ / −</strong> FABs</td>
+<td>Stækkaðu forskoðun myndarinnar</td>
+</tr>
+<tr>
+<td>Kennileiti gluggi</td>
+<td><strong>Breyta OCR</strong> ​​</td>
+<td>Leiðrétta eða bæta við merkistexta sem vélarnar misstu af</td>
+</tr>
+<tr>
+<td>Töflureiknir / myndaeyðublöð</td>
+<td><strong>ו Leit</strong></td>
+<td>Skoðaðu Google Drive að blaði eða möppu (eftir innskráningu)</td>
+</tr>
+</tbody>
+</table>
+<p>Gjaldmiðlatákn á kostnaðarreitum og <strong>G/L</strong> á rúmmálsreitum er hægt að snerta: opnaðu litla valmynd til að breyta gjaldmiðli eða lítrum á móti lítrum fyrir þá færslu.</p>
+<hr />
+<h2 id="opnau-valmyndina"><a id="open-the-menu"></a>Opnaðu valmyndina</h2>
+<ol>
+<li>Pikkaðu á <strong>☰</strong> efst til vinstri.</li>
+<li>Veldu síðu.</li>
+</ol>
+<p><img alt="Leiðsöguskúffa" src="../images/01-drawer.jpg" /></p>
+<p><strong>Aðalskúffa:</strong> Fylla · Hefja ferð · Stjórna ökutækjum · Nýr kostnaður · <strong>Skýrslur</strong> · Stillingar · Samstilling · Hjálp · Um.</p>
+<p><strong>Tilraunaskúffa</strong> (Stillingar → Sýna tilraunaskjái): Jöfnunartilraun · Dælutilraun · <strong>Flytja inn gamlar myndir</strong>.</p>
+<p><strong>Í gegnum skýrslumiðstöð (ekki aðalskúffu):</strong> Útgjaldalisti · Fyllingarferill.</p>
+<hr />
+<h2 id="uppsetning-i-fyrsta-skipti-stjorna-okutkjum"><a id="first-time-setup-manage-vehicles"></a> Uppsetning í fyrsta skipti: Stjórna ökutækjum</h2>
+<p>OCR og <strong>sjálfvirk samsvörun ökutækja</strong> virka best eftir að þú skráir hvert ökutæki með <strong>viðmiðunarmynd í mælaborði</strong>, keyrir <strong>Discovery</strong>, stillir kílómetramælauppskeruna úr róðrarspaði og vistar kennileiti fyrir það mælaborð.</p>
+<h3 id="opna-manage-vehicles"><a id="open-manage-vehicles"></a>Opna Manage Vehicles</h3>
+<p>Valmynd → <strong>Stjórna ökutækjum</strong>. Veldu ökutæki (eða <strong>Bæta við nýju ökutæki</strong>).</p>
+<p><img alt="Hafa umsjón með ökutækjum með viðmiðunarstrik, uppskeru og uppgötvun" src="../images/r1-manage-vehicles-crops.jpg" /></p>
+<h3 id="bta-vi-ea-breyta-okutki"><a id="add-or-edit-a-vehicle"></a>Bæta við eða breyta ökutæki</h3>
+<ol>
+<li>Opnaðu fellilistann <strong>Ökutæki</strong> → veldu ökutæki eða <strong>Bæta við nýju ökutæki</strong>.</li>
+<li>Taktu eða veldu skýra <strong>tilvísunarstrikmynd</strong> (fullur hljóðfærakassi, vel upplýstur, sími nokkurn veginn ferhyrndur). Notaðu <strong>Taka mynd</strong> eða <strong>Gallerí</strong>.</li>
+<li>Pikkaðu á <strong>Run Discovery</strong> — spaðaskynjun setur gul <strong>fræ</strong> á myndina (kennileiti nota sama <code>"ML Kit"</code> JSON og áður).</li>
+<li>Pikkaðu á <strong>Veldu Odo</strong>, pikkaðu á fræið á tölustafina, stilltu handföngin og svo <strong>Vista</strong>.</li>
+<li><strong>Edit Odo</strong> stillir kassa sem er þegar til staðar. <strong>Clear Odo</strong> fjarlægir það og á hnappnum stendur <strong>Veldu Odo</strong>.</li>
+<li>Upprifjun með <strong>Sýna kennileiti</strong>. Notaðu <strong>Breyta OCR</strong> ​​til að laga mislestur eða <strong>bæta við</strong> texta sem gleymdist.</li>
+<li>Fylltu út <strong>Nafn ökutækis</strong> (áskilið), ásamt tegund/gerð/árgerð/plötu eins og þú vilt.</li>
+<li>Pikkaðu á <strong>Búa til farartæki</strong> eða <strong>Vista breytingar</strong> (þarfnast nafn + tilvísunarmynd fyrir nýtt ökutæki).</li>
+</ol>
+<p><img alt="Bæta við nýjum eyðublöðum fyrir ökutæki" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="leiamerki-laga-a-sem-discovery-missti-af"><a id="landmarks-fix-what-discovery-missed"></a>Leiðamerki: laga það sem Discovery missti af</h3>
+<p>Eftir <strong>Sýna kennileiti</strong>, skrunaðu listann og leiðréttu gildin. Vélar missa stundum af litlum tölustöfum (til dæmis klukku <strong>60</strong> neðst til hægri á þyrpingunni). Notaðu <strong>Breyta OCR</strong> ​​til að bæta við eða laga þau svo auðkenni ökutækis haldist áreiðanlegt.</p>
+<p><img alt="Leiðamerki valmynd — skoðaðu og breyttu OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="vinnslattur-an-fullkominnar-myndar"><a id="typing-without-a-perfect-photo"></a>Vinnsláttur án fullkominnar myndar</h3>
+<p>Þú getur samt notað appið með því að velja ökutæki og <strong>slá</strong> inn kílómetramæli, rúmmál og kostnað á fyllingu — OCR er valfrjálst fyrir hvern reit. Galleríinnflutningur virkar fyrir viðmiðunarstrikmyndina þegar þú vilt ekki taka myndir í forritinu.</p>
+<p><strong>Ábending:</strong> Eftir samstillingu töflureikna birtast skilgreiningar ökutækja (uppskera, kennileiti) í staðbundnum gagnagrunni - þú þarft ekki að opna Manage Vehicles for Fill aftur til að nota þær.</p>
+<hr />
+<h2 id="oryggisafrit-og-samstilling-margra-tkja"><a id="backups-and-multi-device-sync"></a>Öryggisafrit og samstilling margra tækja</h2>
+<p>Forritið er byggt þannig að <strong>nokkrir símar eða spjaldtölvur geta deilt sömu flotagögnum</strong>, og svo þú getir haldið <strong>afriti af gögnum þínum og myndum utan tækisins</strong>. Það er gert með áfangastaði <strong>þú</strong> stillir undir <strong>þínum</strong> reikningum þínum eða <strong>þínum</strong> netþjónum sem hýst eru sjálfir - ekki fyrirtækisreknu „ökutækjakostnaðarskýi“ sem aðrir geta séð.</p>
+<h3 id="hva-rennur-hvar"><a id="what-runs-where"></a>Hvað rennur hvar</h3>
+<table>
+<thead>
+<tr>
+<th>Góður</th>
+<th>Það sem það geymir</th>
+<th>Dæmigert notkun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Samstilling töflureikni/töflu</strong></td>
+<td>Ökutæki, eldsneytisáfyllingar, útgjöld (raðir og flipar)</td>
+<td>Sameining margra tækja + skipulögð öryggisafrit</td>
+</tr>
+<tr>
+<td><strong>Afritun mynda</strong></td>
+<td>Tvöfaldur myndir (dæla/dæla/kvittun/viðmiðunarmyndir)</td>
+<td>Afrit af myndum + endurheimta vantar skrár</td>
+</tr>
+</tbody>
+</table>
+<p>Þú getur stillt <strong>marga áfangastaði</strong> af hverri tegund (mjúk lok á hverja tegund). Handvirkt <strong>Samstilla núna</strong> og <strong>bakgrunns</strong> starfsmenn keyra þá sem eru virkir.</p>
+<h3 id="ontengdur-fyrst"><a id="offline-first"></a>Ontengdur fyrst</h3>
+<ul>
+<li><strong>Ekki þarf netkerfi</strong> til að bæta við áfyllingu, kostnaði eða kvittun. Allt er vistað <strong>staðbundið fyrst</strong>.</li>
+<li>Þegar netið er tiltækt keyrir samstilling og öryggisafrit af myndum sem <strong>bakgrunnsverkefni</strong> (samkvæmt áætlun sem þú setur og þegar þú pikkar á <strong>Samstilla núna</strong>). Bilanir birtast sem rauður texti undir stillingarlínunum og <strong>!</strong> í titilstiku forritsins.</li>
+</ul>
+<h3 id="aeins-reikningarnir-inir"><a id="your-accounts-only"></a> Aðeins reikningarnir þínir</h3>
+<p>Innskráning og tákn eru áfram á tækinu fyrir þá þjónustuveitendur sem þú velur (Google, Microsoft, S3 lyklar, vefslóðir sem hýst eru sjálfar og svo framvegis). Áfangastaðir eru undir <strong>fullri stjórn notandans</strong> — Google reikningurinn þinn, OneDrive þinn, MinIO fötuna þín, EtherCalc gestgjafinn þinn, osfrv. Engu er deilt með öðrum notendum ökutækjakostnaðar í gegnum sameiginlegan bakenda.</p>
+<h3 id="stydd-markmi-gogn-toflureiknitoflu"><a id="supported-targets--data-spreadsheet--tabular"></a>Stydd markmið — gögn (töflureikni/töflu)</h3>
+<p>Stillt undir <strong>Valmynd → Samstilling → Samstilling töflureikna</strong> (einnig hægt að nálgast í yfirlitslínum stillinga). Fyrsta flokks valkostur:</p>
+<table>
+<thead>
+<tr>
+<th>Markmið</th>
+<th>Skýringar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Sheets</strong></td>
+<td>Algengt sjálfgefið; flipa fyrir ökutæki, kostnað og eldsneyti á ökutæki</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft vinnubók í gegnum graf / OneDrive-stíl bindingu</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Sjálfstýrð sameiginleg töflureiknaherbergi</td>
+</tr>
+<tr>
+<td><strong>Annað →</strong> útfært bakenda</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Frestað / ekki hauslaust ennþá (skráð undir Annað en ekki að fullu útfært): OnlyOffice, Collabora. Sjá einnig <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">sjálf-hýsingarvísitala</a>.</p>
+<p>CSV <strong>útflutningur/innflutningur</strong> (ZIP af sama flipaskipulagi) er fáanlegt í stillingum sem flytjanlegt öryggisafrit, óháð samstillingu í beinni.</p>
+<h3 id="stydd-skotmork-myndir-afrit-af-mynd"><a id="supported-targets--photos-image-backup"></a>Stydd skotmörk — myndir (afrit af mynd)</h3>
+<p>Stillt undir <strong>Valmynd → Samstilling → Afrit af mynd</strong> (einnig úr yfirlitslínum stillinga):</p>
+<table>
+<thead>
+<tr>
+<th>Markmið</th>
+<th>Skýringar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Mappa sem þú velur (skoða eða líma slóð)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft reikningur + slóð forskeytið</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO og aðrir S3-samhæfðir endapunktar</td>
+</tr>
+<tr>
+<td><strong>Annað</strong></td>
+<td>rclone-studd geymsla (t.d. WebDAV, SFTP og aðrar fjarstýringar sem eru tiltækar í vali í forriti)</td>
+</tr>
+</tbody>
+</table>
+<p>Settu upp svindlblöð fyrir sjálf-hýst mynd og töflumörk: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">sjálf-hýsingarvísitala</a>.</p>
+<h3 id="fjoltkjahegun-stutt"><a id="multi-device-behavior-short"></a>Fjöltækjahegðun (stutt)</h3>
+<ul>
+<li>Raðir sameinast eftir <strong>Sync ID</strong> með <strong>last-write-wins</strong> á <strong>Updated</strong> tímasporsgögnum.</li>
+<li>Eyðingar eru mjúkar; nýrri breyting á öðru tæki getur endurheimt röð.</li>
+<li>Ef þú slærð inn <strong>sama fyllinguna tvisvar</strong> á tveimur tækjum myndast <strong>tvær línur</strong> — eyða aukaatriðinu þegar þú tekur eftir því.</li>
+<li>Nánari upplýsingar: <a href="#sync-behavior-notes">Samstillingarhegðun</a> og <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+</ul>
+<h3 id="dmi-bta-vi-google-sheets-gognum"><a id="example-add-google-sheets-data"></a>Dæmi: bæta við Google Sheets (gögnum)</h3>
+<ol>
+<li><strong>Valmynd → Samstilling → Samstilling töflureikna</strong> (eða Stillingar → Samstilling töflureikna).</li>
+</ol>
+<p><img alt="Samstillingarlisti töflureikna" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Pikkaðu á <strong>Bæta við áfangastað fyrir töflureikni</strong>.</li>
+</ol>
+<p><img alt="Velji veitenda" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Veldu <strong>Google Sheets</strong>.</li>
+</ol>
+<p><img alt="Google Sheets form" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Skráðu þig inn með Google</strong> einu sinni — þessi innskráning gerir þér einnig kleift að vafra. Birtingarnafn → límdu <strong>Slóð blaðs</strong> (enn í gildi) eða <strong><em>*</em>* flettu. Vafra opnast á </strong>Allt og deilt** svo þú getur valið núverandi töflureikni sem þú átt eða sem er deilt með þér. Síðan tímaáætlun valkostir → virkja → vista.</li>
+<li><strong>Samstilla núna</strong> einu sinni til að búa til/uppfæra flipa: <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>.</li>
+</ol>
+<h3 id="dmi-bta-vi-google-drive-myndum"><a id="example-add-google-drive-photos"></a>Dæmi: bæta við Google Drive (myndum)</h3>
+<ol>
+<li><strong>Valmynd → Samstilling → Afritun mynda</strong> (eða Stillingar → Afrit af myndum).</li>
+</ol>
+<p><img alt="Myndaafritunarlisti" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Pikkaðu á <strong>Bæta við áfangastað fyrir mynd</strong>.</li>
+</ol>
+<p><img alt="Velji myndaveitu" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Veldu <strong>Google Drive</strong>.</li>
+</ol>
+<p><img alt="Google Drive eyðublað" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Skráðu þig inn með Google (Drive)</strong> → valfrjáls möppuvefslóð/vafra → virkja → vista → <strong>Samstilla núna</strong>.</li>
+</ol>
+<p>Handbók <strong>Samstilling núna</strong> fyrir myndir er fullur aðgangur; öryggisafrit í bakgrunni vinnur venjulega <strong>aðeins í bið</strong> upphleðslu samkvæmt áætlun.</p>
+<h3 id="samstilltu-athugasemdir-um-hegun"><a id="sync-behavior-notes"></a>Samstilltu athugasemdir um hegðun</h3>
+<ul>
+<li>Eftir uppfærslu forritsins gætirðu séð stuttlega <strong>“Uppfærir gagnagrunn eftir uppfærslu...“</strong> (uppfylling staðbundinnar samstillingar auðkennis).</li>
+<li>Ef samstilling er trufluð, sameinast næsta <strong>velheppnaðar</strong> samstilling aftur og gera við ytri flipa.</li>
+<li>Bilanir: rauð samantekt á samstillingarkortum + <strong>!</strong> í appstikunni.</li>
+</ul>
+<hr />
+<h2 id="fylla-eldsneyti"><a id="fill-up-fuel"></a>Fylla (eldsneyti)</h2>
+<p>Þetta er <strong>heimaskjárinn</strong> þegar þú opnar forritið.</p>
+<h3 id="val-a-okutki-venjulega-sjalfvirkt"><a id="vehicle-selection-usually-automatic"></a>Val á ökutæki (venjulega sjálfvirkt)</h3>
+<p>Þú þarft <strong>ekki</strong> að velja farartækið fyrst. Þegar ökutæki eru með <strong>kennileita</strong> sett upp í Stjórna ökutækjum, greinir Fill hvaða ökutæki<strong> sjálfkrafa hvaða ökutæki</strong> er á mælaborðsmyndinni eftir að þú tekur kílómetramælirinn. Þú getur samt opnað fellilistann <strong>Ökutæki</strong> til að hnekkja ef þörf krefur.</p>
+<h3 id="miau-a-kilometramlinum"><a id="aim-at-the-odometer"></a> Miðaðu að kílómetramælinum</h3>
+<p>Vertu í kílómetramælisstillingu og rammaðu inn þyrpinguna. Kennsla: <em>Stefnum á kílómetramæli. Ýttu á lokara til að mynda.</em></p>
+<p><img alt="Fylla — myndavél í beinni á kílómetramæli (dæmi strikamynd í forskoðun)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="eftir-lokara-kilometramlis"><a id="after-the-odometer-shutter"></a>Eftir lokara kílómetramælis</h3>
+<p>OCR fyllir <strong>Odo</strong> og reynir að passa við ökutækið frá kennileitum (skoða bæði ef þörf krefur). Aðalhnappurinn verður að <strong>Rereyna aftur</strong> til að mynda aftur. Kennsla dregur saman lesturinn.</p>
+<p><img alt="Fylla — niðurstaða kílómetramælis OCR" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="dlustilling-kostnaur-og-magn"><a id="pump-mode-cost-and-volume"></a>Dælustilling (kostnaður og magn)</h3>
+<ol>
+<li>Pikkaðu á <strong>↕</strong> til að skipta yfir í dælustillingu: <em>Stefnum á dæluskjáinn (kostnaður/rúmmál). Bankaðu á lokara.</em></li>
+<li>Taktu heildartölur dælunnar. Kostnaðar- og rúmmálsreitir fylla; notaðu <strong>↔</strong> ef þeim er skipt út.</li>
+<li>Pikkaðu á gjaldmiðil eða <strong>G/L</strong> ef þörf krefur, síðan á <strong>Vista</strong> (diskur). Tómir reitir gera <strong>fylling að hluta</strong> (enn leyfð).</li>
+</ol>
+<p><img alt="Fylla — dæluforskoðun / heildartölur (dæmi dælumynd í forskoðun)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Þú heldur áfram á Fill fyrir næsta stopp (reitir hreinsaðir eftir vistun). Vinna að fullu <strong>ótengdur</strong>; sync keyrir síðar í bakgrunni þegar það er stillt.</p>
+<h3 id="handvirk-frsla-engin-myndavel-slmur-ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Handvirk færsla (engin myndavél / slæmur OCR)</h3>
+<ol>
+<li>Pikkaðu á <strong>Odo</strong>, <strong>cost</strong> eða <strong>volume</strong> og tegundargildi (andlitsmynd notar kerfislyklaborðið; landslag notar skjátakkaborð).</li>
+<li>Veldu eða staðfestu <strong>Ökutæki</strong> ef sjálfvirk skynjun virkaði ekki.</li>
+<li>Vistaðu eins og að ofan.</li>
+</ol>
+<h3 id="hattur-og-landamri"><a id="modes-and-borders"></a>Háttur og landamæri</h3>
+<ul>
+<li><strong>Grænir rammar</strong> í kringum ökutæki+kílómetra → taka/breyta kílómetramæli.</li>
+<li><strong>Græn mörk</strong> í kringum kostnað+rúmmál → dælustilling.</li>
+<li><strong>Vista</strong> er óvirkt þar til ökutæki er valið og að minnsta kosti eitt af odo/cost/volume hefur gögn og OCR er ekki enn í gangi.</li>
+</ul>
+<p>Ábending á skjánum (fyrir neðan leiðbeiningarlínuna): <em>Shutter = handtaka · Diskur = vista · ↕ = odo/dælustilling · ↔ = skiptakostnaður/magn.</em></p>
+<hr />
+<h2 id="utgjold"><a id="expenses"></a> Útgjöld</h2>
+<h3 id="nyr-kostnaur"><a id="new-expense"></a>Nýr kostnaður</h3>
+<p>Valmynd → <strong>Nýr kostnaður</strong>.</p>
+<p><img alt="Nýtt kostnaðareyðublað og myndavélastýringar (dæmi strikamynd á myndavélarbandi þegar það er tómt)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Vista</strong> (diskur), <strong>lokari</strong> (mynd af kvittun) eða <strong>gallerí</strong> (velja mynd).</li>
+<li>Fylltu út <strong>Dagsetning</strong>, <strong>Ökutæki</strong>, <strong>Seljandi</strong>, <strong>Lýsing</strong>, <strong>Upphæð</strong> (gengistákn gjaldmiðils), <strong>Flokkur</strong>, valfrjálst <strong>Kilometermælir</strong>.</li>
+<li>Kvittanir á mörgum síðum: fanga viðbótarsíður ef notendaviðmótið býður upp á síðuskipti (síðu 0 er aðalkvittun).</li>
+<li><strong>Vista</strong> til að geyma (staðbundið fyrst; öryggisafrit af myndum og samstillingu töflureikna eiga sér stað í bakgrunni þegar það er stillt).</li>
+</ol>
+<h3 id="utgjaldalisti"><a id="expense-list"></a> Útgjaldalisti</h3>
+<p>Valmynd → <strong>Skýrslur</strong> → <strong>Útgjaldalisti</strong> — skoðaðu fyrri útgjöld sem ekki eru eldsneyti; opna atriði til að breyta.</p>
+<p><img alt="Útgjaldalisti" src="../images/05-expense-list.jpg" /></p>
+<h3 id="breyta-kostnai"><a id="edit-expense"></a>Breyta kostnaði</h3>
+<p>Opnaðu röð af listanum. Rétt seljanda, upphæð, flokk, farartæki og lýsingu. Ef kvittunin er aðeins í öryggisafriti af myndum (engin læsileg staðbundin skrá), notaðu <strong>Sækja mynd úr skjalasafni</strong> þegar hún er sýnd (virkar á milli stilltra myndaáfangastaða).</p>
+<p><img alt="Breyta kostnaði" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="start-fer"><a id="start-trip"></a>Start ferð</h2>
+<p>Valmynd → <strong>Start ferð</strong> (eftir Fylltu í skúffuna). Taktu eða sláðu inn kílómetramæli, veldu tegund ferðar, vistaðu með <strong>diski</strong> tákninu. <strong>Stöðva</strong> er flýtileið fyrir persónulega núna á GPS-staðnum sem haldið er. Notaðu <strong>ⓘ</strong> fyrir stjórnunaráminningar.</p>
+<p><img alt="Byrja ferð" src="../images/start-trip.jpg" /></p>
+<p>Byrjun ferða eru geymdar sem eldsneytisraðir með <strong>Terð ferð</strong> (ekki venjuleg áfylling). Þær birtast undir <strong>Skýrslur → Ferðamílur</strong>, ekki undir Eldsneytissaga.</p>
+<hr />
+<h2 id="skyrslur"><a id="reports"></a> Skýrslur</h2>
+<p>Valmynd → <strong>Skýrslur</strong> opnar vörumiðstöðina (yfirlit allra tíma + vörulistaspjöld). Þetta er eina vöruskýrslur yfirborðið - það er enginn sérstakur „Reports &amp; Charts“ skúffuhlutur.</p>
+<p><img alt="Skýrslumiðstöð" src="../images/06-reports.jpg" /></p>
+<p>Opnaðu kort fyrir ökutækisstillingu (<strong>Allir / Hver / Einn</strong>), tímabilssíur, töflur og deilingu (<strong>TEXT / CSV / PDF</strong>). Efsta stika á tilkynningabörnum: <strong>☰ + ←</strong> (og <strong>ⓘ</strong> þegar skráð er).</p>
+<h3 id="timabundnar-skyrslur"><a id="time-based-reports"></a>Tímabundnar skýrslur</h3>
+<p>Aðalkortakortið. Valfrjáls mælikvarði (mpg, rúmmál/vegalengd eins og G/míl., einingarverð eins og $/G, kostnaður/vegalengd, mánaðarlega $, ferðamílur, ferð % eftir tegund) með <strong>Sléttum</strong> hólfum og <strong>sjálfstæðum Y kvarða</strong> (hagkerfi til vinstri; peningar og ferðafjölskyldur hægra megin).</p>
+<p><img alt="Tímabundnar skýrslur" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Tímabundnar skýrslur — fletta mæligildi" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Upplýsingar um hagfræðistærðfræði: <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<h3 id="fyllasogu-a-moti-eldsneytissogu"><a id="fill-history-vs-fuel-history"></a>Fyllasögu á móti eldsneytissögu</h3>
+<ul>
+<li><strong>Skýrslur → Fyllingarsaga</strong> — tímaröð fyllingar fyrir skýrslusíurnar (<strong>fyllir aðeins</strong>; engin ferð hefst).</li>
+</ul>
+<p><img alt="Fylla söguskýrslu" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Eldsneytissaga</strong> (ef það er til staðar í leiðsögn byggingarinnar þinnar) - áfyllingarbirgðir fyrir hvert ökutæki, fyllir einnig aðeins; bankaðu á línu til að breyta.</li>
+</ul>
+<h3 id="feramilur"><a id="trip-miles"></a> Ferðamílur</h3>
+<p><strong>Skýrslur → Ferðamílur</strong> — mílur eftir tegund, töflum og tímaröð <strong>upphafs-/hlutalisti ferðar</strong>. Pikkaðu á alvöru byrjun til að opna <strong>Breyta fyllingu</strong> fyrir þá línu.</p>
+<p><img alt="Ferðamílur" src="../images/trip-miles.jpg" /></p>
+<h3 id="breyta-fyllingu"><a id="edit-fill"></a>Breyta fyllingu</h3>
+<p>Frá Fyllingarsögu, Eldsneytissögu eða Ferðamílur, opnaðu áfyllingu. Skipulag: farartæki og kílómetramælir, <strong>gjaldmiðill fyrir kostnað</strong>, rúmmál, athugasemdir. Tegund ferðar birtist aðeins þegar röðin er upphaf ferðar. Staðsetning hefur yfirlit auk <strong>upplýsingar um staðsetningu</strong>. Vantar staðbundna mynd með auðkenni skýja: <strong>Sækja mynd úr skjalasafni</strong>.</p>
+<p><img alt="Breyta fyllingu — Sæktu úr skjalasafni þegar staðbundna mynd vantar" src="../images/fuel-edit.jpg" /></p>
+<p>Önnur vörulistakort innihalda útgjöld eftir flokkum, yfirlit yfir ökutæki og kostnaðarlista.</p>
+<p>Peningar nota gjaldmiðil hverrar línu þegar þeir eru stilltir. Samtölur í blönduðum gjaldmiðli sýna <strong>undirtölur á hverja gjaldmiðil</strong> (engin hljóðlaus gjaldeyrisbreyting).</p>
+<hr />
+<h2 id="samstilling"><a id="syncing"></a>Samstilling</h2>
+<p>Valmynd → <strong>Samstilling</strong> er miðstöð töflureikna og myndaáfangastaða (ekki aðeins grafin undir Stillingar).</p>
+<p><img alt="Samstillingarmiðstöð" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Kort fyrir <strong>Samstilling töflureikna</strong> og <strong>Afritun mynda</strong> með stuttri stöðu, <strong>Samstilling</strong> fyrir slíka tegund og <strong>›</strong> inn á áfangastaðalistann.</li>
+<li>Opnaðu áfangastað fyrir <strong>Prófu tengingu</strong> og <strong>Samstilltu núna (þessi áfangastaður)</strong> / allt stillt.</li>
+<li>Bilun <strong>Upplýsingar</strong> og rauða <strong>!</strong> í titilstikunni lenda hér.</li>
+<li>Skref-fyrir-skref uppsetning Google Sheets og Drive: <a href="#backups-and-multi-device-sync">Öryggisafrit og samstilling margra tækja</a>.</li>
+</ul>
+<hr />
+<h2 id="stillingar-stabundnar-oskir"><a id="settings-local-preferences"></a> Stillingar (staðbundnar óskir)</h2>
+<p>Valmynd → <strong>Stillingar</strong>.</p>
+<p><img alt="Stillingar" src="../images/07-settings.jpg" /></p>
+<p><img alt="Fleiri stillingar (fletta)" src="../images/07b-settings-more.jpg" /></p>
+<p>Fyrir áfangastaði skaltu velja <strong>Valmynd → Samstilling</strong>. Stillingar gætu samt sýnt yfirlitslínur sem opna sömu lista.</p>
+<h3 id="stabundnar-oskir-algengar"><a id="local-preferences-common"></a>Staðbundnar óskir (algengar)</h3>
+<ul>
+<li><strong>Vista myndir af bensínkvittun</strong> / <strong>Vista kostnaðarmyndir á staðnum</strong> — haltu myndum á tækinu (gæti beðið um leyfi fyrir myndum).</li>
+<li><strong>Spilaðu lokarahljóð</strong></li>
+<li><strong>Gjaldmiðill</strong> / <strong>Rúmmálseining</strong> — sjálfgefið forrit (kerfi eða skýrt). Að breyta rúmmálseiningu með fyrirliggjandi eldsneytisgögnum gæti boðið upp á umbreytingarglugga.</li>
+<li><strong>Dökk stilling</strong></li>
+<li><strong>Ábendingar um uppsetningu</strong> — opnaðu aftur fyrstu ökutæki / samstillingarkennsluefni.</li>
+<li><strong>Kembifylling</strong> / <strong>Sýna tilraunaskjái (dev)</strong> — háþróaður; slepptu til daglegrar notkunar. Tilraunaskjáir eru ekki skjalfestir hér.</li>
+</ul>
+<p>CSV <strong>útflutningur/innflutningur</strong> (ZIP of Vehicles / Expenses / Eldsneytisflipar) er fáanlegt í stillingum þegar núverandi smíði býður upp á það.</p>
+<hr />
+<h2 id="hjalp-og-um"><a id="help--about"></a>Hjálp og um</h2>
+<p><img alt="Hjálp" src="../images/14-help.jpg" /></p>
+<p><img alt="Um" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Hjálp</strong> — flýtiræsing í tækinu, uppsetningarkennsla, hlekkur á þessa handbók, uppsetningarskrá fyrir sjálf-gestgjafa.</li>
+<li><strong>Um</strong> — útgáfa, leyfi, GitHub, þessi handbók (fylgt án nettengingar + HTML á netinu þegar hún er birt).</li>
+</ul>
+<hr />
+<h2 id="tengd-skjol"><a id="related-docs"></a>Tengd skjöl</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — stutt hversdagsleiðbeiningar</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">sjálfgestgjafi/INDEX.md</a> — sjálfstýrð mynd/töfluuppsetning</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — sameina, endurheimta, afrit</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — smáatriði hagkerfismælinga</li>
+</ul>
+</body>
+</html>

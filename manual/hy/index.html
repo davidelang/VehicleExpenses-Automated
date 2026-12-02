@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ավտոմատացված տրանսպորտային միջոցների ծախսեր — Օգտագործողի ձեռնարկ</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5;
+      max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: #111; background: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #121212; } a { color: #8ab4f8; }
+      th, td { border-color: #444; } code { background: #2a2a2a; } pre { background: #1e1e1e; }
+      h2 { border-bottom-color: #444; } }
+    h1, h2, h3 { line-height: 1.25; } h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .55rem; vertical-align: top; }
+    th { background: rgba(0,0,0,.05); text-align: left; }
+    code { font-size: .9em; padding: .1em .3em; border-radius: 4px; background: #eee; }
+    pre { padding: .75rem; overflow: auto; border-radius: 8px; background: #f0f0f0; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; height: auto; border: 1px solid #333; border-radius: 8px; margin: 12px 0; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.4rem; } .langs { font-size: .9rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<details class="langs"><summary>Languages</summary><p><a href="../index.html">en</a> &middot; <a href="../af/index.html">af</a> &middot; <a href="../am/index.html">am</a> &middot; <a href="../az/index.html">az</a> &middot; <a href="../be/index.html">be</a> &middot; <a href="../bg/index.html">bg</a> &middot; <a href="../bn/index.html">bn</a> &middot; <a href="../ca/index.html">ca</a> &middot; <a href="../cs/index.html">cs</a> &middot; <a href="../da/index.html">da</a> &middot; <a href="../de/index.html">de</a> &middot; <a href="../el/index.html">el</a> &middot; <a href="../es/index.html">es</a> &middot; <a href="../es-419/index.html">es-419</a> &middot; <a href="../es-US/index.html">es-US</a> &middot; <a href="../et/index.html">et</a> &middot; <a href="../eu/index.html">eu</a> &middot; <a href="../fi/index.html">fi</a> &middot; <a href="../fr/index.html">fr</a> &middot; <a href="../fr-CA/index.html">fr-CA</a> &middot; <a href="../gl/index.html">gl</a> &middot; <a href="../gu/index.html">gu</a> &middot; <a href="../hi/index.html">hi</a> &middot; <a href="../hr/index.html">hr</a> &middot; <a href="../hu/index.html">hu</a> &middot; <a href="index.html">hy</a> &middot; <a href="../id/index.html">id</a> &middot; <a href="../is/index.html">is</a> &middot; <a href="../it/index.html">it</a> &middot; <a href="../ja/index.html">ja</a> &middot; <a href="../ka/index.html">ka</a> &middot; <a href="../kk/index.html">kk</a> &middot; <a href="../km/index.html">km</a> &middot; <a href="../kn/index.html">kn</a> &middot; <a href="../ko/index.html">ko</a> &middot; <a href="../ky/index.html">ky</a> &middot; <a href="../lo/index.html">lo</a> &middot; <a href="../lt/index.html">lt</a> &middot; <a href="../lv/index.html">lv</a> &middot; <a href="../mk/index.html">mk</a> &middot; <a href="../ml/index.html">ml</a> &middot; <a href="../mn/index.html">mn</a> &middot; <a href="../mr/index.html">mr</a> &middot; <a href="../ms/index.html">ms</a> &middot; <a href="../ms-MY/index.html">ms-MY</a> &middot; <a href="../my/index.html">my</a> &middot; <a href="../nb/index.html">nb</a> &middot; <a href="../ne/index.html">ne</a> &middot; <a href="../nl/index.html">nl</a> &middot; <a href="../pa/index.html">pa</a> &middot; <a href="../pl/index.html">pl</a> &middot; <a href="../pt-BR/index.html">pt-BR</a> &middot; <a href="../pt-PT/index.html">pt-PT</a> &middot; <a href="../rm/index.html">rm</a> &middot; <a href="../ro/index.html">ro</a> &middot; <a href="../ru/index.html">ru</a> &middot; <a href="../si/index.html">si</a> &middot; <a href="../sk/index.html">sk</a> &middot; <a href="../sl/index.html">sl</a> &middot; <a href="../sq/index.html">sq</a> &middot; <a href="../sr/index.html">sr</a> &middot; <a href="../sv/index.html">sv</a> &middot; <a href="../sw/index.html">sw</a> &middot; <a href="../ta/index.html">ta</a> &middot; <a href="../te/index.html">te</a> &middot; <a href="../th/index.html">th</a> &middot; <a href="../tl/index.html">tl</a> &middot; <a href="../tr/index.html">tr</a> &middot; <a href="../uk/index.html">uk</a> &middot; <a href="../vi/index.html">vi</a> &middot; <a href="../zh-CN/index.html">zh-CN</a> &middot; <a href="../zh-HK/index.html">zh-HK</a> &middot; <a href="../zh-TW/index.html">zh-TW</a></p></details>
+<h1 id="_1"><a id="vehicle-expenses-automated--user-manual"></a>Ավտոմատացված տրանսպորտային միջոցների ծախսեր — Օգտագործողի ձեռնարկ</h1>
+<blockquote>
+<p><strong>Խմբագրել աղբյուրը (Markdown):</strong> Զննարկիչները և ներծրագրային ընթերցողը բացում են <strong>արտադրված HTML</strong>:<br />
+- Վեբ՝ <a href="../index.html"><code>docs/user-manual/index.html</code></a> (վերականգնել <code>./scripts/render-user-manual.sh</code>-ով)<br />
+- Հավելված. Օգնություն / Մասին → ամբողջական ձեռնարկ (միավորված HTML + սքրինշոթներ)</p>
+<p>Վերջնական օգտվողներին մի ուղղեք չմշակված <code>.md</code> URL-ները. դիտարկիչները ցուցադրում են միայն պարզ տեքստ:</p>
+</blockquote>
+<p>Տեսախցիկի առաջին հետևում վառելիքի լիցքավորման և տրանսպորտային միջոցների ծախսերի համար՝ լրացուցիչ բազմապարատ համաժամացման և պահուստավորման միջոցով <strong>ձեր</strong> ամպային հաշիվների ներքո:</p>
+<p>Սա <strong>ամբողջական ձեռնարկն է</strong> (սքրինշոթեր + ամեն քայլ): Հեռախոսում <strong>Մենյու → Օգնություն</strong> մեկնարկի ավելի կարճ ուղեցույց է:</p>
+<p><strong>Այստեղ ընդգրկված չէ.</strong> Ներմուծեք հին նկարներ, հավասարեցման փորձ և պոմպային փորձ (մշակող / առաջադեմ գործիքներ):</p>
+<hr />
+<h2 id="_2"><a id="table-of-contents"></a>Բովանդակություն</h2>
+<ol>
+<li>[Այն, ինչ ձեզ հարկավոր է] (#what-you-need)</li>
+<li><a href="#icons-at-a-glance">Սրբապատկերները մի հայացքով</a></li>
+<li><a href="#open-the-menu">Բացեք ընտրացանկը</a></li>
+<li>[Առաջին անգամ կարգավորում՝ կառավարել մեքենաները] (#first-time-setup-manage-vehicles)</li>
+<li>[Պահուստավորում և բազմապարատ համաժամացում] (#backups-and-multi-device-sync)</li>
+<li><a href="#fill-up-fuel">Լիցքավորել (վառելիք)</a></li>
+<li><a href="#start-trip">Սկսել ճամփորդությունը</a></li>
+<li><a href="#expenses">Ծախսեր</a></li>
+<li><a href="#reports">Զեկույցներ</a></li>
+<li>[Կարգավորումներ (տեղական նախապատվություններ)] (#settings-local-preferences)</li>
+<li><a href="#syncing">Համաժամացում</a></li>
+<li><a href="#help--about">Օգնություն և մասին</a></li>
+<li><a href="#related-docs">Կապված փաստաթղթեր</a></li>
+</ol>
+<hr />
+<h2 id="_3"><a id="what-you-need"></a>Այն, ինչ ձեզ հարկավոր է</h2>
+<ul>
+<li>Android հեռախոս կամ պլանշետ:</li>
+<li>Լավագույն OCR-ի համար. հստակ պատկերացում ձեր <strong>վահանակի վազաչափի</strong> և <strong>պոմպի ընդհանուր գումարների</strong> մասին (կամ մուտքագրեք թվերը ձեռքով):</li>
+<li>կամընտիր. հաշիվներ <strong>դուք վերահսկում եք</strong> աղյուսակների տվյալների և/կամ լուսանկարների պահուստավորման համար (տես <a href="#backups-and-multi-device-sync">Պահուստավորումներ և մի քանի սարքերի համաժամացում</a>):</li>
+</ul>
+<hr />
+<h2 id="_4"><a id="icons-at-a-glance"></a>Սրբապատկերներ մի հայացքով</h2>
+<p>Սրանք հայտնվում են հիմնական էկրաններին: Նրանց իմանալը շատ որսորդություն է փրկում:</p>
+<p>| Որտեղ | Պատկերակ / կառավարում | Ինչ է դա անում |<br />
+|-------|--------------------------------|<br />
+| Վերևի բար | <strong>☰ Մենյու</strong> (համբուրգեր) | Բացում է նավիգացիոն դարակը |<br />
+| Վերևի բար | <strong>ⓘ</strong> (էջի օգնություն) | Կարճ օգնություն <strong>ընթացիկ</strong> էջի համար (մենյուի կողքին, երբ առկա է) |<br />
+| Վերևի բար | <strong><code>?N</code></strong> (դեղին) | Ներմուծման վերանայման սպասվող հարցեր — բացվում է Ներմուծման վերանայում |<br />
+| Վերևի բար | <strong><em>!</em>* (կարմիր) | Վերջերս ձախողվեց աղյուսակը կամ լուսանկարի նպատակակետը. բացեք </strong>Syncing<strong>՝ շտկելու համար |<br />
+| Վերևի բար | </strong>☰ + ←<strong> | Զեկուցել երեխաներին և Ծախսերի ցանկը ցույց տալ </strong>մենյուն և հետ<strong> միասին; Հաշվետվությունների հանգույցը միայն մենյու է |<br />
+| Կարգավորումներ / վառելիքի խմբագրում | </strong>←<strong> | Վերադառնալ (կարգավորումների աղյուսակը/լուսանկարը և վառելիքի խմբագրումը մնացին կենտրոնացած) |<br />
+| Լրացնել | </strong>Սպիտակ շրջան<strong> (փեղկ) | Լուսանկարել վազաչափը կամ պոմպի ցուցադրումը OCR-ի համար |<br />
+| Լրացնել | </strong>Սկավառակ / Պահպանել<strong> | Պահպանեք լրացումը (անհրաժեշտ է տրանսպորտային միջոց և առնվազն մեկը odo / ծավալ / արժեքը) |<br />
+| Լրացնել | </strong>↕ սլաքներ<strong> (ռեժիմի անջատիչ) | Միացնել </strong>odometer ռեժիմը<strong> vs </strong>pump (արժեք/ծավալ) ռեժիմ <strong>: Կանաչ եզրագիծը ընդգծում է ակտիվ դաշտային խումբը |<br />
+| Լրացնել | </strong>↔ սլաքներ<strong> (արժեքի և ծավալի միջև) | Փոխանակեք արժեքը և ծավալը, եթե OCR-ը դրանք տեղադրի սխալ դաշտերում |<br />
+| Լրացնել | </strong>Խոշորացում 1x / …<strong> | Տեսախցիկի խոշորացման գործակիցները, երբ ոսպնյակն աջակցում է դրանց |<br />
+| Լրացնել (գրավելուց հետո) | </strong>Թարմացնել<strong> հիմնական կոճակի վրա | Հեռացնել նախադիտումը և վերադառնալ ուղիղ տեսախցիկին |<br />
+| Լրացնել (մշակելիս) | </strong>X<strong> հիմնական կոճակի վրա | Չեղարկել ընթացքի մեջ գտնվող նկարահանումը/OCR |<br />
+| Ծախսեր | </strong>Պահպանել<strong> | Խնայել ծախսերը |<br />
+| Ծախսեր | </strong>Փեղկի շրջան<strong> | Լուսանկարել անդորրագրի |<br />
+| Ծախսեր | </strong>Պատկերասրահ<strong> | Ընտրեք անդորրագրի պատկերը գրադարանից |<br />
+| Ծախսեր | </strong>Վերահանձնել<strong> | Մաքրել ընթացիկ անդորրագրի լուսանկարը և նորից նկարել |<br />
+| Ծախսեր / Տրանսպորտային միջոցների կառավարում | </strong>+ / −<strong> FABs | Մեծացնել լուսանկարի նախադիտումը |<br />
+| Նշանների երկխոսություն | </strong>Խմբագրել OCR<strong> ​​| Ուղղեք կամ ավելացրեք շարժիչների բաց թողած ուղենիշային տեքստը |<br />
+| Աղյուսակ / Լուսանկարչական ձևեր | </strong>🔍 Որոնում** | Փնտրեք Google Drive թերթի կամ թղթապանակի համար (մուտք գործելուց հետո) |</p>
+<p>արժույթի խորհրդանիշները արժեքի դաշտերում և <strong>G/L</strong> ծավալի դաշտերում կարելի է հպել. բացեք փոքր ընտրացանկ՝ փոխելու արժույթը կամ գալոնն ընդդեմ լիտրի այդ մուտքի համար:</p>
+<hr />
+<h2 id="_5"><a id="open-the-menu"></a>Բացեք ընտրացանկը</h2>
+<ol>
+<li>Հպեք <strong>☰</strong> վերևի ձախ մասում:</li>
+<li>Ընտրեք էջ:</li>
+</ol>
+<p><img alt="Նավարկության դարակ" src="../images/01-drawer.jpg" /></p>
+<p><strong>Գլխավոր դարակ.</strong> Լրացրեք · Սկսել ուղևորությունը · Կառավարել տրանսպորտային միջոցները · Նոր ծախսեր · <strong>Հաշվետվություններ</strong> · Կարգավորումներ · Համաժամացում · Օգնություն · Մասին:</p>
+<p><strong>Փորձի դարակ</strong> (Կարգավորումներ → Ցույց տալ փորձի էկրանները). Հավասարեցման փորձ · Պոմպի փորձ · <strong>Ներմուծել հին նկարներ</strong>:</p>
+<p><strong>Հաշվետվությունների կենտրոնի միջոցով (ոչ հիմնական դարակ).</strong> Ծախսերի ցուցակ · Լրացրեք պատմությունը:</p>
+<hr />
+<h2 id="_6"><a id="first-time-setup-manage-vehicles"></a>Առաջին անգամ տեղադրում՝ կառավարել տրանսպորտային միջոցները</h2>
+<p>OCR-ը և <strong>մեքենայի ավտոմատ համընկնումը</strong> լավագույնս աշխատում են այն բանից հետո, երբ յուրաքանչյուր մեքենա գրանցեք <strong>տեղեկատու վահանակի լուսանկարով</strong>, գործարկեք <strong>Discovery</strong>, սահմանեք վազաչափի կտրվածքը թիակի սերմից և պահպանեք ուղենիշները այդ գծիկի համար:</p>
+<h3 id="_7"><a id="open-manage-vehicles"></a>Բաց Կառավարեք տրանսպորտային միջոցներ</h3>
+<p>Մենյու → <strong>Կառավարել տրանսպորտային միջոցները</strong>: Ընտրեք մեքենա (կամ <strong>Ավելացրեք նոր մեքենա</strong>):</p>
+<p>![Կառավարեք տրանսպորտային միջոցները հղման գծիկով, մշակաբույսերով և հայտնաբերմամբ] (https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/r1-manage-vehicles-crops.jpg)</p>
+<h3 id="_8"><a id="add-or-edit-a-vehicle"></a>Ավելացրեք կամ խմբագրեք մեքենա</h3>
+<ol>
+<li>Բացեք <strong>Vehicle</strong> բացվող ցանկը → ընտրեք մեքենա կամ <strong>Ավելացրեք նոր մեքենա</strong>:</li>
+<li>Լուսանկարեք կամ ընտրեք հստակ <strong>հղման գծիկի լուսանկար</strong> (գործիքների ամբողջական խումբ, լավ լուսավորված, հեռախոսը մոտավորապես քառակուսի վրա): Օգտագործեք <strong>Լուսանկարել</strong> կամ <strong>Պատկերասրահ</strong>:</li>
+<li>Հպեք <strong>Գործարկել Discovery</strong> — թիավարման հայտնաբերումը լուսանկարի վրա դնում է դեղին <strong>սերմեր</strong> (ուղղանիշներն օգտագործում են նույն <code>"ML Kit"</code> JSON-ը, ինչ նախկինում):</li>
+<li>Կտտացրեք <strong>Ընտրեք Odo</strong>, հպեք սերմը թվանշանների վրա, կարգավորեք բռնակները, այնուհետև <strong>Save</strong>:</li>
+<li><strong>Խմբագրել Odo</strong>-ը կարգավորում է մի տուփ, որն արդեն այնտեղ է: <strong>Clear Odo</strong>-ը հեռացնում է այն, և կոճակը կարդում է <strong>Select Odo</strong>:</li>
+<li>Վերանայեք <strong>Ցույց տալ տեսարժան վայրերը</strong>-ով: Օգտագործեք <strong>Խմբագրել OCR</strong> ​​սխալ ընթերցումները շտկելու կամ <strong>ավելացնել</strong> բաց թողնված տեքստը:</li>
+<li>Լրացրեք <strong>Տրանսպորտային միջոցի անվանումը</strong> (պարտադիր է), գումարած մակնիշը/մոդելը/տարին/համարը, ինչպես ցանկանում եք:</li>
+<li>Հպեք <strong>Ստեղծել մեքենա</strong> կամ <strong>Պահպանել փոփոխությունները</strong> (պահանջվում է անուն + տեղեկանքի լուսանկար նոր մեքենայի համար):</li>
+</ol>
+<p><img alt="Ավելացնել մեքենայի ձևի նոր դաշտեր" src="../images/03b-manage-vehicles-new.jpg" /></p>
+<h3 id="discovery-"><a id="landmarks-fix-what-discovery-missed"></a>Հենանիշներ. ուղղեք այն, ինչ բաց թողեց Discovery-ը</h3>
+<p><strong>Ցուցադրել ուղենիշները</strong> հետո, ոլորեք ցանկը և ուղղեք արժեքները: Շարժիչները երբեմն բաց են թողնում փոքր թվանշանները (օրինակ՝ կլաստերի ներքևի աջ կողմում գտնվող ժամացույցը <strong>60</strong>): Օգտագործեք <strong>Խմբագրել OCR</strong> ​​դրանք ավելացնելու կամ ուղղելու համար, որպեսզի մեքենայի ինքնությունը հուսալի մնա:</p>
+<p><img alt="Ուղենիշների երկխոսություն — վերանայել և խմբագրել OCR" src="../images/r2-manage-vehicles-landmarks.jpg" /></p>
+<h3 id="_9"><a id="typing-without-a-perfect-photo"></a> Տպում առանց կատարյալ լուսանկարի</h3>
+<p>Դուք դեռ կարող եք օգտագործել հավելվածը՝ ընտրելով մեքենա և <strong>մուտքագրելով</strong> վազաչափը, ծավալը և արժեքը Fill-ում. OCR-ն ընտրովի է յուրաքանչյուր դաշտի համար: Պատկերասրահի ներմուծումն աշխատում է հղման գծիկի լուսանկարի համար, երբ նախընտրում եք չնկարահանել հավելվածից:</p>
+<p><strong>Խորհուրդ.</strong> Աղյուսակների համաժամացումից հետո տրանսպորտային միջոցների սահմանումները (մշակաբույսեր, ուղենիշներ) ապրում են տեղական տվյալների բազայում. դրանք օգտագործելու համար ձեզ հարկավոր չէ նորից բացել Manage Vehicles for Fill-ը:</p>
+<hr />
+<h2 id="_10"><a id="backups-and-multi-device-sync"></a>Պահուստավորում և բազմապարատ համաժամացում</h2>
+<p>Հավելվածը ստեղծվել է այնպես, որ <strong>մի քանի հեռախոսներ կամ պլանշետներ կարողանան կիսել նույն նավատորմի տվյալները</strong>, և այնպես որ դուք կարող եք պահել <strong>ձեր տվյալների և լուսանկարների պատճենը սարքից</strong>: Դա արվում է այն ուղղություններով, որոնք <strong>դուք</strong> կազմաձևում եք <strong>ձեր</strong> հաշիվների կամ <strong>ձեր</strong> ինքնակառավարվող սերվերների տակ, այլ ոչ թե ընկերության կողմից ղեկավարվող «Տրանսպորտային ծախսերի ամպ», որը կարող են տեսնել այլ մարդիկ:</p>
+<h3 id="_11"><a id="what-runs-where"></a>Ինչն է վազում</h3>
+<table>
+<thead>
+<tr>
+<th>Բարի</th>
+<th>Ինչ է այն պահպանում</th>
+<th>Տիպիկ օգտագործման</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>**Աղյուսակ / աղյուսակային համաժամացում **</td>
+<td>Տրանսպորտային միջոցներ, վառելիքի լցոնումներ, ծախսեր (տողեր և ներդիրներ)</td>
+<td>Բազմ սարքերի միաձուլում + կառուցվածքային կրկնօրինակում</td>
+</tr>
+<tr>
+<td><strong>Լուսանկարի կրկնօրինակում</strong></td>
+<td>Երկուական պատկերներ (գծիկ/պոմպ/ստացում/տեղեկատու լուսանկարներ)</td>
+<td>Լուսանկարների կրկնօրինակում + վերականգնել բացակայող ֆայլերը</td>
+</tr>
+</tbody>
+</table>
+<p>Դուք կարող եք կարգավորել <strong>մի քանի ուղղություններ</strong> յուրաքանչյուր տեսակի (փափուկ գլխարկ յուրաքանչյուր տեսակի համար): Ձեռնարկ <strong>Համաժամեցրեք հիմա</strong> և <strong>ֆոնային</strong> աշխատողները գործարկում են միացվածները:</p>
+<h3 id="_12"><a id="offline-first"></a>Առաջինը անցանց</h3>
+<ul>
+<li><strong>Ցանց չի պահանջվում</strong> լրացում, ծախս կամ անդորրագիր ավելացնելու համար: Ամեն ինչ պահպանված է <strong>առաջին տեղում</strong>:</li>
+<li>Երբ ցանցը հասանելի է, համաժամեցումը և լուսանկարների պահուստավորումը գործարկվում են որպես <strong>ֆոնային առաջադրանքներ</strong> (ձեր կողմից սահմանված ժամանակացույցով և երբ հպում եք <strong>Համաժամեցրեք հիմա</strong>): Անհաջողությունները ցուցադրվում են որպես կարմիր տեքստ Կարգավորումների տողերի տակ և <strong>!</strong> հավելվածի վերնագրի տողում:</li>
+</ul>
+<h3 id="_13"><a id="your-accounts-only"></a>Միայն ձեր հաշիվները</h3>
+<p>Մուտքը և նշանները մնում են սարքում ձեր ընտրած մատակարարների համար (Google, Microsoft, S3 ստեղներ, ինքնուրույն տեղադրվող URL-ներ և այլն): Ուղղությունները գտնվում են օգտատիրոջ <strong>լիարժեք հսկողության ներքո</strong>՝ ձեր Google հաշիվը, ձեր OneDrive-ը, ձեր MinIO դույլը, ձեր EtherCalc հոսթը և այլն: Ոչինչ չի տարածվում այլ Vehicle Expenses-ի օգտատերերի հետ ընդհանուր հետին պլանի միջոցով:</p>
+<h3 id="_14"><a id="supported-targets--data-spreadsheet--tabular"></a>Աջակցվող թիրախներ — տվյալներ (աղյուսակ/աղյուսակ)</h3>
+<p>Կազմաձևված է <strong>Մենյու → Համաժամացում → Աղյուսակի համաժամացում</strong> (նաև հասանելի է Կարգավորումների ամփոփ տողերից): Առաջին կարգի ընտրիչի ընտրանքներ.</p>
+<table>
+<thead>
+<tr>
+<th>Թիրախային</th>
+<th>Ծանոթագրություններ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Աղյուսակներ</strong></td>
+<td>Ընդհանուր լռելյայն; ներդիրներ տրանսպորտային միջոցների, ծախսերի և յուրաքանչյուր մեքենայի վառելիքի համար</td>
+</tr>
+<tr>
+<td><strong>Excel</strong></td>
+<td>Microsoft-ի աշխատանքային գրքույկ Graph / OneDrive-ի ոճով պարտադիր</td>
+</tr>
+<tr>
+<td><strong>EtherCalc</strong></td>
+<td>Ինքնահոսթինգ համատեղ աղյուսակային սենյակներ</td>
+</tr>
+<tr>
+<td><strong>Այլ →</strong> իրականացված հետին պլաններ</td>
+<td><strong>Baserow</strong>, <strong>NocoDB</strong>, <strong>Airtable</strong>, <strong>PocketBase</strong>, <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Zoho Sheet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Հետաձգված / դեռևս անգլուխ չէ (թվարկված է Այլ, բայց ամբողջությամբ չի իրականացվել). OnlyOffice, Collabora: Տես նաև <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>:</p>
+<p>CSV <strong>արտահանում/ներմուծում</strong> (նույն ներդիրի դասավորության ZIP) հասանելի է Կարգավորումներից՝ որպես շարժական պահուստավորում՝ անկախ ուղիղ համաժամացումից:</p>
+<h3 id="_15"><a id="supported-targets--photos-image-backup"></a>Աջակցվող թիրախներ — լուսանկարներ (պատկերի կրկնօրինակում)</h3>
+<p>Կազմաձևված է <strong>Մենյու → Համաժամացում → Լուսանկարների կրկնօրինակում</strong> (նաև Կարգավորումների ամփոփ տողերից).</p>
+<table>
+<thead>
+<tr>
+<th>Թիրախային</th>
+<th>Ծանոթագրություններ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>Ձեր ընտրած թղթապանակը (թերթիր կամ տեղադրիր URL)</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Microsoft հաշիվ + ուղու նախածանց</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>AWS, Wasabi, Cloudflare R2, MinIO և այլ S3-ին համատեղելի վերջնակետեր</td>
+</tr>
+<tr>
+<td><strong>Այլ</strong></td>
+<td>rclone-ով ապահովված պահեստավորում (օրինակ՝ WebDAV, SFTP և այլ ընտրված հեռակառավարման սարքեր, որոնք հասանելի են հավելվածի ընտրիչում)</td>
+</tr>
+</tbody>
+</table>
+<p>Կարգավորեք խաբեաթերթեր ինքնատեղակայված լուսանկարների և աղյուսակային թիրախների համար՝ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host index</a>:</p>
+<h3 id="_16"><a id="multi-device-behavior-short"></a>Բազմասարքի վարք (կարճ)</h3>
+<ul>
+<li>Տողերը միաձուլվում են <strong>Sync ID</strong>-ի միջոցով <strong>վերջին գրելու շահումներով</strong> <strong>Թարմացված</strong> ժամադրոշմների վրա:</li>
+<li>Ջնջումները փափուկ են; մեկ այլ սարքի ավելի նոր խմբագրումը կարող է վերականգնել տողը:</li>
+<li>Երկու սարքերում <strong>նույն լցոնումը երկու անգամ</strong> մուտքագրելը ստեղծում է <strong>երկու տող</strong> — ջնջել ավելորդը, երբ նկատել եք:</li>
+<li>Ավելի մանրամասն՝ <a href="#sync-behavior-notes">Համաժամեցնել վարքագծի նշումները</a> և <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>:</li>
+</ul>
+<h3 id="google-sheets"><a id="example-add-google-sheets-data"></a>Օրինակ՝ ավելացնել Google Sheets (տվյալներ)</h3>
+<ol>
+<li><strong>Մենյու → Համաժամացում → Աղյուսակի համաժամացում</strong> (կամ Կարգավորումներ → Աղյուսակի համաժամացում):</li>
+</ol>
+<p><img alt="Աղյուսակների համաժամացման ցուցակ" src="../images/08-spreadsheet-sync.jpg" /></p>
+<ol start="2">
+<li>Հպեք <strong>Ավելացնել աղյուսակի նպատակակետ</strong>:</li>
+</ol>
+<p><img alt="Մատակարար ընտրող" src="../images/09-spreadsheet-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Ընտրեք <strong>Google Sheets</strong>:</li>
+</ol>
+<p><img alt="Google Sheets ձեւը" src="../images/10-spreadsheet-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Մուտք գործեք Google-ով</strong> մեկ անգամ — այդ մուտքը նաև հնարավորություն է տալիս զննարկել: Ցուցադրվող անուն → տեղադրեք <strong>Թերթի URL</strong> (դեռ վավեր է) կամ <strong>🔍</strong> զննեք: Զննումը բացվում է <strong>Բոլորը և համօգտագործված</strong>-ում, որպեսզի կարողանաք ընտրել առկա աղյուսակը, որը պատկանում է ձեզ կամ համօգտագործվում է ձեզ հետ: Այնուհետև ժամանակացույցի ընտրանքներ → միացնել → պահպանել:</li>
+<li><strong>Համաժամեցե՛ք հիմա</strong> մեկ անգամ՝ ներդիրները ստեղծելու/թարմացնելու համար՝ <code>Vehicles</code>, <code>Expenses</code>, <code>Fuel - {vehicle name}</code>:</li>
+</ol>
+<h3 id="google-drive"><a id="example-add-google-drive-photos"></a>Օրինակ՝ ավելացնել Google Drive (լուսանկարներ)</h3>
+<ol>
+<li><strong>Մենյու → Համաժամացում → Լուսանկարի կրկնօրինակում</strong> (կամ Կարգավորումներ → Լուսանկարի կրկնօրինակում):</li>
+</ol>
+<p><img alt="Լուսանկարների պահուստային ցուցակ" src="../images/11-photo-backup.jpg" /></p>
+<ol start="2">
+<li>Հպեք <strong>Ավելացնել լուսանկարի նպատակակետ</strong>:</li>
+</ol>
+<p><img alt="Լուսանկարների մատակարար ընտրող" src="../images/12-photo-provider-picker.jpg" /></p>
+<ol start="3">
+<li>Ընտրեք <strong>Google Drive</strong>:</li>
+</ol>
+<p><img alt="Google Drive ձև" src="../images/13-photo-google-form.jpg" /></p>
+<ol start="4">
+<li><strong>Մուտք գործեք Google-ով (Drive)</strong> → կամընտիր թղթապանակ URL/դիտեք → միացնել → պահպանել → <strong>Համաժամացնել հիմա</strong>:</li>
+</ol>
+<p>ձեռնարկ <strong>Հիմա համաժամեցումը</strong> լուսանկարների համար լրիվ անցում է; ֆոնային պահուստավորումը սովորաբար մշակում է <strong>միայն սպասող</strong> վերբեռնումները ժամանակացույցով:</p>
+<h3 id="_17"><a id="sync-behavior-notes"></a>Համաժամացնել վարքագծի նշումները</h3>
+<ul>
+<li>Հավելվածի թարմացումից հետո դուք կարող եք համառոտ տեսնել <strong>«Թարմացվում է տվյալների բազան թարմացումից հետո…»</strong> (տեղական համաժամացման id լրացում):</li>
+<li>Եթե համաժամացումը ընդհատվում է, հաջորդ <strong>հաջող</strong> համաժամացումը նորից միաձուլվում է և վերանորոգում հեռավոր ներդիրները:</li>
+<li>Սխալներ. կարմիր ամփոփում Syncing քարտերի վրա + <strong>!</strong> հավելվածի բարում:</li>
+</ul>
+<hr />
+<h2 id="_18"><a id="fill-up-fuel"></a>Լիցքավորում (վառելիք)</h2>
+<p>Սա <strong>հիմնական էկրանն է</strong>, երբ բացում եք հավելվածը:</p>
+<h3 id="_19"><a id="vehicle-selection-usually-automatic"></a>Մեքենաների ընտրություն (սովորաբար ավտոմատ)</h3>
+<p>Դուք <strong>չ</strong> պետք է նախ մեքենան ընտրել: Երբ տրանսպորտային միջոցներում տեղադրվում են <strong>ուղղանիշեր</strong> «Կառավարել տրանսպորտային միջոցները», Fill <strong>ավտոմատ հայտնաբերում է, թե որ մեքենան</strong> է գծիկի պատկերից այն բանից հետո, երբ դուք գրավում եք վազաչափը: Դուք դեռ կարող եք բացել <strong>Vehicle</strong> բացվող ցանկը՝ անհրաժեշտության դեպքում վերացնելու համար:</p>
+<h3 id="_20"><a id="aim-at-the-odometer"></a>Նպատակը դեպի վազաչափը</h3>
+<p>Մնացեք վազաչափի ռեժիմում և շրջանակեք կլաստերը: Հրահանգ. Հպեք կափարիչը նկարելու համար:*</p>
+<p><img alt="Լրացրեք — ուղիղ տեսախցիկ վազաչափի վրա (օրինակ գծիկ պատկերը նախադիտման մեջ)" src="../images/r3-fill-odo-live.jpg" /></p>
+<h3 id="_21"><a id="after-the-odometer-shutter"></a>Օդոմետրի կափարիչից հետո</h3>
+<p>OCR-ը լրացնում է <strong>Odo</strong> և փորձում է համապատասխանեցնել մեքենան ուղենիշներից (անհրաժեշտության դեպքում վերանայել երկուսն էլ): Հիմնական կոճակը դառնում է <strong>Նորից փորձիր</strong>՝ նորից նկարելու համար: Հրահանգն ամփոփում է ընթերցանությունը:</p>
+<p><img alt="Լրացնել — վազաչափի OCR արդյունք" src="../images/r4-fill-odo-result.jpg" /></p>
+<h3 id="_22"><a id="pump-mode-cost-and-volume"></a>Պոմպի ռեժիմ (արժեքը և ծավալը)</h3>
+<ol>
+<li>Հպեք <strong>↕</strong>՝ պոմպային ռեժիմին անցնելու համար. Հպեք կափարիչը։*</li>
+<li>Գրեք պոմպի ընդհանուր գումարները: Արժեքի և ծավալի դաշտերը լրացվում են; օգտագործել <strong>↔</strong>, եթե դրանք փոխանակված են:</li>
+<li>Հպեք արժույթ կամ <strong>G/L</strong>, եթե անհրաժեշտ է, ապա <strong>Save</strong> (սկավառակ): Դատարկ դաշտերը կազմում են <strong>մասնակի լրացում</strong> (դեռ թույլատրվում է):</li>
+</ol>
+<p><img alt="Լրացնել — պոմպի նախադիտում / ընդհանուր գումարներ (օրինակ պոմպի պատկերը նախադիտման մեջ)" src="../images/r5-fill-pump-result.jpg" /></p>
+<p>Դուք մնում եք Fill-ում հաջորդ կանգառի համար (դաշտերը մաքրվում են պահպանումից հետո): Աշխատեք ամբողջությամբ <strong>անցանց</strong>; Համաժամեցումը կաշխատի ավելի ուշ հետին պլանում, երբ կազմաձևված է:</p>
+<h3 id="ocr"><a id="manual-entry-no-camera--bad-ocr"></a>Ձեռքով մուտքագրում (առանց տեսախցիկի / վատ OCR)</h3>
+<ol>
+<li>Հպեք <strong>Odo</strong>, <strong>cost</strong> կամ <strong>ծավալը</strong> և մուտքագրեք արժեքները (դիմանկարը օգտագործում է համակարգի ստեղնաշարը, լանդշաֆտը օգտագործում է էկրանի ստեղնաշար):</li>
+<li>Ընտրեք կամ հաստատեք <strong>Մեքենա</strong>, եթե ավտոմատ հայտնաբերումը չի գործարկվել:</li>
+<li>Պահպանել ինչպես վերևում:</li>
+</ol>
+<h3 id="_23"><a id="modes-and-borders"></a>Ռեժիմներ և եզրագծեր</h3>
+<ul>
+<li><strong>Կանաչ եզր</strong> մեքենայի շուրջ+odo → վազաչափի գրավում/խմբագրում:</li>
+<li><strong>Կանաչ եզր</strong> արժեքի+ծավալի շուրջ → պոմպի ռեժիմ:</li>
+<li><strong>Save</strong>-ը մնում է անջատված, քանի դեռ մեքենան ընտրված չէ, և առնվազն մեկը odo/cost/volume ունի տվյալներ, իսկ OCR-ը դեռ չի աշխատում:</li>
+</ul>
+<p>Էկրանի հուշում (ցուցումների տողից ցածր).</p>
+<hr />
+<h2 id="_24"><a id="expenses"></a>Ծախսեր</h2>
+<h3 id="_25"><a id="new-expense"></a>Նոր ծախս</h3>
+<p>Մենյու → <strong>Նոր ծախս</strong>:</p>
+<p><img alt="Ծախսերի նոր ձև և տեսախցիկի կառավարում (օրինակ գծիկ պատկերը տեսախցիկի գոտում դատարկ վիճակում)" src="../images/r6-new-expense.jpg" /></p>
+<ol>
+<li><strong>Պահպանել</strong> (սկավառակ), <strong>կափարիչ</strong> (անդորրագրի լուսանկար) կամ <strong>պատկերասրահ</strong> (ընտրել պատկեր):</li>
+<li>Լրացրեք <strong>Ամսաթիվ</strong>, <strong>Տրանսպորտային միջոց</strong>, <strong>Վաճառող</strong>, <strong>Նկարագրություն</strong>, <strong>Գումար</strong> (արժույթի նշանը հպվող), <strong>Կատեգորիա</strong>, կամընտիր <strong>Օդոմետր</strong>:</li>
+<li>Բազմէջանոց անդորրագրեր. գրավել լրացուցիչ էջեր, եթե UI-ն առաջարկում է էջավորում (էջ 0-ը հիմնական անդորրագիրն է):</li>
+<li><strong>Պահպանել</strong> պահելու համար (առաջինը տեղային, լուսանկարների կրկնօրինակումը և աղյուսակների համաժամացումը տեղի է ունենում ֆոնային ռեժիմում, երբ կազմաձևվում է):</li>
+</ol>
+<h3 id="_26"><a id="expense-list"></a>Ծախսերի ցուցակ</h3>
+<p>Մենյու → <strong>Հաշվետվություններ</strong> → <strong>Ծախսերի ցուցակ</strong> — թերթել անցյալ ոչ վառելիքի ծախսերը. բացեք տարրը խմբագրելու համար:</p>
+<p><img alt="Ծախսերի ցուցակ" src="../images/05-expense-list.jpg" /></p>
+<h3 id="_27"><a id="edit-expense"></a>Խմբագրել ծախսերը</h3>
+<p>Բացեք շարքը ցանկից: Ճիշտ վաճառող, գումար, կատեգորիա, մեքենա և նկարագրություն: Եթե ​​անդորրագիրը միայն լուսանկարների կրկնօրինակում է (ընթեռնելի տեղական ֆայլ չկա), օգտագործեք <strong>Ներբեռնել պատկերը արխիվից</strong>, երբ ցուցադրվում է (գործում է կազմաձևված լուսանկարների ուղղություններով):</p>
+<p><img alt="Խմբագրել ծախսերը" src="../images/expense-edit.jpg" /></p>
+<hr />
+<h2 id="_28"><a id="start-trip"></a>Սկսել ճանապարհորդությունը</h2>
+<p>Մենյու → <strong>Սկսել ճամփորդությունը</strong> (դարակը լրացնելուց հետո): Լուսանկարեք կամ մուտքագրեք վազաչափը, ընտրեք ճամփորդության տեսակը, պահպանեք <strong>սկավառակ</strong> պատկերակով: <strong>Stop</strong>-ը Personal-ի դյուրանցում է այժմ պահված GPS-ի գտնվելու վայրում: Օգտագործեք <strong>ⓘ</strong> կառավարման հիշեցումների համար:</p>
+<p><img alt="Սկսել ճամփորդությունը" src="../images/start-trip.jpg" /></p>
+<p>Ուղևորությունների մեկնարկները պահվում են որպես վառելիքի շարքեր՝ <strong>Ուղևորության տեսակով</strong> (ոչ նորմալ լիցքավորում): Դրանք հայտնվում են <strong>Զեկույցներ → Ուղևորության մղոններ</strong>, ոչ թե Վառելիքի պատմության տակ:</p>
+<hr />
+<h2 id="_29"><a id="reports"></a>Հաղորդում է</h2>
+<p>Մենյու → <strong>Հաշվետվություններ</strong> բացում է արտադրանքի կենտրոնը (բոլոր ժամանակների ամփոփագիր + կատալոգային քարտեր): Սա արտադրանքի մասին հաշվետվությունների միակ մակերեսն է. «Զեկույցներ և գծապատկերներ» առանձին տարր չկա:</p>
+<p><img alt="Reports hub" src="../images/06-reports.jpg" /></p>
+<p>Բացեք քարտ մեքենայի ռեժիմի համար (<strong>Բոլորը / Յուրաքանչյուրը / Միայնակ</strong>), ժամանակաշրջանի զտիչները, գծապատկերները և համօգտագործեք (<strong>TEXT / CSV / PDF</strong>): Զեկուցվող երեխաների վերին գիծը՝ <strong>☰ + ←</strong> (և <strong>ⓘ</strong> գրանցման դեպքում):</p>
+<h3 id="_30"><a id="time-based-reports"></a>Ժամանակի վրա հիմնված հաշվետվություններ</h3>
+<p>Հիմնական աղյուսակի քարտը: Ընտրովի չափումներ (mpg, ծավալ/հեռավորություն, օրինակ՝ G/mi, միավորի գինը, օրինակ՝ $/G, ծախս/հեռավորություն, ամսական $, ուղևորության մղոններ, ճանապարհորդության %՝ ըստ տեսակի) <strong>Սահուն</strong> աղբարկղերով և <strong>անկախ Y սանդղակներով</strong> (տնտեսություն ձախում, փողը և ճանապարհորդական ընտանիքները աջում):</p>
+<p><img alt="Ժամանակի վրա հիմնված հաշվետվություններ" src="../images/time-based-reports.jpg" /></p>
+<p><img alt="Ժամանակի վրա հիմնված հաշվետվություններ — ոլորված չափումներ" src="../images/time-based-reports-scrolled.jpg" /></p>
+<p>Տնտեսական մաթեմատիկայի մանրամասները՝ <a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>:</p>
+<h3 id="_31"><a id="fill-history-vs-fuel-history"></a>Լրացնել պատմությունն ընդդեմ վառելիքի պատմության</h3>
+<ul>
+<li><strong>Զեկույցներ → Լրացնել պատմություն</strong> — ժամանակագրական լրացումներ հաշվետվության ֆիլտրերի համար (<strong>լրացնում է միայն</strong>; ոչ մի ուղևորություն չի սկսվում):</li>
+</ul>
+<p><img alt="Լրացրեք պատմության հաշվետվությունը" src="../images/fill-history.jpg" /></p>
+<ul>
+<li><strong>Վառելիքի պատմություն</strong> (եթե առկա է ձեր կառուցվածքի նավիգացիայի մեջ) — յուրաքանչյուր մեքենայի լիցքավորման գույքագրում, որը նույնպես լրացվում է միայն. հպեք մի շարք՝ խմբագրելու համար:</li>
+</ul>
+<h3 id="_32"><a id="trip-miles"></a>Ուղևորություն մղոն</h3>
+<p><strong>Հաշվետվություններ → Ուղևորության մղոններ</strong> — մղոններ ըստ տեսակի, գծապատկերների և ժամանակագրական <strong>ուղևորության մեկնարկի/հատվածի ցանկ</strong>: Հպեք իրական սկիզբ՝ բացելու <strong>Խմբագրել լրացնել</strong> այդ տողի համար:</p>
+<p><img alt="Ուղեւորություն մղոն" src="../images/trip-miles.jpg" /></p>
+<h3 id="_33"><a id="edit-fill"></a>Խմբագրել լրացնելը</h3>
+<p>Լրացման պատմությունից, Վառելիքի պատմությունից կամ Ուղևորության մղոններից բացեք լցոնումը: Դասավորությունը՝ տրանսպորտային միջոց և վազաչափ, <strong>արժույթը մինչև ինքնարժեքը</strong>, ծավալը, նշումները: Ուղևորության տեսակը հայտնվում է միայն այն դեպքում, երբ շարքը մեկնարկային է: Տեղադրությունն ունի ամփոփում, գումարած <strong>Տեղադրության մանրամասներ</strong>: Բացակայում է ամպային ինքնությամբ տեղական լուսանկար. <strong>Ներբերեք պատկերը արխիվից</strong>:</p>
+<p><img alt="Խմբագրել լրացումը — Վերցրեք արխիվից, երբ բացակայում է տեղական լուսանկարը" src="../images/fuel-edit.jpg" /></p>
+<p>Կատալոգի այլ քարտերը ներառում են ծախսեր ըստ կատեգորիայի, մեքենայի ամփոփագրի և ծախսերի ցանկի:</p>
+<p>Փողը օգտագործում է յուրաքանչյուր տողի արժույթը, երբ սահմանված է: Խառը արժույթի հանրագումարները ցույց են տալիս <strong>մեկ արժույթի ենթագումարները</strong> (առանց արտարժույթի անաղմուկ փոխարկում):</p>
+<hr />
+<h2 id="_34"><a id="syncing"></a>Համաժամացում</h2>
+<p>Մենյու → <strong>Syncing</strong>-ը աղյուսակների և լուսանկարների ուղղությունների կենտրոնն է (ոչ միայն թաղված է Կարգավորումների տակ):</p>
+<p><img alt="Համաժամացման հանգույց" src="../images/syncing-hub.jpg" /></p>
+<ul>
+<li>Քարտեր <strong>Աղյուսակների համաժամացման</strong> և <strong>Լուսանկարների պահուստավորման</strong> կարճ կարգավիճակով, <strong>Համաժամացնել</strong> այդ տեսակի համար և <strong>›</strong> նպատակակետի ցանկում:</li>
+<li>Բացեք նպատակակետ <strong>Փորձարկման կապ</strong> և <strong>Համաժամեցրեք հիմա (այս նպատակակետը)</strong> / բոլորը կազմաձևված են:</li>
+<li>ձախողում <strong>Մանրամասները</strong> և վերնագրի տողի կարմիր <strong>!</strong>-ը հայտնվում են այստեղ:</li>
+<li>Google Sheets-ի և Drive-ի քայլ առ քայլ կարգավորում՝ [Պահուստավորումներ և մի քանի սարքերի համաժամացում] (#backups-and-multi-device-sync):</li>
+</ul>
+<hr />
+<h2 id="_35"><a id="settings-local-preferences"></a>Կարգավորումներ (տեղական նախապատվություններ)</h2>
+<p>Մենյու → <strong>Կարգավորումներ</strong>:</p>
+<p><img alt="Կարգավորումներ" src="../images/07-settings.jpg" /></p>
+<p><img alt="Լրացուցիչ կարգավորումներ (ոլորված)" src="../images/07b-settings-more.jpg" /></p>
+<p>Ուղղությունների համար նախընտրեք <strong>Մենյու → Համաժամացում</strong>: Կարգավորումները դեռ կարող են ցույց տալ ամփոփ տողեր, որոնք բացում են նույն ցուցակները:</p>
+<h3 id="_36"><a id="local-preferences-common"></a>Տեղական նախապատվություններ (ընդհանուր)</h3>
+<ul>
+<li><strong>Պահպանել վառելիքի ստացման լուսանկարները</strong> / <strong>Պահպանել ծախսերի լուսանկարները տեղում</strong> — պահել պատկերները սարքում (կարող է պահանջել Լուսանկարների թույլտվություն):</li>
+<li><strong>Նվագարկել կափարիչի ձայնը</strong></li>
+<li><strong>Արժույթ</strong> / <strong>Ծավալի միավոր</strong> — հավելվածի լռելյայն (համակարգային կամ բացահայտ): Վառելիքի առկա տվյալների հետ ծավալի միավորը փոխելը կարող է փոխակերպման երկխոսություն առաջարկել:</li>
+<li>**Մութ ռեժիմ **</li>
+<li><strong>Կարգավորման խորհուրդներ</strong> — նորից բացեք առաջին գործարկվող մեքենայի / համաժամացման ձեռնարկները:</li>
+<li><strong>Վրիպազերծման լրացում</strong> / <strong>Ցուցադրել փորձի էկրանները (dev)</strong> — առաջադեմ; թողնել ամենօրյա օգտագործման համար: Փորձի էկրաններն այստեղ փաստաթղթավորված չեն:</li>
+</ul>
+<p>CSV <strong>արտահանում/ներմուծում</strong> (Տրանսպորտային միջոցների/Ծախսերի/Վառելիքի ներդիրների ZIP) հասանելի է Կարգավորումներից, երբ առաջարկվում է ընթացիկ կառուցվածքի կողմից:</p>
+<hr />
+<h2 id="_37"><a id="help--about"></a>Օգնություն և մասին</h2>
+<p><img alt="Օգնություն" src="../images/14-help.jpg" /></p>
+<p><img alt="Մոտ" src="../images/15-about.jpg" /></p>
+<ul>
+<li><strong>Օգնություն</strong> — սարքի վրա արագ մեկնարկ, տեղադրման ձեռնարկներ, հղում այս ձեռնարկին, ինքնուրույն հոսթինգի տեղադրման ինդեքս:</li>
+<li><strong>Մոտ</strong> — տարբերակ, լիցենզիաներ, GitHub, այս ձեռնարկը (կապված անցանց + առցանց HTML, երբ հրապարակվում է):</li>
+</ul>
+<hr />
+<h2 id="_38"><a id="related-docs"></a>Կապված փաստաթղթեր</h2>
+<ul>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/QUICK_GUIDE.md">QUICK_GUIDE.md</a> — կարճ ամենօրյա ուղեցույց</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/self-host/INDEX.md">self-host/INDEX.md</a> — ինքնակառավարվող լուսանկար/աղյուսակի կարգավորում</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a> — միաձուլում, վերականգնում, կրկնօրինակներ</li>
+<li><a href="https://github.com/davidelang/VehicleExpenses-Automated/blob/master/docs/reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a> — տնտեսության չափման մանրամասներ</li>
+</ul>
+</body>
+</html>
