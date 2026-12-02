@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>వాహన ఖర్చులు ఆటోమేటెడ్ — వినియోగదారు మాన్యువల్
 
 > **మూలాన్ని సవరించండి (మార్క్‌డౌన్).** బ్రౌజర్లు మరియు యాప్‌లోని రీడర్ **రెండరై అయిన HTML** ను తెరిచుతాయి:
-> - వెబ్: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` తో మళ్లీ తయారుచేయండి)
+> - వెబ్: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` తో మళ్లీ తయారుచేయండి)
 > - యాప్: సహాయం / గురించి → పూర్తి మాన్యువల్ (జంట HTML + స్క్రీన్‌షాట్లు)
 >
 > చివరి వినియోగదారులను కచ్చితమైన `.md` URLs వైపు చూడమని చెప్పకండి — బ్రౌజర్లు కేవలం పాఠ్యాన్ని మాత్రమే చూపిస్తాయి.
@@ -156,7 +156,7 @@ You can configure **multiple destinations** of each kind (soft cap per type). Ma
 | **EtherCalc** | స్వీయ-హోస్ట్ చేసిన సహకార స్ప్రెడ్‌షీట్ రూమ్‌లు |
 | **ఇతర →** అమలు పరచిన బ్యాకెండ్లు | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho షీట్** |
 
-వాయిదా వేసిన / ఇంకా హెడ్‌లెస్ కాని (ఇతరుల కింద అంశంగా సూచించబడిన కానీ పూర్తిగా అమలు కాలేదు): OnlyOffice, Collabora. అలాగే [సెల్ఫ్-హోస్ట్ సూచిక](reference/self-host/INDEX.md) చూడండి.
+వాయిదా వేసిన / ఇంకా హెడ్‌లెస్ కాని (ఇతరుల కింద అంశంగా సూచించబడిన కానీ పూర్తిగా అమలు కాలేదు): OnlyOffice, Collabora. అలాగే [సెల్ఫ్-హోస్ట్ సూచిక](../../reference/self-host/INDEX.md) చూడండి.
 
 CSV **ఎగుమతి/ఆమదించు** (అనే టాబ్ లేఅవుట్ యొక్క ZIP) Settings నుండి పోర్టబుల్ బ్యాకప్ గా అందుబాటులో ఉంటుంది, లైవ్ సింక్ నుండి స్వతంత్రంగా.
 
@@ -171,14 +171,14 @@ CSV **ఎగుమతి/ఆమదించు** (అనే టాబ్ లే�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, మరియు ఇతర S3-సహజంగా ఉన్న ఎండ్‌పాయింట్లు |
 | **ఇతర** | rclone-మద్దతు పొందిన నిల్వ (ఉదా. WebDAV, SFTP, మరియు యాప్ లోని ఎంపికలో అందుబాటులో ఉన్న ఇతర కస్టమ్ రిమోట్లు) |
 
-Setup cheatsheets for self-hosted photo and tabular targets: [self-host index](reference/self-host/INDEX.md).
+Setup cheatsheets for self-hosted photo and tabular targets: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-device behavior (short)
 
 - వరుసలు **Sync ID** ద్వారా విలీనం అవుతాయి మరియు **Updated** టైమ్‌స్టాంప్‌లపై **last-write-wins** విధానం పనిచేస్తుంది.
 - తొలగింపులు మృదువుగా ఉంటాయి; మరో డివైజ్ పై ఉన్న కొత్త సవరణ ఒక పంక్తిని పునరుద్ధరించవచ్చు.
 - రెండు డివైస్లలో **అదే ఫిల్‌ను రెండు సార్లు** ఎంటర్ చేస్తే **రెండు రోస్** ఏర్పడతాయి — మీరు గమనించినప్పుడు అదనపు ను తొలగించండి.
-- మరిన్ని వివరాలు: [సింక్ ప్రవర్తన నోట్స్](#sync-behavior-notes) మరియు [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- మరిన్ని వివరాలు: [సింక్ ప్రవర్తన నోట్స్](#sync-behavior-notes) మరియు [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>ఉదాహరణ: గూగుల్ షీట్‌లను (డేటా) జోడించండి
 
@@ -322,7 +322,7 @@ Menu → **Start trip** (after Fill in the drawer). Capture or enter odometer, c
 
 ![సమయానుకూల రిపోర్ట్లు — స్క్రోల్ చేసిన మెట్ట్రిక్స్](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ఆర్థిక గణితం వివరాలు: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+ఆర్థిక గణితం వివరాలు: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **ఎక్స్‌పోర్ట్/ఇంపోర్ట్** (వాహ
 
 ## <a id="related-docs"></a>సంబంధిత డాక్యుమెంట్లు
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — చిన్న రోజువారీ మార్గદર્શి
-- [సెల్ఫ్-హోస్టు/INDEX.md](../reference/self-host/INDEX.md) — సెల్ఫ్-హోస్టెడ్ ఫోటో/టాబ్యులర్ సెటప్
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — విలీనం, పునరుద్ధరణ, నకలు
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ఆర్థిక मीట్రిక్స్ వివరాలు
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — చిన్న రోజువారీ మార్గદર્શి
+- [సెల్ఫ్-హోస్టు/INDEX.md](../../reference/self-host/INDEX.md) — సెల్ఫ్-హోస్టెడ్ ఫోటో/టాబ్యులర్ సెటప్
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — విలీనం, పునరుద్ధరణ, నకలు
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ఆర్థిక मीట్రిక్స్ వివరాలు

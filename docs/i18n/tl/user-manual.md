@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Mga Gastos sa Sasakyan Automated — User Manual
 
 > **I-edit ang pinagmulan (Markdown).** Binubuksan ng mga browser at in-app reader ang **na-render na HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenerate gamit ang `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerate gamit ang `./scripts/render-user-manual.sh`)
 > - App: Tulong / Tungkol → buong manual (naka-bundle na HTML + mga screenshot)
 >
 > Huwag ituro ang mga end user sa mga hilaw na `.md` URL — ang mga browser ay nagpapakita lamang ng plain text.
@@ -156,7 +156,7 @@ Na-configure sa ilalim ng **Menu → Pag-sync → Pag-sync ng spreadsheet** (maa
 | **EtherCalc** | Self-host na collaborative na mga spreadsheet na kwarto |
 | **Iba pa →** ipinatupad na mga backend | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Ipinagpaliban / hindi pa walang ulo (nakalista sa ilalim ng Iba ngunit hindi ganap na ipinatupad): OnlyOffice, Collabora. Tingnan din ang [self-host index](reference/self-host/INDEX.md).
+Ipinagpaliban / hindi pa walang ulo (nakalista sa ilalim ng Iba ngunit hindi ganap na ipinatupad): OnlyOffice, Collabora. Tingnan din ang [self-host index](../../reference/self-host/INDEX.md).
 
 Ang CSV **export/import** (ZIP ng parehong layout ng tab) ay available mula sa Settings bilang portable na backup, na independyente sa live sync.
 
@@ -171,14 +171,14 @@ Na-configure sa ilalim ng **Menu → Pag-sync → Backup ng larawan** (mula rin 
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO, at iba pang mga endpoint na katugma sa S3 |
 | **Iba pa** | rclone-backed storage (hal. WebDAV, SFTP, at iba pang na-curate na remote na available sa in-app picker) |
 
-I-setup ang mga cheatsheet para sa self-host na larawan at mga target na tabular: [self-host index](reference/self-host/INDEX.md).
+I-setup ang mga cheatsheet para sa self-host na larawan at mga target na tabular: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-device na gawi (maikli)
 
 - Ang mga row ay pinagsama sa pamamagitan ng **Sync ID** na may **last-write-wins** sa **Updated** timestamp.
 - Malambot ang pagtanggal; ang isang mas bagong pag-edit sa isa pang device ay maaaring mag-restore ng isang row.
 - Ang pagpasok ng **parehong fill nang dalawang beses** sa dalawang device ay lilikha ng **dalawang row** — tanggalin ang dagdag kapag napansin mo.
-- Higit pang detalye: [Mga tala ng gawi sa pag-sync](#sync-behavior-notes) at [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Higit pang detalye: [Mga tala ng gawi sa pag-sync](#sync-behavior-notes) at [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Halimbawa: magdagdag ng Google Sheets (data)
 
@@ -322,7 +322,7 @@ Ang pangunahing chart card. Mga opsyonal na sukatan (mpg, volume/distansya gaya 
 
 ![Mga ulat batay sa oras — mga naka-scroll na sukatan](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Mga detalye ng economic math: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Mga detalye ng economic math: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **export/import** (ZIP of Vehicles / Expenses / Fuel tabs) ay available mula
 
 ## <a id="related-docs"></a>Mga kaugnay na doc
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — maikling gabay sa araw-araw
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — self-host na larawan/tabular setup
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — pagsamahin, pagbawi, mga duplicate
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detalye ng sukatan ng ekonomiya
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — maikling gabay sa araw-araw
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — self-host na larawan/tabular setup
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — pagsamahin, pagbawi, mga duplicate
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detalye ng sukatan ng ekonomiya

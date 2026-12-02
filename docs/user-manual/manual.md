@@ -21,13 +21,13 @@ This is the **full manual** (screenshots + every step). On the phone, **Menu →
 3. [Open the menu](#open-the-menu)
 4. [First-time setup: Manage Vehicles](#first-time-setup-manage-vehicles)
 5. [Backups and multi-device sync](#backups-and-multi-device-sync)
-6. [Fill (fuel)](#fill-up-fuel)
+6. [Fill (fuel)](#fill-fuel)
 7. [Start trip](#start-trip)
 8. [Expenses](#expenses)
 9. [Reports](#reports)
 10. [Settings (local preferences)](#settings-local-preferences)
 11. [Syncing](#syncing)
-12. [Help & About](#help--about)
+12. [Help & About](#help-about)
 13. [Related docs](#related-docs)
 
 ---
@@ -164,7 +164,7 @@ Configured under **Menu → Syncing → Spreadsheet sync** (also reachable from 
 | **EtherCalc** | Self-hosted collaborative spreadsheet rooms |
 | **Other →** implemented backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Deferred / not headless yet (listed under Other but not fully implemented): OnlyOffice, Collabora. See also [self-host index](reference/self-host/INDEX.md).
+Deferred / not headless yet (listed under Other but not fully implemented): OnlyOffice, Collabora. See also [self-host index](../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP of the same tab layout) is available from Settings as a portable backup, independent of live sync.
 
@@ -179,14 +179,14 @@ Configured under **Menu → Syncing → Photo backup** (also from Settings summa
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, and other S3-compatible endpoints |
 | **Other** | rclone-backed storage (e.g. WebDAV, SFTP, and other curated remotes available in the in-app picker) |
 
-Setup cheatsheets for self-hosted photo and tabular targets: [self-host index](reference/self-host/INDEX.md).
+Setup cheatsheets for self-hosted photo and tabular targets: [self-host index](../reference/self-host/INDEX.md).
 
 ### Multi-device behavior (short)
 
 - Rows merge by **Sync ID** with **last-write-wins** on **Updated** timestamps.
 - Deletes are soft; a newer edit on another device can restore a row.
 - Entering the **same fill twice** on two devices creates **two rows** — delete the extra when you notice.
-- More detail: [Sync behavior notes](#sync-behavior-notes) and [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- More detail: [Sync behavior notes](#sync-behavior-notes) and [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md).
 
 ### Example: add Google Sheets (data)
 
@@ -251,10 +251,6 @@ This is the **home screen** when you open the app.
 
 You do **not** need to pick the vehicle first. When the dash photo names one vehicle from landmarks set up in Manage Vehicles, Fill selects that vehicle. When the dash photo does not name one vehicle, **Vehicle not identified** stays up until a name is tapped or the dialog is dismissed. **Show all vehicles** appears when the list is a subset.
 
-![Fill — Vehicle not identified (phone)](images/phone/r3b-fill-vehicle-not-identified.jpg)
-
-![Fill — Vehicle not identified (tablet)](images/tablet/r3b-fill-vehicle-not-identified.jpg)
-
 ### Aim at the odometer
 
 Stay in odometer mode and frame the cluster. The on-screen instruction is *Aim at odometer. Tap shutter to capture.*
@@ -270,9 +266,7 @@ Landscape capture column, top to bottom: **↕**, **Shutter**, **Pick an existin
 
 OCR fills **Odo**. If the dash photo names one vehicle, that vehicle is selected. If it does not, **Vehicle not identified** stays up until a name is tapped or the dialog is dismissed, and **Show all vehicles** appears when the list is a subset. The main button becomes **Retry** to re-shoot. The instruction line summarizes the reading.
 
-![Fill — odometer OCR result (phone)](images/phone/r4-fill-odo-result.jpg)
-
-![Fill — odometer OCR result (tablet)](images/tablet/r4-fill-odo-result.jpg)
+![Fill — odometer OCR result (phone)](images/r4-fill-odo-result.jpg)
 
 ### Pump mode (cost and volume)
 
@@ -280,9 +274,7 @@ OCR fills **Odo**. If the dash photo names one vehicle, that vehicle is selected
 2. Capture the pump totals. Cost and volume fields fill; use **↔** if they are swapped.
 3. Tap currency or **G/L** if needed, then **Save** (disk). Empty fields make a **partial fill** (still allowed).
 
-![Fill — pump preview / totals (example pump image in preview) (phone)](images/phone/r5-fill-pump-result.jpg)
-
-![Fill — pump preview / totals (example pump image in preview) (tablet)](images/tablet/r5-fill-pump-result.jpg)
+![Fill — pump preview / totals (example pump image in preview) (phone)](images/r5-fill-pump-result.jpg)
 
 You stay on Fill for the next stop (fields clear after save). Work fully **offline**; sync runs later in the background when configured.
 
@@ -381,7 +373,7 @@ The main chart card. Optional metrics (mpg, volume/distance such as G/mi, unit p
 
 ![Time based reports — scrolled metrics (tablet)](images/tablet/time-based-reports-scrolled.jpg)
 
-Details of economy math: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Details of economy math: [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md).
 
 ### Fill history vs Fuel History
 

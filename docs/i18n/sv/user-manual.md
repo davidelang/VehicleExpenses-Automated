@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatiska fordonskostnader — Användarmanual
 
 > **Redigera källa (Markdown).** Webbläsare och läsaren i appen öppnar den **renderade HTML-koden**:
-> - Webb: [`docs/user-manual/index.html`](index.html) (återskapa med `./scripts/render-user-manual.sh`)
+> - Webb: [`docs/user-manual/index.html`](../../user-manual/index.html) (återskapa med `./scripts/render-user-manual.sh`)
 > - App: Hjälp / Om → fullständig manual (medföljande HTML + skärmdumpar)
 >
 > Peka inte slutanvändare på obearbetade `.md`-webbadresser – webbläsare visar endast vanlig text.
@@ -156,7 +156,7 @@ Konfigurerad under **Meny → Synkronisering → Synkronisering av kalkylblad** 
 | **EtherCalc** | Egen värd för samarbetande kalkylbladsrum |
 | **Andra →** implementerade backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Uppskjuten / inte huvudlös ännu (listad under Annat men inte fullt implementerat): OnlyOffice, Collabora. Se även [egenvärdindex](reference/self-host/INDEX.md).
+Uppskjuten / inte huvudlös ännu (listad under Annat men inte fullt implementerat): OnlyOffice, Collabora. Se även [egenvärdindex](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP med samma fliklayout) är tillgängligt från Inställningar som en bärbar säkerhetskopia, oberoende av livesynkronisering.
 
@@ -171,14 +171,14 @@ Konfigurerad under **Meny → Synkronisering → Fotosäkerhetskopiering** (äve
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO och andra S3-kompatibla slutpunkter |
 | **Övrigt** | rclone-stödd lagring (t.ex. WebDAV, SFTP och andra kurerade fjärrkontroller tillgängliga i appväljaren) |
 
-Ställ in cheatsheets för foto- och tabellmål: [self-host index](reference/self-host/INDEX.md).
+Ställ in cheatsheets för foto- och tabellmål: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Beteende för flera enheter (kort)
 
 - Rader sammanfogas med **Synkroniserings-ID** med **sista-skriv-vinster** på **Uppdaterade** tidsstämplar.
 - Borttagningar är mjuka; en nyare redigering på en annan enhet kan återställa en rad.
 - Om du anger **samma fyllning två gånger** på två enheter skapas **två rader** — radera extra när du märker det.
-- Mer detaljer: [Synkroniseringsbeteendeanteckningar](#sync-behavior-notes) och [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Mer detaljer: [Synkroniseringsbeteendeanteckningar](#sync-behavior-notes) och [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exempel: lägg till Google Sheets (data)
 
@@ -322,7 +322,7 @@ Huvudsjökortskortet. Valfria mätvärden (mpg, volym/avstånd som G/mi, enhetsp
 
 ![Tidsbaserade rapporter — rullade mätvärden](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detaljer om ekonomi matematik: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detaljer om ekonomi matematik: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fyllhistorik vs bränslehistorik
 
@@ -399,7 +399,7 @@ CSV **export/import** (ZIP för fordon / Kostnader / Bränsle flikar) är tillg�
 
 ## <a id="related-docs"></a>Relaterade dokument
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kort vardagsguide
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — self-hosted foto/tabellinställning
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — sammanfogning, återställning, dubbletter
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ekonomimått detalj
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kort vardagsguide
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — self-hosted foto/tabellinställning
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — sammanfogning, återställning, dubbletter
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ekonomimått detalj

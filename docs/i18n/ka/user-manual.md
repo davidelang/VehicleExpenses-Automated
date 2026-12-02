@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>მანქანის ხარჯები ავტომატიზირებული — მომხმარებლის სახელმძღვანელო
 
 > **წყაროს რედაქტირება (Markdown).** ბრაუზერები და აპს-შიდა მკითხველი ხსნის **გამოსახულ HTML**:
-> - ვებ: [`docs/user-manual/index.html`](index.html) (რეგენერაცია `./scripts/render-user-manual.sh`-ით)
+> - ვებ: [`docs/user-manual/index.html`](../../user-manual/index.html) (რეგენერაცია `./scripts/render-user-manual.sh`-ით)
 > - აპლიკაცია: დახმარება / შესახებ → სრული სახელმძღვანელო (შეფუთული HTML + ეკრანის ანაბეჭდები)
 >
 > არ მიუთითოთ საბოლოო მომხმარებლები დაუმუშავებელ `.md` URL-ებზე — ბრაუზერები აჩვენებენ მხოლოდ მარტივ ტექსტს.
@@ -156,7 +156,7 @@ OCR და **მანქანის ავტომატური შეს�
 | **EtherCalc** | თვითმმართველობის მასპინძლობს ერთობლივი ცხრილების ოთახები |
 | **სხვა →** განხორციელებული backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-გადადებული / ჯერ არ არის უთავო (ჩამოთვლილია სხვა, მაგრამ სრულად არ არის დანერგილი): OnlyOffice, Collabora. ასევე იხილეთ [self-host index](reference/self-host/INDEX.md).
+გადადებული / ჯერ არ არის უთავო (ჩამოთვლილია სხვა, მაგრამ სრულად არ არის დანერგილი): OnlyOffice, Collabora. ასევე იხილეთ [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **ექსპორტი/იმპორტი** (იგივე ჩანართის განლაგების ZIP) ხელმისაწვდომია პარამეტრებიდან, როგორც პორტატული სარეზერვო საშუალება, პირდაპირი სინქრონიზაციისგან დამოუკიდებლად.
 
@@ -171,14 +171,14 @@ CSV **ექსპორტი/იმპორტი** (იგივე ჩა�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO და სხვა S3-თან თავსებადი საბოლოო წერტილები |
 | **სხვა ** | rclone მხარდაჭერილი საცავი (მაგ. WebDAV, SFTP და სხვა კურირებული დისტანციური პულტები, რომლებიც ხელმისაწვდომია აპს-შიდა ამომრჩეველში) |
 
-დააყენეთ ჩეტფურცლები თვითმმართველობის ფოტოებისა და ცხრილის სამიზნეებისთვის: [self-host index](reference/self-host/INDEX.md).
+დააყენეთ ჩეტფურცლები თვითმმართველობის ფოტოებისა და ცხრილის სამიზნეებისთვის: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>მრავალმოწყობილობის ქცევა (მოკლე)
 
 - სტრიქონები ერწყმის **Sync ID** **ბოლო ჩაწერის-გამარჯვებებს** **განახლებული** დროის შტამპებზე.
 - წაშლილები რბილია; სხვა მოწყობილობაზე უფრო ახალ რედაქტირებას შეუძლია მწკრივის აღდგენა.
 - ორ მოწყობილობაზე **იგივე შევსების ორჯერ** შეყვანისას იქმნება **ორი სტრიქონი** — წაშალეთ ზედმეტი, როცა შეამჩნევთ.
-- მეტი დეტალი: [სინქრონიზაციის ქცევის შენიშვნები](#sync-behavior-notes) და [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- მეტი დეტალი: [სინქრონიზაციის ქცევის შენიშვნები](#sync-behavior-notes) და [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>მაგალითი: დაამატეთ Google Sheets (მონაცემები)
 
@@ -322,7 +322,7 @@ OCR ავსებს **Odo**-ს და ცდილობს შეესა�
 
 ![დროზე დაფუძნებული ანგარიშები — გადახვევული მეტრიკა](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ეკონომიური მათემატიკის დეტალები: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+ეკონომიური მათემატიკის დეტალები: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>შევსების ისტორია საწვავის ისტორიის წინააღმდეგ
 
@@ -399,7 +399,7 @@ CSV **ექსპორტი/იმპორტი** (სატრანსპ
 
 ## <a id="related-docs"></a>დაკავშირებული დოკუმენტები
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — მოკლე ყოველდღიური სახელმძღვანელო
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — თვითმასპინძელი ფოტო/ტაბულური დაყენება
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — შერწყმა, აღდგენა, დუბლიკატები
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ეკონომიური მეტრიკის დეტალები
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — მოკლე ყოველდღიური სახელმძღვანელო
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — თვითმასპინძელი ფოტო/ტაბულური დაყენება
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — შერწყმა, აღდგენა, დუბლიკატები
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ეკონომიური მეტრიკის დეტალები

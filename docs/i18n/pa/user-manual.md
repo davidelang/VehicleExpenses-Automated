@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> ਵਾਹਨ ਦੇ ਖਰਚੇ ਸਵੈਚਲਿਤ — ਉਪਭੋਗਤਾ ਮੈਨੂਅਲ
 
 > **ਸਰੋਤ ਦਾ ਸੰਪਾਦਨ ਕਰੋ (ਮਾਰਕਡਾਊਨ)।** ਬ੍ਰਾਊਜ਼ਰ ਅਤੇ ਇਨ-ਐਪ ਰੀਡਰ **ਰੈਂਡਰ ਕੀਤੇ HTML** ਨੂੰ ਖੋਲ੍ਹਦੇ ਹਨ:
-> - ਵੈੱਬ: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` ਨਾਲ ਮੁੜ-ਬਣਾਓ)
+> - ਵੈੱਬ: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` ਨਾਲ ਮੁੜ-ਬਣਾਓ)
 > - ਐਪ: ਮਦਦ / ਇਸ ਬਾਰੇ → ਪੂਰਾ ਮੈਨੂਅਲ (ਬੰਡਲ ਕੀਤੇ HTML + ਸਕ੍ਰੀਨਸ਼ੌਟਸ)
 >
 > ਕੱਚੇ `.md` URLs 'ਤੇ ਅੰਤਮ ਉਪਭੋਗਤਾਵਾਂ ਨੂੰ ਇਸ਼ਾਰਾ ਨਾ ਕਰੋ — ਬ੍ਰਾਊਜ਼ਰ ਸਿਰਫ਼ ਸਾਦਾ ਟੈਕਸਟ ਦਿਖਾਉਂਦੇ ਹਨ।
@@ -156,7 +156,7 @@ OCR ਅਤੇ **ਆਟੋਮੈਟਿਕ ਵਾਹਨ ਮੈਚਿੰਗ** ਤ�
 | **ਈਥਰ ਕੈਲਕ** | ਸਵੈ-ਹੋਸਟ ਕੀਤੇ ਸਹਿਯੋਗੀ ਸਪ੍ਰੈਡਸ਼ੀਟ ਕਮਰੇ |
 | **ਹੋਰ →** ਲਾਗੂ ਕੀਤੇ ਬੈਕਐਂਡ | **ਬੇਸਰੋ**, **ਨੋਕੋਡੀਬੀ**, **ਏਰਟੇਬਲ**, **ਪਾਕੇਟਬੇਸ**, **ਸੁਪਾਬੇਸ**, **ਫਾਇਰਬੇਸ**, **ਜ਼ੋਹੋ ਸ਼ੀਟ** |
 
-ਮੁਲਤਵੀ / ਅਜੇ ਸਿਰਲੇਖ ਰਹਿਤ ਨਹੀਂ (ਹੋਰ ਅਧੀਨ ਸੂਚੀਬੱਧ ਪਰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲਾਗੂ ਨਹੀਂ): OnlyOffice, Collabora. [ਸਵੈ-ਹੋਸਟ ਇੰਡੈਕਸ](reference/self-host/INDEX.md) ਵੀ ਦੇਖੋ।
+ਮੁਲਤਵੀ / ਅਜੇ ਸਿਰਲੇਖ ਰਹਿਤ ਨਹੀਂ (ਹੋਰ ਅਧੀਨ ਸੂਚੀਬੱਧ ਪਰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲਾਗੂ ਨਹੀਂ): OnlyOffice, Collabora. [ਸਵੈ-ਹੋਸਟ ਇੰਡੈਕਸ](../../reference/self-host/INDEX.md) ਵੀ ਦੇਖੋ।
 
 CSV **ਨਿਰਯਾਤ/ਆਯਾਤ** (ਉਸੇ ਟੈਬ ਲੇਆਉਟ ਦੀ ਜ਼ਿਪ) ਲਾਈਵ ਸਿੰਕ ਤੋਂ ਸੁਤੰਤਰ, ਪੋਰਟੇਬਲ ਬੈਕਅੱਪ ਦੇ ਤੌਰ 'ਤੇ ਸੈਟਿੰਗਾਂ ਤੋਂ ਉਪਲਬਧ ਹੈ।
 
@@ -171,14 +171,14 @@ CSV **ਨਿਰਯਾਤ/ਆਯਾਤ** (ਉਸੇ ਟੈਬ ਲੇਆਉਟ ਦ
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, ਅਤੇ ਹੋਰ S3-ਅਨੁਕੂਲ ਅੰਤ ਬਿੰਦੂ |
 | **ਹੋਰ** | rclone-ਬੈਕਡ ਸਟੋਰੇਜ (ਉਦਾਹਰਨ ਲਈ WebDAV, SFTP, ਅਤੇ ਇਨ-ਐਪ ਚੋਣਕਾਰ ਵਿੱਚ ਉਪਲਬਧ ਹੋਰ ਕਿਉਰੇਟਿਡ ਰਿਮੋਟ) |
 
-ਸਵੈ-ਹੋਸਟ ਕੀਤੀਆਂ ਫੋਟੋਆਂ ਅਤੇ ਟੇਬਲਿਊਲਰ ਟੀਚਿਆਂ ਲਈ ਚੀਟਸ਼ੀਟ ਸੈੱਟਅੱਪ ਕਰੋ: [ਸਵੈ-ਹੋਸਟ ਇੰਡੈਕਸ](reference/self-host/INDEX.md)।
+ਸਵੈ-ਹੋਸਟ ਕੀਤੀਆਂ ਫੋਟੋਆਂ ਅਤੇ ਟੇਬਲਿਊਲਰ ਟੀਚਿਆਂ ਲਈ ਚੀਟਸ਼ੀਟ ਸੈੱਟਅੱਪ ਕਰੋ: [ਸਵੈ-ਹੋਸਟ ਇੰਡੈਕਸ](../../reference/self-host/INDEX.md)।
 
 ### <a id="multi-device-behavior-short"></a>ਮਲਟੀ-ਡਿਵਾਈਸ ਵਿਵਹਾਰ (ਛੋਟਾ)
 
 - **ਅਪਡੇਟ ਕੀਤੇ** ਟਾਈਮਸਟੈਂਪਾਂ 'ਤੇ **ਆਖਰੀ-ਲਿਖਣ-ਜਿੱਤ** ਦੇ ਨਾਲ **ਸਿੰਕ ਆਈਡੀ** ਦੁਆਰਾ ਕਤਾਰਾਂ ਨੂੰ ਮਿਲਾਇਆ ਜਾਂਦਾ ਹੈ।
 - ਮਿਟਾਉਣ ਵਾਲੇ ਨਰਮ ਹੁੰਦੇ ਹਨ; ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਇੱਕ ਨਵਾਂ ਸੰਪਾਦਨ ਇੱਕ ਕਤਾਰ ਨੂੰ ਰੀਸਟੋਰ ਕਰ ਸਕਦਾ ਹੈ।
 - ਦੋ ਡਿਵਾਈਸਾਂ 'ਤੇ **ਇੱਕੋ ਭਰਨ ਨੂੰ ਦੋ ਵਾਰ** ਦਾਖਲ ਕਰਨ ਨਾਲ **ਦੋ ਕਤਾਰਾਂ** ਬਣ ਜਾਂਦੀਆਂ ਹਨ — ਜਦੋਂ ਤੁਸੀਂ ਨੋਟਿਸ ਕਰਦੇ ਹੋ ਤਾਂ ਵਾਧੂ ਨੂੰ ਮਿਟਾਓ।
-- ਹੋਰ ਵੇਰਵੇ: [ਸਿੰਕ ਵਿਹਾਰ ਨੋਟ](#sync-behavior-notes) ਅਤੇ [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)।
+- ਹੋਰ ਵੇਰਵੇ: [ਸਿੰਕ ਵਿਹਾਰ ਨੋਟ](#sync-behavior-notes) ਅਤੇ [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)।
 
 ### <a id="example-add-google-sheets-data"></a>ਉਦਾਹਰਨ: Google ਸ਼ੀਟਾਂ ਸ਼ਾਮਲ ਕਰੋ (ਡਾਟਾ)
 
@@ -322,7 +322,7 @@ OCR **Odo** ਨੂੰ ਭਰਦਾ ਹੈ ਅਤੇ ਵਾਹਨ ਨੂੰ ਲ�
 
 ![ਸਮਾਂ ਅਧਾਰਤ ਰਿਪੋਰਟਾਂ — ਸਕ੍ਰੋਲਡ ਮੈਟ੍ਰਿਕਸ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ਆਰਥਿਕ ਗਣਿਤ ਦੇ ਵੇਰਵੇ: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)।
+ਆਰਥਿਕ ਗਣਿਤ ਦੇ ਵੇਰਵੇ: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)।
 
 ### <a id="fill-history-vs-fuel-history"></a>ਫਿਲ ਇਤਿਹਾਸ ਬਨਾਮ ਬਾਲਣ ਇਤਿਹਾਸ
 
@@ -399,7 +399,7 @@ CSV **ਨਿਰਯਾਤ/ਆਯਾਤ** (ਵਾਹਨਾਂ / ਖਰਚਿਆਂ
 
 ## <a id="related-docs"></a>ਸੰਬੰਧਿਤ ਦਸਤਾਵੇਜ਼
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ਛੋਟੀ ਰੋਜ਼ਾਨਾ ਗਾਈਡ
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ਸਵੈ-ਮੇਜ਼ਬਾਨੀ ਕੀਤੀ ਫੋਟੋ/ਸਾਰਣੀ ਸੈਟਅੱਪ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ਮਿਲਾਓ, ਰਿਕਵਰੀ, ਡੁਪਲੀਕੇਟ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ਆਰਥਿਕ ਮਾਪਦੰਡ ਵੇਰਵੇ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ਛੋਟੀ ਰੋਜ਼ਾਨਾ ਗਾਈਡ
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ਸਵੈ-ਮੇਜ਼ਬਾਨੀ ਕੀਤੀ ਫੋਟੋ/ਸਾਰਣੀ ਸੈਟਅੱਪ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ਮਿਲਾਓ, ਰਿਕਵਰੀ, ਡੁਪਲੀਕੇਟ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ਆਰਥਿਕ ਮਾਪਦੰਡ ਵੇਰਵੇ

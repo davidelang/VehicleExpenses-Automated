@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Cheltuieli automate pentru vehicule — Manual de utilizare
 
 > **Editați sursa (Markdown).** Browserele și cititorul din aplicație deschid **HTML redat**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenerează cu `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerează cu `./scripts/render-user-manual.sh`)
 > - Aplicație: Ajutor / Despre → manual complet (HTML pachet + capturi de ecran)
 >
 > Nu indicați utilizatorii finali către adrese URL brute `.md` — browserele afișează doar text simplu.
@@ -156,7 +156,7 @@ Configurat în **Meniu → Sincronizare → Sincronizare foi de calcul** (accesi
 | **EtherCalc** | Săli de foi de calcul colaborative auto-găzduite |
 | **Alte →** backend-uri implementate | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Amânat/nu este încă fără cap (listat la Altele, dar nu a fost implementat complet): OnlyOffice, Collabora. Vezi și [index de auto-gazdă](reference/self-host/INDEX.md).
+Amânat/nu este încă fără cap (listat la Altele, dar nu a fost implementat complet): OnlyOffice, Collabora. Vezi și [index de auto-gazdă](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP al aceluiași aspect al filei) este disponibil din Setări ca backup portabil, independent de sincronizarea live.
 
@@ -171,14 +171,14 @@ Configurat în **Meniu → Sincronizare → Backup fotografii** (de asemenea, di
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO și alte puncte finale compatibile cu S3 |
 | **Altele** | Stocare susținută de rclone (de exemplu, WebDAV, SFTP și alte telecomenzi selectate disponibile în selectorul în aplicație) |
 
-Configurați cheatsheets pentru fotografii auto-găzduite și ținte tabelare: [index de auto-găzduire](reference/self-host/INDEX.md).
+Configurați cheatsheets pentru fotografii auto-găzduite și ținte tabelare: [index de auto-găzduire](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Comportament pe mai multe dispozitive (scurt)
 
 - Rândurile îmbinate prin **ID de sincronizare** cu **last-write-wins** pe marcajele de timp **Actualizate**.
 - Ștergerile sunt moi; o editare mai nouă pe alt dispozitiv poate restabili un rând.
 - Introducerea **aceeași umplere de două ori** pe două dispozitive creează **două rânduri** - ștergeți suplimentar când observați.
-- Mai multe detalii: [Sync behavior notes](#sync-behavior-notes) și [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Mai multe detalii: [Sync behavior notes](#sync-behavior-notes) și [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exemplu: adăugați Foi de calcul Google (date)
 
@@ -322,7 +322,7 @@ Cartea de carte principală. Valori opționale (mpg, volum/distanță, cum ar fi
 
 ![Rapoarte bazate pe timp — valori derulate](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detalii de matematică economică: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detalii de matematică economică: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Umplerea istoricului vs Istoricul combustibilului
 
@@ -399,7 +399,7 @@ CSV **export/import** (ZIP de Vehicule / Cheltuieli / Filele Combustibil) este d
 
 ## <a id="related-docs"></a>Documente înrudite
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — scurt ghid zilnic
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — fotografie auto-găzduită/configurare tabulară
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — îmbinare, recuperare, duplicate
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detalii despre valorile economiei
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — scurt ghid zilnic
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — fotografie auto-găzduită/configurare tabulară
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — îmbinare, recuperare, duplicate
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detalii despre valorile economiei

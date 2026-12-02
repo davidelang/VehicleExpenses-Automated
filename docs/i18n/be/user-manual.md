@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Аўтаматызаваныя выдаткі на транспартныя сродкі — Кіраўніцтва карыстальніка
 
 > **Рэдагаваць зыходны код (Markdown).** Браўзеры і ўбудаваная праграма для чытання адкрываюць **адпрацаваны HTML**:
-> - Вэб: [`docs/user-manual/index.html`](index.html) (аднаўленне з дапамогай `./scripts/render-user-manual.sh`)
+> - Вэб: [`docs/user-manual/index.html`](../../user-manual/index.html) (аднаўленне з дапамогай `./scripts/render-user-manual.sh`)
 > - Прыкладанне: Даведка / Пра → поўнае кіраўніцтва (у камплекце HTML + скрыншоты)
 >
 > Не накіроўвайце канчатковых карыстальнікаў на неапрацаваныя `.md` URL-адрасы — браўзеры паказваюць толькі звычайны тэкст.
@@ -171,14 +171,14 @@ CSV **экспарт/імпарт** (ZIP таго ж макета ўкладкі
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO і іншыя S3-сумяшчальныя канчатковыя кропкі |
 | **Іншае** | сховішча з падтрымкай rclone (напрыклад, WebDAV, SFTP і іншыя выбраныя пульты, даступныя ў сродку выбару ў праграме) |
 
-Наладзьце шпаргалкі для фота і таблічных мэт, якія размяшчаюцца самастойна: [індэкс самастойнага размяшчэння](reference/self-host/INDEX.md).
+Наладзьце шпаргалкі для фота і таблічных мэт, якія размяшчаюцца самастойна: [індэкс самастойнага размяшчэння](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Паводзіны на некалькіх прыладах (кароткі)
 
 - Радкі аб'ядноўваюцца па **Ідэнтыфікатары сінхранізацыі** з **выйгрышамі апошняй запісу** на **Абноўленых** пазнаках часу.
 - Выдаленні мяккія; больш новая праўка на іншай прыладзе можа аднавіць радок.
 - Увод **аднаго і таго ж запаўнення двойчы** на дзвюх прыладах стварае **два радкі** — выдаліце ​​лішняе, калі заўважыце.
-- Больш падрабязна: [Нататкі аб паводзінах сінхранізацыі](#sync-behavior-notes) і [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Больш падрабязна: [Нататкі аб паводзінах сінхранізацыі](#sync-behavior-notes) і [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Прыклад: дадаць Табліцы Google (дадзеныя)
 
@@ -322,7 +322,7 @@ OCR запаўняе **Odo** і спрабуе супаставіць транс
 
 ![Справаздачы на аснове часу — пракручаныя паказчыкі](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Дэталі эканамічнай матэматыкі: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Дэталі эканамічнай матэматыкі: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Гісторыя залівання супраць гісторыі паліва
 
@@ -399,7 +399,7 @@ CSV **экспарт/імпарт** (паштовы індэкс транспа�
 
 ## <a id="related-docs"></a>Звязаныя дакументы
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — кароткі штодзённы дапаможнік
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — фота/таблічная ўстаноўка на ўласным хостынгу
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — зліццё, аднаўленне, дублікаты
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — дэталь эканамічных паказчыкаў
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — кароткі штодзённы дапаможнік
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — фота/таблічная ўстаноўка на ўласным хостынгу
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — зліццё, аднаўленне, дублікаты
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — дэталь эканамічных паказчыкаў

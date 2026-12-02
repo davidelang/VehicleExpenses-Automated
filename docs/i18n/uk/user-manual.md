@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Автоматизовані витрати на автомобіль — Посібник користувача
 
 > **Редагувати джерело (Markdown).** Браузери та програма для читання в програмі відкривають **відтворений HTML**:
-> - Веб: [`docs/user-manual/index.html`](index.html) (відновити за допомогою `./scripts/render-user-manual.sh`)
+> - Веб: [`docs/user-manual/index.html`](../../user-manual/index.html) (відновити за допомогою `./scripts/render-user-manual.sh`)
 > - Додаток: Довідка / Про → повний посібник (у комплекті HTML + знімки екрана)
 >
 > Не спрямовуйте кінцевих користувачів на необроблені URL-адреси `.md` — браузери показують лише звичайний текст.
@@ -156,7 +156,7 @@ OCR і **автоматичне зіставлення транспортних 
 | **EtherCalc** | Власні кімнати для спільної роботи з електронними таблицями |
 | **Інші →** реалізовані бекенди | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Відкладено / ще не без голови (перелічено в розділі Інше, але не повністю реалізовано): OnlyOffice, Collabora. Дивіться також [індекс власного хосту](reference/self-host/INDEX.md).
+Відкладено / ще не без голови (перелічено в розділі Інше, але не повністю реалізовано): OnlyOffice, Collabora. Дивіться також [індекс власного хосту](../../reference/self-host/INDEX.md).
 
 CSV **експорт/імпорт** (ZIP тієї самої вкладки) доступний у налаштуваннях як портативна резервна копія, незалежно від синхронізації в реальному часі.
 
@@ -171,14 +171,14 @@ CSV **експорт/імпорт** (ZIP тієї самої вкладки) д�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO та інші S3-сумісні кінцеві точки |
 | **Інше** | сховище з підтримкою rclone (наприклад, WebDAV, SFTP та інші підібрані віддалені пристрої, доступні в засобі вибору в програмі) |
 
-Налаштування шпаргалок для фотографій і табличних цілей, розміщених на власному хості: [індекс самостійного розміщення](reference/self-host/INDEX.md).
+Налаштування шпаргалок для фотографій і табличних цілей, розміщених на власному хості: [індекс самостійного розміщення](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Поведінка на кількох пристроях (коротко)
 
 – Рядки об’єднуються за **Ідентифікатором синхронізації** з **перевагами останнього запису** на **Оновлених** мітках часу.
 - видалення м'які; нове редагування на іншому пристрої може відновити рядок.
 - Введення **однакової заливки двічі** на двох пристроях створює **два рядки** — видаліть зайве, коли помітите.
-– докладніше: [Примітки щодо поведінки синхронізації](#sync-behavior-notes) і [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– докладніше: [Примітки щодо поведінки синхронізації](#sync-behavior-notes) і [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Приклад: додати Google Таблиці (дані)
 
@@ -322,7 +322,7 @@ OCR заповнює **Odo** і намагається зіставити тра
 
 ![Звіти на основі часу — прокручені показники](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Деталі економічної математики: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Деталі економічної математики: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Історія заправок проти історії палива
 
@@ -399,7 +399,7 @@ CSV **експорт/імпорт** (ZIP вкладок транспортних
 
 ## <a id="related-docs"></a>Пов’язані документи
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — короткий посібник на кожен день
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — власне розміщення фото/таблиці
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — злиття, відновлення, дублікати
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — деталі економічних показників
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — короткий посібник на кожен день
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — власне розміщення фото/таблиці
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — злиття, відновлення, дублікати
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — деталі економічних показників

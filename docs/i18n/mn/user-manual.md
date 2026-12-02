@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Тээврийн хэрэгслийн зардлыг автоматжуулсан — Хэрэглэгчийн гарын авлага
 
 > **Эх сурвалжийг засах (Markdown).** Хөтчүүд болон програмын уншигч нь **үзүүлсэн HTML**-г нээнэ:
-> - Вэб: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh`-р дахин үүсгэх)
+> - Вэб: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh`-р дахин үүсгэх)
 > - Апп: Тусламж / Тухай → бүрэн гарын авлага (багцалсан HTML + дэлгэцийн агшин)
 >
 > Төгсгөлийн хэрэглэгчдийг түүхий `.md` URL руу бүү чиглүүлээрэй — хөтөч нь зөвхөн энгийн текстийг харуулдаг.
@@ -156,7 +156,7 @@ OCR болон **автомат тээврийн хэрэгсэл тааруул
 | **EtherCalc** | Өөрөө зохион байгуулсан хамтын хүснэгтийн өрөөнүүд |
 | **Бусад →** хэрэгжсэн backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Хойшлогдсон / хараахан толгойгүй (Бусад хэсэгт орсон боловч бүрэн хэрэгжээгүй): Зөвхөн Office, Collabora. Мөн [self-host index](reference/self-host/INDEX.md)-г үзнэ үү.
+Хойшлогдсон / хараахан толгойгүй (Бусад хэсэгт орсон боловч бүрэн хэрэгжээгүй): Зөвхөн Office, Collabora. Мөн [self-host index](../../reference/self-host/INDEX.md)-г үзнэ үү.
 
 CSV **экспорт/импорт** (ижил цонхны байршлын ZIP) нь шууд синхрончлолоос үл хамааран зөөврийн нөөц хэлбэрээр Тохиргооноос боломжтой.
 
@@ -171,14 +171,14 @@ CSV **экспорт/импорт** (ижил цонхны байршлын ZIP)
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO болон бусад S3-тэй нийцтэй төгсгөлийн цэгүүд |
 | **Бусад** | rclone-ээр дэмжигдсэн хадгалах сан (жишээ нь: WebDAV, SFTP болон бусад сонгогдсон алсын удирдлага апп доторх сонгогч дээр байдаг) |
 
-Өөрөө байршуулсан зураг болон хүснэгтийн зорилтот хүснэгтүүдийг тохируулах: [өөрийгөө хостын индекс](reference/self-host/INDEX.md).
+Өөрөө байршуулсан зураг болон хүснэгтийн зорилтот хүснэгтүүдийг тохируулах: [өөрийгөө хостын индекс](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Олон төхөөрөмжийн үйлдэл (богино)
 
 - Мөрүүдийг **Шинэчилсэн** цагийн тэмдэг дээр **хамгийн сүүлд бичихэд хожсон**-тай **Sync ID**-аар нэгтгэдэг.
 - Устгах нь зөөлөн; өөр төхөөрөмж дээрх шинэ засвар нь мөрийг сэргээх боломжтой.
 - Хоёр төхөөрөмж дээр **ижил дүүргэлтийг хоёр удаа** оруулснаар **хоёр мөр** үүсдэг — анзаарсан үедээ нэмэлтийг устгана уу.
-- Илүү дэлгэрэнгүй: [Sync зан үйлийн тэмдэглэл](#sync-behavior-notes) болон [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Илүү дэлгэрэнгүй: [Sync зан үйлийн тэмдэглэл](#sync-behavior-notes) болон [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Жишээ нь: Google Sheets (өгөгдөл) нэмэх
 
@@ -322,7 +322,7 @@ OCR нь **Odo**-г дүүргэж, тээврийн хэрэгслийг тэм
 
 ![Цаг дээр суурилсан тайлангууд — гүйлгэсэн хэмжигдэхүүнүүд](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Эдийн засгийн математикийн дэлгэрэнгүй мэдээлэл: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Эдийн засгийн математикийн дэлгэрэнгүй мэдээлэл: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Дүүргэлтийн түүх болон түлшний түүх
 
@@ -399,7 +399,7 @@ CSV **экспорт/импорт** (Тээврийн хэрэгсэл / Зар�
 
 ## <a id="related-docs"></a>Холбогдох баримтууд
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — өдөр тутмын богино гарын авлага
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — өөрөө байршуулсан зураг/хүснэгтийн тохиргоо
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — нэгтгэх, сэргээх, хуулбарлах
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — эдийн засгийн хэмжүүрийн дэлгэрэнгүй
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — өдөр тутмын богино гарын авлага
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — өөрөө байршуулсан зураг/хүснэгтийн тохиргоо
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — нэгтгэх, сэргээх, хуулбарлах
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — эдийн засгийн хэмжүүрийн дэлгэрэнгүй

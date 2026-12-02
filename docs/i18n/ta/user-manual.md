@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>வாகனச் செலவுகள் தானியங்கி — பயனர் கையேடு
 
 > **மூலத்தைத் திருத்து (மார்க் டவுன்).** உலாவிகள் மற்றும் ஆப்ஸ் ரீடர் மூலம் **ரெண்டர் செய்யப்பட்ட HTML**ஐத் திறக்கவும்:
-> - இணையம்: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` உடன் மீண்டும் உருவாக்கவும்)
+> - இணையம்: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` உடன் மீண்டும் உருவாக்கவும்)
 > - ஆப்: உதவி / பற்றி → முழு கையேடு (தொகுக்கப்பட்ட HTML + திரைக்காட்சிகள்)
 >
 > இறுதிப் பயனர்களை மூல `.md` URLகளில் சுட்டிக்காட்ட வேண்டாம் - உலாவிகள் எளிய உரையை மட்டுமே காட்டுகின்றன.
@@ -156,7 +156,7 @@ OCR மற்றும் **தானியங்கி வாகனப் ப�
 | **EtherCalc** | சுய-ஹோஸ்ட் செய்யப்பட்ட கூட்டு விரிதாள் அறைகள் |
 | **பிற →** செயல்படுத்தப்பட்ட பின்தளங்கள் | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-ஒத்திவைக்கப்பட்டது / இன்னும் தலையில்லாதது (மற்றவற்றின் கீழ் பட்டியலிடப்பட்டுள்ளது ஆனால் முழுமையாக செயல்படுத்தப்படவில்லை): Office, Collabora மட்டும். மேலும் பார்க்கவும் [சுய ஹோஸ்ட் இன்டெக்ஸ்](reference/self-host/INDEX.md).
+ஒத்திவைக்கப்பட்டது / இன்னும் தலையில்லாதது (மற்றவற்றின் கீழ் பட்டியலிடப்பட்டுள்ளது ஆனால் முழுமையாக செயல்படுத்தப்படவில்லை): Office, Collabora மட்டும். மேலும் பார்க்கவும் [சுய ஹோஸ்ட் இன்டெக்ஸ்](../../reference/self-host/INDEX.md).
 
 CSV **ஏற்றுமதி/இறக்குமதி** (அதே தாவல் தளவமைப்பின் ஜிப்) நேரடி ஒத்திசைவு இல்லாமல், போர்ட்டபிள் காப்புப்பிரதியாக அமைப்புகளிலிருந்து கிடைக்கிறது.
 
@@ -171,14 +171,14 @@ CSV **ஏற்றுமதி/இறக்குமதி** (அதே தா�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO மற்றும் பிற S3-இணக்கமான இறுதிப்புள்ளிகள் |
 | **மற்றவை** | rclone-ஆதரவு சேமிப்பு (எ.கா. WebDAV, SFTP மற்றும் பிற க்யூரேட்டட் ரிமோட்டுகள் இன்-ஆப் பிக்கரில் கிடைக்கும்) |
 
-சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம் மற்றும் அட்டவணை இலக்குகளுக்கான சீட்ஷீட்களை அமைக்கவும்: [self-host index](reference/self-host/INDEX.md).
+சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம் மற்றும் அட்டவணை இலக்குகளுக்கான சீட்ஷீட்களை அமைக்கவும்: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>பல சாதன நடத்தை (குறுகிய)
 
 - வரிசைகள் **ஒத்திசைவு ஐடி** மூலம் **புதுப்பிக்கப்பட்ட** நேர முத்திரைகளில் **கடைசியாக எழுதப்பட்ட வெற்றி** மூலம் ஒன்றிணைக்கப்படும்.
 - நீக்குதல்கள் மென்மையானவை; மற்றொரு சாதனத்தில் ஒரு புதிய திருத்தம் ஒரு வரிசையை மீட்டெடுக்க முடியும்.
 - இரண்டு சாதனங்களில் **ஒரே நிரப்புதலை இருமுறை** உள்ளிடுவது **இரண்டு வரிசைகளை** உருவாக்குகிறது - நீங்கள் கவனிக்கும்போது கூடுதல் நீக்கவும்.
-- மேலும் விவரம்: [ஒத்திசைவு நடத்தை குறிப்புகள்](#sync-behavior-notes) மற்றும் [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- மேலும் விவரம்: [ஒத்திசைவு நடத்தை குறிப்புகள்](#sync-behavior-notes) மற்றும் [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>எடுத்துக்காட்டு: Google தாள்களைச் சேர்க்கவும் (தரவு)
 
@@ -322,7 +322,7 @@ OCR **Odo** ஐ நிரப்புகிறது மற்றும் வ�
 
 ![நேர அடிப்படையிலான அறிக்கைகள் — உருட்டப்பட்ட அளவீடுகள்](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-பொருளாதாரக் கணிதத்தின் விவரங்கள்: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+பொருளாதாரக் கணிதத்தின் விவரங்கள்: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **ஏற்றுமதி/இறக்குமதி** (வாகனங்
 
 ## <a id="related-docs"></a>தொடர்புடைய ஆவணங்கள்
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — குறுகிய தினசரி வழிகாட்டி
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம்/அட்டவணை அமைப்பு
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ஒன்றிணைத்தல், மீட்பு, நகல்
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — பொருளாதார அளவீடுகள் விவரம்
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — குறுகிய தினசரி வழிகாட்டி
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — சுய-ஹோஸ்ட் செய்யப்பட்ட புகைப்படம்/அட்டவணை அமைப்பு
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ஒன்றிணைத்தல், மீட்பு, நகல்
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — பொருளாதார அளவீடுகள் விவரம்

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> सवारी साधन खर्च स्वचालित — प्रयोगकर्ता पुस्तिका
 
 > **स्रोत सम्पादन गर्नुहोस् (मार्कडाउन)।** ब्राउजर र इन-एप रिडरले **रेन्डर गरिएको HTML** खोल्छ:
-> - वेब: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` सँग पुन: उत्पन्न गर्नुहोस्)
+> - वेब: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` सँग पुन: उत्पन्न गर्नुहोस्)
 > - एप: मद्दत / बारेमा → पूर्ण म्यानुअल (बन्डल गरिएको HTML + स्क्रिनसटहरू)
 >
 > अन्त प्रयोगकर्ताहरूलाई कच्चा `.md` URL मा नदेखाउनुहोस् — ब्राउजरहरूले सादा पाठ मात्र देखाउँछन्।
@@ -156,7 +156,7 @@ OCR र **स्वचालित सवारी साधन मिल्द�
 | **EtherCalc** | स्व-होस्ट गरिएको सहयोगी स्प्रेडसिट कोठाहरू |
 | **अन्य →** लागू गरिएको ब्याकएन्डहरू | **बेरो**, **नोकोडीबी**, **एयरटेबल**, **पकेटबेस**, **सुपाबेस**, **फायरबेस**, **जोहो शीट** |
 
-स्थगित / अझै हेडलेस छैन (अन्य अन्तर्गत सूचीबद्ध तर पूर्ण रूपमा लागू गरिएको छैन): OnlyOffice, Collabora। [सेल्फ-होस्ट इन्डेक्स](reference/self-host/INDEX.md) पनि हेर्नुहोस्।
+स्थगित / अझै हेडलेस छैन (अन्य अन्तर्गत सूचीबद्ध तर पूर्ण रूपमा लागू गरिएको छैन): OnlyOffice, Collabora। [सेल्फ-होस्ट इन्डेक्स](../../reference/self-host/INDEX.md) पनि हेर्नुहोस्।
 
 CSV **निर्यात/आयात** (उही ट्याब लेआउटको ZIP) लाइभ सिंकबाट स्वतन्त्र, पोर्टेबल ब्याकअपको रूपमा सेटिङहरूबाट उपलब्ध छ।
 
@@ -171,14 +171,14 @@ CSV **निर्यात/आयात** (उही ट्याब लेआ�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, र अन्य S3-संगत अन्तबिन्दुहरू |
 | **अन्य** | rclone-ब्याक गरिएको भण्डारण (जस्तै WebDAV, SFTP, र इन-एप पिकरमा उपलब्ध अन्य क्युरेट गरिएका रिमोटहरू) |
 
-स्व-होस्ट गरिएको फोटो र ट्याबुलर लक्ष्यहरूको लागि चिटसिटहरू सेटअप गर्नुहोस्: [सेल्फ-होस्ट इन्डेक्स](reference/self-host/INDEX.md)।
+स्व-होस्ट गरिएको फोटो र ट्याबुलर लक्ष्यहरूको लागि चिटसिटहरू सेटअप गर्नुहोस्: [सेल्फ-होस्ट इन्डेक्स](../../reference/self-host/INDEX.md)।
 
 ### <a id="multi-device-behavior-short"></a> बहु-उपकरण व्यवहार (छोटो)
 
 - पङ्क्तिहरू **अद्यावधिक** टाइमस्ट्याम्पहरूमा **अन्तिम-लेखन-जीतहरू** सँग **सिंक ID** द्वारा मर्ज हुन्छन्।
 - मेटाउनेहरू नरम हुन्छन्; अर्को उपकरणमा नयाँ सम्पादनले पङ्क्ति पुनर्स्थापित गर्न सक्छ।
 - दुई यन्त्रहरूमा **एउटै भरण दुई पटक** प्रविष्ट गर्दा **दुई पङ्क्तिहरू** सिर्जना हुन्छ — तपाईंले ध्यान दिँदा अतिरिक्त मेट्नुहोस्।
-- थप विवरण: [सिंक व्यवहार नोटहरू](#sync-behavior-notes) र [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)।
+- थप विवरण: [सिंक व्यवहार नोटहरू](#sync-behavior-notes) र [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)।
 
 ### <a id="example-add-google-sheets-data"></a>उदाहरण: Google Sheets (डेटा) थप्नुहोस्
 
@@ -322,7 +322,7 @@ OCR ले **Odo** भर्छ र ल्यान्डमार्कबा�
 
 ![समय आधारित रिपोर्टहरू — स्क्रोल गरिएको मेट्रिक्स](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-अर्थव्यवस्था गणितको विवरण: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)।
+अर्थव्यवस्था गणितको विवरण: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)।
 
 ### <a id="fill-history-vs-fuel-history"></a>फिल ईतिहास बनाम ईन्धन इतिहास
 
@@ -399,7 +399,7 @@ CSV **निर्यात/आयात** (सवारी / खर्च / इ
 
 ## <a id="related-docs"></a> सम्बन्धित कागजातहरू
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — छोटो दैनिक गाइड
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — स्व-होस्ट गरिएको फोटो/टेबुलर सेटअप
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — मर्ज, रिकभरी, डुप्लिकेट
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — अर्थव्यवस्था मेट्रिक्स विवरण
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — छोटो दैनिक गाइड
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — स्व-होस्ट गरिएको फोटो/टेबुलर सेटअप
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — मर्ज, रिकभरी, डुप्लिकेट
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — अर्थव्यवस्था मेट्रिक्स विवरण

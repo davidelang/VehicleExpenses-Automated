@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizált járműköltségek — Felhasználói kézikönyv
 
 > **Forrás szerkesztése (Markdown).** A böngészők és az alkalmazáson belüli olvasó megnyitják a **megjelenített HTML-t**:
-> - Web: [`docs/user-manual/index.html`](index.html) (újragenerálás a `./scripts/render-user-manual.sh`-vel)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (újragenerálás a `./scripts/render-user-manual.sh`-vel)
 > - Alkalmazás: Súgó / Névjegy → teljes kézikönyv (csomagolt HTML + képernyőképek)
 >
 > Ne irányítsa a végfelhasználókat nyers `.md` URL-ekre – a böngészők csak egyszerű szöveget jelenítenek meg.
@@ -156,7 +156,7 @@ A **Menü → Szinkronizálás → Táblázatszinkronizálás** alatt konfigurá
 | **EtherCalc** | Saját üzemeltetésű együttműködési táblázatkezelő szobák |
 | **Egyéb →** implementált háttérprogramok | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Elhalasztott / még nem fej nélküli (az Egyéb alatt van felsorolva, de nincs teljesen megvalósítva): OnlyOffice, Collabora. Lásd még: [self-host index](reference/self-host/INDEX.md).
+Elhalasztott / még nem fej nélküli (az Egyéb alatt van felsorolva, de nincs teljesen megvalósítva): OnlyOffice, Collabora. Lásd még: [self-host index](../../reference/self-host/INDEX.md).
 
 A CSV **exportálás/importálás** (ugyanolyan lapelrendezésű ZIP-fájl) a Beállításokban érhető el hordozható biztonsági másolatként, az élő szinkronizálástól függetlenül.
 
@@ -171,14 +171,14 @@ A **Menü → Szinkronizálás → Fotó biztonsági mentése** alatt konfigurá
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO és más S3-kompatibilis végpontok |
 | **Egyéb** | rclone-alapú tárhely (pl. WebDAV, SFTP és más, az alkalmazáson belüli választóban elérhető kurált távvezérlők) |
 
-Csallólapok beállítása saját tárolt fénykép- és táblázatcélokhoz: [saját gazdagép indexe](reference/self-host/INDEX.md).
+Csallólapok beállítása saját tárolt fénykép- és táblázatcélokhoz: [saját gazdagép indexe](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Több eszköz viselkedése (rövid)
 
 – A sorok egyesítése a **szinkronizálási azonosító** és az **utolsó írási nyeremények** által a **frissített** időbélyegeken.
 – A törlések lágyak; egy másik eszközön végzett újabb szerkesztés visszaállíthatja a sort.
 – Ha két eszközön beírja **ugyanazt a kitöltést**, akkor **két sor** jön létre – ha észreveszi, törölje a pluszt.
-– További részletek: [Szinkronizálási viselkedés megjegyzései](#sync-behavior-notes) és [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– További részletek: [Szinkronizálási viselkedés megjegyzései](#sync-behavior-notes) és [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Példa: Google Táblázatok hozzáadása (adatok)
 
@@ -322,7 +322,7 @@ A fő diagramkártya. Opcionális mérőszámok (mpg, térfogat/távolság, pél
 
 ![Időalapú jelentések – görgetett mutatók](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-A gazdaságos matematikai adatok: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+A gazdaságos matematikai adatok: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Kitöltési előzmények és üzemanyag-előzmények
 
@@ -399,7 +399,7 @@ A CSV **export/import** (Járművek ZIP-kódja / Költségek / Üzemanyag lapok)
 
 ## <a id="related-docs"></a>Kapcsolódó dokumentumok
 
-– [QUICK_GUIDE.md](../QUICK_GUIDE.md) – rövid mindennapi útmutató
-– [self-host/INDEX.md](../reference/self-host/INDEX.md) – saját tárolású fénykép/táblázatos beállítás
-– [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) – egyesítés, helyreállítás, ismétlődések
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) – a gazdaságossági mutatók részletei
+– [QUICK_GUIDE.md](../../QUICK_GUIDE.md) – rövid mindennapi útmutató
+– [self-host/INDEX.md](../../reference/self-host/INDEX.md) – saját tárolású fénykép/táblázatos beállítás
+– [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) – egyesítés, helyreállítás, ismétlődések
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) – a gazdaságossági mutatók részletei

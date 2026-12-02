@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Beban Kendaraan Otomatis — Panduan Pengguna
 
 > **Edit sumber (Penurunan harga).** Browser dan pembaca dalam aplikasi membuka **HTML yang dirender**:
-> - Web: [`docs/user-manual/index.html`](index.html) (dibuat ulang dengan `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (dibuat ulang dengan `./scripts/render-user-manual.sh`)
 > - Aplikasi: Bantuan / Tentang → manual lengkap (paket tangkapan layar HTML +)
 >
 > Jangan arahkan pengguna akhir ke URL mentah `.md` — browser hanya menampilkan teks biasa.
@@ -156,7 +156,7 @@ Dikonfigurasi dalam **Menu → Sinkronisasi → Sinkronisasi spreadsheet** (juga
 | **EtherCalc** | Ruang spreadsheet kolaboratif yang dihosting sendiri |
 | **Lainnya →** mengimplementasikan backend | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Ditangguhkan / belum tanpa kepala (tercantum di bawah Lainnya tetapi belum diterapkan sepenuhnya): OnlyOffice, Collabora. Lihat juga [indeks host mandiri](reference/self-host/INDEX.md).
+Ditangguhkan / belum tanpa kepala (tercantum di bawah Lainnya tetapi belum diterapkan sepenuhnya): OnlyOffice, Collabora. Lihat juga [indeks host mandiri](../../reference/self-host/INDEX.md).
 
 CSV **ekspor/impor** (ZIP dengan tata letak tab yang sama) tersedia dari Pengaturan sebagai cadangan portabel, tidak bergantung pada sinkronisasi langsung.
 
@@ -171,14 +171,14 @@ Dikonfigurasi pada **Menu → Sinkronisasi → Pencadangan foto** (juga dari bar
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, dan titik akhir lain yang kompatibel dengan S3 |
 | **Lainnya** | penyimpanan yang didukung rclone (misalnya WebDAV, SFTP, dan remote pilihan lainnya yang tersedia di pemilih dalam aplikasi) |
 
-Siapkan lembar contekan untuk foto yang dihosting sendiri dan target tabel: [indeks host mandiri](reference/self-host/INDEX.md).
+Siapkan lembar contekan untuk foto yang dihosting sendiri dan target tabel: [indeks host mandiri](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Perilaku multi-perangkat (pendek)
 
 - Baris digabungkan berdasarkan **Sync ID** dengan **last-write-wins** pada stempel waktu **Diperbarui**.
 - Penghapusannya lembut; pengeditan yang lebih baru di perangkat lain dapat memulihkan baris.
 - Memasukkan **isian yang sama dua kali** pada dua perangkat akan menghasilkan **dua baris** — hapus baris tambahan saat Anda menyadarinya.
-- Lebih detail: [Sinkronkan catatan perilaku](#sync-behavior-notes) dan [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Lebih detail: [Sinkronkan catatan perilaku](#sync-behavior-notes) dan [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Contoh: tambahkan Google Spreadsheet (data)
 
@@ -322,7 +322,7 @@ Kartu grafik utama. Metrik opsional (mpg, volume/jarak seperti G/mi, harga satua
 
 ![Laporan berbasis waktu — metrik yang digulir](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detail matematika ekonomi: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detail matematika ekonomi: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Riwayat pengisian vs Riwayat Bahan Bakar
 
@@ -399,7 +399,7 @@ CSV **ekspor/impor** (ZIP Kendaraan / Pengeluaran / Tab Bahan Bakar) tersedia da
 
 ## <a id="related-docs"></a>Dokumen terkait
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — panduan singkat sehari-hari
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — pengaturan foto/tabel yang dihosting sendiri
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — penggabungan, pemulihan, duplikat
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detail metrik ekonomi
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — panduan singkat sehari-hari
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — pengaturan foto/tabel yang dihosting sendiri
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — penggabungan, pemulihan, duplikat
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detail metrik ekonomi

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Dépenses de véhicule automatisées — Manuel d'utilisation
 
 > **Modifier la source (Markdown).** Les navigateurs et le lecteur intégré à l'application ouvrent le **HTML rendu** :
-> - Web : [`docs/user-manual/index.html`](index.html) (régénérer avec `./scripts/render-user-manual.sh`)
+> - Web : [`docs/user-manual/index.html`](../../user-manual/index.html) (régénérer avec `./scripts/render-user-manual.sh`)
 > - Application : Aide / À propos → manuel complet (HTML + captures d'écran fournies)
 >
 > Ne dirigez pas les utilisateurs finaux vers des URL brutes `.md` — les navigateurs affichent uniquement du texte brut.
@@ -156,7 +156,7 @@ Configuré sous **Menu → Synchronisation → Synchronisation de la feuille de 
 | **ÉtherCalc** | Salles de calcul collaboratives auto-hébergées |
 | **Autre →** backends implémentés | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Différé / pas encore sans tête (répertorié sous Autre mais pas entièrement implémenté) : OnlyOffice, Collabora. Voir aussi [index auto-hôte](reference/self-host/INDEX.md).
+Différé / pas encore sans tête (répertorié sous Autre mais pas entièrement implémenté) : OnlyOffice, Collabora. Voir aussi [index auto-hôte](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP de la même disposition d'onglets) est disponible dans Paramètres en tant que sauvegarde portable, indépendante de la synchronisation en direct.
 
@@ -178,7 +178,7 @@ Configurer des aide-mémoire pour les cibles photo et tabulaires auto-hébergée
 - Les lignes sont fusionnées par **Sync ID** avec **last-write-wins** sur les horodatages **mis à jour**.
 - Les suppressions sont douces ; une modification plus récente sur un autre appareil peut restaurer une ligne.
 - Saisir le **même remplissage deux fois** sur deux appareils crée **deux lignes** — supprimez l'excédent lorsque vous le remarquez.
-- Plus de détails : [Notes de comportement de synchronisation](#sync-behavior-notes) et [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Plus de détails : [Notes de comportement de synchronisation](#sync-behavior-notes) et [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exemple : ajouter Google Sheets (données)
 
@@ -322,7 +322,7 @@ La carte graphique principale. Mesures facultatives (mpg, volume/distance tel qu
 
 ![Rapports basés sur le temps — métriques défilées](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Détails des mathématiques économiques : [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Détails des mathématiques économiques : [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historique de remplissage vs historique de carburant
 
@@ -399,7 +399,7 @@ CSV **export/import** (ZIP des onglets Véhicules / Dépenses / Carburant) est d
 
 ## <a id="related-docs"></a>Documents associés
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — petit guide quotidien
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — configuration photo/tabulaire auto-hébergée
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — fusion, récupération, doublons
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — détail des mesures économiques
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — petit guide quotidien
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — configuration photo/tabulaire auto-hébergée
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — fusion, récupération, doublons
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — détail des mesures économiques

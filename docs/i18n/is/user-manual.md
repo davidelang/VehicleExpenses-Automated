@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Bifreiðakostnaður sjálfvirkur — notendahandbók
 
 > **Breyta uppruna (Markdown).** Vafrar og lesandi í forriti opna **útgefna HTML**:
-> - Vefur: [`docs/user-manual/index.html`](index.html) (endurnýjaðu með `./scripts/render-user-manual.sh`)
+> - Vefur: [`docs/user-manual/index.html`](../../user-manual/index.html) (endurnýjaðu með `./scripts/render-user-manual.sh`)
 > - App: Hjálp / Um → full handbók (búnt HTML + skjámyndir)
 >
 > Ekki benda notendum á óunnar `.md` vefslóðir — vafrar sýna aðeins venjulegan texta.
@@ -156,7 +156,7 @@ Stillt undir **Valmynd → Samstilling → Samstilling töflureikna** (einnig h�
 | **EtherCalc** | Sjálfstýrð sameiginleg töflureiknaherbergi |
 | **Annað →** útfært bakenda | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Frestað / ekki hauslaust ennþá (skráð undir Annað en ekki að fullu útfært): OnlyOffice, Collabora. Sjá einnig [sjálf-hýsingarvísitala](reference/self-host/INDEX.md).
+Frestað / ekki hauslaust ennþá (skráð undir Annað en ekki að fullu útfært): OnlyOffice, Collabora. Sjá einnig [sjálf-hýsingarvísitala](../../reference/self-host/INDEX.md).
 
 CSV **útflutningur/innflutningur** (ZIP af sama flipaskipulagi) er fáanlegt í stillingum sem flytjanlegt öryggisafrit, óháð samstillingu í beinni.
 
@@ -171,14 +171,14 @@ Stillt undir **Valmynd → Samstilling → Afrit af mynd** (einnig úr yfirlitsl
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO og aðrir S3-samhæfðir endapunktar |
 | **Annað** | rclone-studd geymsla (t.d. WebDAV, SFTP og aðrar fjarstýringar sem eru tiltækar í vali í forriti) |
 
-Settu upp svindlblöð fyrir sjálf-hýst mynd og töflumörk: [sjálf-hýsingarvísitala](reference/self-host/INDEX.md).
+Settu upp svindlblöð fyrir sjálf-hýst mynd og töflumörk: [sjálf-hýsingarvísitala](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Fjöltækjahegðun (stutt)
 
 - Raðir sameinast eftir **Sync ID** með **last-write-wins** á **Updated** tímasporsgögnum.
 - Eyðingar eru mjúkar; nýrri breyting á öðru tæki getur endurheimt röð.
 - Ef þú slærð inn **sama fyllinguna tvisvar** á tveimur tækjum myndast **tvær línur** — eyða aukaatriðinu þegar þú tekur eftir því.
-- Nánari upplýsingar: [Samstillingarhegðun](#sync-behavior-notes) og [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Nánari upplýsingar: [Samstillingarhegðun](#sync-behavior-notes) og [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Dæmi: bæta við Google Sheets (gögnum)
 
@@ -322,7 +322,7 @@ Aðalkortakortið. Valfrjáls mælikvarði (mpg, rúmmál/vegalengd eins og G/m�
 
 ![Tímabundnar skýrslur — fletta mæligildi](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Upplýsingar um hagfræðistærðfræði: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Upplýsingar um hagfræðistærðfræði: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fyllasögu á móti eldsneytissögu
 
@@ -399,7 +399,7 @@ CSV **útflutningur/innflutningur** (ZIP of Vehicles / Expenses / Eldsneytisflip
 
 ## <a id="related-docs"></a>Tengd skjöl
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — stutt hversdagsleiðbeiningar
-- [sjálfgestgjafi/INDEX.md](../reference/self-host/INDEX.md) — sjálfstýrð mynd/töfluuppsetning
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — sameina, endurheimta, afrit
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — smáatriði hagkerfismælinga
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — stutt hversdagsleiðbeiningar
+- [sjálfgestgjafi/INDEX.md](../../reference/self-host/INDEX.md) — sjálfstýrð mynd/töfluuppsetning
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — sameina, endurheimta, afrit
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — smáatriði hagkerfismælinga

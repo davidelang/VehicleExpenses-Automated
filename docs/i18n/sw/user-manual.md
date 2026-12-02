@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Gharama za Gari Zinazojiendesha — Mwongozo wa Mtumiaji
 
 > **Hariri chanzo (Alama chini).** Vivinjari na kisoma ndani ya programu hufungua **HTML iliyotolewa**:
-> - Wavuti: [`docs/user-manual/index.html`](index.html) (jitengenezee kwa `./scripts/render-user-manual.sh`)
+> - Wavuti: [`docs/user-manual/index.html`](../../user-manual/index.html) (jitengenezee kwa `./scripts/render-user-manual.sh`)
 > - Programu: Usaidizi / Kuhusu → mwongozo kamili (vifurushi vya HTML + picha za skrini)
 >
 > Usiwaelekeze watumiaji wa mwisho kwenye URL ghafi `.md` — vivinjari huonyesha maandishi wazi pekee.
@@ -156,7 +156,7 @@ Imesanidiwa chini ya **Menyu → Kusawazisha → Usawazishaji wa Lahajedwali** (
 | **EtherCalc** | Vyumba vya lahajedwali shirikishi vinavyojipangisha wenyewe |
 | **Nyingine →** nakala za nyuma zilizotekelezwa | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Imeahirishwa / haina kichwa bado (imeorodheshwa chini ya Nyingine lakini haijatekelezwa kikamilifu): OnlyOffice, Collabora. Tazama pia [index ya mwenyeji binafsi](reference/self-host/INDEX.md).
+Imeahirishwa / haina kichwa bado (imeorodheshwa chini ya Nyingine lakini haijatekelezwa kikamilifu): OnlyOffice, Collabora. Tazama pia [index ya mwenyeji binafsi](../../reference/self-host/INDEX.md).
 
 CSV **hamisha/leta** (ZIP ya mpangilio sawa wa kichupo) inapatikana kutoka kwa Mipangilio kama hifadhi rudufu inayobebeka, isiyotegemea usawazishaji wa moja kwa moja.
 
@@ -171,14 +171,14 @@ Imesanidiwa chini ya **Menyu → Kusawazisha → Hifadhi nakala ya picha** (pia 
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO, na ncha zingine zinazoendana na S3 |
 | **Nyingine** | hifadhi inayoungwa mkono na rclone (k.m. WebDAV, SFTP, na vidhibiti vingine vilivyoratibiwa vinavyopatikana katika kiteua cha ndani ya programu) |
 
-Sanidi vijisehemu vya kudanganya vya picha na malengo ya jedwali ya kujipangisha mwenyewe: [kielezo cha mwenyeji binafsi](reference/self-host/INDEX.md).
+Sanidi vijisehemu vya kudanganya vya picha na malengo ya jedwali ya kujipangisha mwenyewe: [kielezo cha mwenyeji binafsi](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Tabia ya vifaa vingi (fupi)
 
 - Safu mlalo huunganishwa kwa **Kitambulisho cha Usawazishaji** na **mashindi-mwisho-wa mwisho** kwenye mihuri ya muda **Ilisasishwa.
 - Vifuta ni laini; hariri mpya kwenye kifaa kingine inaweza kurejesha safu mlalo.
 - Kuingiza **kujaza sawa mara mbili** kwenye vifaa viwili huunda **safu mlalo mbili** — futa ziada unapotambua.
-- Maelezo zaidi: [Maelezo ya tabia ya kusawazisha](#sync-behavior-notes) na [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Maelezo zaidi: [Maelezo ya tabia ya kusawazisha](#sync-behavior-notes) na [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Mfano: ongeza Majedwali ya Google (data)
 
@@ -322,7 +322,7 @@ Kadi kuu ya chati. Vipimo vya hiari (mpg, kiasi/umbali kama vile G/mi, bei ya ki
 
 ![Ripoti kulingana na wakati — vipimo vilivyosogezwa](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Maelezo ya hesabu ya uchumi: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Maelezo ya hesabu ya uchumi: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Jaza historia dhidi ya Historia ya Mafuta
 
@@ -399,7 +399,7 @@ CSV **kuuza/kuagiza** (ZIP ya Magari / Gharama / Vichupo vya Mafuta) inapatikana
 
 ## <a id="related-docs"></a>Hati zinazohusiana
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — mwongozo mfupi wa kila siku
-- [mwenyeji mwenyewe/INDEX.md](../reference/self-host/INDEX.md) — usanidi wa picha/jedwali inayojipangisha
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — unganisha, urejeshaji, nakala
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — maelezo ya vipimo vya uchumi
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — mwongozo mfupi wa kila siku
+- [mwenyeji mwenyewe/INDEX.md](../../reference/self-host/INDEX.md) — usanidi wa picha/jedwali inayojipangisha
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — unganisha, urejeshaji, nakala
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — maelezo ya vipimo vya uchumi

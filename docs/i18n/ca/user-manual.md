@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Despeses del vehicle automatitzades — Manual d'usuari
 
 > **Edita la font (Markdown).** Els navegadors i el lector de l'aplicació obren l'**HTML renderitzat**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenera amb `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenera amb `./scripts/render-user-manual.sh`)
 > - Aplicació: Ajuda / Quant a → manual complet (HTML inclòs + captures de pantalla)
 >
 > No apunteu els usuaris finals a URL `.md` en brut: els navegadors només mostren text sense format.
@@ -156,7 +156,7 @@ Configurat a **Menú → Sincronització → Sincronització del full de càlcul
 | **EtherCalc** | Sales de fulls de càlcul col·laboratius autoallotjades |
 | **Altres →** backends implementats | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Ajornat / encara no sense cap (amb la llista d'Altres però no s'ha implementat completament): OnlyOffice, Collabora. Vegeu també [índex d'autoamfitrió](reference/self-host/INDEX.md).
+Ajornat / encara no sense cap (amb la llista d'Altres però no s'ha implementat completament): OnlyOffice, Collabora. Vegeu també [índex d'autoamfitrió](../../reference/self-host/INDEX.md).
 
 CSV **exportació/importació** (ZIP del mateix disseny de pestanyes) està disponible a Configuració com a còpia de seguretat portàtil, independentment de la sincronització en directe.
 
@@ -171,14 +171,14 @@ Configurat a **Menú → Sincronització → Còpia de seguretat de fotos** (tam
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO i altres terminals compatibles amb S3 |
 | **Altres** | Emmagatzematge amb còpia de seguretat de rclone (p. ex., WebDAV, SFTP i altres comandaments a distància seleccionats disponibles al selector de l'aplicació) |
 
-Configura fulls de trucs per a objectius tabulars i fotos autoallotjats: [índex d'autoallotjament](reference/self-host/INDEX.md).
+Configura fulls de trucs per a objectius tabulars i fotos autoallotjats: [índex d'autoallotjament](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Comportament de diversos dispositius (curt)
 
 : les files es combinen per **ID de sincronització** amb **últimes victòries d'escriptura** a les marques de temps **Actualitzades**.
 - Les supressions són suaus; una edició més recent en un altre dispositiu pot restaurar una fila.
 : introduir el **mateix farciment dues vegades** en dos dispositius crea **dues files**; suprimiu l'extra quan ho noteu.
-- Més detalls: [Notes de comportament de sincronització](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Més detalls: [Notes de comportament de sincronització](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exemple: afegir Fulls de càlcul de Google (dades)
 
@@ -322,7 +322,7 @@ La carta principal del gràfic. Mètriques opcionals (mpg, volum/distància com 
 
 ![Informes basats en el temps — mètriques desplaçades](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detalls de matemàtiques d'economia: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detalls de matemàtiques d'economia: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historial d'ompliment vs historial de combustible
 
@@ -399,7 +399,7 @@ CSV **exportació/importació** (CIP de les pestanyes de vehicles/despeses/combu
 
 ## <a id="related-docs"></a>Documents relacionats
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — guia diària curta
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — configuració de foto/tabular autoallotjada
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — combinació, recuperació, duplicats
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detall de mètriques d'economia
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — guia diària curta
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — configuració de foto/tabular autoallotjada
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — combinació, recuperació, duplicats
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detall de mètriques d'economia

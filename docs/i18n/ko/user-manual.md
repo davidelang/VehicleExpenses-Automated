@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>차량 경비 자동화 — 사용자 매뉴얼
 
 > **원본 편집(마크다운).** 브라우저와 앱 내 리더는 **렌더링된 HTML**을 엽니다:
-> - 웹: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh`로 재생성)
+> - 웹: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh`로 재생성)
 > - 앱: 도움말 / 정보 → 전체 매뉴얼 (번들된 HTML + 스크린샷)
 >
 > 최종 사용자를 원시 `.md` URL로 안내하지 마세요 — 브라우저는 텍스트만 표시합니다.
@@ -156,7 +156,7 @@ OCR 및 **자동 차량 매칭**은 각 차량을 **참조 대시보드 사진**
 | **EtherCalc** | 자체 호스팅 협업 스프레드시트 방 |
 | **기타 →** 구현된 백엔드 | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-연기됨 / 아직 비헤드리스 아님 (기타에 나열되어 있지만 완전히 구현되지 않음): OnlyOffice, Collabora. 또한 [셀프 호스트 인덱스](reference/self-host/INDEX.md)도 참조하세요.
+연기됨 / 아직 비헤드리스 아님 (기타에 나열되어 있지만 완전히 구현되지 않음): OnlyOffice, Collabora. 또한 [셀프 호스트 인덱스](../../reference/self-host/INDEX.md)도 참조하세요.
 
 CSV **내보내기/가져오기**(같은 탭 레이아웃의 ZIP)는 실시간 동기화와 독립적으로 휴대용 백업으로 설정에서 사용할 수 있습니다.
 
@@ -171,14 +171,14 @@ CSV **내보내기/가져오기**(같은 탭 레이아웃의 ZIP)는 실시간 �
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO 및 기타 S3 호환 엔드포인트 |
 | **기타** | rclone 기반 스토리지 (예: WebDAV, SFTP 및 앱 내 선택기에서 사용할 수 있는 기타 선별된 원격 저장소) |
 
-자체 호스트 사진 및 테이블 대상용 설정 치트시트: [자체 호스트 인덱스](reference/self-host/INDEX.md).
+자체 호스트 사진 및 테이블 대상용 설정 치트시트: [자체 호스트 인덱스](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>다중 장치 동작 (짧게)
 
 - 행은 **Sync ID**로 병합되며, **Updated** 타임스탬프 기준으로 **마지막 기록이 우선**합니다.
 - 삭제는 소프트 삭제입니다; 다른 장치에서의 최신 편집이 행을 복원할 수 있습니다.
 - 두 장치에서 **같은 항목을 두 번 입력**하면 **두 개의 행**이 생성됩니다 — 발견하면 여분을 삭제하세요.
-- 자세한 내용: [동기화 동작 참고](#sync-behavior-notes) 및 [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- 자세한 내용: [동기화 동작 참고](#sync-behavior-notes) 및 [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>예: Google Sheets (데이터) 추가
 
@@ -322,7 +322,7 @@ OCR은 **Odo**를 채우고 랜드마크에서 차량을 일치시키려고 시�
 
 ![시간 기반 보고서 — 스크롤된 메트릭](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-경제 수학 세부 사항: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+경제 수학 세부 사항: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>주입 기록 vs 연료 기록
 
@@ -399,7 +399,7 @@ CSV **내보내기/가져오기**(차량/비용/연료 탭의 ZIP)는 현재 빌
 
 ## <a id="related-docs"></a>관련 문서
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — 짧은 일상 가이드
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — 자체 호스팅 사진/표 형식 설정
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — 병합, 복구, 중복
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — 경제 지표 세부 사항
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — 짧은 일상 가이드
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — 자체 호스팅 사진/표 형식 설정
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — 병합, 복구, 중복
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — 경제 지표 세부 사항

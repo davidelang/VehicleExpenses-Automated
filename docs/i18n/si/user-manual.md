@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>වාහන වියදම් ස්වයංක්‍රීය — පරිශීලක අත්පොත
 
 > ** මූලාශ්‍රය සංස්කරණය කරන්න (මාර්ක්ඩවුන්).** බ්‍රවුසර සහ යෙදුම තුළ කියවනය ** විදැහුම් කරන ලද HTML** විවෘත කරන්න:
-> - වෙබ්: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` සමඟ නැවත උත්පාදනය කරන්න)
+> - වෙබ්: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` සමඟ නැවත උත්පාදනය කරන්න)
 > - යෙදුම: උදව් / ගැන → සම්පූර්ණ අත්පොත (Bundled HTML + screenshots)
 >
 > අවසාන පරිශීලකයන් අමු `.md` URL වෙත යොමු නොකරන්න - බ්‍රව්සර් සරල පෙළ පමණක් පෙන්වයි.
@@ -156,7 +156,7 @@ OCR සහ **ස්වයංක්‍රීය වාහන ගැලපීම**
 | **EtherCalc** | ස්වයං-සත්කාරක සහයෝගිතා පැතුරුම්පත් කාමර |
 | **වෙනත් →** ක්‍රියාත්මක කළ පසුපෙළ | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-කල් දැමූ / තවමත් හිස නැති නැත (වෙනත් යටතේ ලැයිස්තුගත කර ඇත නමුත් සම්පූර්ණයෙන් ක්‍රියාත්මක කර නැත): ඔෆිස්, කොලබෝරා පමණි. [ස්වයං සත්කාරක දර්ශකය](reference/self-host/INDEX.md) ද බලන්න.
+කල් දැමූ / තවමත් හිස නැති නැත (වෙනත් යටතේ ලැයිස්තුගත කර ඇත නමුත් සම්පූර්ණයෙන් ක්‍රියාත්මක කර නැත): ඔෆිස්, කොලබෝරා පමණි. [ස්වයං සත්කාරක දර්ශකය](../../reference/self-host/INDEX.md) ද බලන්න.
 
 CSV ** අපනයනය/ආනයනය** (එකම ටැබ් පිරිසැලසුමේ ZIP) සජීවී සමමුහුර්තකරණයෙන් ස්වාධීනව, අතේ ගෙන යා හැකි උපස්ථයක් ලෙස සැකසීම් වෙතින් ලබා ගත හැකිය.
 
@@ -171,14 +171,14 @@ CSV ** අපනයනය/ආනයනය** (එකම ටැබ් පිරි
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, සහ අනෙකුත් S3-අනුකූල අන්ත ලක්ෂ්‍ය |
 | **වෙනත්** | rclone පිටුබලය සහිත ආචයනය (උදා. WebDAV, SFTP, සහ යෙදුම-තුළ පිකර් තුළ ඇති වෙනත් තෝරාගත් දුරස්ථ) |
 
-ස්වයං-සත්කාරක ඡායාරූප සහ වගු ඉලක්ක සඳහා cheatsheets සැකසීම: [self-host index](reference/self-host/INDEX.md).
+ස්වයං-සත්කාරක ඡායාරූප සහ වගු ඉලක්ක සඳහා cheatsheets සැකසීම: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-device හැසිරීම (කෙටි)
 
 - පේළි ඒකාබද්ධ කිරීම **සමමුහුර්ත හැඳුනුම්පත** සමඟ **අවසන් ලිවීම්-ජයග්‍රහණ** **යාවත්කාලීන කළ** වේලා මුද්‍රා මත.
 - මකාදැමීම් මෘදුයි; වෙනත් උපාංගයක නව සංස්කරණයක් මඟින් පේළියක් ප්‍රතිසාධනය කළ හැක.
 - උපාංග දෙකක **එකම පිරවුම දෙවරක්** ඇතුළු කිරීමෙන් **පේළි දෙකක්** සෑදෙයි - ඔබ දුටු විට අමතර ඒවා මකන්න.
-- වැඩි විස්තර: [චර්යා සටහන් සමමුහුර්ත කරන්න](#sync-behavior-notes) සහ [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- වැඩි විස්තර: [චර්යා සටහන් සමමුහුර්ත කරන්න](#sync-behavior-notes) සහ [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>උදාහරණය: Google Sheets එක් කරන්න (දත්ත)
 
@@ -322,7 +322,7 @@ OCR **Odo** පුරවා, බිම් සලකුණු වලින් ව
 
 ![කාලය පදනම් වූ වාර්තා — අනුචලනය කරන ලද මිතික](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ආර්ථික ගණිතයේ විස්තර: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+ආර්ථික ගණිතයේ විස්තර: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **අපනයන/ආනයනය** (වාහන / වියදම් / ඉ
 
 ## <a id="related-docs"></a>අදාළ ලේඛන
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — කෙටි එදිනෙදා මාර්ගෝපදේශය
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ස්වයං-සත්කාරක ඡායාරූප/වගුව සැකසුම
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ඒකාබද්ධ කිරීම, ප්‍රතිසාධනය, අනුපිටපත්
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ආර්ථික ප්‍රමිතික විස්තර
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — කෙටි එදිනෙදා මාර්ගෝපදේශය
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ස්වයං-සත්කාරක ඡායාරූප/වගුව සැකසුම
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ඒකාබද්ධ කිරීම, ප්‍රතිසාධනය, අනුපිටපත්
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ආර්ථික ප්‍රමිතික විස්තර

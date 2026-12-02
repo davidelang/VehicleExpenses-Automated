@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Chi phí phương tiện tự động — Hướng dẫn sử dụng
 
 > **Chỉnh sửa nguồn (Markdown).** Trình duyệt và trình đọc trong ứng dụng mở **HTML được kết xuất**:
-> - Web: [`docs/user-manual/index.html`](index.html) (tái tạo bằng `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (tái tạo bằng `./scripts/render-user-manual.sh`)
 > - Ứng dụng: Trợ giúp / Giới thiệu → hướng dẫn đầy đủ (HTML + ảnh chụp màn hình đi kèm)
 >
 > Không trỏ người dùng cuối tới các URL `.md` thô — trình duyệt chỉ hiển thị văn bản thuần túy.
@@ -156,7 +156,7 @@ Bạn có thể định cấu hình **nhiều đích** của từng loại (gi�
 | **EtherCalc** | Phòng bảng tính cộng tác tự lưu trữ |
 | **Khác →** phụ trợ được triển khai | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Trì hoãn/chưa headless (được liệt kê trong phần Khác nhưng chưa được triển khai đầy đủ): OnlyOffice, Collabora. Xem thêm [chỉ số tự lưu trữ](reference/self-host/INDEX.md).
+Trì hoãn/chưa headless (được liệt kê trong phần Khác nhưng chưa được triển khai đầy đủ): OnlyOffice, Collabora. Xem thêm [chỉ số tự lưu trữ](../../reference/self-host/INDEX.md).
 
 CSV **xuất/nhập** (ZIP có cùng bố cục tab) có sẵn trong Cài đặt dưới dạng bản sao lưu di động, độc lập với đồng bộ hóa trực tiếp.
 
@@ -171,14 +171,14 @@ CSV **xuất/nhập** (ZIP có cùng bố cục tab) có sẵn trong Cài đặt
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO và các điểm cuối tương thích với S3 khác |
 | **Khác** | bộ lưu trữ được hỗ trợ bởi rclone (ví dụ: WebDAV, SFTP và các điều khiển từ xa được quản lý khác có sẵn trong bộ chọn trong ứng dụng) |
 
-Thiết lập bảng tính cho các mục tiêu dạng bảng và ảnh tự lưu trữ: [chỉ mục tự lưu trữ](reference/self-host/INDEX.md).
+Thiết lập bảng tính cho các mục tiêu dạng bảng và ảnh tự lưu trữ: [chỉ mục tự lưu trữ](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Hành vi đa thiết bị (ngắn)
 
 - Các hàng hợp nhất theo **ID đồng bộ hóa** với **lượt ghi cuối cùng** trên dấu thời gian **Đã cập nhật**.
 - Xóa nhẹ nhàng; chỉnh sửa mới hơn trên thiết bị khác có thể khôi phục một hàng.
 - Nhập **cùng một lần điền hai lần** trên hai thiết bị sẽ tạo ra **hai hàng** — hãy xóa phần bổ sung khi bạn nhận thấy.
-- Chi tiết hơn: [Ghi chú hành vi đồng bộ hóa](#sync-behavior-notes) và [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Chi tiết hơn: [Ghi chú hành vi đồng bộ hóa](#sync-behavior-notes) và [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Ví dụ: thêm Google Trang tính (dữ liệu)
 
@@ -322,7 +322,7 @@ Thẻ biểu đồ chính. Các số liệu tùy chọn (mpg, khối lượng/kh
 
 ![Báo cáo dựa trên thời gian - số liệu được cuộn](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Chi tiết toán kinh tế: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Chi tiết toán kinh tế: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Lịch sử điền vs Lịch sử nhiên liệu
 
@@ -399,7 +399,7 @@ CSV **xuất/nhập** (ZIP của thẻ Phương tiện / Chi phí / Nhiên liệ
 
 ## <a id="related-docs"></a>Tài liệu liên quan
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — hướng dẫn ngắn gọn hàng ngày
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — thiết lập bảng/ảnh tự lưu trữ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — hợp nhất, khôi phục, trùng lặp
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — chi tiết về số liệu kinh tế
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — hướng dẫn ngắn gọn hàng ngày
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — thiết lập bảng/ảnh tự lưu trữ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — hợp nhất, khôi phục, trùng lặp
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — chi tiết về số liệu kinh tế

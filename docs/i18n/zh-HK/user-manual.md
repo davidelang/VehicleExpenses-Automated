@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>車輛費用自動化 — 使用手冊
 
 > **編輯原始碼 (Markdown)。 ** 瀏覽器和應用程式內閱讀器開啟 **已渲染的 HTML**：
-> - 網頁：[`docs/user-manual/index.html`](index.html)（用`./scripts/render-user-manual.sh`重新生成）
+> - 網頁：[`docs/user-manual/index.html`](../../user-manual/index.html)（用`./scripts/render-user-manual.sh`重新生成）
 > - 應用程式：幫助/關於 → 完整手冊（捆綁 HTML + 螢幕截圖）
 >
 > 請勿將最終使用者指向原始 `.md` URL — 瀏覽器僅顯示純文字。
@@ -156,7 +156,7 @@ OCR 和 **自動車輛匹配** 在你為每輛車註冊 **參考儀表板照片*
 | **以太計算** |自架協作電子表格室 |
 | **其他 →** 實作的後端 | **Baserow**、**NocoDB**、**Airtable**、**PocketBase**、**Supabase**、**Firebase**、**Zoho Sheet** |
 
-已延遲/尚未無頭（列在「其他」下但未完全實現）：OnlyOffice、Collabora。 另請參閱[自託管索引](reference/self-host/INDEX.md)。
+已延遲/尚未無頭（列在「其他」下但未完全實現）：OnlyOffice、Collabora。 另請參閱[自託管索引](../../reference/self-host/INDEX.md)。
 
 CSV **匯出/匯入**（相同選項卡佈局的 ZIP）可從「設定」中作為便攜式備份使用，獨立於即時同步。
 
@@ -171,14 +171,14 @@ CSV **匯出/匯入**（相同選項卡佈局的 ZIP）可從「設定」中作�
 | **S3** | AWS、Wasabi、Cloudflare R2、MinIO 和其他 S3 相容端點 |
 | **其他** | rclone 支援的儲存（例如 WebDAV、SFTP 和應用程式內選擇器中提供的其他精選遙控器）|
 
-設定自託管照片和表格目標的備忘單：[自託管索引](reference/self-host/INDEX.md)。
+設定自託管照片和表格目標的備忘單：[自託管索引](../../reference/self-host/INDEX.md)。
 
 ### <a id="multi-device-behavior-short"></a>多設備行為（短）
 
 - 按 **Sync ID** 與 **Updated** 時間戳上的 **last-write-wins** 合併行。
 - 軟體刪除；在另一台裝置上進行較新的編輯可以恢復一行。
 - 在兩台裝置上輸入**相同的填充兩次**會建立**兩行** - 當您注意到時刪除多餘的內容。
-- 更多詳細資訊：[同步行為註解](#sync-behavior-notes) 和 [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)。
+- 更多詳細資訊：[同步行為註解](#sync-behavior-notes) 和 [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)。
 
 ### <a id="example-add-google-sheets-data"></a>範例：新增 Google 試算表（資料）
 
@@ -322,7 +322,7 @@ OCR 填充 **Odo** 並嘗試從地標匹配車輛（如果需要，請查看兩�
 
 ![基於時間的報告 — 滾動指標](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-經濟數學詳細資料：[REPORTS_METRICS.md](reference/REPORTS_METRICS.md)。
+經濟數學詳細資料：[REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)。
 
 ### <a id="fill-history-vs-fuel-history"></a>填充歷史記錄與燃油歷史記錄
 
@@ -399,7 +399,7 @@ CSV **匯出/匯入**（Vehicles / Expenses / Fuel 分頁的 ZIP）可在設定�
 
 ## <a id="related-docs"></a>相關文檔
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — 簡短的日常指南
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — 自託管照片/表格設定
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — 合併、恢復、重複
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — 經濟指標詳細資訊
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — 簡短的日常指南
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — 自託管照片/表格設定
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — 合併、恢復、重複
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — 經濟指標詳細資訊

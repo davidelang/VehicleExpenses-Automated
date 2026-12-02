@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> વાહન ખર્ચ ઓટોમેટેડ — વપરાશકર્તા માર્ગદર્શિકા
 
 > **સ્રોત સંપાદિત કરો (માર્કડાઉન).** બ્રાઉઝર્સ અને ઇન-એપ રીડર **રેન્ડર કરેલ HTML** ખોલે છે:
-> - વેબ: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` વડે ફરીથી બનાવો)
+> - વેબ: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` વડે ફરીથી બનાવો)
 > - એપ્લિકેશન: મદદ / વિશે → સંપૂર્ણ માર્ગદર્શિકા (બંડલ કરેલ HTML + સ્ક્રીનશોટ)
 >
 > અંતિમ વપરાશકર્તાઓને કાચા `.md` URL પર નિર્દેશ કરશો નહીં — બ્રાઉઝર ફક્ત સાદો ટેક્સ્ટ બતાવે છે.
@@ -156,7 +156,7 @@ OCR અને **ઓટોમેટિક વ્હીકલ મેચીંગ**
 | **ઇથરકેલ્ક** | સ્વ-હોસ્ટેડ સહયોગી સ્પ્રેડશીટ રૂમ |
 | **અન્ય →** અમલમાં મૂકાયેલ બેકએન્ડ | **બેઝરો**, **નોકોડીબી**, **એરટેબલ**, **પોકેટબેઝ**, **સુપાબેઝ**, **ફાયરબેઝ**, **ઝોહો શીટ** |
 
-વિલંબિત / હજુ સુધી હેડલેસ નથી (અન્ય હેઠળ સૂચિબદ્ધ પરંતુ સંપૂર્ણ રીતે અમલમાં નથી): OnlyOffice, Collabora. [સ્વ-યજમાન અનુક્રમણિકા](reference/self-host/INDEX.md) પણ જુઓ.
+વિલંબિત / હજુ સુધી હેડલેસ નથી (અન્ય હેઠળ સૂચિબદ્ધ પરંતુ સંપૂર્ણ રીતે અમલમાં નથી): OnlyOffice, Collabora. [સ્વ-યજમાન અનુક્રમણિકા](../../reference/self-host/INDEX.md) પણ જુઓ.
 
 CSV **નિકાસ/આયાત** (સમાન ટેબ લેઆઉટની ZIP) પોર્ટેબલ બેકઅપ તરીકે સેટિંગ્સમાંથી ઉપલબ્ધ છે, લાઇવ સિંકથી સ્વતંત્ર.
 
@@ -171,14 +171,14 @@ CSV **નિકાસ/આયાત** (સમાન ટેબ લેઆઉટન�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, અને અન્ય S3-સુસંગત અંતિમ બિંદુઓ |
 | **અન્ય** | rclone-બેક્ડ સ્ટોરેજ (દા.ત. WebDAV, SFTP અને અન્ય ક્યુરેટેડ રિમોટ્સ ઇન-એપ પીકરમાં ઉપલબ્ધ) |
 
-સ્વ-હોસ્ટેડ ફોટો અને ટેબ્યુલર લક્ષ્યો માટે ચીટશીટ્સ સેટ કરો: [સેલ્ફ-હોસ્ટ ઇન્ડેક્સ](reference/self-host/INDEX.md).
+સ્વ-હોસ્ટેડ ફોટો અને ટેબ્યુલર લક્ષ્યો માટે ચીટશીટ્સ સેટ કરો: [સેલ્ફ-હોસ્ટ ઇન્ડેક્સ](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>મલ્ટિ-ડિવાઈસ વર્તન (ટૂંકું)
 
 - **અપડેટ કરેલ** ટાઇમસ્ટેમ્પ પર **છેલ્લે-લખવા-જીત** સાથે **સિંક ID** દ્વારા પંક્તિઓ મર્જ થાય છે.
 - ડિલીટ નરમ હોય છે; બીજા ઉપકરણ પર નવું સંપાદન પંક્તિ પુનઃસ્થાપિત કરી શકે છે.
 - બે ઉપકરણો પર **એક જ ભરણને બે વાર દાખલ કરવાથી **બે પંક્તિઓ** બને છે — જ્યારે તમે ધ્યાન આપો ત્યારે વધારાને કાઢી નાખો.
-- વધુ વિગત: [વર્તણૂક નોંધો સમન્વયિત કરો](#sync-behavior-notes) અને [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- વધુ વિગત: [વર્તણૂક નોંધો સમન્વયિત કરો](#sync-behavior-notes) અને [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>ઉદાહરણ: Google શીટ્સ ઉમેરો (ડેટા)
 
@@ -322,7 +322,7 @@ OCR **Odo** ભરે છે અને સીમાચિહ્નોથી વ�
 
 ![સમય આધારિત અહેવાલો — સ્ક્રોલ કરેલ મેટ્રિક્સ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-અર્થતંત્ર ગણિતની વિગતો: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+અર્થતંત્ર ગણિતની વિગતો: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>ફિલ ઈતિહાસ વિરુદ્ધ ઈંધણ ઈતિહાસ
 
@@ -399,7 +399,7 @@ CSV **નિકાસ/આયાત** (વાહનો / ખર્ચ / બળત
 
 ## <a id="related-docs"></a>સંબંધિત દસ્તાવેજો
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ટૂંકી રોજિંદી માર્ગદર્શિકા
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — સ્વ-હોસ્ટ કરેલ ફોટો/ટેબ્યુલર સેટઅપ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — મર્જ, પુનઃપ્રાપ્તિ, ડુપ્લિકેટ્સ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — અર્થતંત્ર મેટ્રિક્સ વિગતો
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ટૂંકી રોજિંદી માર્ગદર્શિકા
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — સ્વ-હોસ્ટ કરેલ ફોટો/ટેબ્યુલર સેટઅપ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — મર્જ, પુનઃપ્રાપ્તિ, ડુપ્લિકેટ્સ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — અર્થતંત્ર મેટ્રિક્સ વિગતો

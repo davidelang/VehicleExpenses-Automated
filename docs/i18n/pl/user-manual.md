@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatyczne wydatki na pojazd — Podręcznik użytkownika
 
 > **Edytuj źródło (Markdown).** Przeglądarki i czytnik w aplikacji otwierają **renderowany kod HTML**:
-> - Sieć: [`docs/user-manual/index.html`](index.html) (regeneruj za pomocą `./scripts/render-user-manual.sh`)
+> - Sieć: [`docs/user-manual/index.html`](../../user-manual/index.html) (regeneruj za pomocą `./scripts/render-user-manual.sh`)
 > - Aplikacja: Pomoc / Informacje → pełna instrukcja (w pakiecie HTML + zrzuty ekranu)
 >
 > Nie kieruj użytkowników końcowych na surowe `.md` adresy URL — przeglądarki wyświetlają tylko zwykły tekst.
@@ -171,14 +171,14 @@ Konfiguracja w **Menu → Synchronizacja → Kopia zapasowa zdjęć** (również
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO i inne punkty końcowe kompatybilne z S3 |
 | **Inne** | pamięć masowa wspierana przez rclone (np. WebDAV, SFTP i inne wybrane piloty dostępne w selektorze w aplikacji) |
 
-Ściągawki konfiguracyjne dla hostowanych zdjęć i celów tabelarycznych: [indeks samodzielnego hostowania](reference/self-host/INDEX.md).
+Ściągawki konfiguracyjne dla hostowanych zdjęć i celów tabelarycznych: [indeks samodzielnego hostowania](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Działanie na wielu urządzeniach (krótkie)
 
 – Wiersze łączą się według **ID synchronizacji** z **wygranymi ostatniego zapisu** na **zaktualizowanych** znacznikach czasu.
 – Usunięcia są miękkie; nowsza edycja na innym urządzeniu może przywrócić wiersz.
 – Dwukrotne wprowadzenie **tego samego wypełnienia** na dwóch urządzeniach powoduje utworzenie **dwóch wierszy** — jeśli zauważysz, usuń dodatek.
-- Więcej szczegółów: [Notatki dotyczące zachowania synchronizacji](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Więcej szczegółów: [Notatki dotyczące zachowania synchronizacji](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Przykład: dodaj Arkusze Google (dane)
 
@@ -322,7 +322,7 @@ Główna karta wykresu. Opcjonalne wskaźniki (mpg, objętość/odległość, np
 
 ![Raporty oparte na czasie — przewijane metryki](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Szczegóły matematyki ekonomicznej: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Szczegóły matematyki ekonomicznej: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historia napełniania a historia paliwa
 
@@ -399,7 +399,7 @@ CSV **eksport/import** (kod pocztowy pojazdów / wydatków / zakładek paliwa) j
 
 ## <a id="related-docs"></a>Powiązane dokumenty
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — krótki przewodnik po życiu codziennym
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — konfiguracja zdjęć/tabeli na własnym serwerze
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — scalanie, odzyskiwanie, duplikaty
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — szczegóły wskaźników ekonomicznych
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — krótki przewodnik po życiu codziennym
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — konfiguracja zdjęć/tabeli na własnym serwerze
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — scalanie, odzyskiwanie, duplikaty
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — szczegóły wskaźników ekonomicznych

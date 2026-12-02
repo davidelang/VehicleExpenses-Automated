@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> Αυτοματοποιημένα Έξοδα Οχήματος — Εγχειρίδιο χρήστη
 
 > **Επεξεργασία πηγής (Markdown).** Τα προγράμματα περιήγησης και το πρόγραμμα ανάγνωσης εντός εφαρμογής ανοίγουν το **αποδοθέν HTML**:
-> - Ιστός: [`docs/user-manual/index.html`](index.html) (αναδημιουργία με `./scripts/render-user-manual.sh`)
+> - Ιστός: [`docs/user-manual/index.html`](../../user-manual/index.html) (αναδημιουργία με `./scripts/render-user-manual.sh`)
 > - Εφαρμογή: Βοήθεια / Σχετικά → πλήρες εγχειρίδιο (ομαδικό HTML + στιγμιότυπα οθόνης)
 >
 > Μην κατευθύνετε τους τελικούς χρήστες σε ακατέργαστες διευθύνσεις URL `.md` — τα προγράμματα περιήγησης εμφανίζουν μόνο απλό κείμενο.
@@ -156,7 +156,7 @@ OCR and **automatic vehicle matching** work best after you register each vehicle
 | **EtherCalc** | Αίθουσες λογιστικών φύλλων συνεργασίας που φιλοξενούνται μόνοι σας |
 | **Άλλα →** υλοποιημένα backend | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Αναβλήθηκε / δεν είναι ακόμα χωρίς κεφάλι (αναφέρεται στην ενότητα Άλλο αλλά δεν έχει εφαρμοστεί πλήρως): OnlyOffice, Collabora. Δείτε επίσης [ευρετήριο self-host](reference/self-host/INDEX.md).
+Αναβλήθηκε / δεν είναι ακόμα χωρίς κεφάλι (αναφέρεται στην ενότητα Άλλο αλλά δεν έχει εφαρμοστεί πλήρως): OnlyOffice, Collabora. Δείτε επίσης [ευρετήριο self-host](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP of the same tab layout) is available from Settings as a portable backup, independent of live sync.
 
@@ -171,14 +171,14 @@ CSV **export/import** (ZIP of the same tab layout) is available from Settings as
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO και άλλα τελικά σημεία συμβατά με το S3 |
 | **Άλλα** | Αποθηκευτικός χώρος με υποστήριξη rclone (π.χ. WebDAV, SFTP και άλλα επιλεγμένα τηλεχειριστήρια διαθέσιμα στο εργαλείο επιλογής εντός εφαρμογής) |
 
-Ρύθμιση cheatsheets για αυτο-φιλοξενούμενους στόχους φωτογραφιών και πινάκων: [ευρετήριο self-host](reference/self-host/INDEX.md).
+Ρύθμιση cheatsheets για αυτο-φιλοξενούμενους στόχους φωτογραφιών και πινάκων: [ευρετήριο self-host](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Συμπεριφορά πολλών συσκευών (σύντομη)
 
 - Οι σειρές συγχωνεύονται με **Sync ID** με **last-write-wins** σε **Updated** timestamps.
 - Οι διαγραφές είναι απαλές. μια νεότερη τροποποίηση σε άλλη συσκευή μπορεί να επαναφέρει μια σειρά.
 - Η εισαγωγή του **ίδιου γεμίσματος δύο φορές** σε δύο συσκευές δημιουργεί **δύο σειρές** — διαγράψτε το επιπλέον όταν το παρατηρήσετε.
-- Περισσότερες λεπτομέρειες: [Συγχρονισμός σημειώσεων συμπεριφοράς](#sync-behavior-notes) και [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Περισσότερες λεπτομέρειες: [Συγχρονισμός σημειώσεων συμπεριφοράς](#sync-behavior-notes) και [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Παράδειγμα: προσθήκη Φύλλων Google (δεδομένα)
 
@@ -322,7 +322,7 @@ OCR γεμίζει το **Odo** και προσπαθεί να ταιριάξε�
 
 ![Αναφορές βάσει χρόνου — μετρήσεις με κύλιση](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Λεπτομέρειες μαθηματικών οικονομίας: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Λεπτομέρειες μαθηματικών οικονομίας: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Ιστορικό πλήρωσης έναντι Ιστορικού καυσίμου
 
@@ -399,7 +399,7 @@ CSV **εξαγωγή/εισαγωγή** (ZIP καρτέλες οχημάτων /
 
 ## <a id="related-docs"></a>Σχετικά έγγραφα
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — σύντομος καθημερινός οδηγός
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — αυτο-φιλοξενούμενη φωτογραφία/ρύθμιση πίνακα
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — συγχώνευση, ανάκτηση, διπλότυπα
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — λεπτομέρεια μετρήσεων οικονομίας
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — σύντομος καθημερινός οδηγός
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — αυτο-φιλοξενούμενη φωτογραφία/ρύθμιση πίνακα
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — συγχώνευση, ανάκτηση, διπλότυπα
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — λεπτομέρεια μετρήσεων οικονομίας

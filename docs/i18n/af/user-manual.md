@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Voertuiguitgawes outomaties — Gebruikershandleiding
 
 > **Redigeer bron (Markdown).** Blaaiers en die inprogram-leser maak die **weergegee HTML** oop:
-> - Web: [`docs/user-manual/index.html`](index.html) (hergenereer met `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (hergenereer met `./scripts/render-user-manual.sh`)
 > - Toepassing: Hulp / Meer oor → volledige handleiding (gebundelde HTML + skermkiekies)
 >
 > Moenie eindgebruikers na rou `.md` URL's wys nie — blaaiers wys slegs gewone teks.
@@ -156,7 +156,7 @@ Gekonfigureer onder **Kieslys → Sinkronisering → Sigbladsinkronisering** (oo
 | **EtherCalc** | Self-gasheer samewerkende sigbladkamers |
 | **Ander →** geïmplementeerde backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Uitgestel / nog nie koploos nie (gelys onder Ander maar nie ten volle geïmplementeer nie): OnlyOffice, Collabora. Sien ook [selfgasheerindeks](reference/self-host/INDEX.md).
+Uitgestel / nog nie koploos nie (gelys onder Ander maar nie ten volle geïmplementeer nie): OnlyOffice, Collabora. Sien ook [selfgasheerindeks](../../reference/self-host/INDEX.md).
 
 CSV **uitvoer/invoer** (zip van dieselfde oortjie-uitleg) is beskikbaar vanaf Instellings as 'n draagbare rugsteun, onafhanklik van lewendige sinkronisering.
 
@@ -171,14 +171,14 @@ Gekonfigureer onder **Kieslys → Sinkronisering → Foto-rugsteun** (ook vanaf 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO en ander S3-versoenbare eindpunte |
 | **Ander** | rkloon-gesteunde berging (bv. WebDAV, SFTP en ander saamgestelde afstandbeheerders beskikbaar in die inprogram-kieser) |
 
-Stel cheatsheets op vir foto- en tabelteikens wat self aangebied word: [self-gasheer-indeks](reference/self-host/INDEX.md).
+Stel cheatsheets op vir foto- en tabelteikens wat self aangebied word: [self-gasheer-indeks](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-toestel gedrag (kort)
 
 - Rye smelt saam deur **Sinkroniseer-ID** met **laasskryf-wen** op **Opgedateerde** tydstempels.
 - Delete is sag; 'n nuwer wysiging op 'n ander toestel kan 'n ry herstel.
 - Deur die **dieselfde vul twee keer** op twee toestelle in te voer, word **twee rye** geskep - vee die ekstra uit wanneer jy agterkom.
-- Meer besonderhede: [Sinkroniseer gedragnotas](#sync-behavior-notes) en [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Meer besonderhede: [Sinkroniseer gedragnotas](#sync-behavior-notes) en [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Voorbeeld: voeg Google Sheets (data) by
 
@@ -322,7 +322,7 @@ Die hoofkaartkaart. Opsionele maatstawwe (mpg, volume/afstand soos G/mi, eenheid
 
 ![Tydgebaseerde verslae — gerolde statistieke](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Besonderhede van ekonomiese wiskunde: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Besonderhede van ekonomiese wiskunde: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Vul geskiedenis vs brandstofgeskiedenis
 
@@ -399,7 +399,7 @@ CSV **uitvoer/invoer** (zip van voertuie / uitgawes / brandstof-oortjies) is bes
 
 ## <a id="related-docs"></a>Verwante dokumente
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kort daaglikse gids
-- [self-gasheer/INDEX.md](../reference/self-host/INDEX.md) — self-gasheer foto/tabelopstelling
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) - saamsmelt, herstel, duplikate
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ekonomiese statistieke detail
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kort daaglikse gids
+- [self-gasheer/INDEX.md](../../reference/self-host/INDEX.md) — self-gasheer foto/tabelopstelling
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) - saamsmelt, herstel, duplikate
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ekonomiese statistieke detail

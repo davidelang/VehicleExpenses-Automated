@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>車両経費自動化 — ユーザーマニュアル
 
 > **ソースを編集 (Markdown)。** ブラウザとアプリ内リーダーは **レンダリングされた HTML** を開きます。
-> - ウェブ: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` で再生成)
+> - ウェブ: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` で再生成)
 > - アプリ: ヘルプ / 概要 → 完全なマニュアル (HTML + スクリーンショットが同梱されています)
 >
 > エンドユーザーに生の `.md` URL を指定しないでください。ブラウザにはプレーンテキストのみが表示されます。
@@ -156,7 +156,7 @@ OCR と **自動車両マッチング**は、各車両を **参考ダッシュ�
 | **イーサ計算** | 自己ホスト型の共同スプレッドシート ルーム |
 | **その他 →** 実装されたバックエンド | **Baserow**、**NocoDB**、**Airtable**、**PocketBase**、**Supabase**、**Firebase**、**Zoho Sheet** |
 
-延期/まだヘッドレスではない (「その他」にリストされているが完全には実装されていない): OnlyOffice、Collabora。 [セルフホストインデックス](reference/self-host/INDEX.md)も参照してください。
+延期/まだヘッドレスではない (「その他」にリストされているが完全には実装されていない): OnlyOffice、Collabora。 [セルフホストインデックス](../../reference/self-host/INDEX.md)も参照してください。
 
 CSV **エクスポート/インポート** (同じタブ レイアウトの ZIP) は、ライブ同期とは独立して、ポータブル バックアップとして [設定] から利用できます。
 
@@ -171,14 +171,14 @@ CSV **エクスポート/インポート** (同じタブ レイアウトの ZIP)
 | **S3** | AWS、Wasabi、Cloudflare R2、MinIO、およびその他の S3 互換エンドポイント |
 | **その他** | rclone-backed ストレージ (例: WebDAV、SFTP、アプリ内ピッカーで利用可能なその他の厳選されたリモート) |
 
-セルフホストの写真と表形式のターゲットのチートシートをセットアップします: [セルフホスト インデックス](reference/self-host/INDEX.md)。
+セルフホストの写真と表形式のターゲットのチートシートをセットアップします: [セルフホスト インデックス](../../reference/self-host/INDEX.md)。
 
 ### <a id="multi-device-behavior-short"></a> マルチデバイスの動作 (短い)
 
 - **Updated** タイムスタンプで **last-write-wins** を使用して **同期 ID** によって行がマージされます。
 - 削除はソフトです。 別のデバイスで新しい編集を行うと、行を復元できます。
 - 2 つのデバイスで **同じ塗りつぶしを 2 回**入力すると、**2 行**が作成されます。気づいたときに余分な行を削除します。
-- 詳細: [同期動作メモ](#sync-behavior-notes) および [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)。
+- 詳細: [同期動作メモ](#sync-behavior-notes) および [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)。
 
 ### <a id="example-add-google-sheets-data"></a>例: Google スプレッドシート (データ) を追加
 
@@ -322,7 +322,7 @@ OCR は **Odo** を入力し、ランドマークから車両を照合しよう�
 
 ![時間ベースのレポート — スクロールされたメトリクス](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-経済数学の詳細: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)。
+経済数学の詳細: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)。
 
 ### <a id="fill-history-vs-fuel-history"></a>充填履歴と燃料履歴
 
@@ -399,7 +399,7 @@ CSV **エクスポート/インポート** (車両/経費/燃料タブの ZIP) �
 
 ## <a id="related-docs"></a>関連ドキュメント
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — 短い日常ガイド
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — 自己ホスト型の写真/表形式のセットアップ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — マージ、リカバリ、重複
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — 経済指標の詳細
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — 短い日常ガイド
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — 自己ホスト型の写真/表形式のセットアップ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — マージ、リカバリ、重複
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — 経済指標の詳細

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Voertuigkosten geautomatiseerd — Gebruikershandleiding
 
 > **Bron bewerken (Markdown).** Browsers en de in-app-lezer openen de **gerenderde HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenereren met `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenereren met `./scripts/render-user-manual.sh`)
 > - App: Help / Info → volledige handleiding (gebundelde HTML + screenshots)
 >
 > Wijs eindgebruikers niet naar onbewerkte `.md` URL's: browsers tonen alleen platte tekst.
@@ -156,7 +156,7 @@ Geconfigureerd onder **Menu → Synchroniseren → Spreadsheetsynchronisatie** (
 | **EtherCalc** | Zelf-gehoste samenwerkende spreadsheetruimtes |
 | **Andere →** geïmplementeerde backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Uitgesteld / nog niet headless (vermeld onder Overige maar nog niet volledig geïmplementeerd): OnlyOffice, Collabora. Zie ook [self-host index](reference/self-host/INDEX.md).
+Uitgesteld / nog niet headless (vermeld onder Overige maar nog niet volledig geïmplementeerd): OnlyOffice, Collabora. Zie ook [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **exporteren/importeren** (ZIP met dezelfde tabbladindeling) is via Instellingen beschikbaar als draagbare back-up, onafhankelijk van livesynchronisatie.
 
@@ -171,14 +171,14 @@ Geconfigureerd onder **Menu → Synchroniseren → Fotoback-up** (ook vanuit de 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO en andere S3-compatibele eindpunten |
 | **Anders** | door rclone ondersteunde opslag (bijv. WebDAV, SFTP en andere beheerde afstandsbedieningen beschikbaar in de in-app-kiezer) |
 
-Cheatsheets instellen voor zelfgehoste foto's en tabellarische doelen: [self-host index](reference/self-host/INDEX.md).
+Cheatsheets instellen voor zelfgehoste foto's en tabellarische doelen: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Gedrag op meerdere apparaten (kort)
 
 - Rijen samengevoegd op **Sync-ID** met **last-write-wins** op **Bijgewerkte** tijdstempels.
 - Verwijderingen zijn zacht; een nieuwere bewerking op een ander apparaat kan een rij herstellen.
 - Als je **twee keer dezelfde vulling** invoert op twee apparaten, worden er **twee rijen** gemaakt. Verwijder de extra rij als je het merkt.
-- Meer details: [Opmerkingen over synchronisatiegedrag](#sync-behavior-notes) en [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Meer details: [Opmerkingen over synchronisatiegedrag](#sync-behavior-notes) en [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Voorbeeld: Google Spreadsheets (gegevens) toevoegen
 
@@ -322,7 +322,7 @@ De hoofdkaartkaart. Optionele statistieken (mpg, volume/afstand zoals G/mi, eenh
 
 ![Tijdgebaseerde rapporten — gescrolde statistieken](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Details van economische wiskunde: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Details van economische wiskunde: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Vul geschiedenis versus brandstofgeschiedenis
 
@@ -399,7 +399,7 @@ CSV **exporteren/importeren** (ZIP van voertuigen / uitgaven / brandstoftabblade
 
 ## <a id="related-docs"></a>Gerelateerde documenten
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — korte dagelijkse gids
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — zelf-gehoste foto/tabelconfiguratie
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — samenvoegen, herstellen, duplicaten
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detail van economische statistieken
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — korte dagelijkse gids
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — zelf-gehoste foto/tabelconfiguratie
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — samenvoegen, herstellen, duplicaten
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detail van economische statistieken

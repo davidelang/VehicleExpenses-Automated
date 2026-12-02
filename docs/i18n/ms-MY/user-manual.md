@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Perbelanjaan Kenderaan Automatik — Manual Pengguna
 
 > **Edit sumber (Markdown).** Penyemak imbas dan pembaca dalam apl membuka **HTML yang diberikan**:
-> - Web: [`docs/user-manual/index.html`](index.html) (jana semula dengan `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (jana semula dengan `./scripts/render-user-manual.sh`)
 > - Apl: Bantuan / Perihal → manual penuh (HTML + tangkapan skrin disertakan)
 >
 > Jangan tunjuk pengguna akhir ke URL mentah `.md` — pelayar menunjukkan teks biasa sahaja.
@@ -156,7 +156,7 @@ Dikonfigurasikan di bawah **Menu → Menyegerak → Penyegerakan hamparan** (jug
 | **EtherCalc** | Bilik hamparan kerjasama yang dihoskan sendiri |
 | **Lain-lain →** hujung belakang yang dilaksanakan | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Ditunda / belum tanpa kepala lagi (disenaraikan di bawah Lain-lain tetapi tidak dilaksanakan sepenuhnya): OnlyOffice, Collabora. Lihat juga [indeks hos kendiri](reference/self-host/INDEX.md).
+Ditunda / belum tanpa kepala lagi (disenaraikan di bawah Lain-lain tetapi tidak dilaksanakan sepenuhnya): OnlyOffice, Collabora. Lihat juga [indeks hos kendiri](../../reference/self-host/INDEX.md).
 
 CSV **eksport/import** (ZIP reka letak tab yang sama) tersedia daripada Tetapan sebagai sandaran mudah alih, bebas daripada penyegerakan langsung.
 
@@ -171,14 +171,14 @@ Dikonfigurasikan di bawah **Menu → Menyegerak → Sandaran foto** (juga daripa
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO dan titik akhir serasi S3 yang lain |
 | **Lain-lain** | storan bersandarkan rclone (cth. WebDAV, SFTP dan alat kawalan jauh terpilih lain yang tersedia dalam pemilih dalam apl) |
 
-Sediakan helaian tipu untuk foto yang dihoskan sendiri dan sasaran jadual: [indeks hos kendiri](reference/self-host/INDEX.md).
+Sediakan helaian tipu untuk foto yang dihoskan sendiri dan sasaran jadual: [indeks hos kendiri](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Gelagat berbilang peranti (pendek)
 
 - Baris bergabung dengan **ID Penyegerakan** dengan **menang-tulis-terakhir** pada cap masa **Dikemas kini**.
 - Pemadaman adalah lembut; pengeditan yang lebih baharu pada peranti lain boleh memulihkan baris.
 - Memasukkan **isi yang sama dua kali** pada dua peranti menghasilkan **dua baris** — padamkan tambahan apabila anda perasan.
-- Butiran lanjut: [Segerakkan nota tingkah laku](#sync-behavior-notes) dan [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Butiran lanjut: [Segerakkan nota tingkah laku](#sync-behavior-notes) dan [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Contoh: tambahkan Helaian Google (data)
 
@@ -322,7 +322,7 @@ Kad carta utama. Metrik pilihan (mpg, volum/jarak seperti G/bt, harga unit seper
 
 ![Laporan berasaskan masa — metrik tatal](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Butiran matematik ekonomi: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Butiran matematik ekonomi: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Isi sejarah lwn Sejarah Bahan Api
 
@@ -399,7 +399,7 @@ CSV **eksport/import** (ZIP tab Kenderaan / Perbelanjaan / Bahan api) tersedia d
 
 ## <a id="related-docs"></a>Dokumen berkaitan
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — panduan ringkas setiap hari
-- [hos kendiri/INDEX.md](../reference/self-host/INDEX.md) — persediaan foto/jadual hos sendiri
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — cantum, pemulihan, pendua
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — butiran metrik ekonomi
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — panduan ringkas setiap hari
+- [hos kendiri/INDEX.md](../../reference/self-host/INDEX.md) — persediaan foto/jadual hos sendiri
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — cantum, pemulihan, pendua
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — butiran metrik ekonomi

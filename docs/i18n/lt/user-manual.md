@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizuotos transporto priemonės išlaidos – naudotojo vadovas
 
 > **Redaguoti šaltinį (žymėjimas).** Naršyklės ir programoje esantis skaitytuvas atidaro **pateiktą HTML**:
-> – Žiniatinklis: [`docs/user-manual/index.html`](index.html) (generuoti naudojant `./scripts/render-user-manual.sh`)
+> – Žiniatinklis: [`docs/user-manual/index.html`](../../user-manual/index.html) (generuoti naudojant `./scripts/render-user-manual.sh`)
 > - Programa: Pagalba / Apie → visas vadovas (sudėtas HTML + ekrano kopijos)
 >
 > Nenukreipkite galutinių vartotojų į neapdorotus `.md` URL – naršyklės rodo tik paprastą tekstą.
@@ -156,7 +156,7 @@ Konfigūruojama **Meniu → Sinchronizavimas → Skaičiuoklės sinchronizavimas
 | **EtherCalc** | Savarankiškai priglobtos bendradarbiavimo skaičiuoklių patalpos |
 | **Kitos →** įdiegtos užpakalinės programos | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Atidėtas / dar ne be galvos (išvardytas skiltyje Kita, bet ne visiškai įgyvendintas): OnlyOffice, Collabora. Taip pat žr. [self-host index](reference/self-host/INDEX.md).
+Atidėtas / dar ne be galvos (išvardytas skiltyje Kita, bet ne visiškai įgyvendintas): OnlyOffice, Collabora. Taip pat žr. [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **eksportavimas / importavimas** (to paties skirtuko išdėstymo ZIP kodas) pasiekiamas nustatymuose kaip nešiojama atsarginė kopija, neatsižvelgiant į tiesioginį sinchronizavimą.
 
@@ -171,14 +171,14 @@ Sukonfigūruota **Meniu → Sinchronizavimas → Nuotraukų atsarginė kopija** 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO ir kiti su S3 suderinami galutiniai taškai |
 | **Kita** | rclone palaikoma saugykla (pvz., WebDAV, SFTP ir kiti kuruojami nuotolinio valdymo pultai, pasiekiami programoje esančiame rinkiklyje) |
 
-Nustatyti savarankiškai priglobtų nuotraukų ir lentelių taikinius: [self-host index](reference/self-host/INDEX.md).
+Nustatyti savarankiškai priglobtų nuotraukų ir lentelių taikinius: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Kelių įrenginių veikimas (trumpai)
 
 – eilutės sujungiamos naudojant **sinchronizavimo ID** su **paskutinės rašymo laimėjimai** **Atnaujintose** laiko žymose.
 – ištrynimai yra minkšti; naujesnis redagavimas kitame įrenginyje gali atkurti eilutę.
 – įvedus **tą patį užpildymą du kartus** dviejuose įrenginiuose sukuriamos **dvi eilutės** – pastebėję papildomus elementus ištrinkite.
-– daugiau informacijos: [Sinchronizavimo pastabos](#sync-behavior-notes) ir [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– daugiau informacijos: [Sinchronizavimo pastabos](#sync-behavior-notes) ir [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Pavyzdys: pridėkite „Google“ skaičiuokles (duomenis)
 
@@ -322,7 +322,7 @@ Pagrindinė diagramos kortelė. Pasirenkama metrika (mpg, tūris / atstumas, pvz
 
 ![Laiku pagrįstos ataskaitos – slenkama metrika](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Ekonomikos matematikos informacija: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Ekonomikos matematikos informacija: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a> Pildymo istorija ir degalų istorija
 
@@ -399,7 +399,7 @@ CSV **eksportavimas / importas** (transporto priemonių / išlaidų / degalų ZI
 
 ## <a id="related-docs"></a>Susiję dokumentai
 
-– [QUICK_GUIDE.md](../QUICK_GUIDE.md) – trumpas kasdienis vadovas
-– [self-host/INDEX.md](../reference/self-host/INDEX.md) – savarankiškai priglobtos nuotraukos / lentelės sąranka
-– [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) – sujungimas, atkūrimas, dublikatai
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) – išsami ekonominės metrikos informacija
+– [QUICK_GUIDE.md](../../QUICK_GUIDE.md) – trumpas kasdienis vadovas
+– [self-host/INDEX.md](../../reference/self-host/INDEX.md) – savarankiškai priglobtos nuotraukos / lentelės sąranka
+– [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) – sujungimas, atkūrimas, dublikatai
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) – išsami ekonominės metrikos informacija

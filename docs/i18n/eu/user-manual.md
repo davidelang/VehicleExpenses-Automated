@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Ibilgailuen gastuak automatizatuak — Erabiltzailearen eskuliburua
 
 > **Editatu iturria (Markdown).** Arakatzaileek eta aplikazioko irakurgailuak **errendatutako HTML** irekitzen dute:
-> - Weba: [`docs/user-manual/index.html`](index.html) (birsortu `./scripts/render-user-manual.sh`-rekin)
+> - Weba: [`docs/user-manual/index.html`](../../user-manual/index.html) (birsortu `./scripts/render-user-manual.sh`-rekin)
 > - Aplikazioa: Laguntza / Honi buruz → eskuliburu osoa (HTML bilduta + pantaila-argazkiak)
 >
 > Ez jarri azken erabiltzaileei `.md` URL gordinak — arakatzaileek testu arrunta soilik erakusten dute.
@@ -156,7 +156,7 @@ Saio-hasiera eta tokenak gailuan geratzen dira aukeratzen dituzun hornitzaileent
 | **EtherCalc** | Norberak ostatutako kalkulu-orri kolaboratiboko gelak |
 | **Beste batzuk →** inplementatutako backendak | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Atzeratua / oraindik ez dago bururik gabe (Beste batzuk atalean ageri da baina ez da guztiz inplementatu): OnlyOffice, Collabora. Ikusi ere [auto-ostalari indizea](reference/self-host/INDEX.md).
+Atzeratua / oraindik ez dago bururik gabe (Beste batzuk atalean ageri da baina ez da guztiz inplementatu): OnlyOffice, Collabora. Ikusi ere [auto-ostalari indizea](../../reference/self-host/INDEX.md).
 
 CSV **esportatu/inportatu** (fitxa-diseinu bereko ZIPa) Ezarpenetan eskuragarri dago babeskopia eramangarri gisa, zuzeneko sinkronizaziotik independentea.
 
@@ -171,14 +171,14 @@ CSV **esportatu/inportatu** (fitxa-diseinu bereko ZIPa) Ezarpenetan eskuragarri 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO eta S3-rekin bateragarriak diren beste puntu batzuk |
 | **Besteak** | rclone-k babestutako biltegiratzea (adibidez, WebDAV, SFTP eta beste urruneko kudeatzaile batzuk eskuragarri daude aplikazio barruko hautatzailean) |
 
-Konfiguratu iruzur-orriak norberak ostatutako argazkietarako eta helburu taularetarako: [auto-ostalari-indizea](reference/self-host/INDEX.md).
+Konfiguratu iruzur-orriak norberak ostatutako argazkietarako eta helburu taularetarako: [auto-ostalari-indizea](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Gailu anitzeko portaera (laburra)
 
 - Errenkadak **Sync ID** bidez batu **azken idazketa-irabaziak**-ekin **Eguneratuta** denbora-zigiluetan.
 - Ezabaketak bigunak dira; beste gailu batean egindako edizio berri batek errenkada bat leheneratu dezake.
 - Bi gailutan **betegarri bera bi aldiz** sartzean **bi errenkada** sortzen dira — ezabatu gehigarria ohartzen zarenean.
-- Xehetasun gehiago: [Sync portaera oharrak](#sync-behavior-notes) eta [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Xehetasun gehiago: [Sync portaera oharrak](#sync-behavior-notes) eta [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Adibidea: gehitu Google Sheets (datuak)
 
@@ -322,7 +322,7 @@ Grafiko-txartel nagusia. Aukerako neurriak (mpg, bolumena/distantzia, adibidez, 
 
 ![Denboran oinarritutako txostenak — korritutako metrika](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Ekonomia matematikaren xehetasunak: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Ekonomia matematikaren xehetasunak: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Bete historia vs Erregaiaren historia
 
@@ -399,7 +399,7 @@ CSV **esportazioa/inportazioa** (Ibilgailuen ZIP / Gastuak / Erregai fitxak) Eza
 
 ## <a id="related-docs"></a>Erlazionatutako dokumentuak
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — eguneroko gida laburra
-- [auto-ostalari/INDEX.md](../reference/self-host/INDEX.md) — norberak ostatutako argazkia/taularen konfigurazioa
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — bateratzea, berreskuratzea, bikoiztuak
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ekonomia-neurrien xehetasuna
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — eguneroko gida laburra
+- [auto-ostalari/INDEX.md](../../reference/self-host/INDEX.md) — norberak ostatutako argazkia/taularen konfigurazioa
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — bateratzea, berreskuratzea, bikoiztuak
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ekonomia-neurrien xehetasuna

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> ယာဉ်အသုံးစရိတ်များ အလိုအလျောက် — အသုံးပြုသူလက်စွဲ
 
 > **ရင်းမြစ်ကို တည်းဖြတ်ပါ (Markdown)။** ဘရောက်ဆာများနှင့် အက်ပ်အတွင်းစာဖတ်သူသည် **ပြန်ဆိုထားသော HTML** ကို ဖွင့်ပါ-
-> - ဝဘ်- [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` ဖြင့် ပြန်ထုတ်သည်)
+> - ဝဘ်- [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` ဖြင့် ပြန်ထုတ်သည်)
 > - အက်ပ်- အကူအညီ / အကြောင်း → လက်စွဲအပြည့်အစုံ ( HTML + ဖန်သားပြင်ဓာတ်ပုံများ ထုပ်ပိုးထားသည်)
 >
 > အသုံးပြုသူများအား ကုန်ကြမ်း `.md` URL များထံ မညွှန်ပါနှင့် — ဘရောက်ဆာများသည် ရိုးရိုးစာသားကိုသာ ပြသသည်။
@@ -156,7 +156,7 @@ OCR နှင့် **အော်တိုမက်တစ်ယာဉ် ကိ
 | **EtherCalc** | ကိုယ်တိုင်လက်ခံကျင်းပသည့် ပူးပေါင်းဆောင်ရွက်သည့် စာရင်းဇယားအခန်းများ |
 | **အခြား →** လုပ်ဆောင်ချက် နောက်ခံများ | **Baserow**၊ **NocoDB**၊ **Airtable**၊ **PocketBase**၊ **Supabase**၊ **Firebase**၊ **Zoho Sheet** |
 
-ရွှေ့ဆိုင်းထားသည် / ခေါင်းမထောင်ရသေး (အခြားအောက်တွင်ဖော်ပြထားသော်လည်း အပြည့်အဝအကောင်အထည်မဖော်သေးပါ): OnlyOffice၊ Collabora။ [ကိုယ်ပိုင်အိမ်ရှင်အညွှန်းကိန်း](reference/self-host/INDEX.md)ကိုလည်း ကြည့်ပါ။
+ရွှေ့ဆိုင်းထားသည် / ခေါင်းမထောင်ရသေး (အခြားအောက်တွင်ဖော်ပြထားသော်လည်း အပြည့်အဝအကောင်အထည်မဖော်သေးပါ): OnlyOffice၊ Collabora။ [ကိုယ်ပိုင်အိမ်ရှင်အညွှန်းကိန်း](../../reference/self-host/INDEX.md)ကိုလည်း ကြည့်ပါ။
 
 CSV **ပို့ကုန်/တင်သွင်းခြင်း** (တူညီသောတက်ဘ်အပြင်အဆင်၏ ZIP) ကို တိုက်ရိုက်စင့်ခ်လုပ်ခြင်းမရှိဘဲ သယ်ဆောင်ရလွယ်ကူသော အရန်အဖြစ် ဆက်တင်များမှ ရရှိနိုင်ပါသည်။
 
@@ -171,14 +171,14 @@ CSV **ပို့ကုန်/တင်သွင်းခြင်း** (တူ
 | **S3** | AWS၊ Wasabi၊ Cloudflare R2၊ MinIO နှင့် အခြား S3-သဟဇာတရှိသော အဆုံးမှတ်များ |
 | **အခြား** | rclone-ကျောထောက်နောက်ခံပြုထားသော သိုလှောင်မှု (ဥပမာ WebDAV၊ SFTP၊ နှင့် အခြားရွေးချယ်ထားသော အဝေးထိန်းကိရိယာများ) |
 
-ကိုယ်တိုင်ထည့်သွင်းထားသော ဓာတ်ပုံနှင့် ဇယားပစ်မှတ်များအတွက် ကောက်ချက်စာရွက်များကို စနစ်ထည့်သွင်းပါ- [self-host index](reference/self-host/INDEX.md)။
+ကိုယ်တိုင်ထည့်သွင်းထားသော ဓာတ်ပုံနှင့် ဇယားပစ်မှတ်များအတွက် ကောက်ချက်စာရွက်များကို စနစ်ထည့်သွင်းပါ- [self-host index](../../reference/self-host/INDEX.md)။
 
 ### <a id="multi-device-behavior-short"></a> စက်ပစ္စည်းပေါင်းစုံ အပြုအမူ (အတိုချုပ်)
 
 - **အပ်ဒိတ်လုပ်ထားသော** အချိန်တံဆိပ်ပေါ်တွင် **နောက်ဆုံးရေးသားခြင်း-အနိုင်ရ** ဖြင့် အတန်းများကို **Sync ID** ဖြင့် ပေါင်းစည်းပါ။
 - ဖျက်မှုများသည် ပျော့ပျောင်းသည်။ အခြားစက်တွင် တည်းဖြတ်မှုအသစ်သည် အတန်းတစ်ခုကို ပြန်လည်ရယူနိုင်သည်။
 - စက်နှစ်ခုတွင် **တူညီသောဖြည့်စွက်ချက်**ကို နှစ်ကြိမ်ထည့်ခြင်းဖြင့် **အတန်းနှစ်ခု** ကိုဖန်တီးပေးသည် — သင်သတိပြုမိသောအခါတွင် အပိုကိုဖျက်ပါ။
-- နောက်ထပ်အသေးစိတ်- [ထပ်တူပြုမှုမှတ်စုများ](#sync-behavior-notes) နှင့် [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)။
+- နောက်ထပ်အသေးစိတ်- [ထပ်တူပြုမှုမှတ်စုများ](#sync-behavior-notes) နှင့် [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)။
 
 ### <a id="example-add-google-sheets-data"></a> ဥပမာ- Google Sheets (ဒေတာ) ထည့်ပါ
 
@@ -322,7 +322,7 @@ OCR သည် **Odo** ကိုဖြည့်ပြီး အထင်ကရန
 
 ![အချိန်အခြေခံအစီရင်ခံစာများ — လှိမ့်မက်ထရစ်များ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-စီးပွားရေးသင်္ချာအသေးစိတ်- [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)။
+စီးပွားရေးသင်္ချာအသေးစိတ်- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)။
 
 ### <a id="fill-history-vs-fuel-history"></a> Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **တင်ပို့/တင်သွင်းခြင်း** (ယာဉ
 
 ## <a id="related-docs"></a> ဆက်စပ်စာရွက်စာတမ်းများ
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — နေ့စဉ်လမ်းညွှန်အတို
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ကိုယ်တိုင် host လုပ်ထားသော ဓာတ်ပုံ/tabular စနစ်ထည့်သွင်းမှု
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ပေါင်းစည်းခြင်း၊ ပြန်လည်ရယူခြင်း၊ ထပ်နေသည်
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — စီးပွားရေး တိုင်းတာမှုအသေးစိတ်
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — နေ့စဉ်လမ်းညွှန်အတို
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ကိုယ်တိုင် host လုပ်ထားသော ဓာတ်ပုံ/tabular စနစ်ထည့်သွင်းမှု
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ပေါင်းစည်းခြင်း၊ ပြန်လည်ရယူခြင်း၊ ထပ်နေသည်
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — စီးပွားရေး တိုင်းတာမှုအသေးစိတ်

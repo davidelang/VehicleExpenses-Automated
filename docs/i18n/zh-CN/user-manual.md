@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>车辆费用自动化 — 用户手册
 
 > **编辑源代码 (Markdown)。** 浏览器和应用内阅读器打开 **渲染的 HTML**：
-> - 网页：[`docs/user-manual/index.html`](index.html)（用`./scripts/render-user-manual.sh`重新生成）
+> - 网页：[`docs/user-manual/index.html`](../../user-manual/index.html)（用`./scripts/render-user-manual.sh`重新生成）
 > - 应用程序：帮助/关于 → 完整手册（捆绑 HTML + 屏幕截图）
 >
 > 不要将最终用户指向原始 `.md` URL — 浏览器仅显示纯文本。
@@ -156,7 +156,7 @@ OCR 和 **自动车辆匹配** 在你为每辆车注册一张 **参考仪表盘�
 | **以太计算** | 自托管协作电子表格室 |
 | **其他 →** 实施的后端 | **Baserow**、**NocoDB**、**Airtable**、**PocketBase**、**Supabase**、**Firebase**、**Zoho Sheet** |
 
-已推迟/尚未无头（列在“其他”下但未完全实现）：OnlyOffice、Collabora。 另请参阅[自托管索引](reference/self-host/INDEX.md)。
+已推迟/尚未无头（列在“其他”下但未完全实现）：OnlyOffice、Collabora。 另请参阅[自托管索引](../../reference/self-host/INDEX.md)。
 
 CSV **导出/导入**（相同选项卡布局的 ZIP）可从“设置”中作为便携式备份使用，独立于实时同步。
 
@@ -171,14 +171,14 @@ CSV **导出/导入**（相同选项卡布局的 ZIP）可从“设置”中作�
 | **S3** | AWS、Wasabi、Cloudflare R2、MinIO 和其他 S3 兼容端点 |
 | **其他** | rclone 支持的存储（例如 WebDAV、SFTP 和应用内选择器中提供的其他精选遥控器）|
 
-设置自托管照片和表格目标的备忘单：[自托管索引](reference/self-host/INDEX.md)。
+设置自托管照片和表格目标的备忘单：[自托管索引](../../reference/self-host/INDEX.md)。
 
 ### <a id="multi-device-behavior-short"></a>多设备行为（短）
 
 - 按 **Sync ID** 与 **Updated** 时间戳上的 **last-write-wins** 合并行。
 - 软删除； 在另一台设备上进行较新的编辑可以恢复一行。
 - 在两台设备上输入**相同的填充两次**会创建**两行** - 当您注意到时删除多余的内容。
-- 更多详细信息：[同步行为注释](#sync-behavior-notes) 和 [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)。
+- 更多详细信息：[同步行为注释](#sync-behavior-notes) 和 [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)。
 
 ### <a id="example-add-google-sheets-data"></a>示例：添加 Google 表格（数据）
 
@@ -322,7 +322,7 @@ OCR 填充 **Odo** 并尝试从地标匹配车辆（如果需要，请查看两�
 
 ![基于时间的报告 — 滚动指标](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-经济数学详细信息：[REPORTS_METRICS.md](reference/REPORTS_METRICS.md)。
+经济数学详细信息：[REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)。
 
 ### <a id="fill-history-vs-fuel-history"></a>填充历史记录与燃油历史记录
 
@@ -399,7 +399,7 @@ CSV **导出/导入**（车辆/费用/燃料标签的 ZIP 文件）可以从设�
 
 ## <a id="related-docs"></a>相关文档
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — 简短的日常指南
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — 自托管照片/表格设置
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — 合并、恢复、重复
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — 经济指标详细信息
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — 简短的日常指南
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — 自托管照片/表格设置
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — 合并、恢复、重复
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — 经济指标详细信息

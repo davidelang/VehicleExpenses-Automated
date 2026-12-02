@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Despesas com veículos automatizadas - Manual do utilizador
 
 > **Editar fonte (Markdown).** Os browsers e o leitor na aplicação abrem o **HTML renderizado**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenerar com `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerar com `./scripts/render-user-manual.sh`)
 > - Aplicação: Ajuda/Sobre → manual completo (HTML + screenshots incluídos)
 >
 > Não direcione os utilizadores finais para URLs `.md` em bruto — os browsers apenas mostram texto simples.
@@ -156,7 +156,7 @@ Configurado em **Menu → Sincronização → Sincronização de folha de cálcu
 | **EtherCalc** | Salas de folhas de cálculo colaborativas auto-hospedadas |
 | **Outros →** backends implementados | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Adiado/ainda sem headless (listado em Outros, mas não totalmente implementado): OnlyOffice, Collabora. Consulte também [índice de auto-host](reference/self-host/INDEX.md).
+Adiado/ainda sem headless (listado em Outros, mas não totalmente implementado): OnlyOffice, Collabora. Consulte também [índice de auto-host](../../reference/self-host/INDEX.md).
 
 O CSV **exportar/importar** (ZIP do mesmo layout de separador) está disponível nas Definições como cópia de segurança portátil, independente da sincronização ao vivo.
 
@@ -171,14 +171,14 @@ Configurado em **Menu → Sincronização → Cópia de segurança de fotografia
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO e outros endpoints compatíveis com S3 |
 | **Outros** | armazenamento suportado por rclone (por exemplo, WebDAV, SFTP e outros controlos remotos selecionados disponíveis no seletor na aplicação) |
 
-Configure cheatsheets para fotos auto-hospedadas e alvos tabulares: [índice de auto-host](reference/self-host/INDEX.md).
+Configure cheatsheets para fotos auto-hospedadas e alvos tabulares: [índice de auto-host](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Comportamento de vários dispositivos (curto)
 
 - As linhas são fundidas por **Sync ID** com **last-write-wins** nos carimbos de data e hora **Atualizados**.
 - As exclusões são suaves; uma edição mais recente noutro dispositivo pode restaurar uma linha.
 - Inserir o **mesmo preenchimento duas vezes** em dois dispositivos cria **duas linhas** — apague o extra quando reparar.
-- Mais detalhes: [Notas de comportamento de sincronização](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Mais detalhes: [Notas de comportamento de sincronização](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exemplo: adicionar Folhas de Cálculo Google (dados)
 
@@ -322,7 +322,7 @@ O cartão gráfico principal. Métricas opcionais (mpg, volume/distância como G
 
 ![Relatórios baseados no tempo - métricas roladas](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detalhes da matemática económica: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detalhes da matemática económica: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Preencher histórico vs histórico de combustível
 
@@ -399,7 +399,7 @@ O CSV **exportar/importar** (código postal dos separadores Veículos / Despesas
 
 ## <a id="related-docs"></a>Documentos relacionados
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — breve guia diário
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — configuração de foto/tabular auto-hospedada
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — fusão, recuperação, duplicados
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detalhe das métricas económicas
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — breve guia diário
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — configuração de foto/tabular auto-hospedada
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — fusão, recuperação, duplicados
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detalhe das métricas económicas

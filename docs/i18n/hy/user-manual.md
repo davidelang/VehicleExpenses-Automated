@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Ավտոմատացված տրանսպորտային միջոցների ծախսեր — Օգտագործողի ձեռնարկ
 
 > **Խմբագրել աղբյուրը (Markdown):** Զննարկիչները և ներծրագրային ընթերցողը բացում են **արտադրված HTML**:
-> - Վեբ՝ [`docs/user-manual/index.html`](index.html) (վերականգնել `./scripts/render-user-manual.sh`-ով)
+> - Վեբ՝ [`docs/user-manual/index.html`](../../user-manual/index.html) (վերականգնել `./scripts/render-user-manual.sh`-ով)
 > - Հավելված. Օգնություն / Մասին → ամբողջական ձեռնարկ (միավորված HTML + սքրինշոթներ)
 >
 > Վերջնական օգտվողներին մի ուղղեք չմշակված `.md` URL-ները. դիտարկիչները ցուցադրում են միայն պարզ տեքստ:
@@ -156,7 +156,7 @@ OCR-ը և **մեքենայի ավտոմատ համընկնումը** լավագ�
 | **EtherCalc** | Ինքնահոսթինգ համատեղ աղյուսակային սենյակներ |
 | **Այլ →** իրականացված հետին պլաններ | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Հետաձգված / դեռևս անգլուխ չէ (թվարկված է Այլ, բայց ամբողջությամբ չի իրականացվել). OnlyOffice, Collabora: Տես նաև [self-host index](reference/self-host/INDEX.md):
+Հետաձգված / դեռևս անգլուխ չէ (թվարկված է Այլ, բայց ամբողջությամբ չի իրականացվել). OnlyOffice, Collabora: Տես նաև [self-host index](../../reference/self-host/INDEX.md):
 
 CSV **արտահանում/ներմուծում** (նույն ներդիրի դասավորության ZIP) հասանելի է Կարգավորումներից՝ որպես շարժական պահուստավորում՝ անկախ ուղիղ համաժամացումից:
 
@@ -171,14 +171,14 @@ CSV **արտահանում/ներմուծում** (նույն ներդիրի դ�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO և այլ S3-ին համատեղելի վերջնակետեր |
 | **Այլ** | rclone-ով ապահովված պահեստավորում (օրինակ՝ WebDAV, SFTP և այլ ընտրված հեռակառավարման սարքեր, որոնք հասանելի են հավելվածի ընտրիչում) |
 
-Կարգավորեք խաբեաթերթեր ինքնատեղակայված լուսանկարների և աղյուսակային թիրախների համար՝ [self-host index](reference/self-host/INDEX.md):
+Կարգավորեք խաբեաթերթեր ինքնատեղակայված լուսանկարների և աղյուսակային թիրախների համար՝ [self-host index](../../reference/self-host/INDEX.md):
 
 ### <a id="multi-device-behavior-short"></a>Բազմասարքի վարք (կարճ)
 
 - Տողերը միաձուլվում են **Sync ID**-ի միջոցով **վերջին գրելու շահումներով** **Թարմացված** ժամադրոշմների վրա:
 - Ջնջումները փափուկ են; մեկ այլ սարքի ավելի նոր խմբագրումը կարող է վերականգնել տողը:
 - Երկու սարքերում **նույն լցոնումը երկու անգամ** մուտքագրելը ստեղծում է **երկու տող** — ջնջել ավելորդը, երբ նկատել եք:
-- Ավելի մանրամասն՝ [Համաժամեցնել վարքագծի նշումները](#sync-behavior-notes) և [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md):
+- Ավելի մանրամասն՝ [Համաժամեցնել վարքագծի նշումները](#sync-behavior-notes) և [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md):
 
 ### <a id="example-add-google-sheets-data"></a>Օրինակ՝ ավելացնել Google Sheets (տվյալներ)
 
@@ -322,7 +322,7 @@ OCR-ը լրացնում է **Odo** և փորձում է համապատասխան
 
 ![Ժամանակի վրա հիմնված հաշվետվություններ — ոլորված չափումներ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Տնտեսական մաթեմատիկայի մանրամասները՝ [REPORTS_METRICS.md](reference/REPORTS_METRICS.md):
+Տնտեսական մաթեմատիկայի մանրամասները՝ [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md):
 
 ### <a id="fill-history-vs-fuel-history"></a>Լրացնել պատմությունն ընդդեմ վառելիքի պատմության
 
@@ -399,7 +399,7 @@ CSV **արտահանում/ներմուծում** (Տրանսպորտային մ
 
 ## <a id="related-docs"></a>Կապված փաստաթղթեր
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — կարճ ամենօրյա ուղեցույց
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ինքնակառավարվող լուսանկար/աղյուսակի կարգավորում
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — միաձուլում, վերականգնում, կրկնօրինակներ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — տնտեսության չափման մանրամասներ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — կարճ ամենօրյա ուղեցույց
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ինքնակառավարվող լուսանկար/աղյուսակի կարգավորում
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — միաձուլում, վերականգնում, կրկնօրինակներ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — տնտեսության չափման մանրամասներ

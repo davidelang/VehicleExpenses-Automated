@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizirani troškovi vozila — korisnički priručnik
 
 > **Uredi izvor (Markdown).** Preglednici i čitač unutar aplikacije otvaraju **renderirani HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regeneriraj s `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regeneriraj s `./scripts/render-user-manual.sh`)
 > - Aplikacija: Pomoć / O → cijeli priručnik (u paketu HTML + snimke zaslona)
 >
 > Nemojte usmjeravati krajnje korisnike na neobrađene `.md` URL-ove — preglednici prikazuju samo običan tekst.
@@ -156,7 +156,7 @@ Konfigurirano pod **Izbornik → Sinkronizacija → Sinkronizacija proračunske 
 | **EtherCalc** | Samostalne sobe za suradnju s proračunskim tablicama |
 | **Ostalo →** implementirane pozadine | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Odgođeno / još nije bez glave (navedeno pod Ostalo, ali nije u potpunosti implementirano): OnlyOffice, Collabora. Vidi također [indeks samodomaćina](reference/self-host/INDEX.md).
+Odgođeno / još nije bez glave (navedeno pod Ostalo, ali nije u potpunosti implementirano): OnlyOffice, Collabora. Vidi također [indeks samodomaćina](../../reference/self-host/INDEX.md).
 
 CSV **izvoz/uvoz** (ZIP istog izgleda kartice) dostupan je u postavkama kao prijenosna sigurnosna kopija, neovisno o sinkronizaciji uživo.
 
@@ -171,14 +171,14 @@ Konfigurirano pod **Izbornik → Sinkronizacija → Sigurnosna kopija fotografij
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO i druge krajnje točke kompatibilne sa S3 |
 | **Ostalo** | pohrana podržana rclone (npr. WebDAV, SFTP i drugi odabrani daljinski upravljači dostupni u biraču unutar aplikacije) |
 
-Postavite varalice za vlastite fotografije i tablične ciljeve: [indeks samodomaćina](reference/self-host/INDEX.md).
+Postavite varalice za vlastite fotografije i tablične ciljeve: [indeks samodomaćina](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Ponašanje na više uređaja (kratko)
 
 - Redovi se spajaju prema **ID-u sinkronizacije** s **pobjedama zadnjeg pisanja** na vremenskim oznakama **Ažurirano**.
 - Brisanja su mekana; novije uređivanje na drugom uređaju može vratiti redak.
 - Unos **istog punjenja dvaput** na dva uređaja stvara **dva retka** — izbrišite višak kada primijetite.
-- Više detalja: [Napomene o sinkroniziranju ponašanja](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Više detalja: [Napomene o sinkroniziranju ponašanja](#sync-behavior-notes) i [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Primjer: dodajte Google tablice (podaci)
 
@@ -322,7 +322,7 @@ Glavna karta karte. Dodatna metrika (mpg, obujam/udaljenost kao što je G/mi, je
 
 ![Izvješća temeljena na vremenu — klizajuće metrike](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Pojedinosti ekonomske matematike: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Pojedinosti ekonomske matematike: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Povijest punjenja u odnosu na povijest goriva
 
@@ -399,7 +399,7 @@ CSV **izvoz/uvoz** (ZIP kartice Vozila / Troškovi / Gorivo) dostupan je u Posta
 
 ## <a id="related-docs"></a>Povezani dokumenti
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kratki svakodnevni vodič
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — fotografije/tabelarne postavke koje sami hostirate
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — spajanje, oporavak, duplikati
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — pojedinosti o ekonomskoj metrici
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kratki svakodnevni vodič
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — fotografije/tabelarne postavke koje sami hostirate
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — spajanje, oporavak, duplikati
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — pojedinosti o ekonomskoj metrici

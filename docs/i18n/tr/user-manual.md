@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Otomatik Araç Giderleri — Kullanım Kılavuzu
 
 > **Kaynağı düzenle (Markdown).** Tarayıcılar ve uygulama içi okuyucu **oluşturulan HTML'yi** açar:
-> - Web: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` ile yeniden oluştur)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` ile yeniden oluştur)
 > - Uygulama: Yardım / Hakkında → tam kılavuz (birlikte verilen HTML + ekran görüntüleri)
 >
 > Son kullanıcıları ham `.md` URL'lere yönlendirmeyin — tarayıcılar yalnızca düz metin gösterir.
@@ -156,7 +156,7 @@ Oturum açma ve jetonlar, seçtiğiniz sağlayıcılar (Google, Microsoft, S3 an
 | **EtherCalc** | Kendi kendine barındırılan ortak çalışmaya dayalı elektronik tablo odaları |
 | **Diğer →** uygulanan arka uçlar | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Ertelendi / henüz başsız değil (Diğer altında listelenmiştir ancak tam olarak uygulanmamıştır): OnlyOffice, Collabora. Ayrıca bkz. [kendi kendine barındırılan dizin](reference/self-host/INDEX.md).
+Ertelendi / henüz başsız değil (Diğer altında listelenmiştir ancak tam olarak uygulanmamıştır): OnlyOffice, Collabora. Ayrıca bkz. [kendi kendine barındırılan dizin](../../reference/self-host/INDEX.md).
 
 CSV **dışa aktarma/içe aktarma** (aynı sekme düzeninin ZIP'i), canlı senkronizasyondan bağımsız olarak, taşınabilir bir yedekleme olarak Ayarlar'dan edinilebilir.
 
@@ -171,14 +171,14 @@ CSV **dışa aktarma/içe aktarma** (aynı sekme düzeninin ZIP'i), canlı senkr
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO ve diğer S3 uyumlu uç noktalar |
 | **Diğer** | rclone destekli depolama (ör. WebDAV, SFTP ve uygulama içi seçicide bulunan diğer seçilmiş uzaktan kumandalar) |
 
-Kendi kendine barındırılan fotoğraf ve tablolu hedefler için hile sayfaları ayarlayın: [kendi kendine barındırılan dizin](reference/self-host/INDEX.md).
+Kendi kendine barındırılan fotoğraf ve tablolu hedefler için hile sayfaları ayarlayın: [kendi kendine barındırılan dizin](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Çoklu cihaz davranışı (kısa)
 
 - **Güncellenen** zaman damgalarında **Son yazma-kazanımları** ile **Senkronizasyon Kimliği** ile satırlar birleştirilir.
 - Silme işlemleri yumuşaktır; başka bir cihazdaki daha yeni bir düzenleme, bir satırı geri yükleyebilir.
 - İki cihazda **aynı dolguyu iki kez** girmek **iki satır** oluşturur; fark ettiğinizde fazlalıkları silin.
-- Daha fazla ayrıntı: [Davranış notlarını senkronize et](#sync-behavior-notes) ve [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Daha fazla ayrıntı: [Davranış notlarını senkronize et](#sync-behavior-notes) ve [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Örnek: Google E-Tablolar'ı (veri) ekleyin
 
@@ -322,7 +322,7 @@ Ana harita kartı. **Pürüzsüz** kutular ve **bağımsız Y ölçekleri** (eko
 
 ![Zamana dayalı raporlar — kaydırılmış metrikler](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Ekonomi matematiğinin ayrıntıları: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Ekonomi matematiğinin ayrıntıları: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Doldurma geçmişi ve Yakıt Geçmişi karşılaştırması
 
@@ -399,7 +399,7 @@ CSV **dışa aktarma/içe aktarma** (Araçların ZIP'i / Giderler / Yakıt sekme
 
 ## <a id="related-docs"></a>İlgili dokümanlar
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kısa günlük rehber
-- [kendi kendine barındırılan/INDEX.md](../reference/self-host/INDEX.md) — kendi kendine barındırılan fotoğraf/tablo kurulumu
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — birleştirme, kurtarma, kopyalar
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ekonomi ölçüm ayrıntıları
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kısa günlük rehber
+- [kendi kendine barındırılan/INDEX.md](../../reference/self-host/INDEX.md) — kendi kendine barındırılan fotoğraf/tablo kurulumu
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — birleştirme, kurtarma, kopyalar
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ekonomi ölçüm ayrıntıları

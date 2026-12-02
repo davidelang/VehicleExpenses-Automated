@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatiserte kjøretøyutgifter — brukerhåndbok
 
 > **Rediger kilde (Markdown).** Nettlesere og i-app-leseren åpner **gjengitt HTML**:
-> - Nett: [`docs/user-manual/index.html`](index.html) (regenerer med `./scripts/render-user-manual.sh`)
+> - Nett: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerer med `./scripts/render-user-manual.sh`)
 > - App: Hjelp / Om → full manual (medfølger HTML + skjermbilder)
 >
 > Ikke pek sluttbrukere på ubehandlede `.md`-URLer – nettlesere viser kun ren tekst.
@@ -156,7 +156,7 @@ Konfigurert under **Meny → Synkronisering → Regnearksynkronisering** (også 
 | **EtherCalc** | Selvdrevne samarbeidende regnearkrom |
 | **Andre →** implementerte backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Utsatt / ikke hodeløs ennå (oppført under Annet, men ikke fullt implementert): OnlyOffice, Collabora. Se også [selvvertsindeks](reference/self-host/INDEX.md).
+Utsatt / ikke hodeløs ennå (oppført under Annet, men ikke fullt implementert): OnlyOffice, Collabora. Se også [selvvertsindeks](../../reference/self-host/INDEX.md).
 
 CSV **eksport/import** (ZIP med samme faneoppsett) er tilgjengelig fra Innstillinger som en bærbar sikkerhetskopi, uavhengig av live-synkronisering.
 
@@ -171,14 +171,14 @@ Konfigurert under **Meny → Synkronisering → Bildesikkerhetskopiering** (ogs�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO og andre S3-kompatible endepunkter |
 | **Annet** | rclone-støttet lagring (f.eks. WebDAV, SFTP og andre kurerte fjernkontroller tilgjengelig i app-velgeren) |
 
-Sett opp jukseark for bilde- og tabellmål som er vert for selv: [selvvertsindeks](reference/self-host/INDEX.md).
+Sett opp jukseark for bilde- og tabellmål som er vert for selv: [selvvertsindeks](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-enhetsadferd (kort)
 
 - Rader slås sammen med **Synkroniserings-ID** med **siste-skriv-vinner** på **Oppdaterte** tidsstempler.
 - Deletes er myke; en nyere redigering på en annen enhet kan gjenopprette en rad.
 - Hvis du skriver inn **samme fyll to ganger** på to enheter, opprettes **to rader** — slett det ekstra når du legger merke til det.
-- Flere detaljer: [Synkroniser adferdsnotater](#sync-behavior-notes) og [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Flere detaljer: [Synkroniser adferdsnotater](#sync-behavior-notes) og [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Eksempel: legg til Google Sheets (data)
 
@@ -322,7 +322,7 @@ Hovedkartkortet. Valgfrie beregninger (mpg, volum/distanse som G/mi, enhetspris 
 
 ![Tidsbaserte rapporter – rullede beregninger](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detaljer om økonomi matematikk: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detaljer om økonomi matematikk: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fyllhistorikk vs drivstoffhistorikk
 
@@ -399,7 +399,7 @@ CSV **eksport/import** (ZIP of Vehicles / Expenses / Fuel-fanene) er tilgjengeli
 
 ## <a id="related-docs"></a>Relaterte dokumenter
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kort daglig guide
-- [selvvert/INDEX.md](../reference/self-host/INDEX.md) — selvvertert bilde/tabelloppsett
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — slå sammen, gjenoppretting, duplikater
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detaljer om økonomiberegninger
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kort daglig guide
+- [selvvert/INDEX.md](../../reference/self-host/INDEX.md) — selvvertert bilde/tabelloppsett
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — slå sammen, gjenoppretting, duplikater
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detaljer om økonomiberegninger

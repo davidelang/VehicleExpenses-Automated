@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>የተሽከርካሪ ወጪዎች በራስ ሰር — የተጠቃሚ መመሪያ
 
 > **ምንጭ አርትዕ (Markdown)።** አሳሾች እና የውስጠ-መተግበሪያ አንባቢ **የተተረጎመው HTML** ይከፍታሉ፡
-> - ድር [`docs/user-manual/index.html`](index.html) (በ`./scripts/render-user-manual.sh` እንደገና ማደስ)
+> - ድር [`docs/user-manual/index.html`](../../user-manual/index.html) (በ`./scripts/render-user-manual.sh` እንደገና ማደስ)
 > - መተግበሪያ: እገዛ / ስለ → ሙሉ መመሪያ (የተጠቀለለ HTML + ቅጽበታዊ ገጽ እይታዎች)
 >
 > የመጨረሻ ተጠቃሚዎችን በጥሬ `.md` URL አትጠቁሙ — አሳሾች ግልጽ ጽሁፍ ብቻ ያሳያሉ።
@@ -171,14 +171,14 @@ CSV **ወደ ውጪ መላክ/ማስመጣት** (የተመሳሳይ ትር አ�
 | **S3** | AWS፣ Wasabi፣ Cloudflare R2፣ MiniIO እና ሌሎች ከS3 ጋር ተኳሃኝ የሆኑ የመጨረሻ ነጥቦች |
 | **ሌላ** | በrclone የተደገፈ ማከማቻ (ለምሳሌ WebDAV፣ SFTP እና ሌሎች በውስጠ-መተግበሪያ መራጭ ውስጥ የሚገኙ የተስተካከሉ የርቀት መቆጣጠሪያዎች) |
 
-በራስ ለሚስተናገዱ ፎቶ እና ታብሌር ኢላማዎች ማጭበርበሪያ ሉሆችን ያዋቅሩ፡ [የራስ አስተናጋጅ መረጃ ጠቋሚ](reference/self-host/INDEX.md)።
+በራስ ለሚስተናገዱ ፎቶ እና ታብሌር ኢላማዎች ማጭበርበሪያ ሉሆችን ያዋቅሩ፡ [የራስ አስተናጋጅ መረጃ ጠቋሚ](../../reference/self-host/INDEX.md)።
 
 ### <a id="multi-device-behavior-short"></a>የባለብዙ መሳሪያ ባህሪ (አጭር)
 
 - ረድፎች በ ** ማመሳሰል መታወቂያ ** የተዋሃዱ በ**የመጨረሻ-መፃፍ-አሸናፊዎች** በ **የተዘመነው** የጊዜ ማህተም።
 - ስረዛዎች ለስላሳ ናቸው; በሌላ መሣሪያ ላይ አዲስ አርትዖት አንድ ረድፍ ወደነበረበት መመለስ ይችላል።
 - በሁለት መሳሪያዎች ላይ **ተመሳሳይ ሙላ** ማስገባት **ሁለት ረድፎችን ይፈጥራል** — ሲመለከቱ ተጨማሪውን ይሰርዙ።
-- ተጨማሪ ዝርዝር፡ [የባህሪ ማስታወሻዎችን ያመሳስሉ](#sync-behavior-notes) እና [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)።
+- ተጨማሪ ዝርዝር፡ [የባህሪ ማስታወሻዎችን ያመሳስሉ](#sync-behavior-notes) እና [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)።
 
 ### <a id="example-add-google-sheets-data"></a>ለምሳሌ፡ Google Sheets (ዳታ) አክል
 
@@ -322,7 +322,7 @@ OCR **ኦዶ** ይሞላል እና ተሽከርካሪውን ከመሬት ምል�
 
 ![በጊዜ ላይ የተመሰረቱ ሪፖርቶች — ጥቅልል መለኪያዎች](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-የኢኮኖሚ ሂሳብ ዝርዝሮች፡ [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)።
+የኢኮኖሚ ሂሳብ ዝርዝሮች፡ [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)።
 
 ### <a id="fill-history-vs-fuel-history"></a>ታሪክ ሙላ vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **ወደ ውጪ መላክ/ማስመጣት** (የተሽከርካሪዎች ዚ
 
 ## <a id="related-docs"></a> ተዛማጅ ሰነዶች
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) - አጭር የዕለት ተዕለት መመሪያ
-- [ራስ-አስተናጋጅ/INDEX.md](../reference/self-host/INDEX.md) - በራሱ የሚስተናግድ ፎቶ/ታቡላር ማዋቀር
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) - ውህደት፣ ማገገም፣ የተባዙ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) - የኢኮኖሚ መለኪያዎች ዝርዝር
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) - አጭር የዕለት ተዕለት መመሪያ
+- [ራስ-አስተናጋጅ/INDEX.md](../../reference/self-host/INDEX.md) - በራሱ የሚስተናግድ ፎቶ/ታቡላር ማዋቀር
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) - ውህደት፣ ማገገም፣ የተባዙ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) - የኢኮኖሚ መለኪያዎች ዝርዝር

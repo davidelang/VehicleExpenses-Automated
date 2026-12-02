@@ -63,13 +63,13 @@
 <li><a href="#open-the-menu">Open the menu</a></li>
 <li><a href="#first-time-setup-manage-vehicles">First-time setup: Manage Vehicles</a></li>
 <li><a href="#backups-and-multi-device-sync">Backups and multi-device sync</a></li>
-<li><a href="#fill-up-fuel">Fill (fuel)</a></li>
+<li><a href="#fill-fuel">Fill (fuel)</a></li>
 <li><a href="#start-trip">Start trip</a></li>
 <li><a href="#expenses">Expenses</a></li>
 <li><a href="#reports">Reports</a></li>
 <li><a href="#settings-local-preferences">Settings (local preferences)</a></li>
 <li><a href="#syncing">Syncing</a></li>
-<li><a href="#help--about">Help &amp; About</a></li>
+<li><a href="#help-about">Help &amp; About</a></li>
 <li><a href="#related-docs">Related docs</a></li>
 </ol>
 <hr />
@@ -293,7 +293,7 @@
 </tr>
 </tbody>
 </table>
-<p>Deferred / not headless yet (listed under Other but not fully implemented): OnlyOffice, Collabora. See also <a href="reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>Deferred / not headless yet (listed under Other but not fully implemented): OnlyOffice, Collabora. See also <a href="../reference/self-host/INDEX.md">self-host index</a>.</p>
 <p>CSV <strong>export/import</strong> (ZIP of the same tab layout) is available from Settings as a portable backup, independent of live sync.</p>
 <h3 id="supported-targets-photos-image-backup">Supported targets — photos (image backup)</h3>
 <p>Configured under <strong>Menu → Syncing → Photo backup</strong> (also from Settings summary rows):</p>
@@ -323,13 +323,13 @@
 </tr>
 </tbody>
 </table>
-<p>Setup cheatsheets for self-hosted photo and tabular targets: <a href="reference/self-host/INDEX.md">self-host index</a>.</p>
+<p>Setup cheatsheets for self-hosted photo and tabular targets: <a href="../reference/self-host/INDEX.md">self-host index</a>.</p>
 <h3 id="multi-device-behavior-short">Multi-device behavior (short)</h3>
 <ul>
 <li>Rows merge by <strong>Sync ID</strong> with <strong>last-write-wins</strong> on <strong>Updated</strong> timestamps.</li>
 <li>Deletes are soft; a newer edit on another device can restore a row.</li>
 <li>Entering the <strong>same fill twice</strong> on two devices creates <strong>two rows</strong> — delete the extra when you notice.</li>
-<li>More detail: <a href="#sync-behavior-notes">Sync behavior notes</a> and <a href="reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
+<li>More detail: <a href="#sync-behavior-notes">Sync behavior notes</a> and <a href="../reference/SYNC_BEHAVIOR.md">SYNC_BEHAVIOR.md</a>.</li>
 </ul>
 <h3 id="example-add-google-sheets-data">Example: add Google Sheets (data)</h3>
 <ol>
@@ -382,8 +382,6 @@
 <p>This is the <strong>home screen</strong> when you open the app.</p>
 <h3 id="vehicle-selection">Vehicle selection</h3>
 <p>You do <strong>not</strong> need to pick the vehicle first. When the dash photo names one vehicle from landmarks set up in Manage Vehicles, Fill selects that vehicle. When the dash photo does not name one vehicle, <strong>Vehicle not identified</strong> stays up until a name is tapped or the dialog is dismissed. <strong>Show all vehicles</strong> appears when the list is a subset.</p>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — Vehicle not identified (phone)" src="images/phone/r3b-fill-vehicle-not-identified.jpg" /></p>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — Vehicle not identified (tablet)" src="images/tablet/r3b-fill-vehicle-not-identified.jpg" /></p>
 <h3 id="aim-at-the-odometer">Aim at the odometer</h3>
 <p>Stay in odometer mode and frame the cluster. The on-screen instruction is <em>Aim at odometer. Tap shutter to capture.</em></p>
 <p>Portrait capture row, left to right: <strong>Save</strong> (disk), <strong>Shutter</strong>, <strong>Pick an existing image</strong>, <strong>↕</strong>.<br />
@@ -392,16 +390,14 @@ Landscape capture column, top to bottom: <strong>↕</strong>, <strong>Shutter</
 <p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — live camera on odometer (example dash image in preview) (tablet)" src="images/tablet/r3-fill-odo-live.jpg" /></p>
 <h3 id="after-the-odometer-shutter">After the odometer shutter</h3>
 <p>OCR fills <strong>Odo</strong>. If the dash photo names one vehicle, that vehicle is selected. If it does not, <strong>Vehicle not identified</strong> stays up until a name is tapped or the dialog is dismissed, and <strong>Show all vehicles</strong> appears when the list is a subset. The main button becomes <strong>Retry</strong> to re-shoot. The instruction line summarizes the reading.</p>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — odometer OCR result (phone)" src="images/phone/r4-fill-odo-result.jpg" /></p>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — odometer OCR result (tablet)" src="images/tablet/r4-fill-odo-result.jpg" /></p>
+<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — odometer OCR result (phone)" src="images/r4-fill-odo-result.jpg" /></p>
 <h3 id="pump-mode-cost-and-volume">Pump mode (cost and volume)</h3>
 <ol>
 <li>Tap <strong>↕</strong> to switch to pump mode: <em>Aim at pump display (cost/volume). Tap shutter.</em></li>
 <li>Capture the pump totals. Cost and volume fields fill; use <strong>↔</strong> if they are swapped.</li>
 <li>Tap currency or <strong>G/L</strong> if needed, then <strong>Save</strong> (disk). Empty fields make a <strong>partial fill</strong> (still allowed).</li>
 </ol>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — pump preview / totals (example pump image in preview) (phone)" src="images/phone/r5-fill-pump-result.jpg" /></p>
-<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — pump preview / totals (example pump image in preview) (tablet)" src="images/tablet/r5-fill-pump-result.jpg" /></p>
+<p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Fill — pump preview / totals (example pump image in preview) (phone)" src="images/r5-fill-pump-result.jpg" /></p>
 <p>You stay on Fill for the next stop (fields clear after save). Work fully <strong>offline</strong>; sync runs later in the background when configured.</p>
 <h3 id="place-name-address-and-wrong-station">Place name, address, and Wrong station</h3>
 <p>Under <strong>Notes</strong>, when the fill has coordinates: <strong>Place name</strong> and <strong>Address</strong> share one row. <strong>Wrong station</strong> is the full-width button under that row.</p>
@@ -464,7 +460,7 @@ Landscape capture column, top to bottom: <strong>↕</strong>, <strong>Shutter</
 <p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Time based reports (tablet)" src="images/tablet/time-based-reports.jpg" /></p>
 <p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Time based reports — scrolled metrics (phone)" src="images/phone/time-based-reports-scrolled.jpg" /></p>
 <p><img loading="lazy" style="max-width:100%;height:auto;border:1px solid #333;border-radius:8px;margin:12px 0;" alt="Time based reports — scrolled metrics (tablet)" src="images/tablet/time-based-reports-scrolled.jpg" /></p>
-<p>Details of economy math: <a href="reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
+<p>Details of economy math: <a href="../reference/REPORTS_METRICS.md">REPORTS_METRICS.md</a>.</p>
 <h3 id="fill-history-vs-fuel-history">Fill history vs Fuel History</h3>
 <ul>
 <li><strong>Reports → Fill history</strong> — chronological fills for the report filters (<strong>fills only</strong>; no trip starts).</li>

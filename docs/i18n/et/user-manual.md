@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automaatsed sõidukikulud – kasutusjuhend
 
 > **Muuda allikat (märgistus).** Brauserid ja rakendusesisene lugeja avavad **renderdatud HTML-i**:
-> – Veeb: [`docs/user-manual/index.html`](index.html) (regenereerige `./scripts/render-user-manual.sh`-ga)
+> – Veeb: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenereerige `./scripts/render-user-manual.sh`-ga)
 > - Rakendus: Abi / Teave → täielik kasutusjuhend (komplektis HTML + ekraanipildid)
 >
 > Ärge suunake lõppkasutajaid töötlemata `.md` URL-idele – brauserid näitavad ainult lihtteksti.
@@ -156,7 +156,7 @@ Seadistatud jaotises **Menüü → Sünkroonimine → Arvutustabeli sünkroonimi
 | **EtherCalc** | Ise hostitud arvutustabelite koostööruumid |
 | **Muud →** juurutatud taustaprogrammid | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Edasilükatud / pole veel peata (loetletud jaotises Muu, kuid pole täielikult rakendatud): OnlyOffice, Collabora. Vaadake ka [self-host index](reference/self-host/INDEX.md).
+Edasilükatud / pole veel peata (loetletud jaotises Muu, kuid pole täielikult rakendatud): OnlyOffice, Collabora. Vaadake ka [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **eksport/import** (sama vahekaardi paigutusega ZIP) on seadetes saadaval kaasaskantava varukoopiana, sõltumata reaalajas sünkroonimisest.
 
@@ -171,14 +171,14 @@ Seadistatud jaotises **Menüü → Sünkroonimine → Fotode varundamine** (ka s
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO ja muud S3-ga ühilduvad lõpp-punktid |
 | **Muu** | rclone-toega salvestusruum (nt WebDAV, SFTP ja muud kureeritud kaugjuhtimispuldid, mis on saadaval rakendusesiseses valijas) |
 
-Petulehtede seadistamine isehostitud fotode ja tabelite sihtmärkide jaoks: [self-host index](reference/self-host/INDEX.md).
+Petulehtede seadistamine isehostitud fotode ja tabelite sihtmärkide jaoks: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Mitme seadme käitumine (lühike)
 
 – read liidetakse **Sünkroonimise ID** abil **Viimati kirjutamise võidud** **Värskendatud** ajatemplitel.
 – kustutamised on pehmed; uuem muudatus teises seadmes võib rea taastada.
 – **sama täidise kaks korda** sisestamine kahes seadmes loob **kaks rida** – kustutage lisa, kui märkate.
-– üksikasjalikum teave: [Märkused sünkroonimise käitumisest](#sync-behavior-notes) ja [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– üksikasjalikum teave: [Märkused sünkroonimise käitumisest](#sync-behavior-notes) ja [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Näide: lisage Google'i arvutustabelid (andmed)
 
@@ -322,7 +322,7 @@ Peamine kaardikaart. Valikulised mõõdikud (mpg, maht/kaugus, nt G/miil, ühiku
 
 ![Ajapõhised aruanded – keritud mõõdikud](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Majandusmatemaatika üksikasjad: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Majandusmatemaatika üksikasjad: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Täitmise ajalugu vs kütuseajalugu
 
@@ -399,7 +399,7 @@ CSV **eksport/import** (sõidukite / kulude / kütuse vahekaardid) on saadaval s
 
 ## <a id="related-docs"></a>Seotud dokumendid
 
-– [QUICK_GUIDE.md](../QUICK_GUIDE.md) – lühike igapäevane juhend
-– [self-host/INDEX.md](../reference/self-host/INDEX.md) – isehostitud fotode/tabelite seadistus
-– [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) – liitmine, taastamine, duplikaadid
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) – majandusmõõdikute üksikasjad
+– [QUICK_GUIDE.md](../../QUICK_GUIDE.md) – lühike igapäevane juhend
+– [self-host/INDEX.md](../../reference/self-host/INDEX.md) – isehostitud fotode/tabelite seadistus
+– [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) – liitmine, taastamine, duplikaadid
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) – majandusmõõdikute üksikasjad

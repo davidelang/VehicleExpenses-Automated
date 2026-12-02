@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Custs da vehichels automatisads  Manual da l'utilisader
 
 > **Modifitgar la funtauna (markdown).** Il navigatur ed il lectur da l'in-app avran il **HTML generà**:
-> - Web: [`docs/user-manual/index.html`](index.html) (generar da nov cun `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (generar da nov cun `./scripts/render-user-manual.sh`)
 > - App: Agid / Info → manual cumplet (HTML lià + screenshots)
 >
 > Na renviar betg ils utilisaders finals a URL crivas `.md` Ils navigaturs mussan mo text simpel.
@@ -23,7 +23,7 @@ Quai è il **manual cumplet** (screenshots + mintga pass). Sin il telefon è **m
 5. [backups e sincronisaziun da plirs apparats](#backups-and-multi-device-sync)
 6. [emplenir (carburant) ](#fill-up-fuel)
 7. [starter il viadi](#start-trip)
-8. [expensas](#expensas)
+8. [expensas](#expenses)
 9. [Rapports](#reports)
 10. [configuraziuns (preferenzas localas) ](#settings-local-preferences)
 11. [Synchronisation](#syncing)
@@ -156,7 +156,7 @@ Configurescha sut **Menü → sincronisaziun → sincronisaziun da tabella** (cu
 | **EtherCalc** | Spazis da calculaziun da tabellas collavurativs auto-ospitads |
 | **Auters →** backends implementads | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Mess enavos/anc betg Headless (menziunà sut Auters, ma betg implementà cumplettamain): OnlyOffice, Collabora. Guardar er [Selbsthost-Index](reference/self-host/INDEX.md).
+Mess enavos/anc betg Headless (menziunà sut Auters, ma betg implementà cumplettamain): OnlyOffice, Collabora. Guardar er [Selbsthost-Index](../../reference/self-host/INDEX.md).
 
 CSV **Export/Import** (ZIP cun il medem layout da tab) è disponibel en las configuraziuns sco backup purtabel, independentamain da la sincronisaziun live.
 
@@ -171,14 +171,14 @@ Configurescha sut **Menü → sincronisaziun → segirezza da fotografias** (er 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO ed auters endpoints cumpatibels cun S3 |
 | **Auter** | arcun sustegnì da rclone (p.ex. WebDAV, SFTP ed auters remotes curads ch'èn disponibels en la selecziun in-app) |
 
-Configurar cheatsheets per destinaziuns da fotografias e tabellas ospitadas sez: [Selbsthost-Index](reference/self-host/INDEX.md).
+Configurar cheatsheets per destinaziuns da fotografias e tabellas ospitadas sez: [Selbsthost-Index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a> Cumportament da multi-device (curt)
 
 Lingias vegnan reunidas suenter **Sync-ID** cun **Last-Write-Win** sin **Actualisads** buls da temp.
 Elavuraziuns da stizzar èn lomas; in'elavuraziun pli nova sin in auter apparat po restabilir ina lingia.
 Sche Vus endatais sin dus apparats la **medema emplenida duas giadas**, resultan **duas lingias**  stizzai las lingias supplementaras, sche Vus remartgais.
-Ulteriurs detagls: [Indicaziuns davart il cumportament da sincronisaziun](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+Ulteriurs detagls: [Indicaziuns davart il cumportament da sincronisaziun](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Exempel: agiuntar Google Sheets (datas)
 
@@ -322,7 +322,7 @@ La carta principala. Metricas opziunalas (mpg, volumen/distanza sco G/mi, pretsc
 
 ![Rapports basads sin il temp  metricas scrolladas](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detagls davart la matematica economica: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detagls davart la matematica economica: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Füllverlauf vs. Treibstoffverlauf
 
@@ -399,7 +399,7 @@ CSV **Export/Import** (Numer postal da las cartas da register Vehichels/Expensas
 
 ## <a id="related-docs"></a> Documents parentads
 
-[QUICK_GUIDE.md](../QUICK_GUIDE.md)  curt mussavia per il mintgadi
-[self-host/INDEX.md](../reference/self-host/INDEX.md)  setup da fotos/ tabellas ospità sez
-[SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md)  Reuniun, restabiliment, duplicats
-[REPORTS_METRICS.md](../reference/REPORTS_METRICS.md)  Detagl dals indizis economics
+[QUICK_GUIDE.md](../../QUICK_GUIDE.md)  curt mussavia per il mintgadi
+[self-host/INDEX.md](../../reference/self-host/INDEX.md)  setup da fotos/ tabellas ospità sez
+[SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)  Reuniun, restabiliment, duplicats
+[REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)  Detagl dals indizis economics

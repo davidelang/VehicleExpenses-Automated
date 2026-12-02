@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>ವಾಹನ ವೆಚ್ಚಗಳು ಸ್ವಯಂಚಾಲಿತ — ಬಳಕೆದಾರರ ಕೈಪಿಡಿ
 
 > **ಮೂಲವನ್ನು ಸಂಪಾದಿಸಿ (ಮಾರ್ಕ್‌ಡೌನ್).** ಬ್ರೌಸರ್‌ಗಳು ಮತ್ತು ಇನ್-ಆಪ್ ರೀಡರ್ **ರೆಂಡರ್ ಮಾಡಿದ HTML** ಅನ್ನು ತೆರೆಯುತ್ತದೆ:
-> - ವೆಬ್: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` ನೊಂದಿಗೆ ಮರುಸೃಷ್ಟಿ)
+> - ವೆಬ್: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` ನೊಂದಿಗೆ ಮರುಸೃಷ್ಟಿ)
 > - ಅಪ್ಲಿಕೇಶನ್: ಸಹಾಯ / ಬಗ್ಗೆ → ಪೂರ್ಣ ಕೈಪಿಡಿ (ಬಂಡಲ್ ಮಾಡಿದ HTML + ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು)
 >
 > ಕಚ್ಚಾ `.md` URL ಗಳಲ್ಲಿ ಅಂತಿಮ ಬಳಕೆದಾರರನ್ನು ಸೂಚಿಸಬೇಡಿ - ಬ್ರೌಸರ್‌ಗಳು ಸರಳ ಪಠ್ಯವನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ.
@@ -156,7 +156,7 @@ OCR ಮತ್ತು **ಸ್ವಯಂಚಾಲಿತ ವಾಹನ ಹೊಂದ�
 | **EtherCalc** | ಸ್ವಯಂ ಹೋಸ್ಟ್ ಮಾಡಿದ ಸಹಯೋಗದ ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಕೊಠಡಿಗಳು |
 | **ಇತರ →** ಕಾರ್ಯಗತಗೊಳಿಸಿದ ಬ್ಯಾಕೆಂಡ್‌ಗಳು | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-ಮುಂದೂಡಲಾಗಿದೆ / ಇನ್ನೂ ತಲೆರಹಿತವಾಗಿಲ್ಲ (ಇತರ ಅಡಿಯಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ ಆದರೆ ಸಂಪೂರ್ಣವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗಿಲ್ಲ): ಕೇವಲ ಕಚೇರಿ, ಸಹಯೋಗ. ಇದನ್ನೂ ನೋಡಿ [ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್](reference/self-host/INDEX.md).
+ಮುಂದೂಡಲಾಗಿದೆ / ಇನ್ನೂ ತಲೆರಹಿತವಾಗಿಲ್ಲ (ಇತರ ಅಡಿಯಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ ಆದರೆ ಸಂಪೂರ್ಣವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗಿಲ್ಲ): ಕೇವಲ ಕಚೇರಿ, ಸಹಯೋಗ. ಇದನ್ನೂ ನೋಡಿ [ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್](../../reference/self-host/INDEX.md).
 
 CSV **ರಫ್ತು/ಆಮದು** (ಅದೇ ಟ್ಯಾಬ್ ಲೇಔಟ್‌ನ ZIP) ಲೈವ್ ಸಿಂಕ್‌ನಿಂದ ಸ್ವತಂತ್ರವಾಗಿ ಪೋರ್ಟಬಲ್ ಬ್ಯಾಕಪ್‌ನಂತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಲಭ್ಯವಿದೆ.
 
@@ -171,14 +171,14 @@ CSV **ರಫ್ತು/ಆಮದು** (ಅದೇ ಟ್ಯಾಬ್ ಲೇಔಟ�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, ಮತ್ತು ಇತರ S3-ಹೊಂದಾಣಿಕೆಯ ಅಂತಿಮ ಬಿಂದುಗಳು |
 | **ಇತರ** | rclone-ಬೆಂಬಲಿತ ಸಂಗ್ರಹಣೆ (ಉದಾ. WebDAV, SFTP, ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿನ ಪಿಕರ್‌ನಲ್ಲಿ ಲಭ್ಯವಿರುವ ಇತರ ಕ್ಯುರೇಟೆಡ್ ರಿಮೋಟ್‌ಗಳು) |
 
-ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ ಮತ್ತು ಕೋಷ್ಟಕ ಗುರಿಗಳಿಗಾಗಿ ಚೀಟ್‌ಶೀಟ್‌ಗಳನ್ನು ಸೆಟಪ್ ಮಾಡಿ: [ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್](reference/self-host/INDEX.md).
+ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ ಮತ್ತು ಕೋಷ್ಟಕ ಗುರಿಗಳಿಗಾಗಿ ಚೀಟ್‌ಶೀಟ್‌ಗಳನ್ನು ಸೆಟಪ್ ಮಾಡಿ: [ಸ್ವಯಂ-ಹೋಸ್ಟ್ ಇಂಡೆಕ್ಸ್](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>ಮಲ್ಟಿ-ಡಿವೈಸ್ ನಡವಳಿಕೆ (ಸಣ್ಣ)
 
 - **ಸಿಂಕ್ ಐಡಿ** ಮೂಲಕ **ಕೊನೆಯ-ಬರೆ-ಗೆಲುವು** **ನವೀಕರಿಸಿದ** ಟೈಮ್‌ಸ್ಟ್ಯಾಂಪ್‌ಗಳಲ್ಲಿ ಸಾಲುಗಳು ವಿಲೀನಗೊಳ್ಳುತ್ತವೆ.
 - ಅಳಿಸುವಿಕೆಗಳು ಮೃದುವಾಗಿರುತ್ತವೆ; ಮತ್ತೊಂದು ಸಾಧನದಲ್ಲಿ ಹೊಸ ಸಂಪಾದನೆಯು ಸಾಲನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.
 - ಎರಡು ಸಾಧನಗಳಲ್ಲಿ **ಅದೇ ಫಿಲ್ ಅನ್ನು ಎರಡು ಬಾರಿ** ನಮೂದಿಸುವುದು **ಎರಡು ಸಾಲುಗಳನ್ನು ರಚಿಸುತ್ತದೆ** — ನೀವು ಗಮನಿಸಿದಾಗ ಹೆಚ್ಚುವರಿ ಅಳಿಸಿ.
-- ಹೆಚ್ಚಿನ ವಿವರ: [ಸಿಂಕ್ ನಡವಳಿಕೆ ಟಿಪ್ಪಣಿಗಳು](#sync-behavior-notes) ಮತ್ತು [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- ಹೆಚ್ಚಿನ ವಿವರ: [ಸಿಂಕ್ ನಡವಳಿಕೆ ಟಿಪ್ಪಣಿಗಳು](#sync-behavior-notes) ಮತ್ತು [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>ಉದಾಹರಣೆ: Google ಶೀಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ (ಡೇಟಾ)
 
@@ -322,7 +322,7 @@ OCR **Odo** ಅನ್ನು ತುಂಬುತ್ತದೆ ಮತ್ತು ಹ�
 
 ![ಸಮಯ ಆಧಾರಿತ ವರದಿಗಳು — ಸ್ಕ್ರಾಲ್ ಮಾಡಿದ ಮೆಟ್ರಿಕ್‌ಗಳು](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ಆರ್ಥಿಕ ಗಣಿತದ ವಿವರಗಳು: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+ಆರ್ಥಿಕ ಗಣಿತದ ವಿವರಗಳು: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs ಇಂಧನ ಇತಿಹಾಸ
 
@@ -399,7 +399,7 @@ CSV **ರಫ್ತು/ಆಮದು** (ವಾಹನಗಳು / ವೆಚ್ಚಗ
 
 ## <a id="related-docs"></a>ಸಂಬಂಧಿತ ಡಾಕ್ಸ್
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ಚಿಕ್ಕ ದೈನಂದಿನ ಮಾರ್ಗದರ್ಶಿ
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ಸ್ವಯಂ ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ/ಟ್ಯಾಬ್ಯುಲರ್ ಸೆಟಪ್
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ವಿಲೀನ, ಚೇತರಿಕೆ, ನಕಲು
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ಆರ್ಥಿಕ ಮೆಟ್ರಿಕ್ಸ್ ವಿವರ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ಚಿಕ್ಕ ದೈನಂದಿನ ಮಾರ್ಗದರ್ಶಿ
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ಸ್ವಯಂ ಹೋಸ್ಟ್ ಮಾಡಿದ ಫೋಟೋ/ಟ್ಯಾಬ್ಯುಲರ್ ಸೆಟಪ್
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ವಿಲೀನ, ಚೇತರಿಕೆ, ನಕಲು
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ಆರ್ಥಿಕ ಮೆಟ್ರಿಕ್ಸ್ ವಿವರ

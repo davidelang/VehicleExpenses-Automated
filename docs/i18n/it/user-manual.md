@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Spese veicolo automatizzate - Manuale dell'utente
 
 > **Modifica sorgente (Markdown).** I browser e il lettore in-app aprono il **HTML renderizzato**:
-> - Web: [`docs/user-manual/index.html`](index.html) (rigenera con `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (rigenera con `./scripts/render-user-manual.sh`)
 > - App: Guida/Informazioni → manuale completo (HTML + screenshot in bundle)
 >
 > Non indirizzare gli utenti finali a URL `.md` non elaborati: i browser mostrano solo testo normale.
@@ -156,7 +156,7 @@ Configurato in **Menu → Sincronizzazione → Sincronizzazione foglio di calcol
 | **EtherCalc** | Stanze di fogli di calcolo collaborativi self-hosted |
 | **Altro →** backend implementati | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Differito/non ancora headless (elencato sotto Altro ma non completamente implementato): OnlyOffice, Collabora. Vedi anche [indice self-host](reference/self-host/INDEX.md).
+Differito/non ancora headless (elencato sotto Altro ma non completamente implementato): OnlyOffice, Collabora. Vedi anche [indice self-host](../../reference/self-host/INDEX.md).
 
 CSV **esporta/importa** (ZIP con lo stesso layout della scheda) è disponibile da Impostazioni come backup portatile, indipendente dalla sincronizzazione live.
 
@@ -171,14 +171,14 @@ Configurato in **Menu → Sincronizzazione → Backup foto** (anche dalle righe 
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO e altri endpoint compatibili con S3 |
 | **Altro** | Archiviazione supportata da rclone (ad esempio WebDAV, SFTP e altri telecomandi selezionati disponibili nel selettore in-app) |
 
-Impostazione dei cheatsheet per obiettivi tabulari e foto self-hosted: [indice self-host](reference/self-host/INDEX.md).
+Impostazione dei cheatsheet per obiettivi tabulari e foto self-hosted: [indice self-host](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Comportamento multi-dispositivo (breve)
 
 - Le righe si uniscono per **Sincronizza ID** con **ultima scrittura vince** sui timestamp **Aggiornati**.
 - Le eliminazioni sono soft; una modifica più recente su un altro dispositivo può ripristinare una riga.
 - Inserendo lo **stesso riempimento due volte** su due dispositivi si creano **due righe**: elimina quelle extra quando noti.
-- Maggiori dettagli: [Note sul comportamento di sincronizzazione](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Maggiori dettagli: [Note sul comportamento di sincronizzazione](#sync-behavior-notes) e [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Esempio: aggiungi Fogli Google (dati)
 
@@ -322,7 +322,7 @@ La carta cartografica principale. Metriche opzionali (mpg, volume/distanza come 
 
 ![Report basati sul tempo - metriche a scorrimento](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Dettagli della matematica economica: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Dettagli della matematica economica: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Riempi la cronologia rispetto alla cronologia del carburante
 
@@ -399,7 +399,7 @@ CSV **esportazione/importazione** (ZIP di veicoli/spese/schede carburante) è di
 
 ## <a id="related-docs"></a>Documenti correlati
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — breve guida quotidiana
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) - configurazione foto/tabella ospitata autonomamente
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — unisci, ripristina, duplica
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — dettaglio delle metriche economiche
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — breve guida quotidiana
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) - configurazione foto/tabella ospitata autonomamente
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — unisci, ripristina, duplica
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — dettaglio delle metriche economiche

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizēti transportlīdzekļu izdevumi — lietotāja rokasgrāmata
 
 > **Rediģēt avotu (Markdown).** Pārlūkprogrammas un lietotnē ietvertais lasītājs atver **renderēto HTML**:
-> - Tīmeklis: [`docs/user-manual/index.html`](index.html) (atjaunot ar `./scripts/render-user-manual.sh`)
+> - Tīmeklis: [`docs/user-manual/index.html`](../../user-manual/index.html) (atjaunot ar `./scripts/render-user-manual.sh`)
 > - Lietotne: Palīdzība / Par → pilna rokasgrāmata (komplektā HTML + ekrānuzņēmumi)
 >
 > Nenorādiet galalietotājiem uz neapstrādātiem `.md` URL — pārlūkprogrammas rāda tikai vienkāršu tekstu.
@@ -156,7 +156,7 @@ Konfigurēts sadaļā **Izvēlne → Sinhronizācija → Izklājlapu sinhronizā
 | **EtherCalc** | Pašmitinātas sadarbības izklājlapu telpas |
 | **Citas →** ieviestās aizmugursistēmas | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Atlikts / vēl nav bez galvas (norādīts sadaļā Cits, bet nav pilnībā ieviests): OnlyOffice, Collabora. Skatiet arī [self-host index](reference/self-host/INDEX.md).
+Atlikts / vēl nav bez galvas (norādīts sadaļā Cits, bet nav pilnībā ieviests): OnlyOffice, Collabora. Skatiet arī [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **eksportēšana/importēšana** (tā paša cilnes izkārtojuma ZIP fails) ir pieejams sadaļā Iestatījumi kā pārnēsājams dublējums neatkarīgi no tiešās sinhronizācijas.
 
@@ -171,7 +171,7 @@ Konfigurēts sadaļā **Izvēlne → Sinhronizācija → Fotoattēlu dublēšana
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO un citi ar S3 saderīgi galapunkti |
 | **Cits** | rclone nodrošināta krātuve (piemēram, WebDAV, SFTP un citas atlasītas tālvadības pultis, kas pieejamas lietotņu atlasītājā) |
 
-Iestatiet cheatsheets pašmitinātiem fotoattēlu un tabulas mērķiem: [pašuzņēmēja rādītājs](reference/self-host/INDEX.md).
+Iestatiet cheatsheets pašmitinātiem fotoattēlu un tabulas mērķiem: [pašuzņēmēja rādītājs](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Daudzu ierīču darbība (īsa)
 
@@ -322,7 +322,7 @@ Galvenā diagrammas karte. Izvēles metrika (mpg, apjoms/attālums, piemēram, G
 
 ![Laika pārskati — ritināta metrika](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Ekonomiskās matemātikas informācija: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Ekonomiskās matemātikas informācija: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Aizpildīšanas vēsture pret degvielas vēsturi
 
@@ -399,7 +399,7 @@ CSV **eksports/imports** (transportlīdzekļu/izdevumu/degvielas pasta indekss)
 
 ## <a id="related-docs"></a>Saistītie dokumenti
 
-— [QUICK_GUIDE.md](../QUICK_GUIDE.md) — īss ikdienas ceļvedis
-— [self-host/INDEX.md](../reference/self-host/INDEX.md) — pašmitināta fotoattēlu/tabulu iestatīšana
-— [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — sapludināšana, atkopšana, dublikāti
-— [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detalizēta informācija par ekonomikas metriku
+— [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — īss ikdienas ceļvedis
+— [self-host/INDEX.md](../../reference/self-host/INDEX.md) — pašmitināta fotoattēlu/tabulu iestatīšana
+— [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — sapludināšana, atkopšana, dublikāti
+— [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detalizēta informācija par ekonomikas metriku

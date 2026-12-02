@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Avtomatlaşdırılmış Avtomobil Xərcləri — İstifadəçi Təlimatı
 
 > **Mənbəni redaktə edin (Markdown).** Brauzerlər və tətbiqdaxili oxucu **göstərilən HTML**-i açır:
-> - Veb: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` ilə bərpa edin)
+> - Veb: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` ilə bərpa edin)
 > - Tətbiq: Yardım / Haqqında → tam təlimat (birləşdirilmiş HTML + ekran görüntüləri)
 >
 > Son istifadəçiləri xam `.md` URL-lərə yönəltməyin — brauzerlər yalnız düz mətn göstərir.
@@ -156,7 +156,7 @@ Daxil olma və işarələr seçdiyiniz provayderlər üçün cihazda qalır (Goo
 | **EtherCalc** | Öz-özünə yerləşdirilən əməkdaşlıq elektron cədvəl otaqları |
 | **Digər →** həyata keçirilən arxa uçlar | **Baserow**, **NocoDB**, **Airable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Təxirə salınıb / hələ başsız deyil (Digər altında sadalanıb, lakin tam tətbiq olunmayıb): YalnızOffice, Collabora. Həmçinin baxın [öz-özünə ev sahibi indeksi](reference/self-host/INDEX.md).
+Təxirə salınıb / hələ başsız deyil (Digər altında sadalanıb, lakin tam tətbiq olunmayıb): YalnızOffice, Collabora. Həmçinin baxın [öz-özünə ev sahibi indeksi](../../reference/self-host/INDEX.md).
 
 CSV **ixrac/idxal** (eyni tab tərtibatının ZIP-i) canlı sinxronizasiyadan asılı olmayaraq portativ ehtiyat nüsxə kimi Parametrlərdən əldə edilə bilər.
 
@@ -171,14 +171,14 @@ CSV **ixrac/idxal** (eyni tab tərtibatının ZIP-i) canlı sinxronizasiyadan as
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO və digər S3 uyğun son nöqtələr |
 | **Digər** | rclone tərəfindən dəstəklənən yaddaş (məsələn, WebDAV, SFTP və tətbiqdaxili seçicidə mövcud olan digər seçilmiş pultlar) |
 
-Öz-özünə yerləşdirilən foto və cədvəl hədəfləri üçün fırıldaq cədvəllərini quraşdırın: [öz-özünə sahiblik indeksi](reference/self-host/INDEX.md).
+Öz-özünə yerləşdirilən foto və cədvəl hədəfləri üçün fırıldaq cədvəllərini quraşdırın: [öz-özünə sahiblik indeksi](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Çox cihaz davranışı (qısa)
 
 - Sıralar **Sinxronizasiya ID** ilə **Yenilənmiş** vaxt ştamplarında **son yazma-qalibiyyət** ilə birləşir.
 - Silinmələr yumşaqdır; başqa cihazda daha yeni redaktə cərgəni bərpa edə bilər.
 - İki cihazda **eyni doldurmanı iki dəfə** daxil etmək **iki sıra** yaradır — fərq etdikdə əlavəni silin.
-- Daha ətraflı: [Sinxronizasiya davranış qeydləri](#sync-behavior-notes) və [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Daha ətraflı: [Sinxronizasiya davranış qeydləri](#sync-behavior-notes) və [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Nümunə: Google Cədvəl əlavə edin (data)
 
@@ -322,7 +322,7 @@ Avtomobil rejimi (**Hamı / Hər / Tək**), dövr filtrləri, qrafiklər və pay
 
 ![Vaxt əsaslı hesabatlar — sürüşdürülmüş göstəricilər](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-İqtisadiyyat riyaziyyatının təfərrüatları: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+İqtisadiyyat riyaziyyatının təfərrüatları: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Doldurma tarixçəsi və Yanacaq Tarixçəsi
 
@@ -399,7 +399,7 @@ CSV **ixrac/idxal** (Avtomobillər / Xərclər / Yanacaq nişanlarının Poçt q
 
 ## <a id="related-docs"></a>Əlaqədar sənədlər
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — qısa gündəlik bələdçi
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — öz-özünə yerləşdirilən foto/cədvəl quraşdırma
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — birləşmə, bərpa, dublikatlar
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — iqtisadiyyat göstəriciləri təfərrüatı
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — qısa gündəlik bələdçi
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — öz-özünə yerləşdirilən foto/cədvəl quraşdırma
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — birləşmə, bərpa, dublikatlar
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — iqtisadiyyat göstəriciləri təfərrüatı

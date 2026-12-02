@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Автоматизирани разходи за превозни средства — Ръководство за потребителя
 
 > **Редактиране на източника (Markdown).** Браузърите и четецът в приложението отварят **изобразения HTML**:
-> - Уеб: [`docs/user-manual/index.html`](index.html) (регенериране с `./scripts/render-user-manual.sh`)
+> - Уеб: [`docs/user-manual/index.html`](../../user-manual/index.html) (регенериране с `./scripts/render-user-manual.sh`)
 > - Приложение: Помощ/Относно → пълно ръководство (комплект HTML + екранни снимки)
 >
 > Не насочвайте крайните потребители към необработени `.md` URL адреси — браузърите показват само обикновен текст.
@@ -156,7 +156,7 @@ OCR и **автоматично съпоставяне на превозни с�
 | **EtherCalc** | Самостоятелно хоствани стаи за съвместна работа с електронни таблици |
 | **Други →** внедрени бекенд | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Отложено / все още не е обезглавено (посочено в Други, но не е напълно внедрено): OnlyOffice, Collabora. Вижте също [индекс на собствен хост](reference/self-host/INDEX.md).
+Отложено / все още не е обезглавено (посочено в Други, но не е напълно внедрено): OnlyOffice, Collabora. Вижте също [индекс на собствен хост](../../reference/self-host/INDEX.md).
 
 CSV **експортиране/импортиране** (ZIP на същото оформление на раздела) е достъпно от Настройки като преносимо архивиране, независимо от синхронизирането на живо.
 
@@ -171,14 +171,14 @@ CSV **експортиране/импортиране** (ZIP на същото �
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO и други S3-съвместими крайни точки |
 | **Друго** | съхранение, поддържано от rclone (напр. WebDAV, SFTP и други подбрани дистанционни устройства, налични в инструмента за избор в приложението) |
 
-Настройте таблици за измамници за самостоятелно хоствани снимки и таблични цели: [индекс на самостоятелно хостване](reference/self-host/INDEX.md).
+Настройте таблици за измамници за самостоятелно хоствани снимки и таблични цели: [индекс на самостоятелно хостване](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Поведение на няколко устройства (кратко)
 
 - Редовете се обединяват чрез **Sync ID** с **last-write-wins** на **Updated** времеви отпечатъци.
 - Изтриванията са меки; по-нова редакция на друго устройство може да възстанови ред.
 - Въвеждането на **едно и също запълване два пъти** на две устройства създава **два реда** — изтрийте допълнителното, когато забележите.
-- Повече подробности: [Бележки за поведение при синхронизиране](#sync-behavior-notes) и [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Повече подробности: [Бележки за поведение при синхронизиране](#sync-behavior-notes) и [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Пример: добавяне на Google Таблици (данни)
 
@@ -322,7 +322,7 @@ OCR попълва **Odo** и се опитва да съпостави прев
 
 ![Времеви отчети — превъртани показатели](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Подробности за икономическата математика: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Подробности за икономическата математика: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>История на пълнене срещу история на горивото
 
@@ -399,7 +399,7 @@ CSV **експортиране/импортиране** (ZIP на раздели
 
 ## <a id="related-docs"></a>Свързани документи
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — кратко ръководство за ежедневието
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — самостоятелно хоствана настройка на снимки/таблици
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — сливане, възстановяване, дубликати
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — подробности за икономичните показатели
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — кратко ръководство за ежедневието
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — самостоятелно хоствана настройка на снимки/таблици
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — сливане, възстановяване, дубликати
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — подробности за икономичните показатели

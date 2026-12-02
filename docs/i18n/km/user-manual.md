@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> ការចំណាយលើយានយន្តដោយស្វ័យប្រវត្តិ — សៀវភៅណែនាំអ្នកប្រើប្រាស់
 
 > **កែសម្រួលប្រភព (Markdown)។** កម្មវិធីរុករកតាមអ៊ីនធឺណិត និងអ្នកអានក្នុងកម្មវិធីបើក ** HTML ដែលបង្ហាញ **៖
-> - គេហទំព័រ៖ [`docs/user-manual/index.html`](index.html) (បង្កើតឡើងវិញជាមួយ `./scripts/render-user-manual.sh`)
+> - គេហទំព័រ៖ [`docs/user-manual/index.html`](../../user-manual/index.html) (បង្កើតឡើងវិញជាមួយ `./scripts/render-user-manual.sh`)
 > - កម្មវិធី៖ ជំនួយ / អំពី → សៀវភៅដៃពេញលេញ (កញ្ចប់ HTML + រូបថតអេក្រង់)
 >
 > កុំចង្អុលអ្នកប្រើប្រាស់ចុងក្រោយនៅ `.md` URLs ឆៅ — កម្មវិធីរុករកបង្ហាញតែអត្ថបទធម្មតាប៉ុណ្ណោះ។
@@ -156,7 +156,7 @@ OCR និង **ការផ្គូផ្គងរថយន្តស្វ័�
 | ** EtherCalc ** | បន្ទប់សៀវភៅបញ្ជីសហការរៀបចំដោយខ្លួនឯង |
 | ** ផ្សេងទៀត →** បានអនុវត្តកម្មវិធីខាងក្រោយ | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-ពន្យាពេល / មិន​ទាន់​មាន​ក្បាល​នៅ​ឡើយ​ទេ (បាន​ចុះ​បញ្ជី​ក្រោម​ការ​ផ្សេង​ទៀត ប៉ុន្តែ​មិន​បាន​អនុវត្ត​ពេញលេញ​)៖ OnlyOffice, Collabora ។ សូមមើលផងដែរ [សន្ទស្សន៍ម៉ាស៊ីនខ្លួនឯង](reference/self-host/INDEX.md)។
+ពន្យាពេល / មិន​ទាន់​មាន​ក្បាល​នៅ​ឡើយ​ទេ (បាន​ចុះ​បញ្ជី​ក្រោម​ការ​ផ្សេង​ទៀត ប៉ុន្តែ​មិន​បាន​អនុវត្ត​ពេញលេញ​)៖ OnlyOffice, Collabora ។ សូមមើលផងដែរ [សន្ទស្សន៍ម៉ាស៊ីនខ្លួនឯង](../../reference/self-host/INDEX.md)។
 
 CSV **ការនាំចេញ/នាំចូល** (ZIP នៃប្លង់ផ្ទាំងដូចគ្នា) អាចរកបានពីការកំណត់ជាការបម្រុងទុកចល័ត ឯករាជ្យនៃការធ្វើសមកាលកម្មផ្ទាល់។
 
@@ -171,14 +171,14 @@ CSV **ការនាំចេញ/នាំចូល** (ZIP នៃប្លង�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, និងចំណុចបញ្ចប់ដែលត្រូវគ្នានឹង S3 ផ្សេងទៀត |
 | **ផ្សេងៗ** | ឧបករណ៍ផ្ទុកដែលគាំទ្រដោយ rclone (ឧ. WebDAV, SFTP, និងឧបករណ៍បញ្ជាពីចម្ងាយដែលបានរៀបចំផ្សេងទៀតដែលមាននៅក្នុងកម្មវិធីជ្រើសរើសក្នុងកម្មវិធី) |
 
-រៀបចំសន្លឹកបន្លំសម្រាប់រូបថតដែលបង្ហោះដោយខ្លួនឯង និងគោលដៅតារាង៖ [self-host index](reference/self-host/INDEX.md)។
+រៀបចំសន្លឹកបន្លំសម្រាប់រូបថតដែលបង្ហោះដោយខ្លួនឯង និងគោលដៅតារាង៖ [self-host index](../../reference/self-host/INDEX.md)។
 
 ### <a id="multi-device-behavior-short"></a> ឥរិយាបថឧបករណ៍ច្រើន (ខ្លី)
 
 - ជួរដេកបញ្ចូលគ្នាដោយ **លេខសម្គាល់សមកាលកម្ម** ជាមួយនឹង **ការសរសេរចុងក្រោយ** នៅលើត្រាពេលវេលា **បានធ្វើបច្ចុប្បន្នភាព**។
 - ការលុបគឺទន់; ការកែសម្រួលថ្មីជាងនេះនៅលើឧបករណ៍ផ្សេងទៀតអាចស្ដារជួរដេកមួយ។
 - ការបញ្ចូល **ការបំពេញដូចគ្នាពីរដង** នៅលើឧបករណ៍ពីរបង្កើត **ជួរពីរ** — លុបការបន្ថែមនៅពេលអ្នកកត់សម្គាល់។
-- ព័ត៌មានលម្អិតបន្ថែម៖ [ធ្វើសមកាលកម្មកំណត់ចំណាំឥរិយាបថ](#sync-behavior-notes) និង [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)។
+- ព័ត៌មានលម្អិតបន្ថែម៖ [ធ្វើសមកាលកម្មកំណត់ចំណាំឥរិយាបថ](#sync-behavior-notes) និង [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)។
 
 ### <a id="example-add-google-sheets-data"></a> ឧទាហរណ៍៖ បន្ថែម Google សន្លឹក (ទិន្នន័យ)
 
@@ -322,7 +322,7 @@ OCR បំពេញ **Odo** ហើយព្យាយាមផ្គូផ្គ�
 
 ![របាយការណ៍ផ្អែកលើពេលវេលា — រមូរម៉ែត្រ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ព័ត៌មានលម្អិតនៃគណិតវិទ្យាសេដ្ឋកិច្ច៖ [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)។
+ព័ត៌មានលម្អិតនៃគណិតវិទ្យាសេដ្ឋកិច្ច៖ [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)។
 
 ### <a id="fill-history-vs-fuel-history"></a>Fill history vs Fuel History
 
@@ -399,7 +399,7 @@ CSV **ការនាំចេញ/នាំចូល** (ZIP នៃយានជ�
 
 ## <a id="related-docs"></a> ឯកសារពាក់ព័ន្ធ
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ការណែនាំប្រចាំថ្ងៃខ្លីៗ
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — រូបថត/ការរៀបចំតារាងដោយខ្លួនឯង
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — បញ្ចូលចូលគ្នា សង្គ្រោះ ស្ទួន
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ព័ត៌មានលម្អិតអំពីម៉ែត្រសេដ្ឋកិច្ច
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ការណែនាំប្រចាំថ្ងៃខ្លីៗ
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — រូបថត/ការរៀបចំតារាងដោយខ្លួនឯង
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — បញ្ចូលចូលគ្នា សង្គ្រោះ ស្ទួន
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ព័ត៌មានលម្អិតអំពីម៉ែត្រសេដ្ឋកិច្ច

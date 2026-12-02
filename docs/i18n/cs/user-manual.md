@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizované náklady na vozidlo — Uživatelská příručka
 
 > **Upravit zdroj (Markdown).** Prohlížeče a čtečka v aplikaci otevřou **vykreslený HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenerovat pomocí `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerovat pomocí `./scripts/render-user-manual.sh`)
 > - Aplikace: Nápověda / Informace → úplný manuál (přiložený HTML + snímky obrazovky)
 >
 > Neukazujte koncovým uživatelům na nezpracované adresy URL `.md` – prohlížeče zobrazují pouze prostý text.
@@ -156,7 +156,7 @@ Nakonfigurováno pod **Menu → Synchronizace → Synchronizace tabulky** (dostu
 | **EtherCalc** | Samoobslužné tabulkové místnosti pro spolupráci |
 | **Ostatní →** implementované backendy | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Odloženo / zatím bez hlavy (uvedeno v části Jiné, ale není plně implementováno): OnlyOffice, Collabora. Viz také [index vlastního hostitele](reference/self-host/INDEX.md).
+Odloženo / zatím bez hlavy (uvedeno v části Jiné, ale není plně implementováno): OnlyOffice, Collabora. Viz také [index vlastního hostitele](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP se stejným rozložením karet) je k dispozici v Nastavení jako přenosná záloha, nezávislá na živé synchronizaci.
 
@@ -171,14 +171,14 @@ Nakonfigurováno pod **Nabídka → Synchronizace → Záloha fotografií** (tak
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO a další koncové body kompatibilní s S3 |
 | **Ostatní** | úložiště zálohované rclone (např. WebDAV, SFTP a další spravovaná vzdálená zařízení dostupná ve výběru v aplikaci) |
 
-Nastavte cheatsheety pro vlastní hostované fotografie a tabulkové cíle: [index vlastního hostitele](reference/self-host/INDEX.md).
+Nastavte cheatsheety pro vlastní hostované fotografie a tabulkové cíle: [index vlastního hostitele](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Chování více zařízení (krátké)
 
 - Řádky se sloučí podle **ID synchronizace** s **výhrami posledního zápisu** na **Aktualizovaných** časových razítkách.
 - Smazání je měkké; novější úprava na jiném zařízení může řádek obnovit.
 – Zadáním **stejné výplně dvakrát** na dvou zařízeních vytvoříte **dva řádky** — když si toho všimnete, smažte navíc.
-- Další podrobnosti: [Poznámky k synchronizaci](#sync-behavior-notes) a [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Další podrobnosti: [Poznámky k synchronizaci](#sync-behavior-notes) a [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Příklad: přidat Tabulky Google (data)
 
@@ -322,7 +322,7 @@ Hlavní karta mapy. Volitelné metriky (mpg, objem/vzdálenost jako G/mi, jednot
 
 ![Přehledy založené na čase – rolované metriky](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Podrobnosti ekonomické matematiky: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Podrobnosti ekonomické matematiky: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historie plnění versus historie paliva
 
@@ -399,7 +399,7 @@ CSV **export/import** (záložky ZIP vozidel / Výdaje / Palivo) je k dispozici 
 
 ## <a id="related-docs"></a>Související dokumenty
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — krátký každodenní průvodce
-– [vlastní hostitel/INDEX.md](../reference/self-host/INDEX.md) – nastavení vlastní fotografie/tabulky
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — sloučení, obnovení, duplikáty
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — podrobnosti ekonomických metrik
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — krátký každodenní průvodce
+– [vlastní hostitel/INDEX.md](../../reference/self-host/INDEX.md) – nastavení vlastní fotografie/tabulky
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — sloučení, obnovení, duplikáty
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — podrobnosti ekonomických metrik

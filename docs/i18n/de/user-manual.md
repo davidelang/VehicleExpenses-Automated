@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Fahrzeugkosten automatisiert – Benutzerhandbuch
 
 > **Quelle bearbeiten (Markdown).** Browser und der In-App-Reader öffnen den **gerenderten HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (neu generieren mit `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (neu generieren mit `./scripts/render-user-manual.sh`)
 > - App: Hilfe / Info → vollständiges Handbuch (gebündeltes HTML + Screenshots)
 >
 > Weisen Sie Endbenutzer nicht auf rohe `.md` URLs hin – Browser zeigen nur einfachen Text an.
@@ -156,7 +156,7 @@ Konfiguriert unter **Menü → Synchronisierung → Tabellensynchronisierung** (
 | **EtherCalc** | Selbstgehostete kollaborative Tabellenkalkulationsräume |
 | **Andere →** implementierte Backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Zurückgestellt/noch nicht Headless (unter Andere aufgeführt, aber nicht vollständig implementiert): OnlyOffice, Collabora. Siehe auch [Selbsthost-Index](reference/self-host/INDEX.md).
+Zurückgestellt/noch nicht Headless (unter Andere aufgeführt, aber nicht vollständig implementiert): OnlyOffice, Collabora. Siehe auch [Selbsthost-Index](../../reference/self-host/INDEX.md).
 
 CSV **Export/Import** (ZIP mit demselben Tab-Layout) ist in den Einstellungen als tragbares Backup verfügbar, unabhängig von der Live-Synchronisierung.
 
@@ -171,14 +171,14 @@ Konfiguriert unter **Menü → Synchronisierung → Fotosicherung** (auch aus de
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO und andere S3-kompatible Endpunkte |
 | **Andere** | rclone-gestützter Speicher (z. B. WebDAV, SFTP und andere kuratierte Remotes, die in der In-App-Auswahl verfügbar sind) |
 
-Richten Sie Cheatsheets für selbst gehostete Foto- und Tabellenziele ein: [Selbsthost-Index](reference/self-host/INDEX.md).
+Richten Sie Cheatsheets für selbst gehostete Foto- und Tabellenziele ein: [Selbsthost-Index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Multi-Device-Verhalten (kurz)
 
 – Zeilen werden nach **Sync-ID** mit **Last-Write-Wins** auf **Aktualisierten** Zeitstempeln zusammengeführt.
 – Löschvorgänge sind weich; Eine neuere Bearbeitung auf einem anderen Gerät kann eine Zeile wiederherstellen.
 – Wenn Sie auf zwei Geräten die **gleiche Füllung zweimal** eingeben, entstehen **zwei Zeilen** – löschen Sie die zusätzlichen Zeilen, wenn Sie es bemerken.
-– Weitere Details: [Hinweise zum Synchronisierungsverhalten](#sync-behavior-notes) und [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– Weitere Details: [Hinweise zum Synchronisierungsverhalten](#sync-behavior-notes) und [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Beispiel: Google Sheets (Daten) hinzufügen
 
@@ -322,7 +322,7 @@ Die Hauptkartenkarte. Optionale Metriken (mpg, Volumen/Entfernung wie G/mi, Stü
 
 ![Zeitbasierte Berichte – gescrollte Metriken](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Details zur Wirtschaftsmathematik: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Details zur Wirtschaftsmathematik: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Füllverlauf vs. Kraftstoffverlauf
 
@@ -399,7 +399,7 @@ CSV **Export/Import** (Postleitzahl der Registerkarten „Fahrzeuge/Ausgaben/Kra
 
 ## <a id="related-docs"></a>Verwandte Dokumente
 
-– [QUICK_GUIDE.md](../QUICK_GUIDE.md) – kurzer Leitfaden für den Alltag
-– [self-host/INDEX.md](../reference/self-host/INDEX.md) – selbstgehostetes Foto-/Tabellen-Setup
-– [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) – Zusammenführung, Wiederherstellung, Duplikate
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) – Detail der Wirtschaftskennzahlen
+– [QUICK_GUIDE.md](../../QUICK_GUIDE.md) – kurzer Leitfaden für den Alltag
+– [self-host/INDEX.md](../../reference/self-host/INDEX.md) – selbstgehostetes Foto-/Tabellen-Setup
+– [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) – Zusammenführung, Wiederherstellung, Duplikate
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) – Detail der Wirtschaftskennzahlen

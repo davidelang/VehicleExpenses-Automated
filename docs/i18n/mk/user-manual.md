@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> Автоматизирани трошоци за возила — Упатство за употреба
 
 > **Уреди извор (Markdown).** Прелистувачите и читачот во апликацијата го отвораат **преведениот HTML**:
-> - Веб: [`docs/user-manual/index.html`](index.html) (регенерирај со `./scripts/render-user-manual.sh`)
+> - Веб: [`docs/user-manual/index.html`](../../user-manual/index.html) (регенерирај со `./scripts/render-user-manual.sh`)
 > - Апликација: Помош / За → целосен прирачник (пакет HTML + слики од екранот)
 >
 > Не насочувајте ги крајните корисници на необработени `.md` URL-адреси - прелистувачите прикажуваат само обичен текст.
@@ -156,7 +156,7 @@ OCR и **автоматското совпаѓање на возилото** н�
 | **EtherCalc** | Самодомаќини соби за соработка со табеларни пресметки |
 | **Други →** имплементирани задни делови | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Одложено / сè уште не е без глава (наведено под Друго, но не е целосно имплементирано): OnlyOffice, Collabora. Видете исто така [индекс на самодомаќин](reference/self-host/INDEX.md).
+Одложено / сè уште не е без глава (наведено под Друго, но не е целосно имплементирано): OnlyOffice, Collabora. Видете исто така [индекс на самодомаќин](../../reference/self-host/INDEX.md).
 
 CSV **извоз/увоз** (ZIP од истиот распоред на картичката) е достапен од Поставки како пренослив резервна копија, независно од синхронизацијата во живо.
 
@@ -171,14 +171,14 @@ CSV **извоз/увоз** (ZIP од истиот распоред на кар�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO и други крајни точки компатибилни со S3 |
 | **Друго** | Складирање поддржано со клонови (на пр. WebDAV, SFTP и други курирани далечински управувачи достапни во избирачот во апликација) |
 
-Поставете cheatsheets за само-домаќини фотографии и табеларни цели: [self-host index](reference/self-host/INDEX.md).
+Поставете cheatsheets за само-домаќини фотографии и табеларни цели: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Однесување на повеќе уреди (кратко)
 
 - Редовите се спојуваат со **ИД за синхронизација** со **победи за последно запишување** на **Ажурирани** временски ознаки.
 - Бришењето се меки; новото уредување на друг уред може да врати ред.
 - Внесувањето на **исто пополнување двапати** на два уреди создава **два реда** — избришете го дополнителното кога ќе забележите.
-- Повеќе детали: [Синхронизирај белешки за однесување](#sync-behavior-notes) и [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Повеќе детали: [Синхронизирај белешки за однесување](#sync-behavior-notes) и [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Пример: додадете Google Sheets (податоци)
 
@@ -322,7 +322,7 @@ OCR го пополнува **Одо** и се обидува да го усог
 
 ![Извештаи засновани на време — скролувана метрика](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Детали за економска математика: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Детали за економска математика: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Пополнете историја наспроти Историја на гориво
 
@@ -399,7 +399,7 @@ CSV **извоз/увоз** (ZIP на табовите за возила / тр�
 
 ## <a id="related-docs"></a>Поврзани документи
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — краток секојдневен водич
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — само-домаќин на фотографија/табеларно поставување
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — спојување, обновување, дупликати
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — детали за економична метрика
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — краток секојдневен водич
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — само-домаќин на фотографија/табеларно поставување
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — спојување, обновување, дупликати
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — детали за економична метрика

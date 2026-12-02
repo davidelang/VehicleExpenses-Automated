@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>ค่าใช้จ่ายยานพาหนะอัตโนมัติ — คู่มือผู้ใช้
 
 > **แก้ไขแหล่งที่มา (มาร์กดาวน์)** เบราว์เซอร์และโปรแกรมอ่านในแอปเปิด **HTML ที่แสดงผล**:
-> - เว็บ: [`docs/user-manual/index.html`](index.html) (สร้างใหม่ด้วย `./scripts/render-user-manual.sh`)
+> - เว็บ: [`docs/user-manual/index.html`](../../user-manual/index.html) (สร้างใหม่ด้วย `./scripts/render-user-manual.sh`)
 > - แอป: ช่วยเหลือ / เกี่ยวกับ → คู่มือฉบับเต็ม (รวม HTML + ภาพหน้าจอ)
 >
 > อย่าชี้ผู้ใช้ปลายทางไปที่ URL `.md` แบบ Raw — เบราว์เซอร์จะแสดงเฉพาะข้อความธรรมดาเท่านั้น
@@ -156,7 +156,7 @@ OCR และ **การจับคู่รถอัตโนมัติ** �
 | **อีเธอร์แคลมป์** | ห้องสเปรดชีตการทำงานร่วมกันที่โฮสต์ด้วยตนเอง |
 | **อื่นๆ →** แบ็กเอนด์ที่ใช้งาน | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-เลื่อนออกไป / ยังไม่ไม่มีหัว (แสดงอยู่ในรายการอื่น ๆ แต่ยังไม่ได้นำไปใช้อย่างสมบูรณ์): OnlyOffice, Collabora ดูเพิ่มเติมที่ [ดัชนีโฮสต์ตนเอง](reference/self-host/INDEX.md)
+เลื่อนออกไป / ยังไม่ไม่มีหัว (แสดงอยู่ในรายการอื่น ๆ แต่ยังไม่ได้นำไปใช้อย่างสมบูรณ์): OnlyOffice, Collabora ดูเพิ่มเติมที่ [ดัชนีโฮสต์ตนเอง](../../reference/self-host/INDEX.md)
 
 CSV **ส่งออก/นำเข้า** (ZIP ของรูปแบบแท็บเดียวกัน) พร้อมใช้งานจากการตั้งค่าเป็นข้อมูลสำรองแบบพกพา โดยไม่ขึ้นอยู่กับไลฟ์ซิงค์
 
@@ -171,14 +171,14 @@ CSV **ส่งออก/นำเข้า** (ZIP ของรูปแบบ�
 | **S3** | AWS, Wasabi, Cloudflare R2, MiniIO และตำแหน่งข้อมูลอื่นๆ ที่เข้ากันได้กับ S3 |
 | **อื่นๆ** | พื้นที่เก็บข้อมูลที่สนับสนุน rclone (เช่น WebDAV, SFTP และรีโมตที่ได้รับการดูแลจัดการอื่น ๆ ที่มีอยู่ในเครื่องมือเลือกในแอป) |
 
-ตั้งค่าเอกสารสรุปสำหรับรูปภาพที่โฮสต์เองและเป้าหมายแบบตาราง: [ดัชนีโฮสต์ด้วยตนเอง](reference/self-host/INDEX.md)
+ตั้งค่าเอกสารสรุปสำหรับรูปภาพที่โฮสต์เองและเป้าหมายแบบตาราง: [ดัชนีโฮสต์ด้วยตนเอง](../../reference/self-host/INDEX.md)
 
 ### <a id="multi-device-behavior-short"></a>พฤติกรรมหลายอุปกรณ์ (สั้น)
 
 - แถวผสานโดย **Sync ID** พร้อมด้วย **last-write-wins** บน **Updated** timestamps
 - การลบแบบนุ่มนวล การแก้ไขที่ใหม่กว่าบนอุปกรณ์อื่นสามารถกู้คืนแถวได้
 - การป้อน **การเติมเดียวกันสองครั้ง** บนอุปกรณ์สองเครื่องจะสร้าง **สองแถว** — ลบส่วนเกินออกเมื่อคุณสังเกตเห็น
-- รายละเอียดเพิ่มเติม: [บันทึกพฤติกรรมการซิงค์](#sync-behavior-notes) และ [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)
+- รายละเอียดเพิ่มเติม: [บันทึกพฤติกรรมการซิงค์](#sync-behavior-notes) และ [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)
 
 ### <a id="example-add-google-sheets-data"></a>ตัวอย่าง: เพิ่ม Google ชีต (ข้อมูล)
 
@@ -322,7 +322,7 @@ OCR เติม **Odo** และพยายามจับคู่รถจ�
 
 ![รายงานตามเวลา — เมตริกแบบเลื่อน](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-รายละเอียดคณิตศาสตร์เศรษฐศาสตร์: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)
+รายละเอียดคณิตศาสตร์เศรษฐศาสตร์: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)
 
 ### <a id="fill-history-vs-fuel-history"></a>เติมประวัติเทียบกับประวัติเชื้อเพลิง
 
@@ -399,7 +399,7 @@ CSV **ส่งออก/นำเข้า** (รหัสไปรษณีย
 
 ## <a id="related-docs"></a>Related docs
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — คำแนะนำสั้นๆ ในชีวิตประจำวัน
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — การตั้งค่ารูปภาพ/ตารางที่โฮสต์เอง
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ผสาน กู้คืน ทำซ้ำ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — รายละเอียดเมตริกเศรษฐกิจ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — คำแนะนำสั้นๆ ในชีวิตประจำวัน
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — การตั้งค่ารูปภาพ/ตารางที่โฮสต์เอง
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ผสาน กู้คืน ทำซ้ำ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — รายละเอียดเมตริกเศรษฐกิจ

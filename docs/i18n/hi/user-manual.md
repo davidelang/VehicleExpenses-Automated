@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>वाहन व्यय स्वचालित - उपयोगकर्ता मैनुअल
 
 > **स्रोत संपादित करें (मार्कडाउन)।** ब्राउज़र और इन-ऐप रीडर **रेंडर किए गए HTML** को खोलते हैं:
-> - वेब: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` के साथ पुन: उत्पन्न करें)
+> - वेब: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` के साथ पुन: उत्पन्न करें)
 > - ऐप: सहायता / के बारे में → पूर्ण मैनुअल (बंडल HTML + स्क्रीनशॉट)
 >
 > अंतिम उपयोगकर्ताओं को कच्चे `.md` URL पर इंगित न करें - ब्राउज़र केवल सादा पाठ दिखाते हैं।
@@ -156,7 +156,7 @@ OCR और **स्वचालित वाहन मिलान** आपक�
 | **ईथरकैल्क** | स्व-होस्टेड सहयोगी स्प्रेडशीट रूम |
 | **अन्य →** कार्यान्वित बैकएंड | **बेसरो**, **NocoDB**, **एयरटेबल**, **पॉकेटबेस**, **सुपाबेस**, **फायरबेस**, **ज़ोहो शीट** |
 
-स्थगित / अभी तक नेतृत्वहीन नहीं (अन्य के अंतर्गत सूचीबद्ध लेकिन पूरी तरह से लागू नहीं): ओनलीऑफिस, कोलाबोरा। [सेल्फ-होस्ट इंडेक्स](reference/self-host/INDEX.md) भी देखें।
+स्थगित / अभी तक नेतृत्वहीन नहीं (अन्य के अंतर्गत सूचीबद्ध लेकिन पूरी तरह से लागू नहीं): ओनलीऑफिस, कोलाबोरा। [सेल्फ-होस्ट इंडेक्स](../../reference/self-host/INDEX.md) भी देखें।
 
 CSV **निर्यात/आयात** (समान टैब लेआउट का ज़िप) लाइव सिंक से स्वतंत्र पोर्टेबल बैकअप के रूप में सेटिंग्स से उपलब्ध है।
 
@@ -171,14 +171,14 @@ CSV **निर्यात/आयात** (समान टैब लेआउ�
 | **S3** | AWS, वसाबी, क्लाउडफ्लेयर R2, मिनिओ, और अन्य S3-संगत समापन बिंदु |
 | **अन्य** | आरक्लोन-समर्थित स्टोरेज (उदाहरण के लिए WebDAV, SFTP, और इन-ऐप पिकर में उपलब्ध अन्य क्यूरेटेड रिमोट) |
 
-स्व-होस्टेड फोटो और सारणीबद्ध लक्ष्यों के लिए सेटअप चीटशीट: [स्वयं-होस्ट सूचकांक](reference/self-host/INDEX.md)।
+स्व-होस्टेड फोटो और सारणीबद्ध लक्ष्यों के लिए सेटअप चीटशीट: [स्वयं-होस्ट सूचकांक](../../reference/self-host/INDEX.md)।
 
 ### <a id="multi-device-behavior-short"></a>मल्टी-डिवाइस व्यवहार (संक्षिप्त)
 
 - पंक्तियाँ **सिंक आईडी** के साथ **लास्ट-राइट-विन्स** पर **अपडेटेड** टाइमस्टैम्प पर मर्ज हो जाती हैं।
 - डिलीट नरम हैं; किसी अन्य डिवाइस पर एक नया संपादन एक पंक्ति को पुनर्स्थापित कर सकता है।
 - दो उपकरणों पर **एक ही भरण** को दो बार दर्ज करने से **दो पंक्तियाँ** बनती हैं - जब आप ध्यान दें तो अतिरिक्त हटा दें।
-- अधिक विवरण: [सिंक व्यवहार नोट्स](#sync-behavior-notes) और [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)।
+- अधिक विवरण: [सिंक व्यवहार नोट्स](#sync-behavior-notes) और [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)।
 
 ### <a id="example-add-google-sheets-data"></a>उदाहरण: Google शीट जोड़ें (डेटा)
 
@@ -322,7 +322,7 @@ OCR **Odo** भरता है और वाहन को स्थलों �
 
 ![समय आधारित रिपोर्ट - स्क्रॉल किए गए मेट्रिक्स](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-अर्थव्यवस्था गणित का विवरण: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+अर्थव्यवस्था गणित का विवरण: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>इतिहास बनाम ईंधन इतिहास भरें
 
@@ -399,7 +399,7 @@ CSV **निर्यात/आयात** (वाहनों/खर्चो�
 
 ## <a id="related-docs"></a>संबंधित दस्तावेज़
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — लघु दैनिक मार्गदर्शिका
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — स्व-होस्टेड फ़ोटो/सारणीबद्ध सेटअप
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) - मर्ज, पुनर्प्राप्ति, डुप्लिकेट
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — अर्थव्यवस्था मेट्रिक्स विवरण
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — लघु दैनिक मार्गदर्शिका
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — स्व-होस्टेड फ़ोटो/सारणीबद्ध सेटअप
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) - मर्ज, पुनर्प्राप्ति, डुप्लिकेट
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — अर्थव्यवस्था मेट्रिक्स विवरण

@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> ຄ່າໃຊ້ຈ່າຍຍານພາຫະນະອັດຕະໂນມັດ — ຄູ່ມືຜູ້ໃຊ້
 
 > **ແກ້ໄຂແຫຼ່ງທີ່ມາ (Markdown).** ໂປຣແກຣມທ່ອງເວັບ ແລະຕົວອ່ານໃນແອັບຈະເປີດ ** HTML ທີ່ສະແດງ **:
-> - ເວັບ: [`docs/user-manual/index.html`](index.html) (ສ້າງໃໝ່ດ້ວຍ `./scripts/render-user-manual.sh`)
+> - ເວັບ: [`docs/user-manual/index.html`](../../user-manual/index.html) (ສ້າງໃໝ່ດ້ວຍ `./scripts/render-user-manual.sh`)
 > - ແອັບ: ຊ່ວຍເຫຼືອ / ກ່ຽວກັບ → ຄູ່ມືເຕັມ (ຊຸດ HTML + ຮູບໜ້າຈໍ)
 >
 > ຫ້າມຊີ້ຜູ້ໃຊ້ປາຍທາງໄປທີ່ `.md` URLs ດິບ — ຕົວທ່ອງເວັບສະແດງຂໍ້ຄວາມທໍາມະດາເທົ່ານັ້ນ.
@@ -20,7 +20,7 @@
 2. [ໄອຄອນໃນທັນທີ](#icons-at-a-glance)
 3. [ເປີດເມນູ](#open-the-menu)
 4. [ການຕັ້ງຄ່າຄັ້ງທຳອິດ: ຈັດການພາຫະນະ](#first-time-setup-manage-vehicles)
-5. [ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ແລະ​ການ​ຊິງ​ຫຼາຍ​ອຸ​ປະ​ກອນ​](#backups-and-multi-device-sync​)
+5. [ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ແລະ​ການ​ຊິງ​ຫຼາຍ​ອຸ​ປະ​ກອນ​](#backups-and-multi-device-sync)
 6. [ເຕີມ (ນໍ້າມັນ)](#fill-up-fuel)
 7. [ເລີ່ມຕົ້ນການເດີນທາງ](#start-trip)
 8. [ຄ່າໃຊ້ຈ່າຍ](#expenses)
@@ -156,7 +156,7 @@ OCR ແລະ **ການຈັບຄູ່ລົດອັດຕະໂນມັ�
 | **EtherCalc** | ຫ້ອງຕາຕະລາງການຮ່ວມມືທີ່ເປັນເຈົ້າພາບຂອງຕົນເອງ |
 | **Other →** ປະຕິບັດ backends | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-ເລື່ອນເວລາ / ຍັງບໍ່ຫົວເທື່ອ (ລະບຸໄວ້ພາຍໃຕ້ການອື່ນໆ ແຕ່ບໍ່ໄດ້ປະຕິບັດຢ່າງເຕັມສ່ວນ): OnlyOffice, Collabora. ເບິ່ງ [ດັດຊະນີເຈົ້າພາບຕົນເອງ](reference/self-host/INDEX.md).
+ເລື່ອນເວລາ / ຍັງບໍ່ຫົວເທື່ອ (ລະບຸໄວ້ພາຍໃຕ້ການອື່ນໆ ແຕ່ບໍ່ໄດ້ປະຕິບັດຢ່າງເຕັມສ່ວນ): OnlyOffice, Collabora. ເບິ່ງ [ດັດຊະນີເຈົ້າພາບຕົນເອງ](../../reference/self-host/INDEX.md).
 
 CSV **ການສົ່ງອອກ/ນໍາເຂົ້າ** (ZIP ຂອງຮູບແບບແຖບດຽວກັນ) ສາມາດໃຊ້ໄດ້ຈາກການຕັ້ງຄ່າເປັນການສໍາຮອງແບບເຄື່ອນທີ່, ບໍ່ຂຶ້ນກັບການຊິງຄ໌ສົດ.
 
@@ -171,14 +171,14 @@ CSV **ການສົ່ງອອກ/ນໍາເຂົ້າ** (ZIP ຂອງ�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, ແລະຈຸດສິ້ນສຸດອື່ນໆທີ່ເຂົ້າກັນໄດ້ກັບ S3 |
 | **ອື່ນໆ** | ພື້ນທີ່ເກັບຂໍ້ມູນ rclone-backed (ເຊັ່ນ: WebDAV, SFTP, ແລະຣີໂໝດທີ່ຄັດສັນມາອື່ນໆທີ່ມີຢູ່ໃນຕົວເລືອກໃນແອັບ) |
 
-ຕັ້ງຄ່າ cheatsheets ສໍາລັບຮູບພາບທີ່ເປັນເຈົ້າພາບ ແລະເປົ້າໝາຍຕາຕະລາງ: [self-host index](reference/self-host/INDEX.md).
+ຕັ້ງຄ່າ cheatsheets ສໍາລັບຮູບພາບທີ່ເປັນເຈົ້າພາບ ແລະເປົ້າໝາຍຕາຕະລາງ: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a> ພຶດຕິກໍາອຸປະກອນຫຼາຍອັນ (ສັ້ນ)
 
 - ແຖວເຂົ້າກັນໂດຍ **Sync ID** ກັບ **write-write-wins** ໃນ **ອັບເດດ** timestamps.
 - ລົບແມ່ນອ່ອນ; ການແກ້ໄຂທີ່ໃໝ່ກວ່າຢູ່ໃນອຸປະກອນອື່ນສາມາດຟື້ນຟູແຖວໄດ້.
 - ການໃສ່ **ການຕື່ມຂໍ້ມູນດຽວກັນສອງຄັ້ງ** ຢູ່ໃນສອງອຸປະກອນຈະສ້າງ **ສອງແຖວ** — ລຶບສ່ວນເພີ່ມເຕີມເມື່ອທ່ານສັງເກດເຫັນ.
-- ລາຍລະອຽດເພີ່ມເຕີມ: [ບັນທຶກພຶດຕິກໍາ](#sync-behavior-notes) ແລະ [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- ລາຍລະອຽດເພີ່ມເຕີມ: [ບັນທຶກພຶດຕິກໍາ](#sync-behavior-notes) ແລະ [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a> ຕົວຢ່າງ: ເພີ່ມ Google Sheets (ຂໍ້ມູນ)
 
@@ -322,7 +322,7 @@ OCR ຕື່ມຂໍ້ມູນໃສ່ **Odo** ແລະພະຍາຍາ�
 
 ![ການ​ລາຍ​ງານ​ຕາມ​ເວ​ລາ — metrics ເລື່ອນ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-ລາຍລະອຽດຂອງຄະນິດສາດເສດຖະກິດ: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+ລາຍລະອຽດຂອງຄະນິດສາດເສດຖະກິດ: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a> ເຕີມປະຫວັດສາດ vs ປະຫວັດນໍ້າມັນເຊື້ອໄຟ
 
@@ -342,7 +342,7 @@ OCR ຕື່ມຂໍ້ມູນໃສ່ **Odo** ແລະພະຍາຍາ�
 
 ຈາກປະຫວັດການຕື່ມ, ປະຫວັດນໍ້າມັນເຊື້ອໄຟ, ຫຼືໄມລ໌ການເດີນທາງ, ເປີດການຕື່ມຂໍ້ມູນ. ຮູບ​ແບບ​: ຍານ​ພາ​ຫະ​ນະ​ແລະ odometer​, ** ສະ​ກຸນ​ເງິນ​ກ່ອນ​ຄ່າ​ໃຊ້​ຈ່າຍ **​, ປະ​ລິ​ມານ​ການ​, ຫມາຍ​ເຫດ​. ປະເພດການເດີນທາງຈະປາກົດເມື່ອແຖວເປັນການເດີນທາງເລີ່ມຕົ້ນເທົ່ານັ້ນ. ສະຖານທີ່ມີສະຫຼຸບບວກກັບ **ລາຍລະອຽດສະຖານທີ່**. ບໍ່ມີຮູບພາບທ້ອງຖິ່ນທີ່ມີເອກະລັກຄລາວ: **ເອົາຮູບຈາກແຟ້ມຈັດເກັບ**.
 
-![ແກ້​ໄຂ​ຕື່ມ — ເອົາ​ຈາກ​ແຟ້ມ​ຈັດ​ເກັບ​ໃນ​ເວ​ລາ​ທີ່​ຮູບ​ພາບ​ທີ່​ຂາດ​ຫາຍ​ໄປ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/fuel-edit.jpg​)
+![ແກ້​ໄຂ​ຕື່ມ — ເອົາ​ຈາກ​ແຟ້ມ​ຈັດ​ເກັບ​ໃນ​ເວ​ລາ​ທີ່​ຮູບ​ພາບ​ທີ່​ຂາດ​ຫາຍ​ໄປ](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/fuel-edit.jpg)
 
 ​ບັດ​ລາຍ​ການ​ອື່ນໆ​ລວມ​ມີ​ລາຍ​ຈ່າຍ​ຕາມ​ປະ​ເພດ​, ສະ​ຫຼຸບ​ພາ​ຫະ​ນະ​, ແລະ​ບັນ​ຊີ​ລາຍ​ການ​ລາຍ​ຈ່າຍ​.
 
@@ -399,7 +399,7 @@ CSV **ການສົ່ງອອກ/ນໍາເຂົ້າ** (ZIP ຂອງ�
 
 ## <a id="related-docs"></a> ເອກະສານທີ່ກ່ຽວຂ້ອງ
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ຄຳແນະນຳປະຈໍາວັນສັ້ນໆ
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — ຮູບ​ພາບ/ການ​ຕັ້ງ​ຕາ​ຕະ​ລາງ​ເປັນ​ເຈົ້າ​ພາບ​ດ້ວຍ​ຕົນ​ເອງ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — ຮວມ, ກູ້ຄືນ, ຊໍ້າກັນ
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — ລາຍລະອຽດການວັດແທກເສດຖະກິດ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ຄຳແນະນຳປະຈໍາວັນສັ້ນໆ
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — ຮູບ​ພາບ/ການ​ຕັ້ງ​ຕາ​ຕະ​ລາງ​ເປັນ​ເຈົ້າ​ພາບ​ດ້ວຍ​ຕົນ​ເອງ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — ຮວມ, ກູ້ຄືນ, ຊໍ້າກັນ
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — ລາຍລະອຽດການວັດແທກເສດຖະກິດ

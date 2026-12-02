@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Avtomatizirani stroški vozila — Uporabniški priročnik
 
 > **Urejanje vira (Markdown).** Brskalniki in bralnik v aplikaciji odprejo **upodobljeni HTML**:
-> - Splet: [`docs/user-manual/index.html`](index.html) (regeneriraj z `./scripts/render-user-manual.sh`)
+> - Splet: [`docs/user-manual/index.html`](../../user-manual/index.html) (regeneriraj z `./scripts/render-user-manual.sh`)
 > - Aplikacija: Pomoč / O → celoten priročnik (v paketu HTML + posnetki zaslona)
 >
 > Ne usmerjajte končnih uporabnikov na neobdelane `.md` URL-je — brskalniki prikazujejo samo navadno besedilo.
@@ -156,7 +156,7 @@ Konfigurirano pod **Meni → Sinhronizacija → Sinhronizacija preglednice** (do
 | **EtherCalc** | Samostojne sobe za sodelovanje s preglednicami |
 | **Drugo →** implementirana zaledja | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Odloženo / še ni brez glave (navedeno pod Drugo, vendar ni v celoti implementirano): OnlyOffice, Collabora. Glej tudi [indeks samogostitelja](reference/self-host/INDEX.md).
+Odloženo / še ni brez glave (navedeno pod Drugo, vendar ni v celoti implementirano): OnlyOffice, Collabora. Glej tudi [indeks samogostitelja](../../reference/self-host/INDEX.md).
 
 CSV **izvoz/uvoz** (ZIP iste postavitve zavihka) je na voljo v nastavitvah kot prenosna varnostna kopija, neodvisno od sinhronizacije v živo.
 
@@ -171,14 +171,14 @@ Konfigurirano pod **Meni → Sinhronizacija → Varnostno kopiranje fotografij**
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO in druge končne točke, združljive s S3 |
 | **Drugo** | shramba, podprta z rclone (npr. WebDAV, SFTP in drugi izbrani daljinci, ki so na voljo v izbirniku v aplikaciji) |
 
-Nastavitev goljufij za fotografije in tabelarne cilje, ki jih sami gostite: [indeks samogostitelja](reference/self-host/INDEX.md).
+Nastavitev goljufij za fotografije in tabelarne cilje, ki jih sami gostite: [indeks samogostitelja](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Vedenje v več napravah (kratko)
 
 - Vrstice se združijo po **Sync ID** z **last-write-wins** na **Updated** časovnih žigih.
 - Izbrisi so mehki; novejše urejanje v drugi napravi lahko obnovi vrstico.
 - Če dvakrat vnesete **isto polnjenje** v dveh napravah, ustvarite **dve vrstici** — izbrišite dodatek, ko opazite.
-– Več podrobnosti: [Opombe o vedenju sinhronizacije](#sync-behavior-notes) in [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– Več podrobnosti: [Opombe o vedenju sinhronizacije](#sync-behavior-notes) in [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Primer: dodajte Google Preglednice (podatki)
 
@@ -322,7 +322,7 @@ Glavna karta karte. Izbirne meritve (mpg, prostornina/razdalja, kot je G/mi, cen
 
 ![Časovna poročila — drsne meritve](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Podrobnosti ekonomske matematike: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Podrobnosti ekonomske matematike: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Zgodovina polnjenja v primerjavi z zgodovino goriva
 
@@ -399,7 +399,7 @@ CSV **izvoz/uvoz** (ZIP zavihkov Vozila / Stroški / Gorivo) je na voljo v nasta
 
 ## <a id="related-docs"></a>Povezani dokumenti
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — kratek vsakodnevni vodnik
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — nastavitev fotografij/tabel s samostojnim gostovanjem
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — spajanje, obnovitev, dvojniki
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — podrobnosti meritev ekonomičnosti
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — kratek vsakodnevni vodnik
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — nastavitev fotografij/tabel s samostojnim gostovanjem
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — spajanje, obnovitev, dvojniki
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — podrobnosti meritev ekonomičnosti

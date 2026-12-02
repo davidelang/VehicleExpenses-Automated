@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automatizované náklady na vozidlo — Používateľská príručka
 
 > **Upraviť zdroj (Markdown).** Prehliadače a čítačka v aplikácii otvoria **vykreslený kód HTML**:
-> - Web: [`docs/user-manual/index.html`](index.html) (obnoviť pomocou `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (obnoviť pomocou `./scripts/render-user-manual.sh`)
 > - Aplikácia: Pomocník / Informácie → celý manuál (pribalený HTML + snímky obrazovky)
 >
 > Neukazujte koncovým používateľom na nespracované adresy URL `.md` – prehliadače zobrazujú iba obyčajný text.
@@ -156,7 +156,7 @@ Konfigurované v **Menu → Synchronizácia → Synchronizácia hárka** (dostup
 | **EtherCalc** | Samoobslužné miestnosti na spoluprácu s tabuľkami |
 | **Iné →** implementované backendy | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Odložené / zatiaľ bez hlavy (uvedené v časti Iné, ale nie úplne implementované): OnlyOffice, Collabora. Pozri tiež [index vlastného hostiteľa](reference/self-host/INDEX.md).
+Odložené / zatiaľ bez hlavy (uvedené v časti Iné, ale nie úplne implementované): OnlyOffice, Collabora. Pozri tiež [index vlastného hostiteľa](../../reference/self-host/INDEX.md).
 
 CSV **export/import** (ZIP s rovnakým rozložením kariet) je dostupný v Nastaveniach ako prenosná záloha, nezávislá od živej synchronizácie.
 
@@ -171,14 +171,14 @@ Konfigurované v **Menu → Synchronizácia → Zálohovanie fotografií** (tie�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO a ďalšie koncové body kompatibilné s S3 |
 | **Iné** | úložisko zálohované rclone (napr. WebDAV, SFTP a ďalšie spravované diaľkové ovládače dostupné vo výbere v aplikácii) |
 
-Nastaviť cheatsheets pre self-hosted fotografie a tabuľkové ciele: [self-host index](reference/self-host/INDEX.md).
+Nastaviť cheatsheets pre self-hosted fotografie a tabuľkové ciele: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Správanie viacerých zariadení (krátke)
 
 - Riadky sa zlúčia podľa **ID synchronizácie** s **výhrami posledného zápisu** na **Aktualizovaných** časových pečiatkach.
 - Vymazania sú mäkké; novšia úprava na inom zariadení môže obnoviť riadok.
 – Zadaním **rovnakej výplne dvakrát** na dvoch zariadeniach sa vytvoria **dva riadky** — keď si to všimnete, odstráňte navyše.
-- Ďalšie podrobnosti: [Synchronizovať poznámky o správaní](#sync-behavior-notes) a [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Ďalšie podrobnosti: [Synchronizovať poznámky o správaní](#sync-behavior-notes) a [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Príklad: pridajte Tabuľky Google (údaje)
 
@@ -322,7 +322,7 @@ Hlavná karta mapy. Voliteľné metriky (mpg, objem/vzdialenosť, napr. G/mi, je
 
 ![Prehľady založené na čase – posúvané metriky](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Podrobnosti o ekonomickej matematike: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Podrobnosti o ekonomickej matematike: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>História vyplňovania verzus história paliva
 
@@ -399,7 +399,7 @@ CSV **export/import** (karty PSČ vozidiel / Výdavky / Palivo) je k dispozícii
 
 ## <a id="related-docs"></a>Súvisiace dokumenty
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — krátky každodenný sprievodca
-- [vlastný hostiteľ/INDEX.md](../reference/self-host/INDEX.md) — vlastné nastavenie fotografie/tabuľky
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — zlúčenie, obnovenie, duplikáty
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — podrobnosti ekonomických metrík
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — krátky každodenný sprievodca
+- [vlastný hostiteľ/INDEX.md](../../reference/self-host/INDEX.md) — vlastné nastavenie fotografie/tabuľky
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — zlúčenie, obnovenie, duplikáty
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — podrobnosti ekonomických metrík

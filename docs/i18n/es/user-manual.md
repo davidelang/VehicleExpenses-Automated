@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Gastos de Vehículo Automatizados — Manual de Usuario
 
 > **Editar fuente (Markdown).** Los navegadores y el lector de la aplicación abren el **HTML renderizado**:
-> - Web: [`docs/user-manual/index.html`](index.html) (regenerar con `./scripts/render-user-manual.sh`)
+> - Web: [`docs/user-manual/index.html`](../../user-manual/index.html) (regenerar con `./scripts/render-user-manual.sh`)
 > - Aplicación: Ayuda / Acerca de → manual completo (HTML incluido + capturas de pantalla)
 >
 > No dirija a los usuarios finales a URL `.md` sin formato: los navegadores solo muestran texto sin formato.
@@ -156,7 +156,7 @@ Configurado en **Menú → Sincronización → Sincronización de hoja de cálcu
 | **EtherCalc** | Salas de hojas de cálculo colaborativas autohospedadas |
 | **Otros →** backends implementados | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Diferido/aún no sin cabeza (enumerado en Otros pero no completamente implementado): OnlyOffice, Collabora. Véase también [índice de autohospedaje](reference/self-host/INDEX.md).
+Diferido/aún no sin cabeza (enumerado en Otros pero no completamente implementado): OnlyOffice, Collabora. Véase también [índice de autohospedaje](../../reference/self-host/INDEX.md).
 
 CSV **exportar/importar** (ZIP del mismo diseño de pestaña) está disponible en Configuración como una copia de seguridad portátil, independiente de la sincronización en vivo.
 
@@ -171,14 +171,14 @@ Configurado en **Menú → Sincronización → Copia de seguridad de fotos** (ta
 | **T3** | AWS, Wasabi, Cloudflare R2, MinIO y otros puntos finales compatibles con S3 |
 | **Otro** | almacenamiento respaldado por rclone (por ejemplo, WebDAV, SFTP y otros controles remotos seleccionados disponibles en el selector de la aplicación) |
 
-Configure hojas de trucos para fotografías autohospedadas y objetivos tabulares: [índice de autohospedaje](reference/self-host/INDEX.md).
+Configure hojas de trucos para fotografías autohospedadas y objetivos tabulares: [índice de autohospedaje](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Comportamiento multidispositivo (breve)
 
 : las filas se combinan por **ID de sincronización** con **ganancias de última escritura** en marcas de tiempo **actualizadas**.
 - Las eliminaciones son suaves; una edición más reciente en otro dispositivo puede restaurar una fila.
 : ingresar **el mismo relleno dos veces** en dos dispositivos crea **dos filas**; elimine el exceso cuando lo note.
-- Más detalles: [Notas de comportamiento de sincronización](#sync-behavior-notes) y [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Más detalles: [Notas de comportamiento de sincronización](#sync-behavior-notes) y [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Ejemplo: agregar Google Sheets (datos)
 
@@ -322,7 +322,7 @@ La tarjeta del gráfico principal. Métricas opcionales (mpg, volumen/distancia 
 
 ![Informes basados en tiempo: métricas desplazadas](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detalles de matemáticas económicas: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detalles de matemáticas económicas: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historial de llenado vs Historial de combustible
 
@@ -399,7 +399,7 @@ CSV **exportar/importar** (ZIP de pestañas de vehículos/gastos/combustible) es
 
 ## <a id="related-docs"></a>Documentos relacionados
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — breve guía diaria
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — configuración tabular/foto autohospedada
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — fusión, recuperación, duplicados
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detalle de métricas económicas
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — breve guía diaria
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — configuración tabular/foto autohospedada
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — fusión, recuperación, duplicados
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detalle de métricas económicas

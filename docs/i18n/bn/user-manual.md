@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a> যানবাহন খরচ স্বয়ংক্রিয় — ব্যবহারকারী ম্যানুয়াল
 
 > **উৎস সম্পাদনা করুন (মার্কডাউন)।** ব্রাউজার এবং ইন-অ্যাপ রিডার **রেন্ডার করা HTML** খুলবে:
-> - ওয়েব: [`docs/user-manual/index.html`](index.html) (`./scripts/render-user-manual.sh` দিয়ে পুনরায় তৈরি করুন)
+> - ওয়েব: [`docs/user-manual/index.html`](../../user-manual/index.html) (`./scripts/render-user-manual.sh` দিয়ে পুনরায় তৈরি করুন)
 > - অ্যাপ: সহায়তা / সম্বন্ধে → সম্পূর্ণ ম্যানুয়াল (বান্ডিল HTML + স্ক্রিনশট)
 >
 > কাঁচা `.md` ইউআরএল-এ শেষ ব্যবহারকারীদের নির্দেশ করবেন না — ব্রাউজার শুধুমাত্র প্লেইন টেক্সট দেখায়।
@@ -156,7 +156,7 @@ OCR এবং **স্বয়ংক্রিয় যানবাহন ম�
 | **ইথারক্যালক** | স্ব-হোস্টেড সহযোগী স্প্রেডশীট রুম |
 | **অন্যান্য →** বাস্তবায়িত ব্যাকএন্ড | **বেসরো**, **নোকোডিবি**, **এয়ারটেবল**, **পকেটবেস**, **সুপাবেস**, **ফায়ারবেস**, **জোহো শিট** |
 
-বিলম্বিত / এখনও মাথাবিহীন নয় (অন্যান্যের অধীনে তালিকাভুক্ত কিন্তু সম্পূর্ণরূপে বাস্তবায়িত নয়): OnlyOffice, Collabora. এছাড়াও [স্ব-হোস্ট সূচক](reference/self-host/INDEX.md) দেখুন।
+বিলম্বিত / এখনও মাথাবিহীন নয় (অন্যান্যের অধীনে তালিকাভুক্ত কিন্তু সম্পূর্ণরূপে বাস্তবায়িত নয়): OnlyOffice, Collabora. এছাড়াও [স্ব-হোস্ট সূচক](../../reference/self-host/INDEX.md) দেখুন।
 
 CSV **এক্সপোর্ট/আমদানি** (একই ট্যাব লেআউটের জিপ) সেটিংস থেকে পোর্টেবল ব্যাকআপ হিসেবে পাওয়া যায়, লাইভ সিঙ্ক থেকে স্বাধীন।
 
@@ -171,14 +171,14 @@ CSV **এক্সপোর্ট/আমদানি** (একই ট্যা�
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO, এবং অন্যান্য S3-সামঞ্জস্যপূর্ণ শেষ পয়েন্ট |
 | **অন্যান্য** | rclone-ব্যাকড স্টোরেজ (যেমন WebDAV, SFTP, এবং অন্যান্য কিউরেটেড রিমোট ইন-অ্যাপ পিকারে উপলব্ধ) |
 
-স্ব-হোস্ট করা ফটো এবং ট্যাবুলার লক্ষ্যগুলির জন্য চিটশিট সেটআপ করুন: [সেলফ-হোস্ট ইনডেক্স](reference/self-host/INDEX.md)।
+স্ব-হোস্ট করা ফটো এবং ট্যাবুলার লক্ষ্যগুলির জন্য চিটশিট সেটআপ করুন: [সেলফ-হোস্ট ইনডেক্স](../../reference/self-host/INDEX.md)।
 
 ### <a id="multi-device-behavior-short"></a>মাল্টি-ডিভাইস আচরণ (সংক্ষিপ্ত)
 
 - **আপডেট করা** টাইমস্ট্যাম্পগুলিতে **শেষ-লেখা-জিত** সহ **সিঙ্ক আইডি** দ্বারা সারিগুলি একত্রিত হয়।
 - মুছে ফেলা নরম; অন্য ডিভাইসে একটি নতুন সম্পাদনা একটি সারি পুনরুদ্ধার করতে পারে।
 - দুটি ডিভাইসে **একই ফিল দুইবার** প্রবেশ করালে **দুটি সারি** তৈরি হয় — আপনি যখন লক্ষ্য করবেন তখন অতিরিক্ত মুছে ফেলুন।
-- আরও বিশদ: [সিঙ্ক আচরণ নোট](#sync-behavior-notes) এবং [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md)।
+- আরও বিশদ: [সিঙ্ক আচরণ নোট](#sync-behavior-notes) এবং [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md)।
 
 ### <a id="example-add-google-sheets-data"></a> উদাহরণ: Google পত্রক যোগ করুন (ডেটা)
 
@@ -322,7 +322,7 @@ OCR **Odo** পূরণ করে এবং ল্যান্ডমার্�
 
 ![সময় ভিত্তিক প্রতিবেদন — স্ক্রোল করা মেট্রিক্স](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-অর্থনীতির গণিতের বিবরণ: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md)।
+অর্থনীতির গণিতের বিবরণ: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md)।
 
 ### <a id="fill-history-vs-fuel-history"></a>ফিল ইতিহাস বনাম জ্বালানির ইতিহাস
 
@@ -399,7 +399,7 @@ CSV **রপ্তানি/আমদানি** (যানবাহন / খর
 
 ## <a id="related-docs"></a> সম্পর্কিত ডক্স
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — ছোট দৈনন্দিন নির্দেশিকা
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — স্ব-হোস্ট করা ফটো/টেবুলার সেটআপ
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — মার্জ, রিকভারি, ডুপ্লিকেট
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — অর্থনীতির মেট্রিক্সের বিশদ বিবরণ
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — ছোট দৈনন্দিন নির্দেশিকা
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — স্ব-হোস্ট করা ফটো/টেবুলার সেটআপ
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — মার্জ, রিকভারি, ডুপ্লিকেট
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — অর্থনীতির মেট্রিক্সের বিশদ বিবরণ

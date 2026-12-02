@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Automaattiset ajoneuvokulut — Käyttöopas
 
 > **Muokkaa lähdettä (Markdown).** Selaimet ja sovelluksen sisäinen lukija avaavat **renderoidun HTML-koodin**:
-> - Verkko: [`docs/user-manual/index.html`](index.html) (luo uudelleen komennolla `./scripts/render-user-manual.sh`)
+> - Verkko: [`docs/user-manual/index.html`](../../user-manual/index.html) (luo uudelleen komennolla `./scripts/render-user-manual.sh`)
 > - Sovellus: Ohje / Tietoja → täydellinen käyttöopas (mukana HTML + kuvakaappaukset)
 >
 > Älä osoita käyttäjiä raaka-URL-osoitteisiin `.md` – selaimet näyttävät vain pelkkää tekstiä.
@@ -156,7 +156,7 @@ Määritetty kohdassa **Valikko → Synkronointi → Taulukkosynkronointi** (pä
 | **EtherCalc** | Itseisännöidyt yhteiskäyttöiset taulukkolaskentahuoneet |
 | **Muut →** toteutetut taustaohjelmat | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-Lykätty / ei vielä päättömänä (lueteltu kohdassa Muut, mutta ei täysin toteutettu): OnlyOffice, Collabora. Katso myös [self-host index](reference/self-host/INDEX.md).
+Lykätty / ei vielä päättömänä (lueteltu kohdassa Muut, mutta ei täysin toteutettu): OnlyOffice, Collabora. Katso myös [self-host index](../../reference/self-host/INDEX.md).
 
 CSV **vienti/tuonti** (saman välilehden asettelun ZIP) on saatavana Asetuksista kannettavana varmuuskopiona, riippumatta live-synkronoinnista.
 
@@ -171,14 +171,14 @@ Konfiguroitu kohdassa **Valikko → Synkronointi → Valokuvien varmuuskopiointi
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO ja muut S3-yhteensopivat päätepisteet |
 | **Muu** | rclone-tuettu tallennustila (esim. WebDAV, SFTP ja muut kuratoidut kaukosäätimet, jotka ovat saatavilla sovelluksen sisäisessä poimijassa) |
 
-Luo itseisännöidyt valokuva- ja taulukkokohteet: [self-host index](reference/self-host/INDEX.md).
+Luo itseisännöidyt valokuva- ja taulukkokohteet: [self-host index](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Usean laitteen toiminta (lyhyt)
 
 – Rivit yhdistetään **synkronointitunnuksella** **viimeisen kirjoitusvoiton** kanssa **päivitetyissä** aikaleimoissa.
 - Poistot ovat pehmeitä; uudempi muokkaus toisella laitteella voi palauttaa rivin.
 – **sama täyttö kahdesti** kahdella laitteella luo **kaksi riviä** – poista ylimääräinen, kun huomaat.
-– Lisätietoja: [Synkronointikäyttäytymisilmoitukset](#sync-behavior-notes) ja [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+– Lisätietoja: [Synkronointikäyttäytymisilmoitukset](#sync-behavior-notes) ja [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Esimerkki: lisää Google Sheets (data)
 
@@ -322,7 +322,7 @@ Pääkarttakortti. Valinnaiset mittarit (mpg, tilavuus/etäisyys, kuten G/mi, yk
 
 ![Aikaperusteiset raportit – vierityt tiedot](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Talousmatematiikan tiedot: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Talousmatematiikan tiedot: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Täyttöhistoria vs. polttoainehistoria
 
@@ -399,7 +399,7 @@ CSV **vienti/tuonti** (ajoneuvojen / kulujen / polttoaineen postinumero) on käy
 
 ## <a id="related-docs"></a>Aiheeseen liittyvät asiakirjat
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) - lyhyt jokapäiväinen opas
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) – itseisännöity valokuva-/taulukkoasetus
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) - yhdistäminen, palautus, kaksoiskappaleet
-– [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) – taloudellisten mittareiden tiedot
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) - lyhyt jokapäiväinen opas
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) – itseisännöity valokuva-/taulukkoasetus
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) - yhdistäminen, palautus, kaksoiskappaleet
+– [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) – taloudellisten mittareiden tiedot

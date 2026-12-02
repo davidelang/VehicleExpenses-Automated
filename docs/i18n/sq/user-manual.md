@@ -1,7 +1,7 @@
 # <a id="vehicle-expenses-automated--user-manual"></a>Shpenzimet e automjeteve të automatizuara — Manuali i përdoruesit
 
 > **Redakto burimin (Markdown).** Shfletuesit dhe lexuesi brenda aplikacionit hapin **HTML-në e dhënë**:
-> - Ueb: [`docs/user-manual/index.html`](index.html) (rigjeneroje me `./scripts/render-user-manual.sh`)
+> - Ueb: [`docs/user-manual/index.html`](../../user-manual/index.html) (rigjeneroje me `./scripts/render-user-manual.sh`)
 > - Aplikacioni: Ndihmë / Rreth → manual i plotë (HTML i bashkuar + pamjet e ekranit)
 >
 > Mos i drejto përdoruesit fundor drejt URL-ve të papërpunuara `.md` — shfletuesit shfaqin vetëm tekst të thjeshtë.
@@ -156,7 +156,7 @@ Konfiguruar te **Menyja → Sinkronizimi → Sinkronizimi i fletëllogaritjes** 
 | **EtherCalc** | Dhomat e tabelave bashkëpunuese të organizuara vetë |
 | **Të tjera →** mbështetëse të implementuara | **Baserow**, **NocoDB**, **Airtable**, **PocketBase**, **Supabase**, **Firebase**, **Zoho Sheet** |
 
-E shtyrë / jo ende pa kokë (të listuara nën Tjetër por jo plotësisht të zbatuar): OnlyOffice, Collabora. Shihni gjithashtu [indeksi i vetë-pritësit](reference/self-host/INDEX.md).
+E shtyrë / jo ende pa kokë (të listuara nën Tjetër por jo plotësisht të zbatuar): OnlyOffice, Collabora. Shihni gjithashtu [indeksi i vetë-pritësit](../../reference/self-host/INDEX.md).
 
 CSV **eksporti/importi** (ZIP i skedës së njëjtë) ofrohet nga Cilësimet si një rezervë portative, pavarësisht nga sinkronizimi i drejtpërdrejtë.
 
@@ -171,14 +171,14 @@ Konfiguruar te **Menyja → Sinkronizimi → Rezervimi i fotografive** (gjithash
 | **S3** | AWS, Wasabi, Cloudflare R2, MinIO dhe pika të tjera përfundimtare të pajtueshme me S3 |
 | **Të tjera ** | ruajtja e mbështetur nga rclone (p.sh. WebDAV, SFTP dhe telekomanda të tjera të kuruara të disponueshme në përzgjedhësin brenda aplikacionit) |
 
-Konfiguro fletët e mashtrimit për objektivat e fotografive të vetë-strehuara dhe tabelore: [indeksi i vetë-pritësit](reference/self-host/INDEX.md).
+Konfiguro fletët e mashtrimit për objektivat e fotografive të vetë-strehuara dhe tabelore: [indeksi i vetë-pritësit](../../reference/self-host/INDEX.md).
 
 ### <a id="multi-device-behavior-short"></a>Sjellja me shumë pajisje (e shkurtër)
 
 - Rreshtat bashkohen nga **Sinkronizimi ID** me **fitimet e shkrimit të fundit** në vulat kohore **të përditësuara**.
 - Fshijet janë të buta; një modifikim më i ri në një pajisje tjetër mund të rivendosë një rresht.
 - Duke futur **të njëjtën mbushje dy herë** në dy pajisje krijohen **dy rreshta** — fshini shtesën kur ta vini re.
-- Më shumë detaje: [Sinkronizimi i shënimeve të sjelljes](#sync-behavior-notes) dhe [SYNC_BEHAVIOR.md](reference/SYNC_BEHAVIOR.md).
+- Më shumë detaje: [Sinkronizimi i shënimeve të sjelljes](#sync-behavior-notes) dhe [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md).
 
 ### <a id="example-add-google-sheets-data"></a>Shembull: shtoni Google Sheets (të dhëna)
 
@@ -322,7 +322,7 @@ Karta kryesore e grafikut. Metrikë opsionale (mpg, vëllimi/distanca si G/mi, �
 
 ![Raporte të bazuara në kohë — metrikë të lëvizur](https://raw.githubusercontent.com/davidelang/VehicleExpenses-Automated/master/docs/user-manual/images/time-based-reports-scrolled.jpg)
 
-Detajet e matematikës ekonomike: [REPORTS_METRICS.md](reference/REPORTS_METRICS.md).
+Detajet e matematikës ekonomike: [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md).
 
 ### <a id="fill-history-vs-fuel-history"></a>Historiku i mbushjes kundrejt historisë së karburantit
 
@@ -399,7 +399,7 @@ CSV **eksporti/importi** (ZIP i automjeteve / Shpenzimeve / skedave të karburan
 
 ## <a id="related-docs"></a>Dokumente të ngjashme
 
-- [QUICK_GUIDE.md](../QUICK_GUIDE.md) — udhëzues i shkurtër i përditshëm
-- [self-host/INDEX.md](../reference/self-host/INDEX.md) — foto e vetë-strehuar/konfigurim tabelor
-- [SYNC_BEHAVIOR.md](../reference/SYNC_BEHAVIOR.md) — bashkim, rikuperim, dublikatë
-- [REPORTS_METRICS.md](../reference/REPORTS_METRICS.md) — detaje të matjeve ekonomike
+- [QUICK_GUIDE.md](../../QUICK_GUIDE.md) — udhëzues i shkurtër i përditshëm
+- [self-host/INDEX.md](../../reference/self-host/INDEX.md) — foto e vetë-strehuar/konfigurim tabelor
+- [SYNC_BEHAVIOR.md](../../reference/SYNC_BEHAVIOR.md) — bashkim, rikuperim, dublikatë
+- [REPORTS_METRICS.md](../../reference/REPORTS_METRICS.md) — detaje të matjeve ekonomike
