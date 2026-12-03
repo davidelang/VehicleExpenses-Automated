@@ -1,0 +1,1 @@
+- Fix the user manual bugs the publish-manual dry run found, before the first GitHub Pages publish.
