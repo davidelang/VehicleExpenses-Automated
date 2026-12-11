@@ -14,18 +14,25 @@ class CloudManifestRolesTest {
 
     @Test
     fun photoSummaryNamesMissingItems() {
-        val result = PhotoBackupResult(
+        val missing = PhotoBackupResult(
             success = true,
             message = "ok",
             missing = listOf("fuel: dash.jpg"),
         )
-        val text = SyncResultMessages.photoSummary(
-            results = listOf("Drive" to result),
+        val withMissing = SyncResultMessages.photoSummary(
+            results = listOf("Drive" to missing),
             anyFailure = false,
             totalUploads = 0,
             totalDownloads = 0,
         )
-        assertTrue(text.contains("missing"))
-        assertTrue(text.contains("dash.jpg"))
+        val withNone = SyncResultMessages.photoSummary(
+            results = listOf("Drive" to missing.copy(missing = emptyList())),
+            anyFailure = false,
+            totalUploads = 0,
+            totalDownloads = 0,
+        )
+        assertTrue(withMissing != withNone)
+        assertTrue(withMissing.contains("dash.jpg"))
+        assertFalse(withNone.contains("dash.jpg"))
     }
 }

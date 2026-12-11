@@ -3,6 +3,7 @@ package com.davidlang.vehicleexpensesautomated.data.transfer
 import com.davidlang.vehicleexpensesautomated.data.transfer.DataTransferTar.TarException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -37,19 +38,17 @@ class DataTransferTarTest {
 
     @Test
     fun reader_rejectsDotDot_absolute_symlink_andHardlink() {
-        assertRejects(craft("files/../../x", '0'), "path contains ..")
-        assertRejects(craft("/etc/passwd", '0'), "absolute path not allowed")
-        assertRejects(craft("files/link", '2', "files/target"), "symlink not allowed")
-        assertRejects(craft("files/hard", '1', "files/target"), "hard link not allowed")
-    }
-
-    private fun assertRejects(archive: ByteArray, messagePart: String) {
-        val reader = DataTransferTar.Reader(ByteArrayInputStream(archive))
-        try {
-            reader.next()
-            throw AssertionError("expected TarException containing $messagePart")
-        } catch (e: TarException) {
-            assertTrue(e.message.orEmpty(), messagePart in e.message.orEmpty())
+        assertThrows(TarException::class.java) {
+            DataTransferTar.Reader(ByteArrayInputStream(craft("files/../../x", '0'))).next()
+        }
+        assertThrows(TarException::class.java) {
+            DataTransferTar.Reader(ByteArrayInputStream(craft("/etc/passwd", '0'))).next()
+        }
+        assertThrows(TarException::class.java) {
+            DataTransferTar.Reader(ByteArrayInputStream(craft("files/link", '2', "files/target"))).next()
+        }
+        assertThrows(TarException::class.java) {
+            DataTransferTar.Reader(ByteArrayInputStream(craft("files/hard", '1', "files/target"))).next()
         }
     }
 

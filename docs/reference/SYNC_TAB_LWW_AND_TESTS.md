@@ -28,11 +28,11 @@ conformance/ethercalc/down.sh
 # also: python3 conformance/harness.py
 
 # VE domain overlays + field-merge — unit tests
-./build_app "test" -- testDebugUnitTest
+./build_app --standard --test --unit-test
 # filters:
-#   -- testDebugUnitTest --tests '*LocationBlobOverlayTest'
-#   -- testDebugUnitTest --tests '*VehicleDefinitionOverlayTest'
-#   -- testDebugUnitTest --tests '*FuelRowMergeEngineFieldMergeTest'
+#   LocationBlobOverlayTest
+#   VehicleDefinitionOverlayTest
+#   FuelRowMergeEngineFieldMergeTest
 ```
 
 | Scenario | What it proves |

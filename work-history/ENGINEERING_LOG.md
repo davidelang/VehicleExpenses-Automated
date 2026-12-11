@@ -13238,3 +13238,5 @@ feature-group: label=''
 ## 2026-12-01 - F-Droid recipe retargeted
 
 - fdroid/com.davidlang.vehicleexpensesautomated.yml now name 4370bbe298d0 (v0.99-85-ge65ec3eb3), already on this branch; versionCode base 40 unchanged.
+
+## 2026-12-10 - Start ve-test-fixes-20261210-2057-plan (dispatcher job 20261210-205744-IMPLEMENT)

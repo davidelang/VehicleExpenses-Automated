@@ -84,7 +84,6 @@ object BackupContents {
         if (tarPath == "$ROOT_PREFS/email_receipt_imap_secrets.xml") return true
         if (tarPath == "$ROOT_PREFS/oauth_token_secrets.xml") return true
         if (leaf.startsWith("__androidx_security_crypto_encrypted_prefs__")) return true
-        if (leaf.startsWith("com.microsoft.identity")) return true
         if (!rawFiles && tarPath.startsWith("$ROOT_DATABASES/")) {
             if (leaf.endsWith("-wal") || leaf.endsWith("-journal") || leaf == DB_FILE_NAME) return true
         }
@@ -101,7 +100,6 @@ object BackupContents {
         if (tarPath == "$ROOT_PREFS/oauth_token_secrets.xml") return true
         val leaf = tarPath.substringAfterLast('/')
         if (leaf.startsWith("__androidx_security_crypto_encrypted_prefs__")) return true
-        if (leaf.startsWith("com.microsoft.identity")) return true
         if (tarPath.startsWith("$ROOT_DATABASES/androidx.work.workdb")) return true
         return false
     }

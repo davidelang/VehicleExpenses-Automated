@@ -218,10 +218,6 @@ android {
             freeCompilerArgs.addAll(listOf("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"))
         }
     }
-    testOptions {
-        // LocationBlobOverlay / FuelLocationJson pure unit tests (no device).
-        unitTests.isReturnDefaultValues = true
-    }
     buildFeatures {
         compose = true
         buildConfig = true

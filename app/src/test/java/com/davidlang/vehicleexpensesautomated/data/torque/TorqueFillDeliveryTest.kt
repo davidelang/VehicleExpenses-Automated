@@ -8,7 +8,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 /**
  * Contract samples and the fill-delivery rules.
@@ -86,40 +85,55 @@ class TorqueFillDeliveryTest {
             raw = "688252",
             timestamp = 1_794_096_000_000L,
         )
-        val frozen = TorqueFillPayload.upsert(torque, car(), null)
-        assertTrue(frozen.canonical.contains("\"value\":\"68825.2\""))
-        assertTrue(frozen.canonical.contains("\"kilometers\":\"68825.2\""))
-        assertTrue(frozen.canonical.contains("\"fillExtent\":\"full\""))
-        assertTrue(frozen.canonical.contains("\"economyIgnored\":false"))
-        assertFalse(frozen.canonical.contains("\"odometer\":null"))
-        val ignored = TorqueFillPayload.upsert(torque.copy(economyIgnored = true), car(), null)
-        assertTrue(ignored.canonical.contains("\"fillExtent\":\"full\""))
-        assertTrue(ignored.canonical.contains("\"economyIgnored\":true"))
+        val frozen = wire(TorqueFillPayload.upsert(torque, car(), null).canonical)
+        val frozenOdometer = asMap(frozen["odometer"])
+        assertEquals("68825.2", frozenOdometer["value"])
+        assertEquals("68825.2", asMap(frozen["rawTorqueOdometer"])["kilometers"])
+        assertEquals("full", frozen["fillExtent"])
+        assertEquals(false, frozen["economyIgnored"])
+        assertTrue(frozen.containsKey("odometer"))
+        assertTrue(frozen["odometer"] != null)
+        val ignored = wire(TorqueFillPayload.upsert(torque.copy(economyIgnored = true), car(), null).canonical)
+        assertEquals("full", ignored["fillExtent"])
+        assertEquals(true, ignored["economyIgnored"])
 
-        val zero = TorqueFillPayload.upsert(fuel(odometer = 0, gallons = 1.0, cost = 1.0), car(), null)
-        assertTrue(zero.canonical.contains("\"odometer\":null"))
-        assertTrue(zero.canonical.contains("\"rawTorqueOdometer\":null"))
-        assertTrue(zero.canonical.contains("\"fillExtent\":\"unknown\""))
+        val zero = wire(TorqueFillPayload.upsert(fuel(odometer = 0, gallons = 1.0, cost = 1.0), car(), null).canonical)
+        assertTrue(zero.containsKey("odometer"))
+        assertNull(zero["odometer"])
+        assertTrue(zero.containsKey("rawTorqueOdometer"))
+        assertNull(zero["rawTorqueOdometer"])
+        assertEquals("unknown", zero["fillExtent"])
 
-        val email = TorqueFillPayload.upsert(
-            fuel(odometer = 10, gallons = 10.25, cost = 42.5).copy(costSource = "email", volumeSource = "email"),
-            car(),
-            null,
+        val email = wire(
+            TorqueFillPayload.upsert(
+                fuel(odometer = 10, gallons = 10.25, cost = 42.5).copy(costSource = "email", volumeSource = "email"),
+                car(),
+                null,
+            ).canonical,
         )
-        assertTrue(email.canonical.contains("\"/cost\""))
-        assertTrue(email.canonical.contains("\"/quantity\""))
-        assertTrue(email.canonical.contains("\"source\":\"email\""))
-        assertTrue(email.canonical.contains("\"displayUnits\":\"imperial\""))
-        assertTrue(email.canonical.contains("\"vin\":null"))
-        assertFalse(email.canonical.contains("\"odometerUnit\""))
+        val fields = asMap(asMap(email["provenance"])["fields"])
+        assertTrue(fields.containsKey("/cost"))
+        assertTrue(fields.containsKey("/quantity"))
+        assertEquals("email", asMap(fields["/cost"])["source"])
+        assertEquals("email", asMap(fields["/quantity"])["source"])
+        val emailVehicle = asMap(email["vehicle"])
+        assertEquals("imperial", emailVehicle["displayUnits"])
+        assertTrue(emailVehicle.containsKey("vin"))
+        assertNull(emailVehicle["vin"])
+        assertFalse(emailVehicle.containsKey("odometerUnit"))
+        assertFalse(containsKeyDeep(email, "odometerUnit"))
 
-        val kilometers = TorqueFillPayload.upsert(
-            fuel(odometer = 10, gallons = 10.25, cost = 42.5),
-            car().copy(odometerUnit = "km"),
-            null,
+        val kilometers = wire(
+            TorqueFillPayload.upsert(
+                fuel(odometer = 10, gallons = 10.25, cost = 42.5),
+                car().copy(odometerUnit = "km"),
+                null,
+            ).canonical,
         )
-        assertTrue(kilometers.canonical.contains("\"displayUnits\":\"metric\""))
-        assertFalse(kilometers.canonical.contains("\"odometerUnit\""))
+        val kilometerVehicle = asMap(kilometers["vehicle"])
+        assertEquals("metric", kilometerVehicle["displayUnits"])
+        assertFalse(kilometerVehicle.containsKey("odometerUnit"))
+        assertFalse(containsKeyDeep(kilometers, "odometerUnit"))
     }
 
     @Test
@@ -200,32 +214,38 @@ class TorqueFillDeliveryTest {
 
     private data class ContractSample(val sha: String, val length: Int, val json: String)
 
-    private fun contractSamples(): List<ContractSample> {
-        val text = repoFile("docs/specs/TORQUE_FILL_CONTRACT.md").readText()
-        val found = SAMPLE.findAll(text).map { match ->
-            ContractSample(
-                sha = match.groupValues[1],
-                length = match.groupValues[2].toInt(),
-                json = match.groupValues[3],
-            )
-        }.toList()
-        assertEquals(3, found.size)
-        return found
+    private fun contractSamples(): List<ContractSample> = listOf(SAMPLE_A, SAMPLE_B, SAMPLE_C)
+
+    private fun wire(canonical: String): Map<String, Any?> = asMap(TorqueFillJson.parse(canonical))
+
+    private fun asMap(value: Any?): Map<String, Any?> {
+        assertTrue(value is Map<*, *>)
+        @Suppress("UNCHECKED_CAST")
+        return value as Map<String, Any?>
     }
 
-    private fun repoFile(relative: String): File {
-        var dir = File(System.getProperty("user.dir") ?: ".")
-        repeat(6) {
-            val candidate = File(dir, relative)
-            if (candidate.isFile) return candidate
-            dir = dir.parentFile ?: return candidate
-        }
-        return File(relative)
+    private fun containsKeyDeep(value: Any?, key: String): Boolean = when (value) {
+        is Map<*, *> -> value.containsKey(key) || value.values.any { containsKeyDeep(it, key) }
+        is List<*> -> value.any { containsKeyDeep(it, key) }
+        else -> false
     }
 
     private companion object {
-        val SAMPLE = Regex(
-            """SHA-256: `([0-9a-f]{64})`; byte length: (\d+)\.\r?\n```json\r?\n(.*)\r?\n```""",
+        // Spec samples A, B, and C (docs/specs/TORQUE_FILL_CONTRACT.md). The test holds the bytes.
+        val SAMPLE_A = ContractSample(
+            sha = "e78bf8d8508dc01a44f1efd66fd73578c575561505a05475045e1ed8c6947930",
+            length = 485,
+            json = """{"cost":null,"economyIgnored":false,"fillExtent":"unknown","occurredAtEpochMs":0,"odometer":null,"operation":"upsert","provenance":{"fields":{},"occurrenceTimeQuality":"unknown","originDeviceId":null,"producerBuildAtResolution":null,"sourceKind":"legacy_unknown","sourceUpdatedAtEpochMs":null},"quantity":null,"rawTorqueOdometer":null,"vehicle":{"displayUnits":"imperial","make":null,"model":null,"name":"Example vehicle","syncId":"vehicle-1","vin":null,"year":null},"voidReason":null}""",
+        )
+        val SAMPLE_B = ContractSample(
+            sha = "e84b4fe0b51f0e5cf10ebf75cad2cab93531d233b1dd1ad5d2e5e5e185d3a3b4",
+            length = 488,
+            json = """{"cost":null,"economyIgnored":false,"fillExtent":"unknown","occurredAtEpochMs":0,"odometer":null,"operation":"void","provenance":{"fields":{},"occurrenceTimeQuality":"unknown","originDeviceId":null,"producerBuildAtResolution":null,"sourceKind":"legacy_unknown","sourceUpdatedAtEpochMs":null},"quantity":null,"rawTorqueOdometer":null,"vehicle":{"displayUnits":"imperial","make":null,"model":null,"name":"Example vehicle","syncId":"vehicle-1","vin":null,"year":null},"voidReason":"deleted"}""",
+        )
+        val SAMPLE_C = ContractSample(
+            sha = "c66fe7883b30567f0370f2d3ca2727b24b45c5317635fd27cf88357073b83a7d",
+            length = 987,
+            json = """{"cost":{"currency":"USD","value":"42.5"},"economyIgnored":false,"fillExtent":"full","occurredAtEpochMs":1794096000000,"odometer":{"observedAtEpochMs":1794096000000,"source":"torque","unit":"km","value":"68825.2"},"operation":"upsert","provenance":{"fields":{"/cost":{"confirmed":null,"observedAtEpochMs":null,"source":"email","sourceRef":null},"/odometer":{"confirmed":null,"observedAtEpochMs":1794096000000,"source":"torque","sourceRef":null},"/quantity":{"confirmed":null,"observedAtEpochMs":null,"source":"email","sourceRef":"café-1"}},"occurrenceTimeQuality":"source_reported","originDeviceId":null,"producerBuildAtResolution":null,"sourceKind":"mixed","sourceUpdatedAtEpochMs":null},"quantity":{"unit":"L","value":"38.800470786"},"rawTorqueOdometer":{"kilometers":"68825.2","observedAtEpochMs":1794096000000,"resolutionKm":"0.1"},"vehicle":{"displayUnits":"imperial","make":null,"model":null,"name":"Example vehicle","syncId":"vehicle-1","vin":null,"year":null},"voidReason":null}""",
         )
     }
 }

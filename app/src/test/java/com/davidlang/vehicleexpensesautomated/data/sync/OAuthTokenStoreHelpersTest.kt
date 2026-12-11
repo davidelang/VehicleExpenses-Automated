@@ -6,6 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 import java.util.Base64
 
 class OAuthTokenStoreHelpersTest {
@@ -100,8 +101,7 @@ class OAuthTokenStoreHelpersTest {
         assertEquals("access-token-123", obj.getString("access_token"))
         assertEquals("Bearer", obj.getString("token_type"))
         assertEquals("refresh-token-456", obj.getString("refresh_token"))
-        assertTrue(obj.has("expiry"))
-        assertTrue(obj.getString("expiry").contains("T"))
+        assertEquals(Instant.ofEpochMilli(1700000000000L), Instant.parse(obj.getString("expiry")))
 
         // Optional parameters omitted
         val minimalJson = OAuthTokenStore.buildRcloneTokenJson(

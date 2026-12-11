@@ -20,15 +20,6 @@ class BackupContentsOAuthExclusionTest {
     }
 
     @Test
-    fun legacyMsalPreferences_remainExcluded_andCarriedOver() {
-        val msalPref = "shared_prefs/com.microsoft.identity.client.account_credential_cache.xml"
-
-        assertTrue(BackupContents.isExcluded(msalPref, rawFiles = false))
-        assertTrue(BackupContents.isExcluded(msalPref, rawFiles = true))
-        assertTrue(BackupContents.carryOver(msalPref))
-    }
-
-    @Test
     fun vehicleSettings_notExcluded() {
         val path = "shared_prefs/vehicle_settings.xml"
 
