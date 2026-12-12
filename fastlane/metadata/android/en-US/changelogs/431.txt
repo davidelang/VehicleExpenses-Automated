@@ -1,0 +1,2 @@
+- New versionName (build_app --new-version)
+- Make JVM unit tests check values, and drop the leftover MSAL backup exclusion.
