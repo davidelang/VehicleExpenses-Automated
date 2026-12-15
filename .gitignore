@@ -35,8 +35,6 @@ kotlin-daemon-*.out
 bin/
 lib/
 # Track Grok pack launcher library (not Android/native lib/)
-!.grok/lib/
-!.grok/lib/**
 !third_party/*/artifact/lib/
 !third_party/*/artifact/lib/**
 
