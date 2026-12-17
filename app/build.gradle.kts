@@ -237,6 +237,10 @@ android {
             jniLibs.srcDir(rootProject.file("third_party/opencv/artifact/jni"))
             kotlin.srcDir(rootProject.file("build/generated/i18n/kotlin"))
         }
+        // Tips: the arm64, armv7 and x86_64 flavors (F-Droid and sideload) share the PayPal/Zelle section.
+        for (abiFlavor in listOf("arm64", "armv7", "x86_64")) {
+            getByName(abiFlavor) { kotlin.srcDir("src/fdroid/java") }
+        }
     }
     packaging {
         jniLibs {
@@ -369,6 +373,8 @@ dependencies {
     // Jar is built from source by the pin build recipe.
     // Do not re-add Maven org.opencv:opencv AAR — it ships full multi-ABI natives and would
     // override / bloat the pin .so.
+    // Google Play Billing tips: play flavor only, so the F-Droid flavors have no billing library.
+    "playImplementation"("com.android.billingclient:billing-ktx:8.0.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.0.21")
     testImplementation("org.json:json:20240303")
