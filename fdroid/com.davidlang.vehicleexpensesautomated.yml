@@ -13,9 +13,9 @@ Repo: https://github.com/davidelang/VehicleExpenses-Automated
 # `commit` is the release revision F-Droid checks out. Later development commits
 # do not need a new recipe. The next published version does.
 Builds:
-  - versionName: v1.0.0
-    versionCode: 431
-    commit: 58e57deb04a333360d920330b11bdd7dd38229ea
+  - versionName: v1.0.1
+    versionCode: 441
+    commit: b212c9edc6f3e165d93e1092c0f229afe34afd26
     sudo:
       - apt-get update
       - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
@@ -37,9 +37,9 @@ Builds:
     gradleprops:
       - org.gradle.java.installations.auto-download=false
 
-  - versionName: v1.0.0
-    versionCode: 432
-    commit: 58e57deb04a333360d920330b11bdd7dd38229ea
+  - versionName: v1.0.1
+    versionCode: 442
+    commit: b212c9edc6f3e165d93e1092c0f229afe34afd26
     sudo:
       - apt-get update
       - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
@@ -61,9 +61,9 @@ Builds:
     gradleprops:
       - org.gradle.java.installations.auto-download=false
 
-  - versionName: v1.0.0
-    versionCode: 433
-    commit: 58e57deb04a333360d920330b11bdd7dd38229ea
+  - versionName: v1.0.1
+    versionCode: 443
+    commit: b212c9edc6f3e165d93e1092c0f229afe34afd26
     sudo:
       - apt-get update
       - apt-get install -y --no-install-recommends openjdk-17-jdk-headless
@@ -85,7 +85,7 @@ Builds:
     gradleprops:
       - org.gradle.java.installations.auto-download=false
 
-CurrentVersion: v1.0.0
-CurrentVersionCode: 433
+CurrentVersion: v1.0.1
+CurrentVersionCode: 443
 AutoUpdateMode: None
 UpdateCheckMode: None

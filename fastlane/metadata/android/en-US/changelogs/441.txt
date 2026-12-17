@@ -1,0 +1,5 @@
+- Add Play Billing tips (tip_small/medium/large)
+- Drop the AGENT_CONTEXT.md filter line (file no longer tracked)
+- Add release.config: tracked release/Play pointers (release.local holds untracked overrides and java_home)
+- Phase 3: .gitignore no longer un-ignores .grok/lib (its files are linked)
+- orchestration files now live on the orchestration branch
