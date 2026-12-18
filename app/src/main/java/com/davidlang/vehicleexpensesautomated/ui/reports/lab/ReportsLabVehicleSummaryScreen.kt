@@ -47,7 +47,7 @@ fun ReportsLabVehicleSummaryScreen(navController: NavHostController) {
         val clamp = UnitFormat.usesMpgClamp(distanceUnit)
         val (minO, maxO) = odometerRange(fuelAll)
         val dist = if (minO != null && maxO != null && maxO >= minO) maxO - minO else null
-        val fuelCost = CurrencyCodes.sumByCurrency(fuelAll, data.defaultStored, { it.currency }, { it.cost })
+        val fuelCost = CurrencyCodes.sumByCurrency(fills, data.defaultStored, { it.currency }, { it.cost })
         val expCost = CurrencyCodes.sumByCurrency(exp, data.defaultStored, { it.currency }, { it.amount })
         val topCats = categoryTotals(exp, data.defaultStored).entries
             .sortedByDescending { it.value.values.sum() }
@@ -80,7 +80,7 @@ fun ReportsLabVehicleSummaryScreen(navController: NavHostController) {
             )
             appendLine(
                 S("Fills: %1\$s (%2\$s marked partial) · ", fills.size, fills.count { it.isPartialFill }) +
-                    S("Volume: %1\$s", formatVolume(fuelAll.sumOf { it.gallons }, data.volumeLabel)),
+                    S("Volume: %1\$s", formatVolume(fills.sumOf { it.gallons }, data.volumeLabel)),
             )
             appendLine(S("Fuel cost: %1\$s", CurrencyCodes.formatAggregateSum(fuelCost, data.defaultSymbol)))
             appendLine(
@@ -139,8 +139,8 @@ fun ReportsLabVehicleSummaryScreen(navController: NavHostController) {
             row("odo", "max", maxO?.toString() ?: "")
             row("fuel", "count", fills.size.toString())
             row("fuel", "partial", fills.count { it.isPartialFill }.toString())
-            row("fuel", "volume", "%.4f".format(fuelAll.sumOf { it.gallons }))
-            CurrencyCodes.sumByCurrency(fuelAll, data.defaultStored, { it.currency }, { it.cost })
+            row("fuel", "volume", "%.4f".format(fills.sumOf { it.gallons }))
+            CurrencyCodes.sumByCurrency(fills, data.defaultStored, { it.currency }, { it.cost })
                 .forEach { (c, a) -> row("fuel_cost", c, a.toString()) }
             val legs = allValidLegsChrono(fuelAll, data.defaultStored)
             val distanceUnit = if (v != null) UnitFormat.normalizeOdometerUnit(v.odometerUnit) else data.scopeDistanceUnit()
@@ -231,7 +231,7 @@ private fun VehicleSummarySection(
     val clamp = UnitFormat.usesMpgClamp(distanceUnit)
     val (minO, maxO) = odometerRange(fuelAll)
     val dist = if (minO != null && maxO != null && maxO >= minO) maxO - minO else null
-    val fuelCost = CurrencyCodes.sumByCurrency(fuelAll, data.defaultStored, { it.currency }, { it.cost })
+    val fuelCost = CurrencyCodes.sumByCurrency(fills, data.defaultStored, { it.currency }, { it.cost })
     val expCost = CurrencyCodes.sumByCurrency(exp, data.defaultStored, { it.currency }, { it.amount })
     val topCats = categoryTotals(exp, data.defaultStored).entries
         .sortedByDescending { it.value.values.sum() }
@@ -269,7 +269,7 @@ private fun VehicleSummarySection(
             )
             Text(
                 S("Fills: %1\$s (%2\$s partial) · ", fills.size, fills.count { it.isPartialFill }) +
-                    formatVolume(fuelAll.sumOf { it.gallons }, data.volumeLabel),
+                    formatVolume(fills.sumOf { it.gallons }, data.volumeLabel),
                 softWrap = true,
             )
             Text(S("Fuel: %1\$s", CurrencyCodes.formatAggregateSum(fuelCost, data.defaultSymbol)))

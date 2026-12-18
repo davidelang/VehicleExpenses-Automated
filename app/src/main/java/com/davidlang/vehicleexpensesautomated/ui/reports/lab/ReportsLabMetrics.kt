@@ -376,9 +376,9 @@ fun hubVehicleSummaries(
                 else -> nameById[vehicleId] ?: S("Vehicle %1\$s", vehicleId)
             },
             fuelCostByCurrency = CurrencyCodes.sumByCurrency(
-                vFuel, defaultStored, { it.currency }, { it.cost },
+                vFills, defaultStored, { it.currency }, { it.cost },
             ),
-            gallons = vFuel.sumOf { it.gallons },
+            gallons = vFills.sumOf { it.gallons },
             fillCount = vFills.size,
             partialCount = vFills.count { it.isPartialFill },
             lastMpg = lastMpg(legs, clamp),
@@ -405,10 +405,10 @@ fun hubOverallSummaryLine(
         defaultSymbol,
     )
     val fuelSum = CurrencyCodes.formatAggregateSum(
-        CurrencyCodes.sumByCurrency(fuel, defaultStored, { it.currency }, { it.cost }),
+        CurrencyCodes.sumByCurrency(fills, defaultStored, { it.currency }, { it.cost }),
         defaultSymbol,
     )
-    val vol = formatVolume(fuel.sumOf { it.gallons }, volumeLabel)
+    val vol = formatVolume(fills.sumOf { it.gallons }, volumeLabel)
     val partial = fills.count { it.isPartialFill }
     return S("Exp %1\$s · Fuel %2\$s · %3\$s · fills %4\$s (%5\$sp)", exp, fuelSum, vol, fills.size, partial)
 }
