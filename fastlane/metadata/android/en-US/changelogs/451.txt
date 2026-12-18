@@ -1,0 +1,2 @@
+- Settings: add Delete local fill data with Are you sure prompt and CSV ZIP export first
+- Reports: leave trip-start rows out of hub and vehicle summary fuel totals
