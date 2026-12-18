@@ -55,4 +55,8 @@ interface TorqueFillDao {
         """,
     )
     suspend fun holdExact(syncId: String, revision: Long, payloadHash: String): Int
+
+    /** Drops every pending or held fill payload, so none is delivered for a removed row. */
+    @Query("DELETE FROM torque_fill_outbox")
+    suspend fun deleteAllOutbox(): Int
 }

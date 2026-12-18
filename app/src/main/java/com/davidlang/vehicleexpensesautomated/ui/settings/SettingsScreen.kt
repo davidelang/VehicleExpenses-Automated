@@ -131,6 +131,9 @@ fun SettingsScreen(
     } + S("See more")
     var status by remember { mutableStateOf(S("Ready")) }
     var showClearDebugConfirm by remember { mutableStateOf(false) }
+    var showClearFillConfirm by remember { mutableStateOf(false) }
+    var clearFillBusy by remember { mutableStateOf(false) }
+    var clearFillExportStatus by remember { mutableStateOf<String?>(null) }
     var showDebugInfoDialog by remember { mutableStateOf(false) }
     var debugDataRefreshKey by remember { mutableIntStateOf(0) }
     val debugSessions = remember(debugDataRefreshKey) { FillDebugStore.listSessions(context) }
@@ -978,6 +981,94 @@ fun SettingsScreen(
         Button(onClick = { importLauncher.launch("*/*") }, modifier = Modifier.fillMaxWidth()) { Text(S("Import from CSV ZIP")) }
         if (status != S("Ready")) {
             Text(status, modifier = Modifier.padding(top = 8.dp))
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(S("Local fill data"), style = MaterialTheme.typography.titleMedium)
+        Text(
+            S("Deletes every fill stored on this device, including deleted ones, so the fills can be loaded again from a cleaned spreadsheet. Vehicles, expenses, settings, and sync destinations stay."),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        OutlinedButton(
+            onClick = {
+                clearFillExportStatus = null
+                showClearFillConfirm = true
+            },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        ) { Text(S("Delete local fill data")) }
+
+        if (showClearFillConfirm) {
+            AlertDialog(
+                onDismissRequest = { if (!clearFillBusy) showClearFillConfirm = false },
+                title = { Text(S("Are you sure?")) },
+                text = {
+                    Column {
+                        Text(
+                            S("This deletes all fill records stored on this device, including deleted ones. Vehicles, expenses, settings, and sync destinations are kept. The spreadsheet is not changed. After the spreadsheet is cleaned, syncing loads the fills again."),
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(S("Export the CSV ZIP first if you want a copy of the current tables."))
+                        clearFillExportStatus?.let {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(it)
+                        }
+                    }
+                },
+                confirmButton = {
+                    Column(horizontalAlignment = Alignment.End) {
+                        TextButton(
+                            enabled = !clearFillBusy,
+                            onClick = {
+                                clearFillBusy = true
+                                clearFillExportStatus = S("Exporting CSV ZIP…")
+                                scope.launch {
+                                    try {
+                                        val uri = csvManager.exportToZip()
+                                        clearFillExportStatus = S(
+                                            "CSV ZIP exported: %1\$s",
+                                            uri.lastPathSegment ?: uri.toString(),
+                                        )
+                                    } catch (e: kotlinx.coroutines.CancellationException) {
+                                        throw e
+                                    } catch (e: Exception) {
+                                        clearFillExportStatus = S(
+                                            "CSV ZIP export failed: %1\$s",
+                                            e.message?.ifBlank { null } ?: e.javaClass.simpleName,
+                                        )
+                                    } finally {
+                                        clearFillBusy = false
+                                    }
+                                }
+                            },
+                        ) { Text(S("Export data first")) }
+                        TextButton(
+                            enabled = !clearFillBusy,
+                            onClick = {
+                                clearFillBusy = true
+                                viewModel.clearLocalFillData(
+                                    onDone = { result ->
+                                        clearFillBusy = false
+                                        showClearFillConfirm = false
+                                        Toast.makeText(
+                                            context,
+                                            S("Deleted %1\$d local fill records", result.fuelRowsDeleted),
+                                            Toast.LENGTH_LONG,
+                                        ).show()
+                                    },
+                                    onError = { error ->
+                                        clearFillBusy = false
+                                        clearFillExportStatus = S("Could not delete fill data: %1\$s", error)
+                                    },
+                                )
+                            },
+                        ) { Text(S("Delete fill data"), color = MaterialTheme.colorScheme.error) }
+                        TextButton(
+                            enabled = !clearFillBusy,
+                            onClick = { showClearFillConfirm = false },
+                        ) { Text(S("Cancel")) }
+                    }
+                },
+            )
         }
     }
 }

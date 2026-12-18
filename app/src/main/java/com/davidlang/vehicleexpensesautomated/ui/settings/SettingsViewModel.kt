@@ -37,6 +37,7 @@ class SettingsViewModel @Inject constructor(
     private val photoBackupCoordinator: PhotoBackupCoordinator,
     private val emailReceiptManager: EmailReceiptManager,
     private val googleOAuthClient: GoogleOAuthClient,
+    private val localFillDataClear: com.davidlang.vehicleexpensesautomated.data.repository.LocalFillDataClear,
 ) : ViewModel() {
 
     private val _spreadsheetSyncStatus = MutableStateFlow("")
@@ -151,4 +152,21 @@ class SettingsViewModel @Inject constructor(
 
     fun readEmailReceiptLastSummary(): String =
         EmailReceiptPrefs(appContext).lastRunSummary
+
+    /** Deletes local fill data (see [com.davidlang.vehicleexpensesautomated.data.repository.LocalFillDataClear]). */
+    fun clearLocalFillData(
+        onDone: (com.davidlang.vehicleexpensesautomated.data.repository.LocalFillDataClearResult) -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { localFillDataClear.clear() }
+                onDone(result)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onError(e.message?.ifBlank { null } ?: e.javaClass.simpleName)
+            }
+        }
+    }
 }

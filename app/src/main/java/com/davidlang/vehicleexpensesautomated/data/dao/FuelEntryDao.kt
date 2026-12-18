@@ -53,4 +53,8 @@ interface FuelEntryDao {
 
     @Delete
     suspend fun deleteFuelEntry(entry: FuelEntry)
+
+    /** Hard-deletes every fuel row, live and deleted (tombstones). Returns the row count. */
+    @Query("DELETE FROM fuel_entries")
+    suspend fun deleteAllFuelRows(): Int
 }

@@ -77,6 +77,14 @@ object CorruptIncoming {
         return if (item.disposition == LEAVE) item.raw else localCell
     }
 
+    /** Drops the open items on fuel tabs ("Fuel - ..."). Returns how many were dropped. */
+    fun dropFuelTabItems(): Int {
+        val all = load()
+        val kept = com.davidlang.vehicleexpensesautomated.data.repository.LocalFillDataClear.keepNonFuelItems(all)
+        if (kept.size != all.size) save(kept)
+        return all.size - kept.size
+    }
+
     fun consumeResolved() {
         val kept = load().filter { it.disposition == LEAVE }
         save(kept)
